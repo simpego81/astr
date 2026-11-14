@@ -1,0 +1,46 @@
+framework_version: "0.1.0"
+framework_repo: "https://github.com/simpego81/software-house-ai"
+framework_path: "software-house-ai/"
+
+instance:
+  machine: "PC-5CG3051B3C"
+  operator: "U422756"
+  runtime: "opencode"
+
+agents:
+  - role: ARCHITECT
+    provider: opencode
+    model: agw/FW-GLM-5.3
+  - role: EXPLORER
+    provider: opencode
+    model: agw/FW-GLM-5.3
+  - role: CRITIC
+    provider: opencode
+    model: agw/FW-GLM-5.3
+  - role: DESTROYER
+    provider: opencode
+    model: agw/FW-GLM-5.3
+  - role: BUILDER
+    provider: opencode
+    model: agw/FW-GLM-5.3
+  - role: OPTIMIZER
+    provider: opencode
+    model: agw/FW-GLM-5.3
+  - role: LIBRARIAN
+    provider: opencode
+    model: agw/FW-GLM-5.3
+  - role: SCIENTIST
+    provider: opencode
+    model: agw/FW-GLM-5.3
+  - role: PRODUCT_OWNER
+    provider: opencode
+    model: agw/FW-GLM-5.3
+  - role: COORDINATOR
+    provider: opencode
+    model: agw/FW-GLM-5.3
+  - role: EVOLUTION_MASTER
+    provider: opencode
+    model: agw/FW-GLM-5.3
+  - role: ARBITER
+    provider: opencode
+    model: agw/FW-GLM-5.3
