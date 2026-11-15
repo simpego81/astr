@@ -10,37 +10,37 @@ instance:
 agents:
   - role: ARCHITECT
     provider: opencode
-    model: agw/FW-GLM-5.3
+    model: agw/claude-sonnet-5-5
   - role: EXPLORER
     provider: opencode
-    model: agw/FW-GLM-5.3
+    model: agw/claude-sonnet-5-5
   - role: CRITIC
     provider: opencode
-    model: agw/FW-GLM-5.3
+    model: agw/claude-sonnet-5-5
   - role: DESTROYER
     provider: opencode
-    model: agw/FW-GLM-5.3
+    model: agw/claude-sonnet-5-5
   - role: BUILDER
     provider: opencode
-    model: agw/FW-GLM-5.3
+    model: agw/claude-sonnet-5-5
   - role: OPTIMIZER
     provider: opencode
-    model: agw/FW-GLM-5.3
+    model: agw/claude-sonnet-5-5
   - role: LIBRARIAN
     provider: opencode
-    model: agw/FW-GLM-5.3
+    model: agw/claude-sonnet-5-5
   - role: SCIENTIST
     provider: opencode
-    model: agw/FW-GLM-5.3
+    model: agw/claude-sonnet-5-5
   - role: PRODUCT_OWNER
     provider: opencode
-    model: agw/FW-GLM-5.3
+    model: agw/claude-sonnet-5-5
   - role: COORDINATOR
     provider: opencode
-    model: agw/FW-GLM-5.3
+    model: agw/claude-sonnet-5-5
   - role: EVOLUTION_MASTER
     provider: opencode
-    model: agw/FW-GLM-5.3
+    model: agw/claude-sonnet-5-5
   - role: ARBITER
     provider: opencode
-    model: agw/FW-GLM-5.3
+    model: agw/claude-sonnet-5-5

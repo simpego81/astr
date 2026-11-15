@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Defence in depth: this CSP enforces "no network" against the page's own
+     code and against injected fetch. It is NOT an XSS control: the single-file
+     build requires script-src 'unsafe-inline'. The real anti-injection defence
+     is the textContent/setAttribute/createElement rule in src/app.js and
+     src/view.js (Destroyer P5/P6). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Transiti in tempo reale</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div id="staleOverlay" hidden></div>
+
+<header>
+  <h1>Transiti astrologici in tempo reale</h1>
+  <div class="notice-disclaimer">
+    Le interpretazioni sono simboliche e tradizionali: <strong>non sono scientificamente
+    validate</strong> e non costituiscono previsioni né consigli. Quadro di riferimento:
+    zodiaco <strong>tropicale</strong>, longitudine eclittica <strong>geocentrica apparente</strong>
+    dell’equinozio vero della data. Case: <strong>Placidus</strong>.
+  </div>
+  <div id="banner" hidden></div>
+  <div id="verifyBanner" hidden></div>
+  <button id="btn-verify-exit" class="ghost" hidden type="button">Torna all’ora reale</button>
+</header>
+
+<main>
+  <section id="col-input">
+    <h2>Dati di nascita</h2>
+    <form id="form" autocomplete="off">
+      <div class="row">
+        <div>
+          <label for="f-date">Data di nascita (locale)</label>
+          <input type="date" id="f-date" min="1900-01-01" max="2100-12-31">
+        </div>
+        <div>
+          <label for="f-time">Ora di nascita (locale)</label>
+          <input type="time" id="f-time">
+        </div>
+        <div>
+          <label for="f-unknown">&nbsp;</label>
+          <label><input type="checkbox" id="f-unknown"> ora sconosciuta</label>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" id="mode-list" class="active">Località dall’elenco</button>
+        <button type="button" id="mode-manual">Coordinate manuali</button>
+      </div>
+
+      <div id="mode-list-inputs">
+        <label for="f-place">Località (fornisce latitudine, longitudine e fuso in una sola scelta)</label>
+        <select id="f-place"></select>
+      </div>
+
+      <div id="mode-manual-inputs" hidden>
+        <div class="row">
+          <div>
+            <label for="f-lat">Latitudine (decimali)</label>
+            <input type="number" id="f-lat" step="0.0001" min="-90" max="90">
+          </div>
+          <div>
+            <label for="f-lon">Longitudine (decimali)</label>
+            <input type="number" id="f-lon" step="0.0001" min="-180" max="180">
+          </div>
+          <div>
+            <label for="f-zone">Fuso orario (nome IANA)</label>
+            <input type="text" id="f-zone" list="zone-list" placeholder="Europe/Rome">
+            <datalist id="zone-list"></datalist>
+          </div>
+        </div>
+      </div>
+
+      <button class="primary" type="submit">Calcola i transiti</button>
+      <button class="ghost" type="button" id="btn-erase">Cancella dati salvati</button>
+      <div class="form-errors" id="formErrors"></div>
+    </form>
+    <div id="interpreted" hidden></div>
+    <p class="small">Sono richiesti solo data, ora e luogo locali di nascita. Offset UTC, ora legale,
+      istante UTC, Ascendente, Medio Cielo e case sono <em>derivati</em>, mai chiesti.</p>
+  </section>
+
+  <section id="col-wheel">
+    <h2>Diagramma</h2>
+    <div class="wheel-wrap" id="wheelHost"></div>
+    <div id="lastUpdate" class="small"></div>
+    <div id="clockInfo" class="small"></div>
+    <div id="legend"></div>
+  </section>
+
+  <section id="col-table">
+    <h2>Tabella dei transiti</h2>
+    <div id="tableHost"></div>
+    <div id="descpanel" hidden></div>
+  </section>
+</main>
+
+<footer>
+  <h3>Fonti, licenze e note</h3>
+  <p><strong>Descrizioni.</strong> Testi descrittivi derivati dal lessico astrologico di
+    <a href="https://en.wikipedia.org/wiki/Astrological_aspect">Wikipedia in inglese</a>, distribuiti con licenza
+    <strong>CC BY-SA 4.0</strong> (condividi allo stesso modo). Questa pagina è un’opera derivata e i suoi testi
+    descrittivi sono offerti sotto la stessa licenza. Fonte citata nel ciclo 001.</p>
+  <p><strong>Motore astronomico.</strong> astronomy-engine 2.1.19, &copy; 2019&ndash;2023 Don Cross, licenza MIT
+    (incorporato nel file, nessuna richiesta di rete).</p>
+  <p><strong>Orbe (A8, convenzione).</strong></p>
+  <table class="orb-table">
+    <tr><th>Corpo in transito</th><th>Orbe</th></tr>
+    <tr><td>Luna</td><td>1&deg;</td></tr>
+    <tr><td>Sole, Mercurio, Venere, Marte</td><td>2&deg;</td></tr>
+    <tr><td>Giove, Saturno, Urano, Nettuno, Plutone</td><td>3&deg;</td></tr>
+  </table>
+  <p><strong>Privacy (confine reale).</strong> Questa pagina non invia alcun dato: nessuna richiesta di rete
+    dopo il caricamento. I dati di nascita sono salvati solo sul dispositivo. Attenzione: tutti i file locali
+    aperti nello stesso profilo del browser condividono la stessa origine <code>file://</code> e possono
+    leggere i dati salvati; “Cancella dati salvati” rimuove solo la copia di questa pagina.</p>
+  <p><strong>Accuratezza.</strong> Le posizioni sono confrontate con JPL Horizons nel ciclo di validazione
+    (vedi il registro del ciclo), non dichiarate qui.</p>
+  <p class="small">File unico, nessun server, nessuna build a runtime. Il nucleo puro (dati, effemeride,
+    case, fusi orari, motore, descrizioni) è in <code>src/</code> e testato da <code>tests/</code>.</p>
+</footer>
+
+<script>/*__VENDOR__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

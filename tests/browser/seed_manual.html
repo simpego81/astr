@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>seed-manual</title>
+<body>
+<script>
+/* Test seeding only: a valid MANUAL natal record (mode:'manual', manual:{lat,lon,tz}). */
+localStorage.setItem('astr.v1.natal', JSON.stringify({
+  date: '1990-06-15', time: '10:30', unknownTime: false, mode: 'manual',
+  manual: { lat: 41.9028, lon: 12.4964, tz: 'Europe/Rome' }
+}));
+document.title = 'seeded-manual';
+</script>
+</body>
