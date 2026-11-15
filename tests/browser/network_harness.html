@@ -1,0 +1,54 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>network-harness</title>
+<!--
+  Test harness only. NOT part of the deliverable.
+  Loads ../../transiti.html in an iframe, enters a chart, and reads the PAGE's
+  own Performance Resource Timing entries. Any subresource the page fetched
+  (script, stylesheet, font, image, fetch, XHR) appears here. Zero entries means
+  the page requested nothing beyond its own document.
+  Run with --allow-file-access-from-files + --virtual-time-budget and --dump-dom.
+-->
+<body>
+<div id="result">PENDING</div>
+<iframe id="f" style="width:1280px;height:900px;border:0"></iframe>
+<script>
+var log = [];
+function rec(k, v) { log.push(k + '=' + v); }
+try {
+  localStorage.setItem('astr.v1.natal', JSON.stringify({
+    date: '1990-06-15', time: '10:30', unknownTime: false, mode: 'list', placeIndex: 0
+  }));
+} catch (e) { rec('seedError', e.message); }
+
+var f = document.getElementById('f');
+f.addEventListener('load', function () { setTimeout(run, 1500); });
+f.src = '../../transiti.html#asof=2026-11-15T09:30:00Z';
+
+function run() {
+  try {
+    var win = f.contentWindow, doc = f.contentDocument;
+    if (!win || !doc) { rec('iframeAccess', 'DENIED'); done('FAIL'); return; }
+    rec('iframeAccess', 'ok');
+
+    var res = win.performance.getEntriesByType('resource');
+    rec('resourceEntries', res.length);
+    rec('resourceUrls', res.map(function (e) { return e.name; }).slice(0, 8).join(','));
+
+    var nav = win.performance.getEntriesByType('navigation')[0];
+    rec('redirectCount', nav ? nav.redirectCount : 'n/a');
+
+    /* The chart must actually be present, so the measurement is not of an empty page. */
+    var rows = doc.querySelectorAll('#tableHost tr.transit-row[data-transit-id]').length;
+    rec('transitRows', rows);
+
+    rec('AC02_zeroSubresourceRequests', res.length === 0);
+    done(res.length === 0 && rows > 0 ? 'PASS' : (res.length === 0 ? 'PARTIAL' : 'FAIL'));
+  } catch (e) { rec('exception', e.message); done('FAIL'); }
+}
+function done(v) {
+  rec('verdict', v);
+  document.getElementById('result').textContent = 'HARNESS ' + log.join(' | ');
+}
+</script>
+</body>

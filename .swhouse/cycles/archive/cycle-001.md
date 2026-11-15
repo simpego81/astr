@@ -1755,3 +1755,34 @@ Step 10's close checklist is present and complete: `.swhouse/metrics/summary.yam
 
 ---
 *Cycle 001 closed by ARBITER — 2026-11-15*
+
+## Post-close automated corroboration — 2026-11-15
+
+[COORDINATOR]: Added after the close, at the operator's request for help with the
+manual tests. These are **automated** results (headless Edge 157.0.4341.60 and Chrome
+157.0.8103.51, `--allow-file-access-from-files --virtual-time-budget`), **not** the human
+verification the DEFERRED condition requires. They strengthen but do not resolve the
+`PENDING_HUMAN` targets; the official condition still needs the operator.
+
+Harnesses added (not part of the deliverable):
+
+- `tests/browser/interaction_harness.html` — drives the page in an iframe and reports:
+  `rows=13 lines=13 AC54_setsIdentical=true`, `AC47_rowSelected=true`,
+  `AC51_lineSelected=true`, `AC51_panelVisible=true`, `AC51_panelTextEqualsRow=true`,
+  `AC39_selectionPersistsOnRerender=true`, `AC51_wheelClickSelectsRow=true`,
+  `AC47_escapeClears=true`, `AC57_360_scrollWidth=345 clientWidth=345`,
+  `AC57_noHorizontalOverflow=true`. **verdict=PASS in Edge and Chrome.** Covers AC-47,
+  AC-51, AC-39, AC-57 (and re-confirms AC-54).
+- `tests/browser/network_harness.html` — reads the page's own
+  `performance.getEntriesByType('resource')`: **0 entries** with a chart rendered
+  (`transitRows=13`), `redirectCount=0`, in Edge and Chrome. This is the page-attributable
+  form of the AC-02 network proof (the raw `--log-net-log` capture contains only
+  browser-internal traffic: telemetry, extension updates, Office policies — none
+  page-initiated).
+- `tests/browser/MANUAL_TESTS.md` — the runbook for the remaining human steps
+  (H-001…H-006), each with exact steps, expected result and where to record it.
+
+Consequence: AC-02, AC-47, AC-51, AC-39 and AC-57 now have strong automated evidence, but
+per `protocols/operational-cycle.md` they become VERIFIED only when the operator records a
+`## Human Verification — [date]` block. The remaining human-only items are H-003 (Firefox)
+and H-004 (first-use timing), which no automation on this machine can cover.

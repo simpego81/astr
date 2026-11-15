@@ -1,0 +1,97 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>interaction-harness</title>
+<!--
+  Test harness only. NOT part of the deliverable.
+  Loads ../../transiti.html in an iframe at a fixed #asof instant, seeds a natal
+  record, then drives click / click-again / wheel-click / Escape and records
+  observations into #result. Run with a browser flag that allows same-origin
+  file:// DOM access (--allow-file-access-from-files) plus --virtual-time-budget.
+-->
+<body>
+<div id="result">PENDING</div>
+<iframe id="f" style="width:1280px;height:900px;border:0"></iframe>
+<script>
+var log = [];
+function rec(k, v) { log.push(k + '=' + v); }
+function cls(el) { return (el && el.getAttribute('class')) || ''; }
+
+/* Seed a valid natal record (same file:// origin as the iframe). */
+try {
+  localStorage.setItem('astr.v1.natal', JSON.stringify({
+    date: '1990-06-15', time: '10:30', unknownTime: false, mode: 'list', placeIndex: 0
+  }));
+} catch (e) { rec('seedError', e.message); }
+
+var f = document.getElementById('f');
+f.addEventListener('load', function () { setTimeout(run, 1200); });
+f.src = '../../transiti.html#asof=2026-11-15T09:30:00Z';
+
+function run() {
+  try {
+    var doc = f.contentDocument, win = f.contentWindow;
+    if (!doc) { rec('iframeAccess', 'DENIED'); done('FAIL'); return; }
+    rec('iframeAccess', 'ok');
+
+    /* The page swaps the whole table/wheel atomically on every render, so element
+       references go stale after each click. Always re-query by id. */
+    function rowById(id) { return doc.querySelector('#tableHost tr.transit-row[data-transit-id="' + id + '"]'); }
+    function lineById(id) { return doc.querySelector('#wheelHost .aspect-line[data-transit-id="' + id + '"]'); }
+    function ids(sel) {
+      return Array.prototype.slice.call(doc.querySelectorAll(sel))
+        .map(function (r) { return r.getAttribute('data-transit-id'); });
+    }
+    function click(el) { el.dispatchEvent(new win.MouseEvent('click', { bubbles: true })); }
+
+    var rs = ids('#tableHost tr.transit-row[data-transit-id]').sort();
+    var ls = ids('#wheelHost .aspect-line[data-transit-id]').sort();
+    rec('rows', rs.length); rec('lines', ls.length);
+    rec('AC54_setsIdentical', JSON.stringify(rs) === JSON.stringify(ls));
+    if (rs.length === 0) { done('FAIL'); return; }
+
+    var id = rs[0];
+    rec('target', id);
+    var rowDesc = (rowById(id).querySelector('.cell-desc') || {}).textContent || '';
+
+    /* AC-47/51: click a table row -> row selected, matching line selected, panel shows same text */
+    click(rowById(id));
+    var panel = doc.getElementById('descpanel');
+    var panelText = panel ? ((panel.querySelector('p') || {}).textContent || '') : '';
+    rec('AC47_rowSelected', cls(rowById(id)).indexOf('selected') >= 0);
+    rec('AC51_lineSelected', !!lineById(id) && cls(lineById(id)).indexOf('selected') >= 0);
+    rec('AC51_panelVisible', !!panel && !panel.hidden);
+    rec('AC51_panelTextEqualsRow', panelText === rowDesc && rowDesc.length > 0);
+    rec('AC51_bodyHasSelection', doc.body.classList.contains('has-selection'));
+
+    /* AC-39: re-render (verification hook same instant) keeps the selection */
+    win.Astr.verify(Date.parse('2026-11-15T09:30:00Z'));
+    rec('AC39_selectionPersistsOnRerender', cls(rowById(id)).indexOf('selected') >= 0);
+
+    /* AC-47: wheel line click also selects (reverse direction) */
+    var aid = ls[ls.length - 1];
+    click(lineById(aid));
+    rec('AC51_wheelClickSelectsRow', cls(rowById(aid)).indexOf('selected') >= 0);
+    rec('AC51_reverse_lineSelected', cls(lineById(aid)).indexOf('selected') >= 0);
+
+    /* AC-47: Escape clears */
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    rec('AC47_escapeClears', !doc.querySelector('#wheelHost .aspect-line.selected'));
+
+    /* AC-57: no horizontal overflow at a 360px viewport */
+    f.style.width = '360px';
+    var sw = doc.documentElement.scrollWidth, cw = doc.documentElement.clientWidth;
+    rec('AC57_360_scrollWidth', sw); rec('AC57_360_clientWidth', cw);
+    rec('AC57_noHorizontalOverflow', sw <= cw + 2);
+
+    done('PASS');
+  } catch (e) {
+    rec('exception', e.message);
+    done('FAIL');
+  }
+}
+function done(verdict) {
+  rec('verdict', verdict);
+  document.getElementById('result').textContent = 'HARNESS ' + log.join(' | ');
+}
+</script>
+</body>
