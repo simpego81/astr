@@ -1,0 +1,7 @@
+version: 1
+last_updated: 2026-12-07
+note: "Fase 1 of D-026 (Track F, single-session). The GA is ported to PHP and proven conformant to the JS reference (cache-miss-as-failure; 8 replays incl. the cycle-024 golden run and a 700-generation L2 run). Hygiene: instance.yaml anonymised, GitHub actions pinned by SHA. exact-v1 approved but deferred to cycle 029. No human gate; ACCEPTED. No votes. Evidence in evidence-028."
+cycle: 028
+decision: accepted
+votes: []
+operators: []

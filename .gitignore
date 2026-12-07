@@ -15,3 +15,6 @@ config.php
 
 # build output of the deploy pipeline (cycle 027)
 dist/
+
+# generated PHP conformance fixture (cycle 028): regenerate with `node lab3d/server/tests/run.mjs`
+lab3d/server/tests/golden.json

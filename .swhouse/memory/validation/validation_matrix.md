@@ -447,3 +447,36 @@ shown simulation equals an independent run: 0 mismatches; a +1-step mutation giv
 `--ga` 7/7, core 66/0, worker 9/0, live-view 19/0, scene 5/5, observer hash 704f3459. **Not verifiable here:** the real browser Worker in real
 time (virtual time cannot observe it; the DevTools port is unavailable in this environment) -> **L3-7 / NRC-H-012 rewritten and still PENDING_HUMAN**.
 New NRC item: **A-028**.
+
+## Cycle 024 outcome — the parallel GA pool (D-024-POOL)
+
+**ACCEPTED WITH CONDITIONS.** `src/ga/pool.js` (new) computes the independent simulations on
+`worker_threads`; every decision stays serial. `exportRun` is **byte-identical** serial vs parallel
+(N=1/3/4/5/64 and with inverted/pseudo-random completion order). Suites: pool **40/0**; non-regression
+core 66/0, worker 9/0, stream 34/0, live-view 19/0, exact 30/0, --ga 7/7, --live 8/8, --stream 10/10,
+--dom 8/8. `engine.js`/`observer.js` (704f3459) untouched. Added **A-030** and **H-013** (real browser
+pool; later WAIVED by the Owner). Declared gap: identity proven on one JS engine (K-2501).
+
+## Cycle 028 outcome — the genetic algorithm moves to the server (PHP), conformant to the JS reference
+
+**ACCEPTED.** Fase 1 of the D-026 plan: the GA core is ported to PHP (`lab3d/server/src/`) and is
+**proven conformant** to the frozen JavaScript reference. The physics is NOT ported — PHP consumes
+fitness results through a recorded oracle and takes every genetic decision (D-028-SERVERGA).
+
+| Target | Cycle-028 evidence | Status |
+|---|---|---|
+| L3-10 | PHP GA == JS reference: `node lab3d/server/tests/run.mjs` -> `Fitness::configHash dbafced1`, Rng **20005/0**, Genome.random **12000/0**, combine **1500/0**, and **8 replays 0 FAIL** (incl. the recorded cycle-024 golden run and a 700-generation L2 run) with **no oracle cache miss** | ✅ VERIFIED |
+| L3-1…L3-9 (non-regression) | no `lab3d/src` file touched; JS suites unchanged (`build.mjs` seam OK, core **66/0**, exact **30/0**); deploy pipeline and site untouched | ✅ no item triggered (declared) |
+
+The gate is the **cache miss**: PHP builds the fitness key itself, so any genetic decision that differs
+from the reference makes the key differ and the replay fails, naming the diverging genome. A dedicated
+1-generation replay (`promote aliasing`) pins the reference's object aliasing (archive shares the gene
+object with the population individual) — it fails if the port deep-copies. Known JS/PHP traps
+(`Math.imul`, `Math.round`, `-0`, `serialize_precision`) are handled and recorded (K-2801).
+
+**Not yet done (cycles 029+):** the HTTP endpoints, MySQL storage, contributor authentication, result
+validation (the *trust* model, distinct from this port's *conformance*), and `exact-v1` (approved,
+scheduled as cycle 029). New NRC item: **A-031**; decision **D-028-SERVERGA**; pattern **P-028**;
+knowledge **K-2801**; errors **E-2801/E-2802**.
+
+`last_updated` 2026-12-07 · updated_by LIBRARIAN (Step 10, cycle 028).

@@ -227,3 +227,29 @@ Da te (quando vuoi):
   che non eseguono JavaScript (come `curl`) restano bloccati. Quindi la verifica del rilascio si puo' rendere automatica
   senza far entrare GitHub nella ricerca.
 - Riga "da te" di questo ciclo: **chiusa** (i segreti sono stati forniti). Resta la tua decisione su **`exact-v1`**.
+
+## Ciclo 028 (7 dicembre 2026): il "cervello" della ricerca passa sul server (in PHP), identico all'originale
+
+Fatto:
+- Ho portato **l'algoritmo genetico in PHP** (il linguaggio del server), dentro `lab3d/server/`. La **fisica resta nel
+  browser**: il server non simula nulla, riceve i risultati delle simulazioni e prende le decisioni della ricerca
+  (selezione, incrocio, mutazione, archivio, passaggio al livello 2).
+- **Prova che si comporta esattamente come l'originale**: ho rigiocato partite registrate (compresa la corsa d'oro del
+  ciclo 024 e una corsa di 700 generazioni) e i conti tornano **identici**. La prova e' severa: il server ricostruisce da
+  solo la chiave di ogni risultato, quindi se una sola decisione fosse diversa la chiave non combacia e il test
+  **fallisce subito**, dicendo quale individuo diverge.
+- Numeri: 20.005 casi per il generatore casuale, 12.000 per il genoma, 1.500 per l'aggregazione, 8 rigiocate — **tutti
+  PASS (12/0)**.
+- Non ho toccato nulla della ricerca in JavaScript: i controlli di non-regressione restano verdi (motore "seam OK",
+  core 66/0, esattezza 30/0).
+
+Perche' conta:
+- Ora il server puo' far evolvere la ricerca sui risultati che i browser gli mandano, **senza** che debba rifare la fisica.
+- Attenzione: *conformita'* **non** e' *fiducia*. Il server decide come l'originale, ma classifica gli individui sul
+  punteggio di "screening": un risultato falsificato puo' ancora spostare la selezione. La difesa (risultati di controllo,
+  individui "sentinella", conferma locale del campione) e' il lavoro dei cicli 029+.
+
+Da te (quando vuoi):
+1. Il via libera a **`exact-v1`**: l'ho messo come **prossimo ciclo (029)** perche' cambia l'ultimissimo bit della fisica e
+   va isolato. Resta approvato e in coda.
+2. Nient'altro per questo ciclo (nessun segreto, nessun deploy da fare).

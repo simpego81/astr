@@ -3,8 +3,8 @@ framework_repo: "https://github.com/simpego81/software-house-ai"
 framework_path: "software-house-ai/"
 
 instance:
-  machine: "PC-5CG3051B3C"
-  operator: "U422756"
+  machine: "workstation"
+  operator: "owner"
   runtime: "opencode"
 
 agents:
