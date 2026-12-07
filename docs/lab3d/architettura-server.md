@@ -73,12 +73,16 @@ di arrivo (P-024-TRANSPORT): l'ordine di completamento non cambia il risultato. 
    - **Matematica nativa del browser:** identico solo entro lo stesso motore; fra motori diversi c'e' rumore a livello
      dell'ultimo bit che il caos amplifica **[misurato]**: stessi geni e seme, punteggio/fasi uguali ma velocita' media
      diversa di 4e-15 a 20 s e 4e-10 a 40 s.
-   - **Profilo `exact-v1` (RACCOMANDATO, misurato su tre motori):** il motore usa solo + - * / e radice (le uniche operazioni
-     che ECMAScript fissa), sostituendo le due funzioni approssimate. **[misurato, prototipo]** Node/V8 (V8 14.6), Firefox 159
-     (SpiderMonkey) e WebKit 27.2 (JavaScriptCore = Safari/iOS): con la matematica nativa WebKit **diverge** (291/20000 exp,
-     1821/6000 cbrt), con `exact-v1` i tre motori sono **bit-identici** (0/20000 e 0/6000 in ogni confronto), al costo di
-     +0,04% per passo. Scosta Math nativo di <=1 ulp: richiede un nuovo `ENGINE_VERSION` e il consenso dell'Owner
-     (D-023-EXACT). Resta da misurare il **costo end-to-end** sull'intera corsa.
+   - **Profilo `exact-v1` — ADOTTATO nel motore (ciclo 029, D-029-EXACTV1):** il motore usa solo + - * / (le uniche
+     operazioni che ECMAScript fissa), sostituendo le due funzioni approssimate (`Math.exp` per il damping, `Math.cbrt`
+     per il box). **[misurato su prototipo e poi sul motore integrato]** Node/V8 (V8 14.6), Firefox 159 (SpiderMonkey) e
+     WebKit 27.2 (JavaScriptCore = Safari/iOS): con la matematica nativa WebKit **diverge** (291/20000 exp, 1821/6000 cbrt),
+     con `exact-v1` i tre motori sono **bit-identici** (stessa impronta di stato su N=200 e N=1000; `evidence-029/`). Costo
+     **misurato**: `exp` esatta **+7,6 ns/chiamata** (una per passo), overhead end-to-end entro il rumore (<~1%).
+     `ENGINE_VERSION` = `lab3d-engine/2`; ogni export dichiara `math: 'exact-v1'`. Il **dominio** dell'`exp` esatta è un
+     contratto (`[-0.25, 0]`, fail-fast NaN-safe); il range reale (`gamma∈[0,10]`, `dt=1/240`) sta due ordini dentro. La
+     prova cross-motore **deve poter fallire** (controllo positivo: la matematica nativa diverge su WebKit) — regola
+     P-029, errore E-2901.
 3. **Riproducibilita' del risultato scientifico:** il campione finale viene **riconfermato sulla macchina dell'Owner** su
    semi tenuti da parte (`run-ga.mjs --confirm`, il percorso del ciclo 018), che e' indipendente dal server.
 

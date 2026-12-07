@@ -253,3 +253,36 @@ Da te (quando vuoi):
 1. Il via libera a **`exact-v1`**: l'ho messo come **prossimo ciclo (029)** perche' cambia l'ultimissimo bit della fisica e
    va isolato. Resta approvato e in coda.
 2. Nient'altro per questo ciclo (nessun segreto, nessun deploy da fare).
+
+## Ciclo 029 (8 dicembre 2026): la fisica ora dà lo stesso identico risultato su ogni browser
+
+Fatto:
+- Ho adottato **`exact-v1`**: le due sole funzioni che i browser potevano calcolare in modo appena diverso
+  (l'esponenziale per l'attrito e la radice cubica per la scatola) sono state riscritte usando **solo somme, prodotti e
+  divisioni** - le operazioni che JavaScript garantisce identiche su ogni motore.
+- **Risultato**: lo stesso esperimento (stessi geni, stesso seme, stesso numero di particelle) ora produce lo **stesso
+  risultato bit per bit** su Firefox, WebKit (il motore di Safari/iPhone) e Node (V8). Prima no: per esempio WebKit
+  differiva in 291 casi su 20.000 sull'esponenziale e 1.821 su 6.000 sulla radice cubica, e il caos ingigantiva quella
+  differenza.
+- La prova è severa e **poteva fallire**: ho fatto girare la **vecchia** matematica (nativa) nello stesso banco e su
+  WebKit essa **diverge davvero**; con `exact-v1` no. Se anche la vecchia fosse risultata identica, avrei saputo che il
+  banco di misura era rotto (è successo al primo tentativo e l'ho corretto: E-2901).
+- Ogni risultato ora dichiara **da sé** con quale versione del motore e con quale profilo matematico è stato prodotto
+  (`lab3d-engine/2`, `exact-v1`), così non si confondono risultati vecchi e nuovi.
+- **Costo misurato** (non stimato): il calcolo esatto dell'esponenziale costa **+7,6 ns per passo**, una volta per passo;
+  sull'intera corsa l'aggiunta è sotto il rumore della macchina (meno dell'1%). Sostanzialmente gratis.
+- Non-regressione tutta verde: motore 66/0, esattezza 37/0 (42/0 estesa), pool 40/0, flusso 34/0, vista 19/0, pagina
+  (immagini e vista GA) 6/0 + 8/0 + 7/0 + 8/0 + 10/0, e la **conformità del server PHP rieseguita: 12/0**.
+
+Perché conta:
+- È il passo che rende i risultati **confrontabili per impronta** tra browser diversi: il presupposto della ricerca
+  distribuita (più contributori, macchine diverse) senza dover riconfermare a mano ogni risultato.
+- Cambia l'ultimissimo bit della fisica: per questo era isolato in un ciclo a sé, con un nuovo numero di versione.
+
+Da te (quando vuoi):
+1. **Niente di obbligatorio** per questo ciclo: nessun segreto, nessun deploy.
+2. Facoltativo: quando vorrai far vedere che il profilo regge anche su **Safari vero** (qui ho usato WebKit, il suo
+   motore, ma non Safari) basta aprirlo su un dispositivo Apple - è il solo caso che l'automazione di questa macchina non
+   copre.
+3. Promemoria: i temi "fiducia nei risultati" (risultati sentinella, campione riconfermato) restano i prossimi cicli.
+

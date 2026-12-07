@@ -1,0 +1,7 @@
+version: 1
+last_updated: 2026-12-08
+note: "Track F (single-session, deroga D-012-EXEC). exact-v1 adopted in the engine: the two non-ECMAScript-fixed functions in the physics path (Math.exp damping, Math.cbrt box) are replaced by exact versions (only + - * /), ENGINE_VERSION lab3d-engine/2, math:'exact-v1' in every export; the frozen oracle was replaced by the exact-v1 snapshot (D-023 rule). Cross-engine bit-identity PROVEN on the integrated engine (V8/SpiderMonkey/JavaScriptCore, 19/0) with a positive control that the native math diverges on WebKit (E-2901/P-029). No regression: core 66/0, exact 37/0 (42/0 --long), worker 9/0, pool 40/0, stream 34/0, live-view 19/0, page 6/0+8/0+7/0+8/0+10/0, server conformance re-run 12/0 (C-2801). Cost measured: +7.6 ns/exp call, end-to-end within noise. No human gate; ACCEPTED. No votes. Evidence in evidence-029."
+cycle: 029
+decision: accepted
+votes: []
+operators: []

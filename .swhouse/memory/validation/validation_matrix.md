@@ -2,8 +2,8 @@
 artifact: validation_matrix
 instance: astr
 created: 2026-11-15
-last_updated: 2026-12-07
-updated_by: LIBRARIAN (backlog closure, 2026-12-07 / D-BACKLOG-2026-12-07)
+last_updated: 2026-12-08
+updated_by: LIBRARIAN (cycle 029 exact-v1, 2026-12-08 / D-029-EXACTV1)
 owner: VALIDATOR (Agent 13)
 status: provisional
 provisional_reason: >
@@ -246,6 +246,7 @@ cycle 008 remain open; V0.4 now joins them.
 | L3-7 | Owner visual judgement of the GA best individual, **now watching the evolution live** | NO | human session with the "Diretta" view armed (procedure: **NRC-H-012**, cycle 020); optionally `#gaworker` for the worker path | VERIFIED by the Owner 2026-12-04 (NRC-H-012, cycle 021 procedure; overall verdict "tutto perfetto", real Worker path included) |
 | L3-8 | Lab3D parallel GA pool in the **real browser** (compute Workers from Blob + MessageChannel; honest note) | NO (headless virtual time) | human session: NRC-H-013 (`lab3d.html`, then `#workers=0`) | WAIVED by the Owner 2026-12-07 (closed without the interactive check; content VERIFIED: `pool.test.mjs` 40/0, JSON serial == parallel) |
 | L3-9 | Site deploy `astropeg.page.gd`: the deploy pipeline publishes and the landing page is browsable | YES, via a **real browser engine** (Playwright + Firefox); `curl`/plain HTTP clients are blocked | deploy run 47891181705 (success, FTPS + read-back hash OK) then `node checksite.mjs https://astropeg.page.gd/` (evidence-027) | VERIFIED (cycle 027, 2026-12-07: title "astr", h1 "astr", HTTP 200 after the challenge) |
+| L3-11 | Lab3D **exact-v1**: the engine math is bit-identical across JS engines (same job → same bytes on V8 / SpiderMonkey / JavaScriptCore) | YES via a **real browser engine** (Playwright + Firefox 1572 + WebKit 2388; V8 via Node); the profile itself also guarded browser-free by pinned bit patterns | `node .swhouse/cycles/evidence-029/crossengine.mjs` -> 19/0 (N=200/9600 & N=1000/2400 identical on three engines; **positive control** = native math diverges on WebKit) + `node lab3d/tests/exact.test.mjs` -> 37/0 (NRC-A-029/A-032) | VERIFIED (cycle 029, 2026-12-08) |
 
 ## Verifier identity (Constitution Art. 20)
 
@@ -488,3 +489,29 @@ scheduled as cycle 029). New NRC item: **A-031**; decision **D-028-SERVERGA**; p
 knowledge **K-2801**; errors **E-2801/E-2802**.
 
 `last_updated` 2026-12-07 · updated_by LIBRARIAN (Step 10, cycle 028).
+
+## Cycle 029 outcome — `exact-v1`: the engine math is bit-identical across JS engines (D-029-EXACTV1)
+
+**ACCEPTED.** The two functions that ECMA-262 leaves to the implementation and that entered the physics
+path (`Math.exp` for damping, `Math.cbrt` for the box) are replaced by `exact-v1`: `exp` = Horner degree 12
+(only `+ - *`, NaN-safe domain guard on `[-0.25, 0]`), `cbrt` = Newton with 80 fixed steps (only `+ - * /`).
+`L3.MathExact` lives in `src/sim/engine.js`; `L3.boxFor` is the single box source used by the GA and the
+page; `ENGINE_VERSION` → `lab3d-engine/2`; every export carries `math: 'exact-v1'`. The frozen oracle
+`tests/ref/engine-ref.js` was replaced by the exact-v1 snapshot (D-023 rule; the cycle-022 oracle kept in
+`evidence-029/`).
+
+| Target | Cycle-029 evidence | Status |
+|---|---|---|
+| **L3-11** (new) | `evidence-029/crossengine.mjs` **19/0**: the integrated engine gives the same state fingerprint on V8 / SpiderMonkey / JavaScriptCore for N=200/9600 and N=1000/2400; **positive control** proves the harness can fail (native math diverges on WebKit) | ✅ VERIFIED |
+| L3-1…L3-10 (non-regression) | core **66/0**, exact **37/0** (42/0 `--long`), worker 9/0, pool 40/0, stream 34/0, live-view 19/0; build seam OK; `verify-page` 6/0 (pixels) + 8/0 (dom) + 7/0 (ga) + 8/0 (live) + 10/0 (stream); **server conformance re-run 12/0** (C-2801) | ✅ no regression |
+| A-030 cross-engine gap | the "identity only on one JS engine" gap is **narrowed**: pool exports are now bit-identical across engines | ✅ |
+
+The cost is measured, not estimated: the exact `exp` is **+7.6 ns/call** (native 42.4 → exact 50.0 ns over
+2×10⁸ calls), called **once per substep**; the end-to-end relative overhead is below the shared-machine
+noise (<~1%). New NRC items: **A-032**; **A-029 updated** (oracle replaced, 7 pinned profile checks);
+decision **D-029-EXACTV1**; pattern **P-029** ("prove the channel can fail"); error **E-2901** (the first
+cross-engine control was inconclusive — a trajectory aggregate can be coincidentally equal even with the
+native math); knowledge **K-2501** updated. Declared gaps: Playwright prerequisite for A-032; Windows/x64
+and three engines (Safari proper unavailable); timing machine-noisy.
+
+`last_updated` 2026-12-08 · updated_by LIBRARIAN (Step 10, cycle 029).

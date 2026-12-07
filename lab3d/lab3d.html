@@ -213,6 +213,37 @@ input[type=number] { width: 62px; }
   var DEFAULTS = { n: 200, box: 12, dt: 1 / 240, vmax: 50, v0: 3.0, seed: 1 };
   var MAX_EVENTS = 4000; /* bounded discharge-event buffer (C-1504a) */
 
+  /* === exact-v1 math profile (cycle 029, D-029-EXACTV1) ============================================
+   * ECMA-262 fixes `+ - * /`, `Math.sqrt` and the integer ops, but NOT `exp`/`cbrt`: two conforming
+   * engines may return different bits, and this system is chaotic (~14 s horizon), so 1 ulp does not
+   * stay 1 ulp. `exact-v1` replaces the only two such functions in the PHYSICS path with versions made
+   * ONLY of exact operations, so the same (genes, seed, n, t) gives the same state, byte for byte, on
+   * every JS engine. Evidence: cycles/evidence-027/ (0/20000 exp, 0/6000 cbrt on V8 + SpiderMonkey +
+   * JavaScriptCore). The trigonometric functions of render/webgl.js stay native: they enter no hash.
+   */
+  var EXACT_PROFILE = 'exact-v1';
+  var EXP_COEFF = [1, 1, 1 / 2, 1 / 6, 1 / 24, 1 / 120, 1 / 720, 1 / 5040, 1 / 40320, 1 / 362880,
+    1 / 3628800, 1 / 39916800, 1 / 479001600];
+  var EXP_LO = -0.25, EXP_HI = 0; /* supported argument domain; the engine uses x = -gamma*dt in [-0.0417, 0] */
+  function expExact(x) {
+    /* NaN-safe fail-fast (D-2901): an out-of-contract dt/gamma must fail visibly, never silently */
+    if (!(x <= EXP_HI && x >= EXP_LO)) {
+      throw new Error('exact-v1 exp: argument ' + x + ' outside [' + EXP_LO + ', ' + EXP_HI + ']');
+    }
+    var r = EXP_COEFF[12];
+    for (var i = 11; i >= 0; i--) { r = r * x + EXP_COEFF[i]; }
+    return r;
+  }
+  function cbrtExact(t) {
+    if (t === 0) { return 0; }
+    var y = t > 1 ? t / 3 : 1; /* fixed seed + fixed iteration count: no data-dependent control flow */
+    for (var i = 0; i < 80; i++) { y = (2 * y + t / (y * y)) / 3; }
+    return y;
+  }
+  L3.MathExact = { PROFILE: EXACT_PROFILE, exp: expExact, cbrt: cbrtExact, EXP_DOMAIN: [EXP_LO, EXP_HI] };
+  /* single source of truth for the simulation box (cbrt of n/200), used by the GA and the page (F-2903) */
+  L3.boxFor = function (n) { return 12 * cbrtExact(n / 200); };
+
   function Engine(genes, opts) {
     var o = {};
     var k;
@@ -436,7 +467,7 @@ input[type=number] { width: 62px; }
     for (k = 0; k < brk.length; k += 2) { this.removeBond(brk[k], brk[k + 1]); }
 
     /* integrate (semi-implicit Euler) + friction (Saturno, exact decay) + walls */
-    var damp = Math.exp(-g.gamma * dt), vmax = this.opts.vmax, vmax2 = vmax * vmax;
+    var damp = L3.MathExact.exp(-g.gamma * dt), vmax = this.opts.vmax, vmax2 = vmax * vmax;
     for (i = 0; i < n; i++) {
       vx[i] = (vx[i] + fx[i] * dt) * damp; vy[i] = (vy[i] + fy[i] * dt) * damp; vz[i] = (vz[i] + fz[i] * dt) * damp;
       var s2 = vx[i] * vx[i] + vy[i] * vy[i] + vz[i] * vz[i];
@@ -531,7 +562,7 @@ input[type=number] { width: 62px; }
 
   L3.Engine = Engine;
   L3.ENGINE_DEFAULTS = DEFAULTS;
-  L3.ENGINE_VERSION = 'lab3d-engine/1';
+  L3.ENGINE_VERSION = 'lab3d-engine/2';
 })();
 
 
@@ -668,7 +699,7 @@ input[type=number] { width: 62px; }
   /* One seed: returns the sub-scores, the flags and the counts. */
   function runSeed(genes, cfg, seed) {
     var n = cfg.n, t = cfg.t, dt = 1 / 240;
-    var eng = new L3.Engine(genes, { seed: seed, n: n, box: 12 * Math.cbrt(n / 200) });
+    var eng = new L3.Engine(genes, { seed: seed, n: n, box: L3.boxFor(n) });
     var labels = [], next = 0, speedTail = [], box = eng.opts.box, outside = 0;
     var steps = Math.round(t / dt), tailFrom = Math.floor(steps * 0.66);
     var speedSum = 0, speedN = 0;
@@ -1140,7 +1171,7 @@ input[type=number] { width: 62px; }
   function exportRun(run) {
     return JSON.stringify({ version: VERSION, config: run.config, gen: run.gen, evaluations: run.evaluations, level: run.level,
       reinjected: run.reinjected, stall: run.stall, pop: run.pop, history: run.history, archive: run.archive,
-      cache: run.cache, bestEver: run.bestEver, stopped: run.stopped, engine: L3.ENGINE_VERSION,
+      cache: run.cache, bestEver: run.bestEver, stopped: run.stopped, engine: L3.ENGINE_VERSION, math: L3.MathExact.PROFILE,
       observer: L3.Observer.configHash(), fitness: L3.Fitness.configHash() });
   }
   function importRun(text) {
@@ -2105,15 +2136,13 @@ input[type=number] { width: 62px; }
     var state = { genes: L3.Genome.PRESETS.C15B, seed: 1, n: 200, speed: 1, paused: false, maxSub: 0, limit: 0 };
     var eng = null, obs = null, acc = 0, last = 0, fps = 0, frames = 0, lastLit = 0, litAt = 0;
 
-    function boxFor(n) { return 12 * Math.cbrt(n / 200); }
-
     function reset(genes, seed, n, keepCamera) {
       /* keepCamera (D-019-LIVE, DEC-5): the live view applies a generation best without fighting the
        * user's camera gestures — but the camera is RE-CENTRED when the box changes (different n).
        * The new n must be compared with the OLD state.n BEFORE the assignment below. */
       var recenter = !keepCamera || n !== state.n;
       state.genes = L3.Genome.validate(genes); state.seed = seed; state.n = n;
-      eng = new L3.Engine(state.genes, { seed: seed, n: n, box: boxFor(n) });
+      eng = new L3.Engine(state.genes, { seed: seed, n: n, box: L3.boxFor(n) });
       obs = { labels: [], next: 0 };
       acc = 0; lastLit = 0; litAt = 0;
       if (recenter) {
@@ -2363,7 +2392,7 @@ input[type=number] { width: 62px; }
       if (mn) { state.n = Math.max(50, Math.min(1200, Number(mn[1]))); }
       if (msd) { state.seed = Number(msd[1]); }
       var g0 = geneFromHash() || L3.Genome.PRESETS.C15B;
-      var e2 = new L3.Engine(g0, { seed: state.seed, n: state.n, box: boxFor(state.n) });
+      var e2 = new L3.Engine(g0, { seed: state.seed, n: state.n, box: L3.boxFor(state.n) });
       var labels = [], next = 0;
       var tRun0 = performance.now();
       for (var s = 0; s < Math.round(seconds / e2.opts.dt); s++) {
@@ -2381,7 +2410,7 @@ input[type=number] { width: 62px; }
       var res = { seconds: seconds, seed: state.seed, n: e2.n, label: labels[labels.length - 1], seq: cyc.seq, cycles: cyc.full,
         chain: cyc.bestChain, bonds: e2.bondCount(), nan: e2.counters.nan, clamps: e2.counters.clamps,
         cascade: +O.cascade(e2.events).frac.toFixed(3), litPixels: lit.lit, warm: lit.warm, cold: lit.cold,
-        yellow: lit.yellow, green: lit.green, configHash: O.configHash(), engine: L3.ENGINE_VERSION, genes: e2.g,
+        yellow: lit.yellow, green: lit.green, configHash: O.configHash(), engine: L3.ENGINE_VERSION, math: L3.MathExact.PROFILE, genes: e2.g,
         runMs: +(tRun1 - tRun0).toFixed(1), drawMs: +(tDraw1 - tRun1).toFixed(1),
         msPerSimSecond: +((tRun1 - tRun0) / seconds).toFixed(1) };
       var pre = doc.createElement('pre'); pre.id = 'selftest';
@@ -2434,7 +2463,7 @@ input[type=number] { width: 62px; }
           gaCycles: cmp.candidate.vector.cycles, baseCycles: cmp.baseline.vector.cycles,
           gaFloors: cmp.candidate.floorsPassed, baseFloors: cmp.baseline.floorsPassed },
         ms: { evolve: +(t1 - t0).toFixed(0), compare: +(t2 - t1).toFixed(0) },
-        observer: O.configHash(), fitness: L3.Fitness.configHash(), engine: L3.ENGINE_VERSION };
+        observer: O.configHash(), fitness: L3.Fitness.configHash(), engine: L3.ENGINE_VERSION, math: L3.MathExact.PROFILE };
       reset(state.genes, sd, 100);
       renderer.resize(); renderer.draw(eng);
       res.litPixels = renderer.countLit().lit;
@@ -2492,7 +2521,7 @@ input[type=number] { width: 62px; }
         started: { label: startedLabel, appliedGen: startedAppliedGen },
         applied: appliedL, camKept: JSON.stringify(cam0) === JSON.stringify(cam1),
         lastLabel: lastLabel, terminalLabel: terminalLabel, appliedAfterTerminal: ctlL.info().appliedGen === appliedBeforeTerm,
-        litPixels: litL, ms: +(t1 - t0).toFixed(0), observer: O.configHash(), engine: L3.ENGINE_VERSION };
+        litPixels: litL, ms: +(t1 - t0).toFixed(0), observer: O.configHash(), engine: L3.ENGINE_VERSION, math: L3.MathExact.PROFILE };
       var preL = doc.createElement('pre'); preL.id = 'galive';
       preL.textContent = 'LIVE ' + JSON.stringify(resL);
       doc.body.appendChild(preL);
@@ -2549,7 +2578,7 @@ input[type=number] { width: 62px; }
       /* independent re-simulation of every segment: same genes/seed/N/t, no player involved */
       var mismatches = 0, checked = 0;
       ends.forEach(function (e2) {
-        var ref = new L3.Engine(e2.genes, { seed: e2.seed, n: e2.n, box: 12 * Math.cbrt(e2.n / 200) });
+        var ref = new L3.Engine(e2.genes, { seed: e2.seed, n: e2.n, box: L3.boxFor(e2.n) });
         var steps = Math.round(e2.t / ref.opts.dt);
         for (var q = 0; q < steps; q++) { ref.substep(); }
         checked++;
@@ -2568,7 +2597,7 @@ input[type=number] { width: 62px; }
         shownAll: shownAll, afterStop: { queued: queuedAfterStop, extraShown: ctlS.info().shown - shownAll, endsAdded: ends.length - endsBeforeStop },
         camKept: Math.abs(renderer.cam.dist - camS0) < 1e-9 || ends.some(function (e2) { return e2.n !== 120; }),
         label: (doc.querySelector('.galive') || {}).textContent || '', lit: renderer.countLit().lit, ms: +(tS1 - tS0).toFixed(0),
-        observer: O.configHash(), engine: L3.ENGINE_VERSION };
+        observer: O.configHash(), engine: L3.ENGINE_VERSION, math: L3.MathExact.PROFILE };
       var preS = doc.createElement('pre'); preS.id = 'gastream';
       preS.textContent = 'STREAM ' + JSON.stringify(resS);
       doc.body.appendChild(preS);
@@ -2740,6 +2769,37 @@ input[type=number] { width: 62px; }
 
   var DEFAULTS = { n: 200, box: 12, dt: 1 / 240, vmax: 50, v0: 3.0, seed: 1 };
   var MAX_EVENTS = 4000; /* bounded discharge-event buffer (C-1504a) */
+
+  /* === exact-v1 math profile (cycle 029, D-029-EXACTV1) ============================================
+   * ECMA-262 fixes `+ - * /`, `Math.sqrt` and the integer ops, but NOT `exp`/`cbrt`: two conforming
+   * engines may return different bits, and this system is chaotic (~14 s horizon), so 1 ulp does not
+   * stay 1 ulp. `exact-v1` replaces the only two such functions in the PHYSICS path with versions made
+   * ONLY of exact operations, so the same (genes, seed, n, t) gives the same state, byte for byte, on
+   * every JS engine. Evidence: cycles/evidence-027/ (0/20000 exp, 0/6000 cbrt on V8 + SpiderMonkey +
+   * JavaScriptCore). The trigonometric functions of render/webgl.js stay native: they enter no hash.
+   */
+  var EXACT_PROFILE = 'exact-v1';
+  var EXP_COEFF = [1, 1, 1 / 2, 1 / 6, 1 / 24, 1 / 120, 1 / 720, 1 / 5040, 1 / 40320, 1 / 362880,
+    1 / 3628800, 1 / 39916800, 1 / 479001600];
+  var EXP_LO = -0.25, EXP_HI = 0; /* supported argument domain; the engine uses x = -gamma*dt in [-0.0417, 0] */
+  function expExact(x) {
+    /* NaN-safe fail-fast (D-2901): an out-of-contract dt/gamma must fail visibly, never silently */
+    if (!(x <= EXP_HI && x >= EXP_LO)) {
+      throw new Error('exact-v1 exp: argument ' + x + ' outside [' + EXP_LO + ', ' + EXP_HI + ']');
+    }
+    var r = EXP_COEFF[12];
+    for (var i = 11; i >= 0; i--) { r = r * x + EXP_COEFF[i]; }
+    return r;
+  }
+  function cbrtExact(t) {
+    if (t === 0) { return 0; }
+    var y = t > 1 ? t / 3 : 1; /* fixed seed + fixed iteration count: no data-dependent control flow */
+    for (var i = 0; i < 80; i++) { y = (2 * y + t / (y * y)) / 3; }
+    return y;
+  }
+  L3.MathExact = { PROFILE: EXACT_PROFILE, exp: expExact, cbrt: cbrtExact, EXP_DOMAIN: [EXP_LO, EXP_HI] };
+  /* single source of truth for the simulation box (cbrt of n/200), used by the GA and the page (F-2903) */
+  L3.boxFor = function (n) { return 12 * cbrtExact(n / 200); };
 
   function Engine(genes, opts) {
     var o = {};
@@ -2964,7 +3024,7 @@ input[type=number] { width: 62px; }
     for (k = 0; k < brk.length; k += 2) { this.removeBond(brk[k], brk[k + 1]); }
 
     /* integrate (semi-implicit Euler) + friction (Saturno, exact decay) + walls */
-    var damp = Math.exp(-g.gamma * dt), vmax = this.opts.vmax, vmax2 = vmax * vmax;
+    var damp = L3.MathExact.exp(-g.gamma * dt), vmax = this.opts.vmax, vmax2 = vmax * vmax;
     for (i = 0; i < n; i++) {
       vx[i] = (vx[i] + fx[i] * dt) * damp; vy[i] = (vy[i] + fy[i] * dt) * damp; vz[i] = (vz[i] + fz[i] * dt) * damp;
       var s2 = vx[i] * vx[i] + vy[i] * vy[i] + vz[i] * vz[i];
@@ -3059,7 +3119,7 @@ input[type=number] { width: 62px; }
 
   L3.Engine = Engine;
   L3.ENGINE_DEFAULTS = DEFAULTS;
-  L3.ENGINE_VERSION = 'lab3d-engine/1';
+  L3.ENGINE_VERSION = 'lab3d-engine/2';
 })();
 
 
@@ -3196,7 +3256,7 @@ input[type=number] { width: 62px; }
   /* One seed: returns the sub-scores, the flags and the counts. */
   function runSeed(genes, cfg, seed) {
     var n = cfg.n, t = cfg.t, dt = 1 / 240;
-    var eng = new L3.Engine(genes, { seed: seed, n: n, box: 12 * Math.cbrt(n / 200) });
+    var eng = new L3.Engine(genes, { seed: seed, n: n, box: L3.boxFor(n) });
     var labels = [], next = 0, speedTail = [], box = eng.opts.box, outside = 0;
     var steps = Math.round(t / dt), tailFrom = Math.floor(steps * 0.66);
     var speedSum = 0, speedN = 0;
@@ -3668,7 +3728,7 @@ input[type=number] { width: 62px; }
   function exportRun(run) {
     return JSON.stringify({ version: VERSION, config: run.config, gen: run.gen, evaluations: run.evaluations, level: run.level,
       reinjected: run.reinjected, stall: run.stall, pop: run.pop, history: run.history, archive: run.archive,
-      cache: run.cache, bestEver: run.bestEver, stopped: run.stopped, engine: L3.ENGINE_VERSION,
+      cache: run.cache, bestEver: run.bestEver, stopped: run.stopped, engine: L3.ENGINE_VERSION, math: L3.MathExact.PROFILE,
       observer: L3.Observer.configHash(), fitness: L3.Fitness.configHash() });
   }
   function importRun(text) {

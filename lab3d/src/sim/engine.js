@@ -21,6 +21,37 @@
   var DEFAULTS = { n: 200, box: 12, dt: 1 / 240, vmax: 50, v0: 3.0, seed: 1 };
   var MAX_EVENTS = 4000; /* bounded discharge-event buffer (C-1504a) */
 
+  /* === exact-v1 math profile (cycle 029, D-029-EXACTV1) ============================================
+   * ECMA-262 fixes `+ - * /`, `Math.sqrt` and the integer ops, but NOT `exp`/`cbrt`: two conforming
+   * engines may return different bits, and this system is chaotic (~14 s horizon), so 1 ulp does not
+   * stay 1 ulp. `exact-v1` replaces the only two such functions in the PHYSICS path with versions made
+   * ONLY of exact operations, so the same (genes, seed, n, t) gives the same state, byte for byte, on
+   * every JS engine. Evidence: cycles/evidence-027/ (0/20000 exp, 0/6000 cbrt on V8 + SpiderMonkey +
+   * JavaScriptCore). The trigonometric functions of render/webgl.js stay native: they enter no hash.
+   */
+  var EXACT_PROFILE = 'exact-v1';
+  var EXP_COEFF = [1, 1, 1 / 2, 1 / 6, 1 / 24, 1 / 120, 1 / 720, 1 / 5040, 1 / 40320, 1 / 362880,
+    1 / 3628800, 1 / 39916800, 1 / 479001600];
+  var EXP_LO = -0.25, EXP_HI = 0; /* supported argument domain; the engine uses x = -gamma*dt in [-0.0417, 0] */
+  function expExact(x) {
+    /* NaN-safe fail-fast (D-2901): an out-of-contract dt/gamma must fail visibly, never silently */
+    if (!(x <= EXP_HI && x >= EXP_LO)) {
+      throw new Error('exact-v1 exp: argument ' + x + ' outside [' + EXP_LO + ', ' + EXP_HI + ']');
+    }
+    var r = EXP_COEFF[12];
+    for (var i = 11; i >= 0; i--) { r = r * x + EXP_COEFF[i]; }
+    return r;
+  }
+  function cbrtExact(t) {
+    if (t === 0) { return 0; }
+    var y = t > 1 ? t / 3 : 1; /* fixed seed + fixed iteration count: no data-dependent control flow */
+    for (var i = 0; i < 80; i++) { y = (2 * y + t / (y * y)) / 3; }
+    return y;
+  }
+  L3.MathExact = { PROFILE: EXACT_PROFILE, exp: expExact, cbrt: cbrtExact, EXP_DOMAIN: [EXP_LO, EXP_HI] };
+  /* single source of truth for the simulation box (cbrt of n/200), used by the GA and the page (F-2903) */
+  L3.boxFor = function (n) { return 12 * cbrtExact(n / 200); };
+
   function Engine(genes, opts) {
     var o = {};
     var k;
@@ -244,7 +275,7 @@
     for (k = 0; k < brk.length; k += 2) { this.removeBond(brk[k], brk[k + 1]); }
 
     /* integrate (semi-implicit Euler) + friction (Saturno, exact decay) + walls */
-    var damp = Math.exp(-g.gamma * dt), vmax = this.opts.vmax, vmax2 = vmax * vmax;
+    var damp = L3.MathExact.exp(-g.gamma * dt), vmax = this.opts.vmax, vmax2 = vmax * vmax;
     for (i = 0; i < n; i++) {
       vx[i] = (vx[i] + fx[i] * dt) * damp; vy[i] = (vy[i] + fy[i] * dt) * damp; vz[i] = (vz[i] + fz[i] * dt) * damp;
       var s2 = vx[i] * vx[i] + vy[i] * vy[i] + vz[i] * vz[i];
@@ -339,5 +370,5 @@
 
   L3.Engine = Engine;
   L3.ENGINE_DEFAULTS = DEFAULTS;
-  L3.ENGINE_VERSION = 'lab3d-engine/1';
+  L3.ENGINE_VERSION = 'lab3d-engine/2';
 })();

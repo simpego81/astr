@@ -20,15 +20,13 @@
     var state = { genes: L3.Genome.PRESETS.C15B, seed: 1, n: 200, speed: 1, paused: false, maxSub: 0, limit: 0 };
     var eng = null, obs = null, acc = 0, last = 0, fps = 0, frames = 0, lastLit = 0, litAt = 0;
 
-    function boxFor(n) { return 12 * Math.cbrt(n / 200); }
-
     function reset(genes, seed, n, keepCamera) {
       /* keepCamera (D-019-LIVE, DEC-5): the live view applies a generation best without fighting the
        * user's camera gestures — but the camera is RE-CENTRED when the box changes (different n).
        * The new n must be compared with the OLD state.n BEFORE the assignment below. */
       var recenter = !keepCamera || n !== state.n;
       state.genes = L3.Genome.validate(genes); state.seed = seed; state.n = n;
-      eng = new L3.Engine(state.genes, { seed: seed, n: n, box: boxFor(n) });
+      eng = new L3.Engine(state.genes, { seed: seed, n: n, box: L3.boxFor(n) });
       obs = { labels: [], next: 0 };
       acc = 0; lastLit = 0; litAt = 0;
       if (recenter) {
@@ -278,7 +276,7 @@
       if (mn) { state.n = Math.max(50, Math.min(1200, Number(mn[1]))); }
       if (msd) { state.seed = Number(msd[1]); }
       var g0 = geneFromHash() || L3.Genome.PRESETS.C15B;
-      var e2 = new L3.Engine(g0, { seed: state.seed, n: state.n, box: boxFor(state.n) });
+      var e2 = new L3.Engine(g0, { seed: state.seed, n: state.n, box: L3.boxFor(state.n) });
       var labels = [], next = 0;
       var tRun0 = performance.now();
       for (var s = 0; s < Math.round(seconds / e2.opts.dt); s++) {
@@ -296,7 +294,7 @@
       var res = { seconds: seconds, seed: state.seed, n: e2.n, label: labels[labels.length - 1], seq: cyc.seq, cycles: cyc.full,
         chain: cyc.bestChain, bonds: e2.bondCount(), nan: e2.counters.nan, clamps: e2.counters.clamps,
         cascade: +O.cascade(e2.events).frac.toFixed(3), litPixels: lit.lit, warm: lit.warm, cold: lit.cold,
-        yellow: lit.yellow, green: lit.green, configHash: O.configHash(), engine: L3.ENGINE_VERSION, genes: e2.g,
+        yellow: lit.yellow, green: lit.green, configHash: O.configHash(), engine: L3.ENGINE_VERSION, math: L3.MathExact.PROFILE, genes: e2.g,
         runMs: +(tRun1 - tRun0).toFixed(1), drawMs: +(tDraw1 - tRun1).toFixed(1),
         msPerSimSecond: +((tRun1 - tRun0) / seconds).toFixed(1) };
       var pre = doc.createElement('pre'); pre.id = 'selftest';
@@ -349,7 +347,7 @@
           gaCycles: cmp.candidate.vector.cycles, baseCycles: cmp.baseline.vector.cycles,
           gaFloors: cmp.candidate.floorsPassed, baseFloors: cmp.baseline.floorsPassed },
         ms: { evolve: +(t1 - t0).toFixed(0), compare: +(t2 - t1).toFixed(0) },
-        observer: O.configHash(), fitness: L3.Fitness.configHash(), engine: L3.ENGINE_VERSION };
+        observer: O.configHash(), fitness: L3.Fitness.configHash(), engine: L3.ENGINE_VERSION, math: L3.MathExact.PROFILE };
       reset(state.genes, sd, 100);
       renderer.resize(); renderer.draw(eng);
       res.litPixels = renderer.countLit().lit;
@@ -407,7 +405,7 @@
         started: { label: startedLabel, appliedGen: startedAppliedGen },
         applied: appliedL, camKept: JSON.stringify(cam0) === JSON.stringify(cam1),
         lastLabel: lastLabel, terminalLabel: terminalLabel, appliedAfterTerminal: ctlL.info().appliedGen === appliedBeforeTerm,
-        litPixels: litL, ms: +(t1 - t0).toFixed(0), observer: O.configHash(), engine: L3.ENGINE_VERSION };
+        litPixels: litL, ms: +(t1 - t0).toFixed(0), observer: O.configHash(), engine: L3.ENGINE_VERSION, math: L3.MathExact.PROFILE };
       var preL = doc.createElement('pre'); preL.id = 'galive';
       preL.textContent = 'LIVE ' + JSON.stringify(resL);
       doc.body.appendChild(preL);
@@ -464,7 +462,7 @@
       /* independent re-simulation of every segment: same genes/seed/N/t, no player involved */
       var mismatches = 0, checked = 0;
       ends.forEach(function (e2) {
-        var ref = new L3.Engine(e2.genes, { seed: e2.seed, n: e2.n, box: 12 * Math.cbrt(e2.n / 200) });
+        var ref = new L3.Engine(e2.genes, { seed: e2.seed, n: e2.n, box: L3.boxFor(e2.n) });
         var steps = Math.round(e2.t / ref.opts.dt);
         for (var q = 0; q < steps; q++) { ref.substep(); }
         checked++;
@@ -483,7 +481,7 @@
         shownAll: shownAll, afterStop: { queued: queuedAfterStop, extraShown: ctlS.info().shown - shownAll, endsAdded: ends.length - endsBeforeStop },
         camKept: Math.abs(renderer.cam.dist - camS0) < 1e-9 || ends.some(function (e2) { return e2.n !== 120; }),
         label: (doc.querySelector('.galive') || {}).textContent || '', lit: renderer.countLit().lit, ms: +(tS1 - tS0).toFixed(0),
-        observer: O.configHash(), engine: L3.ENGINE_VERSION };
+        observer: O.configHash(), engine: L3.ENGINE_VERSION, math: L3.MathExact.PROFILE };
       var preS = doc.createElement('pre'); preS.id = 'gastream';
       preS.textContent = 'STREAM ' + JSON.stringify(resS);
       doc.body.appendChild(preS);

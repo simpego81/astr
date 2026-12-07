@@ -34,7 +34,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const T = Number(arg('t', 60));
 const SEEDS = String(arg('seeds', '20001,20002,20003')).split(',').map(Number);
 const GA_RUN = path.join(ROOT, '.swhouse', 'cycles', 'evidence-017', 'run-g6-s7-p16-sel11-22.json');
-const boxFor = (n, dens) => 12 * Math.cbrt(n / 200) * dens;
+const boxFor = (n, dens) => L3.boxFor(n) * dens;
 
 function genomeOf(spec) {
   if (!spec || spec === 'C15B') { return { name: 'C15B', genes: L3.Genome.PRESETS.C15B }; }

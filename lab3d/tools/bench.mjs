@@ -20,7 +20,7 @@ const REPS = Number(arg('reps', 5)), STEPS = Number(arg('steps', 240)), WARM = N
 const NOREF = !!arg('noref', false);
 const OUT = arg('out', null);
 const G = L3.Genome.PRESETS.C15B;
-const boxFor = (n) => 12 * Math.cbrt(n / 200);
+const boxFor = (n) => L3.boxFor(n);
 const now = () => performance.now();
 const med = (a) => { const s = a.slice().sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 

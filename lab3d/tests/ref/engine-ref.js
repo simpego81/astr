@@ -21,6 +21,37 @@
   var DEFAULTS = { n: 200, box: 12, dt: 1 / 240, vmax: 50, v0: 3.0, seed: 1 };
   var MAX_EVENTS = 4000; /* bounded discharge-event buffer (C-1504a) */
 
+  /* === exact-v1 math profile (cycle 029, D-029-EXACTV1) ============================================
+   * ECMA-262 fixes `+ - * /`, `Math.sqrt` and the integer ops, but NOT `exp`/`cbrt`: two conforming
+   * engines may return different bits, and this system is chaotic (~14 s horizon), so 1 ulp does not
+   * stay 1 ulp. `exact-v1` replaces the only two such functions in the PHYSICS path with versions made
+   * ONLY of exact operations, so the same (genes, seed, n, t) gives the same state, byte for byte, on
+   * every JS engine. Evidence: cycles/evidence-027/ (0/20000 exp, 0/6000 cbrt on V8 + SpiderMonkey +
+   * JavaScriptCore). The trigonometric functions of render/webgl.js stay native: they enter no hash.
+   */
+  var EXACT_PROFILE = 'exact-v1';
+  var EXP_COEFF = [1, 1, 1 / 2, 1 / 6, 1 / 24, 1 / 120, 1 / 720, 1 / 5040, 1 / 40320, 1 / 362880,
+    1 / 3628800, 1 / 39916800, 1 / 479001600];
+  var EXP_LO = -0.25, EXP_HI = 0; /* supported argument domain; the engine uses x = -gamma*dt in [-0.0417, 0] */
+  function expExact(x) {
+    /* NaN-safe fail-fast (D-2901): an out-of-contract dt/gamma must fail visibly, never silently */
+    if (!(x <= EXP_HI && x >= EXP_LO)) {
+      throw new Error('exact-v1 exp: argument ' + x + ' outside [' + EXP_LO + ', ' + EXP_HI + ']');
+    }
+    var r = EXP_COEFF[12];
+    for (var i = 11; i >= 0; i--) { r = r * x + EXP_COEFF[i]; }
+    return r;
+  }
+  function cbrtExact(t) {
+    if (t === 0) { return 0; }
+    var y = t > 1 ? t / 3 : 1; /* fixed seed + fixed iteration count: no data-dependent control flow */
+    for (var i = 0; i < 80; i++) { y = (2 * y + t / (y * y)) / 3; }
+    return y;
+  }
+  L3.MathExact = { PROFILE: EXACT_PROFILE, exp: expExact, cbrt: cbrtExact, EXP_DOMAIN: [EXP_LO, EXP_HI] };
+  /* single source of truth for the simulation box (cbrt of n/200), used by the GA and the page (F-2903) */
+  L3.boxFor = function (n) { return 12 * cbrtExact(n / 200); };
+
   function Engine(genes, opts) {
     var o = {};
     var k;
@@ -49,6 +80,8 @@
     this.cs = o.box / this.nc;
     this.head = new Int32Array(this.nc * this.nc * this.nc);
     this.next = new Int32Array(n);
+    this.nbh = new Int32Array(27); /* scratch: heads of the neighbouring cells (substep) */
+    this.brk = []; /* scratch: bonds to break (substep) */
     this.init();
   }
 
@@ -139,7 +172,11 @@
   };
 
   Engine.prototype.key = function (i, j) { return i < j ? i * this.n + j : j * this.n + i; };
-  Engine.prototype.bonded = function (i, j) { return this.bondAge.has(this.key(i, j)); };
+  /* adj and bondAge are always in sync; scanning the shorter adjacency list (<= valence entries) is cheaper than a Map lookup. */
+  Engine.prototype.bonded = function (i, j) {
+    var a = this.adj[i], b = this.adj[j];
+    return a.length <= b.length ? a.indexOf(j) !== -1 : b.indexOf(i) !== -1;
+  };
   Engine.prototype.addBond = function (i, j) {
     this.bondAge.set(this.key(i, j), this.step);
     this.adj[i].push(j); this.adj[j].push(i);
@@ -162,29 +199,66 @@
     fx.fill(0); fy.fill(0); fz.fill(0);
     this.buildGrid();
 
-    /* contact repulsion (Marte) + capture (Venere) */
-    var rf2 = g.rForm * g.rForm, vcap2 = g.vCap * g.vCap, val = g.valence;
-    var ra2 = g.rAtt * g.rAtt, kAtt = g.kAtt, rAtt = g.rAtt, qB = g.qBond * g.qTh, q = this.q;
-    this.forPairs(function (a, b, dx, dy, dz, d2) {
-      var active = q[a] >= qB && q[b] >= qB; /* Venere acts only between charged particles */
-      if (d2 < 1.0 && d2 > 1e-12) {
-        var d = Math.sqrt(d2), f = g.kRep * (1 - d) / d;
-        fx[a] -= f * dx; fy[a] -= f * dy; fz[a] -= f * dz;
-        fx[b] += f * dx; fy[b] += f * dy; fz[b] += f * dz;
-      } else if (active && kAtt > 0 && d2 < ra2 && !(this.deg[a] > 0 && this.deg[b] > 0 && this.bonded(a, b))) {
-        /* Venere: weak attraction, tapered to zero at d = 1 and at d = rAtt (continuous) */
-        var dd = Math.sqrt(d2), u = (dd - 1) / (rAtt - 1), fa = kAtt * 4 * u * (1 - u) / dd;
-        fx[a] += fa * dx; fy[a] += fa * dy; fz[a] += fa * dz;
-        fx[b] -= fa * dx; fy[b] -= fa * dy; fz[b] -= fa * dz;
+    /* contact repulsion (Marte) + capture (Venere).
+     * Exact optimisation (cycle 023): same pairs, same visiting order, same arithmetic as forPairs() + closure, but
+     *  - the 27 neighbour-cell heads are collected once per cell, not once per particle;
+     *  - a pair farther than R2 (= max(contact, rForm, rAtt)^2) cannot fire any branch, so it is dropped before them;
+     *  - every cell list is in DESCENDING index order (buildGrid pushes i ascending at the head), so the first j <= i
+     *    ends the list: `break` visits exactly the pairs the old `continue` visited.
+     * tests/exact.test.mjs proves the state is bit-identical to tests/ref/engine-ref.js. */
+    var rf2 = g.rForm * g.rForm, vcap2 = g.vCap * g.vCap, val = g.valence, kRep = g.kRep;
+    var ra2 = g.rAtt * g.rAtt, kAtt = g.kAtt, rAtt = g.rAtt, qB = g.qBond * g.qTh, q = this.q, deg = this.deg;
+    var R2 = Math.max(1.0, rf2, kAtt > 0 ? ra2 : 0);
+    var nc = this.nc, head = this.head, next = this.next, nbh = this.nbh;
+    for (var cz = 0; cz < nc; cz++) {
+      for (var cy = 0; cy < nc; cy++) {
+        for (var cx = 0; cx < nc; cx++) {
+          var first = head[cx + nc * (cy + nc * cz)];
+          if (first === -1) { continue; }
+          var m = 0;
+          for (var oz = -1; oz <= 1; oz++) {
+            var zz = cz + oz; if (zz < 0 || zz >= nc) { continue; }
+            for (var oy = -1; oy <= 1; oy++) {
+              var yy = cy + oy; if (yy < 0 || yy >= nc) { continue; }
+              for (var ox = -1; ox <= 1; ox++) {
+                var xx = cx + ox; if (xx < 0 || xx >= nc) { continue; }
+                var h = head[xx + nc * (yy + nc * zz)];
+                if (h !== -1) { nbh[m++] = h; }
+              }
+            }
+          }
+          for (i = first; i !== -1; i = next[i]) {
+            var xi = x[i], yi = y[i], zi = z[i];
+            for (var t = 0; t < m; t++) {
+              for (j = nbh[t]; j !== -1; j = next[j]) {
+                if (j <= i) { break; }
+                var dx = x[j] - xi, dy = y[j] - yi, dz = z[j] - zi;
+                var d2 = dx * dx + dy * dy + dz * dz;
+                if (d2 >= R2) { continue; }
+                var active = q[i] >= qB && q[j] >= qB; /* Venere acts only between charged particles */
+                if (d2 < 1.0 && d2 > 1e-12) {
+                  var d = Math.sqrt(d2), f = kRep * (1 - d) / d;
+                  fx[i] -= f * dx; fy[i] -= f * dy; fz[i] -= f * dz;
+                  fx[j] += f * dx; fy[j] += f * dy; fz[j] += f * dz;
+                } else if (active && kAtt > 0 && d2 < ra2 && !(deg[i] > 0 && deg[j] > 0 && this.bonded(i, j))) {
+                  /* Venere: weak attraction, tapered to zero at d = 1 and at d = rAtt (continuous) */
+                  var dd = Math.sqrt(d2), u = (dd - 1) / (rAtt - 1), fa = kAtt * 4 * u * (1 - u) / dd;
+                  fx[i] += fa * dx; fy[i] += fa * dy; fz[i] += fa * dz;
+                  fx[j] -= fa * dx; fy[j] -= fa * dy; fz[j] -= fa * dz;
+                }
+                if (active && d2 < rf2 && deg[i] < val && deg[j] < val) {
+                  var rvx = vx[j] - vx[i], rvy = vy[j] - vy[i], rvz = vz[j] - vz[i];
+                  if (rvx * rvx + rvy * rvy + rvz * rvz < vcap2 && !this.bonded(i, j)) { this.addBond(i, j); }
+                }
+              }
+            }
+          }
+        }
       }
-      if (active && d2 < rf2 && this.deg[a] < val && this.deg[b] < val) {
-        var rvx = vx[b] - vx[a], rvy = vy[b] - vy[a], rvz = vz[b] - vz[a];
-        if (rvx * rvx + rvy * rvy + rvz * rvz < vcap2 && !this.bonded(a, b)) { this.addBond(a, b); }
-      }
-    });
+    }
 
     /* bond springs + damping, breaking by stretch */
-    var brk = [];
+    var brk = this.brk; brk.length = 0;
     var sb = g.sBreak;
     this.bondAge.forEach(function (age, key) {
       var a = Math.floor(key / n), b = key - a * n;
@@ -201,7 +275,7 @@
     for (k = 0; k < brk.length; k += 2) { this.removeBond(brk[k], brk[k + 1]); }
 
     /* integrate (semi-implicit Euler) + friction (Saturno, exact decay) + walls */
-    var damp = Math.exp(-g.gamma * dt), vmax = this.opts.vmax, vmax2 = vmax * vmax;
+    var damp = L3.MathExact.exp(-g.gamma * dt), vmax = this.opts.vmax, vmax2 = vmax * vmax;
     for (i = 0; i < n; i++) {
       vx[i] = (vx[i] + fx[i] * dt) * damp; vy[i] = (vy[i] + fy[i] * dt) * damp; vz[i] = (vz[i] + fz[i] * dt) * damp;
       var s2 = vx[i] * vx[i] + vy[i] * vy[i] + vz[i] * vz[i];
@@ -296,5 +370,5 @@
 
   L3.Engine = Engine;
   L3.ENGINE_DEFAULTS = DEFAULTS;
-  L3.ENGINE_VERSION = 'lab3d-engine/1';
+  L3.ENGINE_VERSION = 'lab3d-engine/2';
 })();

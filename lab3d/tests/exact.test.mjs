@@ -9,7 +9,7 @@ const Ref = loadRefEngine(), Cur = loadCurEngine();
 const { ok, report } = makeSuite('lab3d exactness');
 const LONG = process.argv.includes('--long');
 const G = L3.Genome.PRESETS.C15B;
-const boxFor = (n) => 12 * Math.cbrt(n / 200);
+const boxFor = (n) => L3.boxFor(n);
 
 export function stateHash(e) {
   const h = crypto.createHash('sha1');
@@ -101,6 +101,21 @@ for (const [label, genes] of alt) {
   const e = run(Cur, 1000, 11, 1440);
   ok('exact: the compared runs are non-trivial (bonds ' + e.bondCount() + ', formed ' + e.counters.formed + ')', e.bondCount() > 500 && e.counters.formed > 500);
 }
+/* exact-v1 profile pinned (cycle 029): the two functions must keep the exact bits, and the guard must
+ * reject out-of-domain and NaN. This guards the PROFILE itself, not only the engine internals, so a future
+ * accidental edit of the constants fails here even without a browser. */
+{
+  const bits = (x) => { const d = new DataView(new ArrayBuffer(8)); d.setFloat64(0, x, true); let s = ''; for (let i = 0; i < 8; i++) { s += ('0' + d.getUint8(i).toString(16)).slice(-2); } return s; };
+  const throws = (f) => { try { f(); return false; } catch (e) { return true; } };
+  ok('exact-v1: exp(0) == 1 (exact bits)', bits(L3.MathExact.exp(0)) === '000000000000f03f', bits(L3.MathExact.exp(0)));
+  ok('exact-v1: exp(-1/24) bit pattern frozen', bits(L3.MathExact.exp(-1 / 24)) === 'ae749e16aeb1ee3f', bits(L3.MathExact.exp(-1 / 24)));
+  ok('exact-v1: cbrt(1) == 1 (exact bits)', bits(L3.MathExact.cbrt(1)) === '000000000000f03f', bits(L3.MathExact.cbrt(1)));
+  ok('exact-v1: cbrt(5) bit pattern frozen', bits(L3.MathExact.cbrt(5)) === 'd4c4febc0f5cfb3f', bits(L3.MathExact.cbrt(5)));
+  ok('exact-v1: exp throws outside the domain (-0.5)', throws(() => L3.MathExact.exp(-0.5)));
+  ok('exact-v1: exp throws on NaN (D-2901)', throws(() => L3.MathExact.exp(NaN)));
+  ok('exact-v1: ENGINE_VERSION is lab3d-engine/2', L3.ENGINE_VERSION === 'lab3d-engine/2', L3.ENGINE_VERSION);
+}
+
 process.exit(report() ? 1 : 0);
 
 

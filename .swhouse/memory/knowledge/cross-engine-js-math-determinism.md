@@ -39,3 +39,22 @@ Con Playwright (Node 26/V8 14.6, Firefox 159/SpiderMonkey, WebKit 27.2/JavaScrip
   end-to-end sull'intera corsa e da ottenere il consenso dell'Owner (scosta Math nativo di <=1 ulp -> nuovo `ENGINE_VERSION`).
 - Metodo: il primo confronto dava "tutto diverso" per un errore di parsing (righe con due valori); corretto. Vale il principio
   di E-2501: *verificare il canale di misura prima di credere al numero*.
+
+# Adozione nel motore (ciclo 029, D-029-EXACTV1)
+
+`exact-v1` **è ora la matematica del motore** (`lab3d/src/sim/engine.js` → `L3.MathExact`, `ENGINE_VERSION`
+`lab3d-engine/2`). Il `box` usa la stessa `cbrt` esatta (`L3.boxFor`).
+
+- **Prova cross-motore del MOTORE INTEGRATO** (`evidence-029/crossengine.mjs`, 19/0): stessa impronta di
+  stato su V8/Node, SpiderMonkey/Firefox 159, JavaScriptCore/WebKit 27.2 — N=200 9600 passi e N=1000 2400
+  passi. **Controllo positivo**: `Math.exp`/`Math.cbrt` **nativi** divergono su WebKit → la prova poteva
+  fallire (prima versione del controllo inconcludente: E-2901; regola generale: P-029).
+- **Costo per chiamata misurato:** `exp` esatta **+7,6 ns** (native 42,4 → exact 50,0 ns su 2e8 chiamate),
+  **una volta per sub-passo**; overhead end-to-end entro il rumore della macchina condivisa (<~1%).
+- **Dominio dell'`exp` esatta:** `x ∈ [-0.25, 0]`, con **fail-fast NaN-safe** fuori dominio. Il range reale
+  (`gamma ∈ [0,10]`, `dt=1/240`) dà `x ∈ [-0.0417, 0]`.
+- **Guard duraturo senza browser:** i bit di `exp(-1/24)` (`ae749e16aeb1ee3f`) e `cbrt(5)`
+  (`d4c4febc0f5cfb3f`) sono fissati in `tests/exact.test.mjs` (A-029), così un'edit accidentale del profilo
+  fallisce anche senza Playwright.
+- **Limite del metodo:** misura su Windows/x64 e tre motori (Safari nativo assente; WebKitGTK è il proxy di
+  JavaScriptCore). Vale il principio di E-2501: il canale è stato reso capace di fallire prima di crederci.

@@ -41,7 +41,7 @@
   /* One seed: returns the sub-scores, the flags and the counts. */
   function runSeed(genes, cfg, seed) {
     var n = cfg.n, t = cfg.t, dt = 1 / 240;
-    var eng = new L3.Engine(genes, { seed: seed, n: n, box: 12 * Math.cbrt(n / 200) });
+    var eng = new L3.Engine(genes, { seed: seed, n: n, box: L3.boxFor(n) });
     var labels = [], next = 0, speedTail = [], box = eng.opts.box, outside = 0;
     var steps = Math.round(t / dt), tailFrom = Math.floor(steps * 0.66);
     var speedSum = 0, speedN = 0;

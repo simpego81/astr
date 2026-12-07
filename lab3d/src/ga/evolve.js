@@ -362,7 +362,7 @@
   function exportRun(run) {
     return JSON.stringify({ version: VERSION, config: run.config, gen: run.gen, evaluations: run.evaluations, level: run.level,
       reinjected: run.reinjected, stall: run.stall, pop: run.pop, history: run.history, archive: run.archive,
-      cache: run.cache, bestEver: run.bestEver, stopped: run.stopped, engine: L3.ENGINE_VERSION,
+      cache: run.cache, bestEver: run.bestEver, stopped: run.stopped, engine: L3.ENGINE_VERSION, math: L3.MathExact.PROFILE,
       observer: L3.Observer.configHash(), fitness: L3.Fitness.configHash() });
   }
   function importRun(text) {
