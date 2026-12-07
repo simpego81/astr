@@ -2,13 +2,18 @@ version: 1
 last_updated: 2026-12-07
 total_cycles: 28
 cycles_by_status:
-  decided: 19
-  deferred: 6
-  escalated: 2
-  superseded: 1
+  decided: 25
+  deferred: 0
+  escalated: 0
+  superseded: 3
+backlog_closure_2026-12-07: >
+  Owner order "concludere i cicli pendenti". Cycles 001/004/005/006/008 closed ACCEPTED by Owner
+  waiver (declared PENDING_HUMAN items accepted as risk, not verified); cycle 003 regularized
+  (header was `open` although Step 12 had issued ACCEPTED); cycles 009/010 (V0.4 / Aria) closed
+  SUPERSEDED (lab/ replaced by lab3d). No cycle left non-terminal.
 average_cycle_duration_days: null
 memory_entries:
-  decisions: 28
+  decisions: 29
   patterns: 20
   errors: 26
   knowledge: 5

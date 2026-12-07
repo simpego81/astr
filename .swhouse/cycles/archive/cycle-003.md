@@ -1,6 +1,7 @@
 ---
 cycle: 003
-status: open
+status: closed
+decision: ACCEPTED
 opened: 2026-11-19
 closed: 2026-11-19
 problem: "L'operatore segnala che le particelle decorative di transiti.html non si vedono muovere (attese simili a zodiaco-flusso.html)."
@@ -81,3 +82,17 @@ Chiusura del ciclo 003: archivio, `total_cycles: 3`, voce NRC, memoria. Nessuno 
 ## Chiusura del ciclo
 
 [COORDINATOR]: Ciclo 003 (Sprint) chiuso — **ACCEPTED**. Step: 1 · 7 · 9 · 12. `transiti.html` 241.200 B, SHA-256 `55ED8615…B2C8`. Nuova voce NRC-A-012 e nuovo errore in memoria (`2026-11-19-cycle-003-particles-imperceptible.md`). `total_cycles: 3`.
+
+---
+
+## Owner Resolution — 2026-12-07 (record correction)
+
+**Authority.** Owner order in session 2026-12-07: *"concludere i cicli pendenti"*. This cycle had
+already issued `Decision: ACCEPTED` (see § *Chiusura del ciclo*) but its front-matter header was left
+`status: open`, so the metrics counted it as non-terminal (deferred bucket). The Owner order
+regularizes the record: header set to `status: closed` / `decision: ACCEPTED`. No content changed.
+
+The declared `PENDING_HUMAN` items (Firefox/Chrome on the cycle-002 UI, NRC-H-006; real 60 Hz
+fluidity) are accepted as declared risk (waiver), consistent with cycles 004-006.
+
+*Recorded by: COORDINATOR / LIBRARIAN, backlog closure 2026-12-07 — 2026-12-07.*

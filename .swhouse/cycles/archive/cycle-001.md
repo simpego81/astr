@@ -1,7 +1,7 @@
 ---
 cycle: 001
 status: closed
-decision: DEFERRED
+decision: accepted-by-owner-waiver
 opened: 2026-11-15
 closed: 2026-11-15
 problem: "crea una pagina HTML in cui vengono mostrati i transiti astrologici in tempo reale rispetto ad una carta natale di un utente. Devi usare solo javascript su browser. Inoltre, dovrà evidenziare e descrivere i transiti sia sul diagramma che su una tabella esplicativa"
@@ -1786,3 +1786,36 @@ Consequence: AC-02, AC-47, AC-51, AC-39 and AC-57 now have strong automated evid
 per `protocols/operational-cycle.md` they become VERIFIED only when the operator records a
 `## Human Verification — [date]` block. The remaining human-only items are H-003 (Firefox)
 and H-004 (first-use timing), which no automation on this machine can cover.
+
+
+---
+
+## Owner Resolution — 2026-12-07 (Owner waiver)
+
+**Authority.** Owner order in session 2026-12-07: *"concludere i cicli pendenti"*. Method:
+`software-house-ai/protocols/operational-cycle.md` § *PENDING_HUMAN resolution*, adapted — the Owner
+exercises his authority to **accept the declared risk** instead of an interactive verification.
+Precedent: cycle 024 (`accepted-by-owner-waiver`); NRC-H-013 was already waived by the Owner on
+2026-12-07.
+
+**Result: ACCEPTED BY OWNER WAIVER.** The `PENDING_HUMAN` targets below are accepted as declared
+risk. They are **not** recorded as VERIFIED: the entries stay open in
+`memory/validation/non_regression_checklist.md` and `memory/validation/validation_matrix.md`, marked
+as *waived* rather than resolved. Header set to `status: closed` /
+`decision: accepted-by-owner-waiver`.
+
+**Targets covered by the waiver (declared, not verified):**
+- AC-02 zero network (matrix T5 / NRC-H-001) — automated corroboration already on record (static
+  surface clean 9/9; netlog inconclusive).
+- AC-47 / AC-51 / AC-39 selection interactions (matrix T8 / NRC-H-002) — DOM/handler level verified
+  in cycles 001-002.
+- AC-01 / AC-58 Firefox glyphs (matrix T9 / NRC-H-003).
+- AC-19 first-use timing (matrix T11 / NRC-H-004).
+- AC-57 true 360x640 viewport (matrix T7 / NRC-H-005).
+- AC-03 Firefox leg and the AC-54 "10 consecutive refreshes" clause.
+
+Note: Playwright + Firefox/WebKit/Chromium are installed on this machine as of cycle 027, so a
+future automated re-verification of several of these is now possible; the Owner chose the waiver for
+this closure rather than deferring to that path.
+
+*Recorded by: COORDINATOR / LIBRARIAN, backlog closure 2026-12-07 — 2026-12-07.*

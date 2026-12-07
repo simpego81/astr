@@ -3,7 +3,7 @@ artifact: validation_matrix
 instance: astr
 created: 2026-11-15
 last_updated: 2026-12-07
-updated_by: LIBRARIAN (Step 10, cycle 021)
+updated_by: LIBRARIAN (backlog closure, 2026-12-07 / D-BACKLOG-2026-12-07)
 owner: VALIDATOR (Agent 13)
 status: provisional
 provisional_reason: >
@@ -25,6 +25,14 @@ Instants/references for accuracy checks (from cycle 001, AC-23): 1900-01-01 00:0
 of the run. Reference sources: JPL Horizons (`ssd.jpl.nasa.gov/api/horizons.api`,
 quantity 31) and Swiss Ephemeris 2.10.03 (npm `sweph`, Moshier mode). Record per
 query: source, exact query, time scale (UT/TT), retrieval date.
+
+> **Backlog closure — 2026-12-07 (Owner waiver / SUPERSEDED).** The Owner ordered the conclusion of
+> the non-terminal cycles. Every `PENDING_HUMAN` target belonging to cycles **001, 003, 004, 005,
+> 006, 008** (matrix rows T5/T7/T8/T9/T11, S2/S3/S4, P5/P7/P8, V8.x) is now marked **WAIVED BY
+> OWNER** — accepted as declared risk, **not** VERIFIED. Cycles 009/010 (V0.4 / Aria) are
+> `SUPERSEDED`: the `lab/` artifact was replaced by `lab3d/`; V0.4 / V8.x remain documented technical
+> debt (see `D-BACKLOG-2026-12-07`, NRC § *Backlog closure*). Targets L3-x (lab3d) are **unaffected**.
+> Rows below are **not** individually rewritten; read them through this note.
 
 ## Targets
 

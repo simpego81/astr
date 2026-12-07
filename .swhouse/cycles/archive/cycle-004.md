@@ -1,9 +1,9 @@
 ---
 cycle: 004
-status: deferred
+status: closed
 opened: 2026-11-19
 closed: 2026-11-19
-decision: DEFERRED
+decision: accepted-by-owner-waiver
 problem: "Dal proof of concept (transiti.html) creare un sito vero e proprio: utenti autenticati via OAuth2; gratis possono generare la propria carta natale. La carta natale occupa tutto lo schermo; animazioni più visibili, specialmente negli archi degli aspetti; nella versione gratuita niente transiti; alle cuspidi delle case icone che richiamano il significato della casa; algoritmo per i colori dei pianeti in aspetto fra loro (pianeti concordi → colori molto simili o sfumature dello stesso colore)."
 track: "F — Full"
 ---
@@ -487,3 +487,24 @@ Target: viewport reale 360×640
 Senza credenziali Google reali e senza un browser alternativo installato, nessuna di queste conferme è producibile su questa macchina: il DEFERRED non è un'omissione ma il riflesso esatto dello stato dell'arte verificabile oggi.
 
 **Il ciclo 004 è chiuso con decisione DEFERRED e archiviato.**
+
+
+---
+
+## Owner Resolution — 2026-12-07 (Owner waiver)
+
+**Authority.** Owner order in session 2026-12-07: *"concludere i cicli pendenti"*. Method:
+`software-house-ai/protocols/operational-cycle.md` § *PENDING_HUMAN resolution*, adapted — the Owner
+**accepts the declared risk** instead of an interactive verification (precedent: cycle 024
+`accepted-by-owner-waiver`).
+
+**Result: ACCEPTED BY OWNER WAIVER.** The targets below are accepted as declared risk, **not**
+recorded as VERIFIED. Header set to `status: closed` / `decision: accepted-by-owner-waiver`.
+
+**Targets covered by the waiver (declared, not verified):**
+- Real Google OAuth2 production login (matrix S2 / NRC-H-007) — impossible here without a Google
+  Cloud client and a public deployment; the local end-to-end path was verified in the cycle.
+- Real pointer/keyboard interactions, Firefox/Chrome and true 360 on the site (matrix S3/S4 /
+  NRC-H-008).
+
+*Recorded by: COORDINATOR / LIBRARIAN, backlog closure 2026-12-07 — 2026-12-07.*

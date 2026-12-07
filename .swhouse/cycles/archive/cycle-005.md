@@ -1,9 +1,9 @@
 ---
 cycle: 005
-status: deferred
+status: closed
 opened: 2026-11-20
 closed: 2026-11-20
-decision: DEFERRED
+decision: accepted-by-owner-waiver
 problem: >
   Migliorie alla carta natale del sito (deliverable site/, ciclo 004), emerse in validazione umana:
   (1) quadrato e opposizione devono essere disegnati su SEGMENTI DRITTI — quadrato = due segmenti
@@ -353,3 +353,23 @@ particelle"**. Investigation (DOM dump + pixel sampling + reduced-motion screens
 Note: a non-reduced headless screenshot does **not** reliably show opacity-`both` CSS animations (same
 class of headless limitation as the rAF note in cycle 003); the **reduced-motion** screenshot is the
 reliable visual check for "is it drawn".
+
+
+---
+
+## Owner Resolution — 2026-12-07 (Owner waiver)
+
+**Authority.** Owner order in session 2026-12-07: *"concludere i cicli pendenti"*. Method:
+`software-house-ai/protocols/operational-cycle.md` § *PENDING_HUMAN resolution*, adapted — the Owner
+**accepts the declared risk** (precedent: cycle 024 `accepted-by-owner-waiver`).
+
+**Result: ACCEPTED BY OWNER WAIVER.** The three requested improvements (straight square/opposition
+geometry, hemisphere background, visible water/air particles) were verified in the DOM and in
+headless Edge/Chrome during the cycle; the items below are accepted as declared risk, **not**
+recorded as VERIFIED. Header set to `status: closed` / `decision: accepted-by-owner-waiver`.
+
+**Targets covered by the waiver (declared, not verified):**
+- Real browser interactions, Firefox/Chrome and true 360 on the natal wheel (matrix S3 /
+  NRC-H-008 extended: hemispheres, straight aspects, water/air particles).
+
+*Recorded by: COORDINATOR / LIBRARIAN, backlog closure 2026-12-07 — 2026-12-07.*

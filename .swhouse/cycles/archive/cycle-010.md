@@ -3,7 +3,7 @@ cycle: 010
 status: closed
 opened: 2026-11-30
 closed: 2026-11-30
-decision: ESCALATED
+decision: SUPERSEDED
 problem: >
   Il laboratorio Particle Elements è validato sui numeri (M0: hash, fail-fast, registro
   energetico, quantità di moto) ma NON sulla resa visiva. Le fasi sono ancora comandate da una
@@ -581,3 +581,22 @@ ciclo 008 (rilevatore emergente) e per proseguire la taratura.
 numerica mirato e aggiorna V0.4; (ii) applica la decisione (b) sull'Aria; (iii) registra il giudizio
 umano (H-010). Il best-known resta il **default** finché un candidato non **vince sui seed
 riservati**.
+
+---
+
+## Owner Resolution — 2026-12-07 (SUPERSEDED)
+
+**Authority.** Owner order in session 2026-12-07: *"concludere i cicli pendenti"*, choosing
+*"Supersede: lab/ sostituito da lab3d"*.
+
+**Outcome: SUPERSEDED.** The `lab/` visual-validation loop and GA this escalation concerns were
+replaced by the `lab3d/` line (cycles 015-028). The three open questions are preserved as documented
+technical debt and are **not** blocking for `lab3d/`:
+- V0.4 residual / meaning of the "2%" —
+  `memory/errors/2026-11-30-cycle-010-screening-overfit-and-v04-residual.md` (E-1002), matrix V0.4.
+- Aria model (spec §8 Case B, calibration vs model change) — NRC-H-010, matrix V8.x.
+- Human aesthetic judgement of the frames (V8.9 / NRC-H-010).
+
+Header set to `status: closed` / `decision: SUPERSEDED`.
+
+*Recorded by: COORDINATOR / LIBRARIAN, backlog closure 2026-12-07 — 2026-12-07.*

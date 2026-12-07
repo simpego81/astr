@@ -3,7 +3,7 @@ cycle: 009
 status: closed
 opened: 2026-11-30
 closed: 2026-11-30
-decision: ESCALATED
+decision: SUPERSEDED
 problem: >
   Le fondamenta di verifica M0 del laboratorio Particle Elements non esistono ancora come codice.
   Il ciclo 008 ha prodotto una specifica costruibile (task M0-01…M0-11) ma è stato chiuso DEFERRED
@@ -676,3 +676,20 @@ Il ciclo si riapre (o un successore lo cita) quando l'Owner ha scelto (a), (b) o
 
 ---
 *Cycle 009 closed by ARBITER — 2026-11-30*
+
+---
+
+## Owner Resolution — 2026-12-07 (SUPERSEDED)
+
+**Authority.** Owner order in session 2026-12-07: *"concludere i cicli pendenti"*, choosing
+*"Supersede: lab/ sostituito da lab3d"*.
+
+**Outcome: SUPERSEDED.** The `lab/` particle-elements artifact this escalation concerns was replaced
+by `lab3d/` starting at cycle 015 (3D solar-charge model) and carried through cycles 016-028. The open
+question raised here — V0.4 (energy residual > 2% not explained by integration error) and the meaning
+of the "2%" threshold — is preserved as **documented technical debt** in
+`memory/errors/2026-11-30-cycle-009-integrator-energy-residual.md` (E-904) and in the matrix V0.4 row,
+and is **not** carried as a blocking condition of the `lab3d/` line. Header set to `status: closed` /
+`decision: SUPERSEDED`.
+
+*Recorded by: COORDINATOR / LIBRARIAN, backlog closure 2026-12-07 — 2026-12-07.*

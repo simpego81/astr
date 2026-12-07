@@ -3,7 +3,7 @@ cycle: 006
 status: closed
 opened: 2026-11-29
 closed: 2026-11-29
-decision: DEFERRED
+decision: accepted-by-owner-waiver
 problem: >
   Specifica "Particle Elements" (particle_elements_simulation_spec.md): costruire un laboratorio
   interattivo client-side in cui UN solo sistema di particelle attraversa Fuoco → Terra → Aria →
@@ -942,3 +942,24 @@ vicini)».
   feedback non fornisce dati su tali verifiche e non riguarda la scelta S1 della rottura.
 - **Riesame:** il problema concreto alimenta il ciclo 007. Questo blocco non riscrive retroattivamente
   la decisione `DEFERRED` del ciclo 006 né cancella i risultati degli esperimenti.
+
+
+---
+
+## Owner Resolution — 2026-12-07 (Owner waiver)
+
+**Authority.** Owner order in session 2026-12-07: *"concludere i cicli pendenti"*. Method:
+`software-house-ai/protocols/operational-cycle.md` § *PENDING_HUMAN resolution*, adapted — the Owner
+**accepts the declared risk** (precedent: cycle 024 `accepted-by-owner-waiver`).
+
+**Result: ACCEPTED BY OWNER WAIVER.** Header set to `status: closed` /
+`decision: accepted-by-owner-waiver`.
+
+**Targets covered by the waiver (declared, not verified):**
+- P5 real-GPU performance and P7 Firefox/Chrome (matrix P5/P7 / NRC-H-009).
+- P8 aesthetic/model approval (matrix P8 / NRC-H-009). Note: the P8 Terra -> Aria visual criterion
+  was already **FAILED** by the Owner on 2026-11-29 (recorded above in the *Human Verification*
+  block); that failure fed cycle 007. The successor work is the `lab3d/` line (cycles 015-028), so
+  the object of that criterion no longer exists as the active deliverable.
+
+*Recorded by: COORDINATOR / LIBRARIAN, backlog closure 2026-12-07 — 2026-12-07.*

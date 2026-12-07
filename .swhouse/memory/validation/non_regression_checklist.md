@@ -594,6 +594,26 @@ item with no matrix target is not allowed; all items below have one.
 
 ---
 
+## Backlog closure — 2026-12-07 (Owner waiver / SUPERSEDED)
+
+The Owner ordered the conclusion of the non-terminal cycles on 2026-12-07 ("concludere i cicli
+pendenti"). The following Type-H items were **waived** (accepted as declared risk). They are **not**
+VERIFIED, they do **not** count as resolved, and they stay available for a future re-verification:
+
+| Item | Cycle(s) | Status after 2026-12-07 |
+|---|---|---|
+| H-001, H-002, H-003, H-004, H-005 | 001 | ⚠️ WAIVED by Owner — accepted as risk, not verified |
+| H-006 | 002, 003 | ⚠️ WAIVED by Owner — accepted as risk, not verified |
+| H-007, H-008 | 004, 005 | ⚠️ WAIVED by Owner — accepted as risk, not verified |
+| H-009, H-010, H-011 | 006, 010, 012 | ⚠️ WAIVED by Owner — accepted as risk, not verified; H-009 P8 was already FAILED (2026-11-29) and its object (`lab/`) was superseded by `lab3d/` |
+
+Cycles 001/004/005/006/008 closed `accepted-by-owner-waiver`; cycle 003 regularized to `ACCEPTED`
+(its header was mistakenly `open`); cycles 009/010 closed `SUPERSEDED`. Decision: `D-BACKLOG-2026-12-07`.
+H-012/H-013/H-014 (lab3d / deploy) are **unaffected**.
+
+Note: as of cycles 027/028, Playwright + Firefox/WebKit/Chromium are installed, so H-001..H-008 are
+**now automatable**; the waiver is an Owner choice, not a capability limit.
+
 ## How to run
 
 Automated (run from the repo root `C:\projects\astr`; Node 26.x):
@@ -661,6 +681,8 @@ Human: run NRC-H-001 … NRC-H-006 as written. Record each result as ✅ VERIFIE
 | 2026-12-07 | 027 | Fase 0: public repo `simpego81/astr`; deploy-only pipeline (`.github/workflows/deploy.yml`, `deploy/`, read-back hash check) — **run 47891181705 success**, site `astropeg.page.gd` VERIFIED by a real browser engine (Playwright/Firefox, evidence-027); cross-engine measure on three engines; matrix target **L3-9** VERIFIED, **H-014** resolved. K-2501 updated (WebKit/JavaScriptCore diverges; `exact-v1` bit-identical on all three). No product module touched. |
 | 2026-12-07 | 028 | Fase 1: **the GA moves to the server (PHP)**. Added the `lab3d/server/` module row and **A-031** (PHP port conformant to the JS reference: `node lab3d/server/tests/run.mjs` → 12/0; 20,005 RNG + 12,000 genome + 1,500 combine vectors; 8 replays incl. the cycle-024 golden run and a 700-generation L2 run, **no oracle cache miss**). Fail-mode = cache miss; verified load-bearing by mutating operators and by the `promote aliasing` replay. **No `lab3d/src` file touched** (build seam OK, core 66/0, exact 30/0). New: decision **D-028-SERVERGA**, pattern **P-028-CONFORMANCE**, knowledge **K-2801** (JS/PHP parity), errors **E-2801/E-2802**; matrix target **L3-10**. `exact-v1` approved but deferred to cycle 029. |
 | 2026-12-04 | 023 | Lab3D engine, exact optimisations (D-022-SCALE stage 1). Added **A-029** (exactness vs a frozen reference engine, 30/0, --long 35/0; bench tool). src/sim/engine.js changed; all other Lab3D suites unchanged (core 66/0, worker 9/0, stream 34/0, live-view 19/0, --ga 7/7, --live 8/8, --stream 10/10, --dom 8/8 with one known flaky check, see cycle 023). |
+
+| 2026-12-07 | 001-010 (backlog) | Owner backlog closure (`D-BACKLOG-2026-12-07`): cycles 001/004/005/006/008 → `accepted-by-owner-waiver`; 003 regularized to `ACCEPTED` (header was `open`); 009/010 → `SUPERSEDED` (`lab/` replaced by `lab3d/`). **H-001..H-011 marked ⚠️ WAIVED** (accepted as risk, not verified). No test added or removed; `total_cycles` unchanged (28). |
 
 ## Cross-references
 

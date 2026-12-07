@@ -3,7 +3,7 @@ cycle: 008
 status: closed
 opened: 2026-11-29
 closed: 2026-11-30
-decision: DEFERRED
+decision: accepted-by-owner-waiver
 problem: >
   Avviare la convergenza del laboratorio Particle Elements verso il sistema emergente richiesto
   da `integrazione_requisiti_sistema_emergente.md`: fondamenta di verifica (M0), rilevatore
@@ -1565,3 +1565,23 @@ browser di A-017 se il dump headless resta indisponibile.
 
 ---
 *Cycle 008 closed by ARBITER — 2026-11-30*
+
+
+---
+
+## Owner Resolution — 2026-12-07 (Owner waiver)
+
+**Authority.** Owner order in session 2026-12-07: *"concludere i cicli pendenti"*. Method:
+`software-house-ai/protocols/operational-cycle.md` § *PENDING_HUMAN resolution*, adapted — the Owner
+**accepts the declared risk** (precedent: cycle 024 `accepted-by-owner-waiver`).
+
+**Result: ACCEPTED BY OWNER WAIVER.** Header set to `status: closed` /
+`decision: accepted-by-owner-waiver`.
+
+**Re-evaluation condition (declared, accepted as partially met):** M0 was implemented in cycle 009
+with A-017/A-018 re-run VERIFIED and A-019 executable, while V0.4 stayed PARTIAL and was later
+escalated (cycles 009-010, now SUPERSEDED). The four Owner questions carried here — meaning of the
+"2%" in V0.4, V2.2 at 5 s, local-collapse threshold, placement of the genetic search — are closed as
+**superseded** by the `lab3d/` line (cycles 015-028), not answered within the `lab/` line.
+
+*Recorded by: COORDINATOR / LIBRARIAN, backlog closure 2026-12-07 — 2026-12-07.*
