@@ -30,3 +30,12 @@ per corsa) e `Math.cbrt(n/200)` (lato scatola; fitness.js:44). Tutto il resto e'
 - Se il motore usa la matematica nativa, il confronto tra macchine e' per "decisione" (cicli, sequenza, punteggio entro eps),
   mai per byte; e va MISURATO, non assunto.
 - Limite: la misura copre solo V8 (Node+Edge). Firefox (SpiderMonkey) e WebKit (JavaScriptCore) restano da misurare (Fase 0, ciclo 026).
+
+# Aggiornamento (ciclo 027) - misurati anche SpiderMonkey e JavaScriptCore
+Con Playwright (Node 26/V8 14.6, Firefox 159/SpiderMonkey, WebKit 27.2/JavaScriptCore), evidenza in `cycles/evidence-027/`:
+- **JavaScriptCore (Safari e ogni browser su iOS) differisce davvero**: `Math.exp` 291/20000, `Math.cbrt` 1821/6000 vs Node.
+- **SpiderMonkey (Firefox 159) coincide** con V8 su questi input (0/20000 e 0/6000): caso, non garanzia (dipende dalla versione).
+- **`exact-v1` e' bit-identico su TUTTI E TRE i motori**: 0/20000 e 0/6000 in ogni confronto. Resta da misurare il costo
+  end-to-end sull'intera corsa e da ottenere il consenso dell'Owner (scosta Math nativo di <=1 ulp -> nuovo `ENGINE_VERSION`).
+- Metodo: il primo confronto dava "tutto diverso" per un errore di parsing (righe con due valori); corretto. Vale il principio
+  di E-2501: *verificare il canale di misura prima di credere al numero*.

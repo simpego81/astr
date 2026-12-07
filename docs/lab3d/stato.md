@@ -197,3 +197,22 @@ Il documento aggiornato e' sempre **`docs/lab3d/architettura-server.md`**. Pross
 di misure**, non ancora codice: provare il fix matematico su Firefox e Safari, e "interrogare" il sito vero da un browser.
 Da te, prima di rendere pubblico il repository: **cambiare la password** scritta nei requisiti e metterla nei segreti del
 deploy.
+
+## Ciclo 027 (7 dicembre 2026): repository pubblico, deploy automatico, e una misura importante
+
+Fatto:
+- Il progetto e' ora in un **repository GitHub pubblico** (`simpego81/astr`), con tutta la storia dei cicli.
+- **Deploy automatico**: al push sul ramo principale (o a una release) GitHub costruisce l'app, esegue i test, copia i file
+  sul sito e **li rilegge per verificare** che siano arrivati giusti. I **dati della ricerca non vengono mai toccati**.
+  Perche' funzioni servono 4 valori segreti (host, utente, password, cartella): li imposti tu nelle impostazioni del
+  repository. **Nessun workflow tocca la ricerca**: GitHub costruisce e pubblica, non decide nulla.
+- **Misura nuova e decisiva** (provata su tre motori: Node, Firefox, Safari/WebKit):
+  - con la matematica **nativa del browser**, Safari/WebKit da' numeri **diversi** (fino a 1821 casi su 6000 nel cubo);
+  - con il profilo **`exact-v1`** (solo somme, prodotti e radici) i tre motori danno numeri **identici** in tutti i casi provati.
+  **Conseguenza:** per far collaborare browser diversi in modo affidabile conviene adottare `exact-v1`. Serve il tuo via
+  libera (cambia l'ultimissimo bit rispetto a oggi) e va misurato quanto costa su una corsa intera.
+
+Da te (quando vuoi):
+1. I 4 segreti del deploy nelle impostazioni del repository (senza, il deploy non parte).
+2. Il via libera a `exact-v1` (in alternativa si continua con la matematica nativa, accettando che browser diversi diano
+   risultati leggermente diversi).

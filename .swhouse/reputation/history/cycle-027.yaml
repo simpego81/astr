@@ -1,0 +1,7 @@
+version: 1
+last_updated: 2026-12-07
+note: "Cycle 027 (Fase 0): public repo + deploy-only pipeline + cross-engine measure on three engines (WebKit diverges; exact-v1 bit-identical). DEFERRED on L3-9/NRC-H-014 (first real deploy needs Owner secrets). No votes. Evidence in evidence-027."
+cycle: 027
+decision: deferred
+votes: []
+operators: []

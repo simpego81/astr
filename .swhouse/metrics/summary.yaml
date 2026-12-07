@@ -1,15 +1,15 @@
 version: 1
 last_updated: 2026-12-07
-total_cycles: 26
+total_cycles: 27
 cycles_by_status:
   decided: 17
-  deferred: 6
+  deferred: 7
   escalated: 2
   superseded: 1
 average_cycle_duration_days: null
 memory_entries:
   decisions: 27
-  patterns: 18
+  patterns: 19
   errors: 25
   knowledge: 4
 knowledge_reuse_rate: null
