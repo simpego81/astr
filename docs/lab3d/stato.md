@@ -216,3 +216,14 @@ Da te (quando vuoi):
 1. I 4 segreti del deploy nelle impostazioni del repository (senza, il deploy non parte).
 2. Il via libera a `exact-v1` (in alternativa si continua con la matematica nativa, accettando che browser diversi diano
    risultati leggermente diversi).
+
+### Esito del ciclo 027 (7 dicembre 2026): deploy eseguito e sito online
+
+- **Segreti impostati** e **deploy eseguito**: il workflow e' andato a buon fine in tutti i passi, compreso il controllo di
+  rilettura (ogni file pubblicato corrisponde alla sua impronta di build).
+- **Pagina online e verificata**: `https://astropeg.page.gd/` mostra la pagina di atterraggio. Verificata con un browser
+  vero pilotato dall'automazione (Playwright + Firefox): titolo e intestazione "astr", risposta 200.
+- **Correzione utile**: l'automazione **puo'** verificare il sito, se usa un motore browser (Playwright). Solo gli strumenti
+  che non eseguono JavaScript (come `curl`) restano bloccati. Quindi la verifica del rilascio si puo' rendere automatica
+  senza far entrare GitHub nella ricerca.
+- Riga "da te" di questo ciclo: **chiusa** (i segreti sono stati forniti). Resta la tua decisione su **`exact-v1`**.

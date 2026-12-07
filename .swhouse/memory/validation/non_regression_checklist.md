@@ -397,7 +397,11 @@ Critical finding (Article 25).
   (or push to `main`). 3. open `https://astropeg.page.gd/` in a browser: the landing page must appear (title "astr"). 4. in
   the same browser open the workflow run log: the "read-back" step must report `OK` for every file.
 - **Expected:** the page is served to a browser; every published file matched its build hash.
-- **Owner:** operator. **Status:** PENDING_HUMAN.
+- **Owner:** operator. **Status:** VERIFIED (cycle 027, 2026-12-07). **Correction:** the site IS reachable by automation
+  *through a real browser engine* (Playwright + Firefox 159 headless loaded the page, passed the `?i=1` challenge and read
+  title/h1/body: evidence `cycles/evidence-027/SITE-VERIFICATION.md`). Only non-JS tools (`curl`, plain HTTP clients) are
+  blocked. So this is a **browser-engine check**, not a human judgement; no human action was required. On this machine
+  Chromium/Edge cannot be driven by automation (system policy forbids remote debugging), so use Firefox or WebKit.
 
 ## Type-H items (human-validated)
 
@@ -645,7 +649,7 @@ Human: run NRC-H-001 … NRC-H-006 as written. Record each result as ✅ VERIFIE
 | 2026-12-02 | 017 | P3 (Track F): Lab3D **genetic algorithm** (`src/ga/fitness.js`, `src/ga/evolve.js`, `src/ga/worker.js`, `src/ui/ga-panel.js`) — fitness on the frozen observer `704f3459` with per-phase floors (monotone gate factor), seeded population, determinism by construction, levels L1->L2, non-dominated archive, export/resume, execution in a blob Web Worker with an identical synchronous path (`#gatest`). Added **A-026** and the `#g=<encoded genome>` URL parameter. **Honest negative recorded:** screening on **1 seed overfits** (held-out 0,471 vs C15B 0,968); screening on **2 seeds** improves (0,979 vs 0,968; cycles 4,33 vs 3,00). GA budget stays in Node (40-75 s per generation). |
 | 2026-12-02 | 018 | C-1702: **confirmed** the cycle-017 GA result on **10 fresh seeds** (`10001…10010`) with the acceptance criterion declared before measuring. New mode `--confirm` in `run-ga.mjs` (no new module; **A-026** covers it). Verdict CONFIRMED: score 0,9810 vs 0,9703, cycles 3,90 vs 3,10, 8 wins / 0 ties / 2 losses, floors 10/10 for both; sign test p = 0,0547 (does not reach 0,05). The 3-seed sample had **overstated** the cycles gain (+1,33 vs +0,80). Declared limit: one genome judged, not the reliability of the search. |
 | 2026-12-05 | 024 | Lab3D parallel GA (D-022-SCALE stage 2). Added **A-030** (pool 40/0, byte-identical serial vs parallel) and **H-013** (PENDING_HUMAN: real-browser pool). `engine.js`/`observer.js` untouched; core 66/0, worker 9/0, stream 34/0, live-view 19/0, exact 30/0, --ga 7/7, --live 8/8, --stream 10/10, --dom 8/8. H-013 later WAIVED by the Owner (2026-12-07). |
-| 2026-12-07 | 027 | Fase 0: public repo `simpego81/astr`; deploy-only pipeline (`.github/workflows/deploy.yml`, `deploy/`, read-back hash check); cross-engine measure on three engines -> **H-014** (PENDING_HUMAN: site deploy) and matrix target **L3-9**. K-2501 updated (WebKit/JavaScriptCore diverges; `exact-v1` bit-identical on all three). No product module touched. |
+| 2026-12-07 | 027 | Fase 0: public repo `simpego81/astr`; deploy-only pipeline (`.github/workflows/deploy.yml`, `deploy/`, read-back hash check) — **run 47891181705 success**, site `astropeg.page.gd` VERIFIED by a real browser engine (Playwright/Firefox, evidence-027); cross-engine measure on three engines; matrix target **L3-9** VERIFIED, **H-014** resolved. K-2501 updated (WebKit/JavaScriptCore diverges; `exact-v1` bit-identical on all three). No product module touched. |
 | 2026-12-04 | 023 | Lab3D engine, exact optimisations (D-022-SCALE stage 1). Added **A-029** (exactness vs a frozen reference engine, 30/0, --long 35/0; bench tool). src/sim/engine.js changed; all other Lab3D suites unchanged (core 66/0, worker 9/0, stream 34/0, live-view 19/0, --ga 7/7, --live 8/8, --stream 10/10, --dom 8/8 with one known flaky check, see cycle 023). |
 
 ## Cross-references

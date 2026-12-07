@@ -15,5 +15,8 @@ title: "Un deploy che non si rilegge non e' un deploy verificato; e non far entr
   era entrato nel GA e il ciclo 026 l'ha rimosso). Regola: *build/deploy provano il codice, non prendono decisioni di prodotto*.
 - **Meno fiducia in terzi:** preferisci strumenti presenti sull'ambiente (es. `curl` per FTPS) ad azioni di terze parti da
   fidare; con le azioni, pinna a SHA e `permissions: {}`.
-- Verificato nel ciclo 027: pipeline `deploy.yml` (build + test come controllo di qualita' + FTPS + rilettura con hash), dati
+- **Verificato nel ciclo 027:** pipeline `deploy.yml` (build + test come controllo di qualita' + FTPS + rilettura con hash), dati
   esclusi, nessun workflow che esegua la ricerca.
+- **Correzione del ciclo 027:** l'automazione **puo'** verificare il sito se usa un **vero motore browser** (Playwright + Firefox);
+  il controllo anti-bot blocca solo i client che non eseguono JavaScript (`curl`, HTTP semplice). Quindi la verifica del rilascio
+  puo' essere automatica senza far entrare il dominio applicativo nell'automazione: e' un test, non un attore.

@@ -73,10 +73,12 @@ di arrivo (P-024-TRANSPORT): l'ordine di completamento non cambia il risultato. 
    - **Matematica nativa del browser:** identico solo entro lo stesso motore; fra motori diversi c'e' rumore a livello
      dell'ultimo bit che il caos amplifica **[misurato]**: stessi geni e seme, punteggio/fasi uguali ma velocita' media
      diversa di 4e-15 a 20 s e 4e-10 a 40 s.
-   - **Profilo `exact-v1` (raccomandato, da decidere):** il motore usa solo + - * / e radice (le uniche operazioni che
-     ECMAScript fissa), sostituendo le due funzioni approssimate. **[misurato, prototipo]** 0/20000 e 0/6000 differenze
-     Node-Edge, **6/6 job byte-identici**, costo **+0,04%** per passo. Scosta Math nativo di <=1 ulp: richiede un nuovo
-     `ENGINE_VERSION` e il consenso dell'Owner (D-023-EXACT). Limite: **Firefox e WebKit non sono ancora misurati**.
+   - **Profilo `exact-v1` (RACCOMANDATO, misurato su tre motori):** il motore usa solo + - * / e radice (le uniche operazioni
+     che ECMAScript fissa), sostituendo le due funzioni approssimate. **[misurato, prototipo]** Node/V8 (V8 14.6), Firefox 159
+     (SpiderMonkey) e WebKit 27.2 (JavaScriptCore = Safari/iOS): con la matematica nativa WebKit **diverge** (291/20000 exp,
+     1821/6000 cbrt), con `exact-v1` i tre motori sono **bit-identici** (0/20000 e 0/6000 in ogni confronto), al costo di
+     +0,04% per passo. Scosta Math nativo di <=1 ulp: richiede un nuovo `ENGINE_VERSION` e il consenso dell'Owner
+     (D-023-EXACT). Resta da misurare il **costo end-to-end** sull'intera corsa.
 3. **Riproducibilita' del risultato scientifico:** il campione finale viene **riconfermato sulla macchina dell'Owner** su
    semi tenuti da parte (`run-ga.mjs --confirm`, il percorso del ciclo 018), che e' indipendente dal server.
 
@@ -144,4 +146,7 @@ riproducibile).
   verificabile (vettori fuzz + corsa d'oro), non eliminato.
 - **Il modello di fiducia non regge l'apertura al pubblico** (per scelta): va ricordato in ogni ciclo che tocchi le quote
   di accesso.
-- **Firefox/WebKit non misurati**; **sito reale mai verificato da automazione** (blocco JS): sempre PENDING_HUMAN.
+- **Il sito e' verificabile da automazione con un motore browser** (Playwright + Firefox ha caricato `astropeg.page.gd` e ne ha
+  letto titolo e testo): il controllo anti-bot blocca solo i client che non eseguono JavaScript (`curl`, HTTP semplice). La
+  verifica del rilascio puo' quindi essere automatica (e' un test, non un attore del GA). Firefox e WebKit misurati; il sito
+  reale VERIFICATO il 2026-12-07 (L3-9). Su questa macchina Chromium/Edge non sono pilotabili (policy di sistema).

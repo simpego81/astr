@@ -2,8 +2,8 @@ version: 1
 last_updated: 2026-12-07
 total_cycles: 27
 cycles_by_status:
-  decided: 17
-  deferred: 7
+  decided: 18
+  deferred: 6
   escalated: 2
   superseded: 1
 average_cycle_duration_days: null
