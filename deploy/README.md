@@ -36,6 +36,8 @@ Il deploy **non tocca mai i dati** della ricerca: pubblica solo i file elencati 
 
 - Se l'host rifiuta FTPS, impostare il segreto `FTP_INSECURE=1`: lo script usera' FTP semplice (sconsigliato: la
   password viaggia in chiaro).
+- **Senza i segreti il deploy viene saltato con un avviso**, non fallisce: il workflow resta verde e nel log compare
+  `FTP secrets are not set ... nothing was published`.
 - Le azioni `actions/checkout` e `actions/setup-node` sono usate per versione maggiore; **prima di un uso continuativo
   vanno pinnate a uno SHA** (lezione di supply-chain) e il workflow ha `permissions: {}`.
 - Se l'host non offre `curl` FTPS affidabile, l'alternativa documentata e' `lftp` (installabile sul runner).

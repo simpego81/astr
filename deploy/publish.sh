@@ -4,9 +4,11 @@
 # GitHub is the deploy pipeline only: this script does not touch the research data.
 set -euo pipefail
 
-: "${FTP_SERVER:?FTP_SERVER is not set}"
-: "${FTP_USER:?FTP_USER is not set}"
-: "${FTP_PASS:?FTP_PASS is not set}"
+# No secrets yet? Skip instead of failing: a missing deploy credential is a configuration state, not a broken build.
+if [ -z "${FTP_SERVER:-}" ] || [ -z "${FTP_USER:-}" ] || [ -z "${FTP_PASS:-}" ]; then
+  echo "::warning::FTP secrets are not set (FTP_SERVER/FTP_USER/FTP_PASS): nothing was published. See deploy/README.md."
+  exit 0
+fi
 FTP_PATH="${FTP_PATH:-htdocs}"
 
 CURL_OPTS=(--fail --silent --show-error --ftp-create-dirs --connect-timeout 20 --max-time 300)
