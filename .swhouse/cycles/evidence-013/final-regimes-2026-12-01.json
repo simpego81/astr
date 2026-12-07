@@ -1,0 +1,515 @@
+{
+ "tool": "regimes.mjs",
+ "cycle": 12,
+ "date": "2026-12-01T17:59:46.927Z",
+ "ac1210": {
+  "base": {
+   "A": 7.25,
+   "H": 2.225,
+   "Bf": 7.75,
+   "Bs": 0.2925,
+   "E": 0.0175
+  },
+  "points": [
+   {
+    "A": 0,
+    "H": 6,
+    "Bf": 0,
+    "Bs": 0.12,
+    "E": 0,
+    "phase": "fire"
+   },
+   {
+    "A": 12,
+    "H": 1.5,
+    "Bf": 5,
+    "Bs": 0.35,
+    "E": 0,
+    "phase": "earth"
+   },
+   {
+    "A": 5,
+    "H": 1.4,
+    "Bf": 2,
+    "Bs": 0.2,
+    "E": 0,
+    "phase": "air"
+   },
+   {
+    "A": 12,
+    "H": 0,
+    "Bf": 24,
+    "Bs": 0.5,
+    "E": 0.07,
+    "phase": "water"
+   }
+  ],
+  "requiredL": {
+   "A": null,
+   "H": null,
+   "Bf": null,
+   "Bs": 0.8909729238898653,
+   "E": null
+  },
+  "Lused": 1,
+  "feasible": false
+ },
+ "ac1209": [
+  {
+   "name": "fire",
+   "seeds": [
+    1,
+    7,
+    42
+   ],
+   "passes": 3,
+   "runs": [
+    {
+     "regime": "fire",
+     "share": 1,
+     "overlap": 0.07,
+     "meanKE": 42.389,
+     "meanSpeed": 8.125,
+     "meanNN": 1.01,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "fire",
+     "share": 1,
+     "overlap": 0.11,
+     "meanKE": 46.414,
+     "meanSpeed": 8.698,
+     "meanNN": 1.03,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "fire",
+     "share": 1,
+     "overlap": 0.12,
+     "meanKE": 41.997,
+     "meanSpeed": 8.201,
+     "meanNN": 1.05,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    }
+   ]
+  },
+  {
+   "name": "earth",
+   "seeds": [
+    1,
+    7,
+    42
+   ],
+   "passes": 0,
+   "runs": [
+    {
+     "regime": "water",
+     "share": 1,
+     "overlap": 0.84,
+     "meanKE": 0.333,
+     "meanSpeed": 0.719,
+     "meanNN": 0.26,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "water",
+     "share": 1,
+     "overlap": 0.86,
+     "meanKE": 0.535,
+     "meanSpeed": 0.858,
+     "meanNN": 0.26,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "water",
+     "share": 1,
+     "overlap": 0.85,
+     "meanKE": 0.441,
+     "meanSpeed": 0.753,
+     "meanNN": 0.26,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    }
+   ]
+  },
+  {
+   "name": "air_flow",
+   "seeds": [
+    1,
+    7,
+    42
+   ],
+   "passes": 2,
+   "runs": [
+    {
+     "regime": "air",
+     "share": 1,
+     "overlap": 0.4,
+     "meanKE": 0.585,
+     "meanSpeed": 1.005,
+     "meanNN": 0.46,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "air",
+     "share": 1,
+     "overlap": 0.44,
+     "meanKE": 0.591,
+     "meanSpeed": 0.997,
+     "meanNN": 0.41,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "air",
+     "share": 1,
+     "overlap": 0.52,
+     "meanKE": 0.571,
+     "meanSpeed": 0.968,
+     "meanNN": 0.43,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    }
+   ]
+  },
+  {
+   "name": "air_noflow",
+   "seeds": [
+    1,
+    7,
+    42
+   ],
+   "passes": 0,
+   "runs": [
+    {
+     "regime": "earth",
+     "share": 1,
+     "overlap": 0.48,
+     "meanKE": 1.409,
+     "meanSpeed": 1.49,
+     "meanNN": 0.42,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "earth",
+     "share": 1,
+     "overlap": 0.5,
+     "meanKE": 1.394,
+     "meanSpeed": 1.475,
+     "meanNN": 0.43,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "earth",
+     "share": 1,
+     "overlap": 0.51,
+     "meanKE": 1.397,
+     "meanSpeed": 1.48,
+     "meanNN": 0.41,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    }
+   ]
+  },
+  {
+   "name": "water",
+   "seeds": [
+    1,
+    7,
+    42
+   ],
+   "passes": 0,
+   "runs": [
+    {
+     "regime": "water",
+     "share": 1,
+     "overlap": 0.64,
+     "meanKE": 0.001,
+     "meanSpeed": 0.044,
+     "meanNN": 0.38,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "water",
+     "share": 1,
+     "overlap": 0.61,
+     "meanKE": 0.001,
+     "meanSpeed": 0.041,
+     "meanNN": 0.41,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "water",
+     "share": 1,
+     "overlap": 0.64,
+     "meanKE": 0.001,
+     "meanSpeed": 0.039,
+     "meanNN": 0.4,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    }
+   ]
+  },
+  {
+   "name": "interp_ea",
+   "seeds": [
+    1,
+    7,
+    42
+   ],
+   "passes": null,
+   "runs": [
+    {
+     "regime": "water",
+     "share": 1,
+     "overlap": 0.76,
+     "meanKE": 0.237,
+     "meanSpeed": 0.58,
+     "meanNN": 0.33,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "water",
+     "share": 1,
+     "overlap": 0.75,
+     "meanKE": 0.375,
+     "meanSpeed": 0.69,
+     "meanNN": 0.33,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "water",
+     "share": 1,
+     "overlap": 0.76,
+     "meanKE": 0.252,
+     "meanSpeed": 0.61,
+     "meanNN": 0.31,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    }
+   ]
+  },
+  {
+   "name": "interp_aw",
+   "seeds": [
+    1,
+    7,
+    42
+   ],
+   "passes": null,
+   "runs": [
+    {
+     "regime": "earth",
+     "share": 0.53,
+     "overlap": 0.69,
+     "meanKE": 2.097,
+     "meanSpeed": 1.765,
+     "meanNN": 0.34,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "null",
+     "share": 0.94,
+     "overlap": 0.67,
+     "meanKE": 2.024,
+     "meanSpeed": 1.718,
+     "meanNN": 0.35,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "null",
+     "share": 1,
+     "overlap": 0.71,
+     "meanKE": 1.991,
+     "meanSpeed": 1.729,
+     "meanNN": 0.31,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    }
+   ]
+  },
+  {
+   "name": "interp_wf",
+   "seeds": [
+    1,
+    7,
+    42
+   ],
+   "passes": null,
+   "runs": [
+    {
+     "regime": "fire",
+     "share": 1,
+     "overlap": 0.59,
+     "meanKE": 10.065,
+     "meanSpeed": 3.877,
+     "meanNN": 0.37,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "fire",
+     "share": 1,
+     "overlap": 0.6,
+     "meanKE": 9.676,
+     "meanSpeed": 3.721,
+     "meanNN": 0.41,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    },
+    {
+     "regime": "fire",
+     "share": 1,
+     "overlap": 0.56,
+     "meanKE": 9.562,
+     "meanSpeed": 3.752,
+     "meanNN": 0.4,
+     "escaped": 0,
+     "frozen": false,
+     "rigid": false
+    }
+   ]
+  }
+ ],
+ "ac1211": {
+  "method": "order O = cyclic sequence present in run-length (>=3 s, hysteresis in the detector); L (Rayleigh) left as a declared G-M5 refinement on >=8 seeds",
+  "order": {
+   "seeds": [
+    1,
+    7,
+    42,
+    3,
+    5,
+    11,
+    13,
+    17
+   ],
+   "runs": [
+    {
+     "seed": 1,
+     "sequence": [
+      "water@2.5",
+      "fire@41.25",
+      "earth@46.25",
+      "water@49.5"
+     ],
+     "cyclic": false
+    },
+    {
+     "seed": 7,
+     "sequence": [
+      "water@3",
+      "earth@14.25",
+      "fire@17",
+      "water@22.75"
+     ],
+     "cyclic": false
+    },
+    {
+     "seed": 42,
+     "sequence": [
+      "water@3.25",
+      "fire@12.5",
+      "water@17.25"
+     ],
+     "cyclic": false
+    },
+    {
+     "seed": 3,
+     "sequence": [
+      "water@2.5",
+      "fire@8.5",
+      "earth@10.25",
+      "water@13.25",
+      "fire@30.75",
+      "earth@34.75",
+      "water@37"
+     ],
+     "cyclic": false
+    },
+    {
+     "seed": 5,
+     "sequence": [
+      "earth@4",
+      "water@6.75",
+      "fire@23.5",
+      "earth@28",
+      "water@30"
+     ],
+     "cyclic": false
+    },
+    {
+     "seed": 11,
+     "sequence": [
+      "water@2.75",
+      "fire@17.25",
+      "earth@21.25",
+      "water@23.75"
+     ],
+     "cyclic": false
+    },
+    {
+     "seed": 13,
+     "sequence": [
+      "water@2.25",
+      "fire@28.25",
+      "earth@32.25",
+      "water@35",
+      "earth@55",
+      "water@56.75"
+     ],
+     "cyclic": false
+    },
+    {
+     "seed": 17,
+     "sequence": [
+      "water@2.25",
+      "fire@28.5",
+      "earth@31.25",
+      "water@34.25"
+     ],
+     "cyclic": false
+    }
+   ],
+   "cyclicOrderCount": 0,
+   "fraction": 0
+  }
+ }
+}

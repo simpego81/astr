@@ -1,0 +1,55 @@
+{
+ "simulations": 12,
+ "items": 9,
+ "ends": 12,
+ "order": [
+  "0:screen:0:11",
+  "0:screen:1:11",
+  "0:screen:2:11",
+  "0:screen:3:11",
+  "0:validate:0:11",
+  "0:validate:0:22",
+  "0:validate:1:11",
+  "0:validate:1:22",
+  "1:screen:2:11",
+  "1:screen:3:11",
+  "1:validate:1:11",
+  "1:validate:1:22"
+ ],
+ "want": [
+  "0:screen:0:11",
+  "0:screen:1:11",
+  "0:screen:2:11",
+  "0:screen:3:11",
+  "0:validate:0:11",
+  "0:validate:0:22",
+  "0:validate:1:11",
+  "0:validate:1:22",
+  "1:screen:2:11",
+  "1:screen:3:11",
+  "1:validate:1:11",
+  "1:validate:1:22"
+ ],
+ "queuedAtStart": 11,
+ "maxQueue": 11,
+ "mismatches": 0,
+ "checked": 12,
+ "speed": 8,
+ "paused": {
+  "shownBefore": 1,
+  "shownAfter": 1,
+  "held": true
+ },
+ "shownAll": 12,
+ "afterStop": {
+  "queued": 0,
+  "extraShown": 1,
+  "endsAdded": 1
+ },
+ "camKept": true,
+ "label": "Generazione 0 · individuo 1/4 · screening · seed 11 · livello L1\nN=60, t=8 s · velocità ×8 · in coda: 0 · punteggio 0.063 · cicli 0.0 · pavimenti non passati\nCorsa ferma: ultima simulazione mostrata.",
+ "lit": 11546,
+ "ms": 11858,
+ "observer": "704f3459",
+ "engine": "lab3d-engine/1"
+}

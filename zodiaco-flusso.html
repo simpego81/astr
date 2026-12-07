@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zodiaco — flusso di particelle</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05060c; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+</head>
+<body>
+<script>
+/*
+  Flusso zodiacale — p5.js (Processing per il browser)
+
+  Le particelle girano in senso orario partendo dall'Ariete (ore 12).
+  Il comportamento in ogni segno dipende da due tabelle:
+    ELEMENTO  -> velocità, colore, archi, tremolio   (FUOCO, TERRA, ARIA, ACQUA)
+    MODALITÀ  -> disposizione / larghezza della banda (CARDINALE, FISSA, MUTEVOLE)
+  Segno i: elemento = i % 4, modalità = i % 3.
+  I parametri passano dolcemente da un segno al successivo, tranne l'ingresso
+  nei segni di fuoco dopo un'acqua, dove il tremolio culmina in un'esplosione.
+*/
+
+const TAU = Math.PI * 2;
+const A0 = -Math.PI / 2;           // l'Ariete inizia a ore 12; angoli crescenti = senso orario
+const N = 520;
+
+const SIGNS = ['ARIETE', 'TORO', 'GEMELLI', 'CANCRO', 'LEONE', 'VERGINE',
+               'BILANCIA', 'SCORPIONE', 'SAGITTARIO', 'CAPRICORNO', 'ACQUARIO', 'PESCI'];
+const GLYPHS = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'].map(g => g + '\uFE0E');
+const ELEM_NAMES = ['FUOCO', 'TERRA', 'ARIA', 'ACQUA'];
+const MODE_NAMES = ['CARDINALE', 'FISSA', 'MUTEVOLE'];
+
+const ELEM = [
+  { speed: 0.55, drive: 5,   link: 0, dyn: 0,    force: 0,   range: 0,    tremble: 0,
+    a: [255, 45, 35],  b: [255, 75, 30] },
+  { speed: 0.16, drive: 2.5, link: 0, dyn: 0,    force: 0,   range: 0,    tremble: 0,
+    a: [165, 80, 45],  b: [120, 155, 65] },
+  { speed: 0.30, drive: 2.5, link: 1, dyn: 1,    force: 1,   range: 0.11, tremble: 0,
+    a: [205, 205, 70], b: [255, 225, 70] },
+  { speed: 0.12, drive: 2,   link: 1, dyn: 0.08, force: 0.3, range: 0.08, tremble: 0.8,
+    a: [70, 140, 255], b: [60, 110, 255] },
+];
+const MODE = [
+  { width: 0.22, stiff: 40, wander: 0,   burst: 0.35 },
+  { width: 1.0,  stiff: 14, wander: 0.1, burst: 1.0 },
+  { width: 1.45, stiff: 5,  wander: 0.9, burst: 0.8 },
+];
+const KEYS = ['speed', 'drive', 'link', 'dyn', 'force', 'range', 'tremble', 'width', 'stiff', 'wander'];
+
+const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const lerp = (a, b, t) => a + (b - a) * t;
+
+function signParams(i, f, o) {
+  const e = ELEM[i % 4], m = MODE[i % 3];
+  let w = m.width, tr = e.tremble;
+  if (i === 0) w += 0.6 * f;                       // cono: si apre mentre avanza
+  if (i % 4 === 3) {                               // acqua -> fuoco: si stringe e trema sempre di più
+    const pb = ss(0.4, 1, f);
+    w *= 1 - 0.35 * pb;
+    tr *= 1 + 3 * pb;
+  }
+  o.speed = e.speed; o.drive = e.drive; o.link = e.link; o.dyn = e.dyn;
+  o.force = e.force; o.range = e.range; o.tremble = tr;
+  o.width = w; o.stiff = m.stiff; o.wander = m.wander;
+}
+
+const _A = {}, _B = {};
+function evalParams(u, o) {
+  const i = Math.floor(u) % 12, f = u - Math.floor(u), nx = (i + 1) % 12;
+  signParams(i, f, _A);
+  signParams(nx, 0, _B);
+  const t = (i % 4 === 3) ? ss(0.985, 1, f) : ss(0.55, 1, f);   // acqua->fuoco: scatto netto
+  for (const k of KEYS) o[k] = lerp(_A[k], _B[k], t);
+  const e = ELEM[i % 4], n = ELEM[nx % 4];
+  for (let c = 0; c < 3; c++) o['c' + c] = lerp(lerp(e.a[c], e.b[c], f), n.a[c], t);
+}
+
+let cx, cy, m, R, Wb, k;
+let P = [];
+let cdf = [], cdfTotal = 1;
+let timeScale = 1, paused = false, showLinks = true;
+let simT = 0;
+
+const MAXL = N * 3;
+const lI = new Int16Array(MAXL), lJ = new Int16Array(MAXL);
+const lS = new Float32Array(MAXL), lP = new Float32Array(MAXL);
+let nLinks = 0;
+const deg = new Uint8Array(N);
+
+function layout() {
+  cx = width / 2; cy = height / 2;
+  m = Math.min(width, height) / 2 * 0.86;
+  R = 0.58 * m; Wb = 0.11 * m; k = m / 400;
+}
+
+function buildCdf() {
+  const M = 1200, tmp = {};
+  cdf = []; let acc = 0;
+  for (let i = 0; i < M; i++) {
+    evalParams((i + 0.5) / M * 12, tmp);
+    acc += 1 / tmp.speed;
+    cdf.push(acc);
+  }
+  cdfTotal = acc;
+}
+function sampleU() {
+  const r = Math.random() * cdfTotal;
+  let lo = 0, hi = cdf.length - 1;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (cdf[mid] < r) lo = mid + 1; else hi = mid; }
+  return (lo + Math.random()) / cdf.length * 12;
+}
+
+function initParticles() {
+  buildCdf();
+  P = [];
+  for (let n = 0; n < N; n++) {
+    const p = {
+      lane: Math.random() * 2 - 1, seed: Math.random(), sp: 0.85 + Math.random() * 0.3,
+      tint: 0.9 + Math.random() * 0.2, par: {}, ax: 0, ay: 0, cd: 0, flash: 0,
+      jx: 0, jy: 0, u: 0, sign: 0,
+    };
+    const u = sampleU();
+    const a = A0 + u / 12 * TAU;
+    evalParams(u, p.par);
+    const rr = R + p.lane * p.par.width * Wb;
+    p.x = cx + Math.cos(a) * rr; p.y = cy + Math.sin(a) * rr;
+    const vt = p.par.speed * R * p.sp;
+    p.vx = -Math.sin(a) * vt; p.vy = Math.cos(a) * vt;
+    p.u = u; p.sign = Math.floor(u) % 12;
+    P.push(p);
+  }
+}
+
+function burst(p, sign) {
+  const b = MODE[sign % 3].burst;
+  const ang = Math.random() * TAU;
+  const mag = (0.6 + Math.random() * 0.4) * 320 * k * b;
+  p.vx += Math.cos(ang) * mag; p.vy += Math.sin(ang) * mag;
+  p.cd = 2; p.flash = 1;
+}
+
+function step(dt) {
+  simT += dt;
+  const t = simT;
+
+  for (let n = 0; n < N; n++) {
+    const p = P[n], par = p.par;
+    const dx = p.x - cx, dy = p.y - cy;
+    const rr = Math.hypot(dx, dy) || 1e-6;
+    const a = Math.atan2(dy, dx);
+    p.u = ((((a - A0) / TAU) % 1) + 1) % 1 * 12;
+    evalParams(p.u, par);
+
+    const sign = Math.floor(p.u) % 12;
+    p.cd -= dt;
+    if (sign !== p.sign) {
+      if (sign === (p.sign + 1) % 12 && p.sign % 4 === 3 && p.cd <= 0) burst(p, sign);
+      p.sign = sign;
+    }
+    p.flash = Math.max(0, p.flash - dt * 1.2);
+
+    const erx = dx / rr, ery = dy / rr, etx = -ery, ety = erx;
+    const vt = p.vx * etx + p.vy * ety, vr = p.vx * erx + p.vy * ery;
+
+    const at = (par.speed * R * p.sp - vt) * par.drive;
+    const wob = (noise(p.seed * 10, t * 0.2) - 0.5) * 2.2 * par.wander;
+    const rt = R + (p.lane * par.width + wob) * Wb;
+    const ar = (rt - rr) * par.stiff - vr * 2 * Math.sqrt(par.stiff) * 0.8;
+
+    p.ax = erx * ar + etx * at;
+    p.ay = ery * ar + ety * at;
+
+    const amp = par.tremble * 2 * k;
+    p.jx = amp * (Math.sin(t * 53 + p.seed * 100) + Math.sin(t * 31 + p.seed * 37)) * 0.5;
+    p.jy = amp * (Math.cos(t * 47 + p.seed * 71) + Math.cos(t * 29 + p.seed * 13)) * 0.5;
+  }
+
+  // archi: coppie vicine, al massimo 3 per particella
+  nLinks = 0; deg.fill(0);
+  if (showLinks) {
+    const KL = 7;
+    for (let i = 0; i < N; i++) {
+      const pi = P[i];
+      if (pi.par.link < 0.02 || deg[i] >= 3) continue;
+      for (let j = i + 1; j < N; j++) {
+        const pj = P[j];
+        if (pj.par.link < 0.02 || deg[j] >= 3) continue;
+        const L = Math.min(pi.par.range, pj.par.range) * m;
+        const dx = pj.x - pi.x;
+        if (dx > L || dx < -L) continue;
+        const dy = pj.y - pi.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 > L * L || d2 < 1e-6) continue;
+        const d = Math.sqrt(d2);
+        const s = Math.min(pi.par.link, pj.par.link);
+        const ph = (Math.imul(i, 2654435761) ^ Math.imul(j, 40503)) >>> 0;
+        const phase = (ph % 1000) / 1000 * TAU;
+        const dyn = (pi.par.dyn + pj.par.dyn) / 2;
+        const force = (pi.par.force + pj.par.force) / 2 * s;
+        const rest = L * (0.55 + 0.22 * dyn * Math.sin(t * 1.6 + phase));
+        const f = (d - rest) * KL * force;
+        const fx = dx / d * f, fy = dy / d * f;
+        pi.ax += fx; pi.ay += fy; pj.ax -= fx; pj.ay -= fy;
+        if (nLinks < MAXL) {
+          lI[nLinks] = i; lJ[nLinks] = j; lS[nLinks] = s * (1 - d / L); lP[nLinks] = phase;
+          nLinks++;
+        }
+        deg[i]++; deg[j]++;
+        if (deg[i] >= 3) break;
+      }
+    }
+  }
+
+  const vmax = 1500 * k;
+  for (let n = 0; n < N; n++) {
+    const p = P[n];
+    p.vx += p.ax * dt; p.vy += p.ay * dt;
+    const v = Math.hypot(p.vx, p.vy);
+    if (v > vmax) { p.vx *= vmax / v; p.vy *= vmax / v; }
+    p.x += p.vx * dt; p.y += p.vy * dt;
+  }
+}
+
+function setup() {
+  createCanvas(windowWidth, windowHeight);
+  layout();
+  initParticles();
+  background(5, 6, 12);
+}
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+  layout();
+  initParticles();
+  background(5, 6, 12);
+}
+
+function keyPressed() {
+  if (key === ' ') paused = !paused;
+  else if (key === '+' || key === '=' || keyCode === UP_ARROW) timeScale = Math.min(2.5, timeScale * 1.25);
+  else if (key === '-' || keyCode === DOWN_ARROW) timeScale = Math.max(0.2, timeScale / 1.25);
+  else if (key === 'l' || key === 'L') showLinks = !showLinks;
+  else if (key === 'r' || key === 'R') initParticles();
+  return false;
+}
+
+function rgba(r, g, b, a) {
+  return 'rgba(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ',' + a.toFixed(3) + ')';
+}
+
+function drawGuides(ctx) {
+  const da = TAU / 12;
+  ctx.lineCap = 'butt';
+  for (let i = 0; i < 12; i++) {
+    const c = ELEM[i % 4].b;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, A0 + i * da, A0 + (i + 1) * da);
+    ctx.lineWidth = Wb * 3.4;
+    ctx.strokeStyle = rgba(c[0], c[1], c[2], 0.02);
+    ctx.stroke();
+  }
+  for (let i = 0; i < 12; i++) {
+    const a = A0 + i * da, ca = Math.cos(a), sa = Math.sin(a);
+    ctx.beginPath();
+    ctx.moveTo(cx + ca * (R - Wb * 2), cy + sa * (R - Wb * 2));
+    ctx.lineTo(cx + ca * (R + Wb * 2), cy + sa * (R + Wb * 2));
+    ctx.lineWidth = i === 0 ? 1.5 : 1;
+    ctx.strokeStyle = rgba(255, 255, 255, i === 0 ? 0.35 : 0.1);
+    ctx.stroke();
+  }
+}
+
+function drawLinks(ctx) {
+  ctx.lineCap = 'round';
+  ctx.lineWidth = Math.max(0.8, 1.1 * k);
+  const t = simT;
+  for (let n = 0; n < nLinks; n++) {
+    const a = P[lI[n]], b = P[lJ[n]];
+    const ax = a.x + a.jx, ay = a.y + a.jy, bx = b.x + b.jx, by = b.y + b.jy;
+    const dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1;
+    const dyn = (a.par.dyn + b.par.dyn) / 2;
+    const stat = (lP[n] > Math.PI ? 1 : -1) * 0.25;
+    const bow = lerp(stat, Math.sin(t * 1.8 + lP[n]), dyn);
+    const mx = (ax + bx) / 2 - dy / d * d * 0.45 * bow;
+    const my = (ay + by) / 2 + dx / d * d * 0.45 * bow;
+    const al = Math.min(1, lS[n] * 1.6) * 0.8;
+    ctx.strokeStyle = rgba((a.par.c0 + b.par.c0) / 2, (a.par.c1 + b.par.c1) / 2, (a.par.c2 + b.par.c2) / 2, al);
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.quadraticCurveTo(mx, my, bx, by);
+    ctx.stroke();
+  }
+}
+
+function drawParticles(ctx) {
+  ctx.lineCap = 'round';
+  for (let n = 0; n < N; n++) {
+    const p = P[n], par = p.par;
+    const x = p.x + p.jx, y = p.y + p.jy;
+    const fl = p.flash;
+    const r = Math.min(255, par.c0 * p.tint + fl * 160);
+    const g = Math.min(255, par.c1 * p.tint + fl * 160);
+    const b = Math.min(255, par.c2 * p.tint + fl * 160);
+    const size = (1.2 + fl * 1.5) * Math.max(1, k * 1.3);
+    ctx.fillStyle = rgba(r, g, b, 1);
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, TAU);
+    ctx.fill();
+  }
+}
+
+function drawFixedBackground(ctx) {
+  const da = TAU / 12;
+  for (let i = 1; i < 12; i += 3) {
+    const c = ELEM[i % 4].b;
+    const a0 = A0 + i * da, a1 = a0 + da;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, m * 1.12, a0, a1);
+    ctx.closePath();
+    ctx.fillStyle = rgba(c[0], c[1], c[2], 0.10);
+    ctx.fill();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = rgba(c[0], c[1], c[2], 0.30);
+    ctx.stroke();
+  }
+}
+
+function drawLabels() {
+  noStroke();
+  textAlign(CENTER, CENTER);
+  textFont('system-ui, "Segoe UI Symbol", sans-serif');
+  const da = TAU / 12, big = m > 250;
+  for (let i = 0; i < 12; i++) {
+    const a = A0 + (i + 0.5) * da;
+    const lx = cx + Math.cos(a) * m * 1.0, ly = cy + Math.sin(a) * m * 1.0;
+    const c = ELEM[i % 4].b;
+    fill(c[0], c[1], c[2], 230);
+    textSize(Math.max(14, m * 0.065)); text(GLYPHS[i], lx, ly - (big ? 12 : 6));
+    fill(220, 225, 240, 190);
+    textSize(Math.max(9, m * 0.026)); text(SIGNS[i], lx, ly + (big ? 8 : 6));
+    if (big) {
+      fill(c[0], c[1], c[2], 150);
+      textSize(Math.max(8, m * 0.021));
+      text(ELEM_NAMES[i % 4] + ' · ' + MODE_NAMES[i % 3], lx, ly + 21);
+    }
+  }
+  textAlign(LEFT, BOTTOM);
+  fill(200, 205, 225, 130);
+  textSize(11);
+  text('SPAZIO pausa · +/− velocità (' + timeScale.toFixed(2) + '×) · L archi · R riavvia', 14, height - 12);
+  if (paused) { textAlign(RIGHT, BOTTOM); text('PAUSA', width - 14, height - 12); }
+}
+
+function draw() {
+  const ctx = drawingContext;
+  if (!paused) {
+    const real = Math.min(deltaTime, 40) / 1000;
+    const total = real * timeScale;
+    const steps = Math.max(1, Math.ceil(total / 0.016));
+    for (let s = 0; s < steps; s++) step(total / steps);
+  }
+  ctx.fillStyle = '#05060c';
+  ctx.fillRect(0, 0, width, height);
+  drawFixedBackground(ctx);
+  drawGuides(ctx);
+  if (showLinks) drawLinks(ctx);
+  drawParticles(ctx);
+  drawLabels();
+}
+</script>
+</body>
+</html>

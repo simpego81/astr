@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orbita 3D</title>
+</head>
+<body>
+    <script src="https://threejs.org/build/three.min.js"></script>
+    <script>
+        // Sfera (il punto che ruota)
+const geometry = new THREE.SphereGeometry(5, 32, 32);
+const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+const sphere = new THREE.Mesh(geometry, material);
+
+// Sfera più grande (il centro che si muove)
+const centerGeometry = new THREE.SphereGeometry(10, 32, 32);
+const centerMaterial = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+const centerSphere = new THREE.Mesh(centerGeometry, centerMaterial);
+
+scene.add(sphere);
+scene.add(centerSphere);
+
+function animate() {
+    requestAnimationFrame(animate);
+
+    // Movimento del centro
+    centerSphere.position.x += 0.01;
+
+    // Rotazione della sfera
+    sphere.position.x = centerSphere.position.x + Math.cos(angle) * radius;
+    sphere.position.y = Math.sin(angle) * radius;
+    angle += 0.01;
+
+    renderer.render(scene, camera);
+}
+
+animate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+ "tool": "bench.mjs",
+ "cycle": 12,
+ "date": "2026-11-30T15:19:08.633Z",
+ "node": "v26.13.1",
+ "cpus": 16,
+ "cpuModel": "12th Gen Intel(R) Core(TM) i5-1250P",
+ "dt": 0.004166666666666667,
+ "mode": "density",
+ "densityConstant": {
+  "simSeconds": 12,
+  "rows": [
+   {
+    "n": 125,
+    "field": "24.0x13.5",
+    "density": 0.386,
+    "wallMs": 315.3,
+    "msPerSubstep": 0.1095,
+    "usPerParticleStep": 0.876
+   },
+   {
+    "n": 250,
+    "field": "33.9x19.1",
+    "density": 0.386,
+    "wallMs": 689.7,
+    "msPerSubstep": 0.2395,
+    "usPerParticleStep": 0.958
+   },
+   {
+    "n": 500,
+    "field": "48.0x27.0",
+    "density": 0.386,
+    "wallMs": 2663.4,
+    "msPerSubstep": 0.9248,
+    "usPerParticleStep": 1.85
+   },
+   {
+    "n": 1000,
+    "field": "67.9x38.2",
+    "density": 0.386,
+    "wallMs": 9223.3,
+    "msPerSubstep": 3.2025,
+    "usPerParticleStep": 3.203
+   }
+  ]
+ }
+}

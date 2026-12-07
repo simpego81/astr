@@ -1,0 +1,9 @@
+﻿<!doctype html><meta charset=utf-8><body style="margin:0"><div id=r>pending</div><iframe id=f style="width:1280px;height:720px;border:0"></iframe><script>
+localStorage.setItem('astr.v1.natal', JSON.stringify({date:'1990-06-15',time:'10:30',unknownTime:false,mode:'list',placeIndex:0}));
+var f=document.getElementById('f'); f.onload=function(){setTimeout(function(){var d=f.contentDocument,o=[];
+ function R(sel){var e=d.querySelector(sel); if(!e) return sel+': none'; var b=e.getBoundingClientRect(); return sel+': top='+Math.round(b.top)+' h='+Math.round(b.height)+' w='+Math.round(b.width);}
+ ['header','.notice-disclaimer','h1','#col-input','#col-input form','#interpreted','#col-wheel','svg.wheel','#col-table','.table-scroll','footer'].forEach(function(s){o.push(R(s));});
+ var ul=d.querySelector('#interpreted .notes'); o.push('notes count='+(ul?ul.children.length:0));
+ o.push('viewport='+f.contentWindow.innerWidth+'x'+f.contentWindow.innerHeight+' docH='+d.documentElement.scrollHeight);
+ document.getElementById('r').textContent=o.join(' || ');},1500)}; f.src='file:///C:/projects/astr/transiti.html#asof=2026-11-15T09:30:00Z';
+</script>

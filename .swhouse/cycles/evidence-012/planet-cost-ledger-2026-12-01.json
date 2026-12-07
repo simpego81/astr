@@ -1,0 +1,81 @@
+{
+ "tool": "planet-cost-ledger.mjs",
+ "cycle": 12,
+ "date": "2026-12-01T15:35:51.767Z",
+ "node": "v26.13.1",
+ "N": 500,
+ "SECONDS": 20,
+ "cost": [
+  {
+   "legacy": 0.7382,
+   "planetary": 1.5894,
+   "ratio": 2.153
+  },
+  {
+   "planetary": 1.7935,
+   "legacy": 0.9287,
+   "ratio": 1.931
+  },
+  {
+   "legacy": 0.9161,
+   "planetary": 1.583,
+   "ratio": 1.728
+  },
+  {
+   "planetary": 1.5839,
+   "legacy": 0.9052,
+   "ratio": 1.75
+  },
+  {
+   "legacy": 0.9242,
+   "planetary": 1.5468,
+   "ratio": 1.674
+  },
+  {
+   "planetary": 1.5833,
+   "legacy": 0.9212,
+   "ratio": 1.719
+  },
+  {
+   "legacy": 0.9222,
+   "planetary": 1.9578,
+   "ratio": 2.123
+  }
+ ],
+ "ledger": [
+  {
+   "label": "legacy",
+   "relative": 0.1168,
+   "residual": -1921.864,
+   "delta": -810.072,
+   "planet": 0,
+   "mom": 0,
+   "tang": 0,
+   "clamps": -1677.146,
+   "regia": -4230.632
+  },
+  {
+   "label": "planetary kM=kT=0",
+   "relative": 0.0459,
+   "residual": 513.015,
+   "delta": 1138.954,
+   "planet": 6444.982,
+   "mom": 0,
+   "tang": 0,
+   "clamps": 0,
+   "regia": 0
+  },
+  {
+   "label": "planetary kM=2 kT=1",
+   "relative": 0.3298,
+   "residual": 3555.513,
+   "delta": 335.338,
+   "planet": 5886.769,
+   "mom": -97925.437,
+   "tang": -49040.691,
+   "clamps": 0,
+   "regia": 0
+  }
+ ],
+ "costMedianRatio": 1.719
+}

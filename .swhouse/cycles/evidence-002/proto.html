@@ -1,0 +1,13 @@
+﻿<!doctype html><body style="margin:0;background:#05060c"><canvas id=c width=600 height=600 style="width:600px;height:600px"></canvas><script>
+const x=c.getContext("2d");const N=260,P=[];for(let i=0;i<N;i++)P.push({x:Math.random()*600,y:Math.random()*600,vx:Math.random()-.5,vy:Math.random()-.5,k:i&3});
+const col=["rgb(255,75,30)","rgb(140,150,70)","rgb(230,215,70)","rgb(70,130,255)"];
+let last=0,f=0,A=[],t00=performance.now();
+function f_(t){requestAnimationFrame(f_);if(t-last<33)return;last=t;const s0=performance.now();
+ let a=0;for(let i=0;i<60000;i++)a+=Math.sin(i)*0.0001; // stand-in sim load (~0.5 ms)
+ for(const p of P){p.x=(p.x+p.vx+600)%600;p.y=(p.y+p.vy+600)%600}
+ x.clearRect(0,0,600,600);
+ for(let k=0;k<4;k++){x.fillStyle=col[k];x.beginPath();for(const p of P){if(p.k!==k)continue;x.moveTo(p.x+1.6,p.y);x.arc(p.x,p.y,1.6,0,6.283)}x.fill()}
+ A.push(performance.now()-s0);f++;
+ if(f%150===0){const s=A.slice().sort((u,v)=>u-v);console.log("PROTO frames="+f+" p50="+s[s.length>>1].toFixed(2)+" p95="+s[Math.floor(s.length*.95)].toFixed(2)+" heapMB="+(performance.memory.usedJSHeapSize/1048576).toFixed(1)+" gc="+(typeof gc))}}
+requestAnimationFrame(f_)
+</script>

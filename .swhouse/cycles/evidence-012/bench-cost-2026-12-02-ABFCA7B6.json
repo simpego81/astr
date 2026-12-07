@@ -1,0 +1,72 @@
+{
+ "tool": "bench.mjs",
+ "cycle": 12,
+ "date": "2026-12-02T08:06:57.371Z",
+ "node": "v26.13.1",
+ "cpus": 16,
+ "cpuModel": "12th Gen Intel(R) Core(TM) i5-1250P",
+ "dt": 0.004166666666666667,
+ "mode": "cost",
+ "cost": [
+  {
+   "n": 60,
+   "simSeconds": 12,
+   "wallMs": 84.4,
+   "msPerSubstep": 0.0293,
+   "msPerSimSecond": 7.03,
+   "realtimeFactor": 142.22,
+   "byPhaseMs": {
+    "fire": 120.17219996452332,
+    "earth": 28.71690011024475
+   }
+  },
+  {
+   "n": 120,
+   "simSeconds": 12,
+   "wallMs": 164.2,
+   "msPerSubstep": 0.057,
+   "msPerSimSecond": 13.69,
+   "realtimeFactor": 73.07,
+   "byPhaseMs": {
+    "fire": 120.85020017623901,
+    "earth": 57.55829977989197
+   }
+  },
+  {
+   "n": 250,
+   "simSeconds": 12,
+   "wallMs": 812.8,
+   "msPerSubstep": 0.2822,
+   "msPerSimSecond": 67.73,
+   "realtimeFactor": 14.76,
+   "byPhaseMs": {
+    "fire": 492.5397000312805,
+    "earth": 320.2197000980377
+   }
+  },
+  {
+   "n": 500,
+   "simSeconds": 12,
+   "wallMs": 3461.8,
+   "msPerSubstep": 1.202,
+   "msPerSimSecond": 288.48,
+   "realtimeFactor": 3.47,
+   "byPhaseMs": {
+    "fire": 2152.532900094986,
+    "earth": 1309.2307000160217
+   }
+  },
+  {
+   "n": 1000,
+   "simSeconds": 12,
+   "wallMs": 10838.6,
+   "msPerSubstep": 3.7634,
+   "msPerSimSecond": 903.22,
+   "realtimeFactor": 1.11,
+   "byPhaseMs": {
+    "fire": 6776.30429983139,
+    "earth": 4333.100800037384
+   }
+  }
+ ]
+}

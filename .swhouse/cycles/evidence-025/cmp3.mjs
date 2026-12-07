@@ -1,0 +1,15 @@
+﻿import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+const d = process.argv[2], root = process.argv[3];
+(0,eval)(fs.readFileSync(d + '/exact.js','utf8'));
+const { loadL3 } = await import('file:///' + root.replace(/\\\\/g,'/') + '/lab3d/tests/load.mjs');
+Math.exp = globalThis.expExact; Math.cbrt = globalThis.cbrtExact;
+const L3 = loadL3();
+const g = Object.assign({}, L3.Genome.PRESETS.C15B, { gamma: 3.7663053651340306 }), g2 = Object.assign({}, L3.Genome.PRESETS.C15B);
+const jobs = [[g,120,20,11],[g,120,20,22],[g,200,40,11],[g,200,40,22],[g2,120,20,11],[g2,200,40,11]];
+const edge = 'C:\\\\Program Files (x86)\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe';
+const out = execFileSync(edge, ['--headless=new','--disable-gpu','--allow-file-access-from-files','--virtual-time-budget=900000','--dump-dom','file:///' + d.replace(/\\\\/g,'/') + '/job3.html'], { encoding:'utf8', stdio:['ignore','pipe','ignore'], timeout:900000, maxBuffer:64*1024*1024 });
+const m = /<pre id="o">([\s\S]*?)<\/pre>/.exec(out); const E = m[1].split('\n').map(s=>s.trim());
+let same=0;
+jobs.forEach((j,i)=>{ const r = JSON.stringify(L3.Fitness.runSeed(j[0], { n:j[1], t:j[2], minCycle:1 }, j[3])); const ok = r===E[i]; if(ok) same++; console.log((j[0]===g?'gamma 3.766':'C15B      '), 'N'+j[1],'t'+j[2],'seed'+j[3], ok?'BYTE-IDENTICAL (exact-v1, Node vs Edge)':'DIFFERENT'); });
+console.log('identical', same, '/', jobs.length);

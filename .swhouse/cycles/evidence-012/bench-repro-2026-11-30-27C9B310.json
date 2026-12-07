@@ -1,0 +1,19 @@
+{
+ "tool": "bench.mjs",
+ "cycle": 12,
+ "date": "2026-11-30T15:18:10.973Z",
+ "node": "v26.13.1",
+ "cpus": 16,
+ "cpuModel": "12th Gen Intel(R) Core(TM) i5-1250P",
+ "dt": 0.004166666666666667,
+ "mode": "repro",
+ "repro": {
+  "n": 120,
+  "simSeconds": 6,
+  "sameProcessTwice": true,
+  "differentSeedDiffers": true,
+  "crossThreadEqual": true,
+  "hash": "8eca3d",
+  "workerHash": "8eca3d"
+ }
+}

@@ -1,0 +1,12 @@
+version: 1
+last_updated: 2026-12-02
+note: >
+  No reputation votes in cycle 016 (single-model, single-session; ACCEPTED WITH CONDITIONS). P2 delivered: single-file
+  WebGL2 page (lab3d/lab3d.html) rendering the real engine, panel driven by the frozen observer (704f3459), genome
+  export/import, headless self-test. Verification is pixel-based: Fire warm 2545 vs cold 11, Water cold 1719 vs warm 202
+  with 745 green bond pixels; 44/0 core tests. The Destroyer's check found a real defect (the scene box counted as a
+  still particle; overlapping colour buckets) on the first verification run. Cycle-015 conditions C-1504a/b closed.
+cycle: 016
+decision: accepted-with-conditions
+votes: []
+operators: []

@@ -1,0 +1,17 @@
+version: 1
+last_updated: 2026-11-30
+note: >
+  No reputation votes were recorded in cycle 011 (single-model instance; decision
+  ACCEPTED WITH CONDITIONS). Step 11 nominated no per-operator scores but recorded two
+  process observations: (1) the entanglement of physical-quality gates (AC-603) with
+  dynamical-signature gates (V2.2) consumed most of the Builder's effort — a
+  regime-feasibility check is proposed as a mandatory Destroyer section; (2) a threshold
+  quoted without an evidence file ("overlap 25-28%") was wrong and cost a bound
+  redefinition — the "no number without evidence" rule is proposed (Article 11).
+  Substantive cycle outcomes: detector frozen (bceeaf72, V2 fully green), M2 population
+  delivered, and two honest negatives (AC-1108 assortativity refuted; engine rattle gap)
+  assigned to M3/M4.
+cycle: 011
+decision: accepted-with-conditions
+votes: []
+operators: []

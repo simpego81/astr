@@ -1,0 +1,70 @@
+{
+ "tool": "pair-factorial.mjs",
+ "cycle": 12,
+ "date": "2026-12-01T02:27:40.949Z",
+ "seed": 7,
+ "n": 300,
+ "seconds": 46,
+ "results": [
+  {
+   "variant": "as-is sign / discontinuous",
+   "overlap": 0.25,
+   "meanNN": 0.843,
+   "rgRatio": 0.849,
+   "bonds": 61,
+   "meanKE": 4.1,
+   "escapeSeen": false,
+   "phaseLabels": {
+    "fire": "fire 50%",
+    "earth": "null 50%",
+    "air": "water 100%",
+    "water": "water 98%"
+   }
+  },
+  {
+   "variant": "corrected sign / discontinuous",
+   "overlap": 0.88,
+   "meanNN": 0.233,
+   "rgRatio": 0.849,
+   "bonds": 565,
+   "meanKE": 14.24,
+   "escapeSeen": false,
+   "phaseLabels": {
+    "fire": "fire 50%",
+    "earth": "water 52%",
+    "air": "water 100%",
+    "water": "water 98%"
+   }
+  },
+  {
+   "variant": "as-is sign / continuous",
+   "overlap": 0.297,
+   "meanNN": 0.79,
+   "rgRatio": 0.894,
+   "bonds": 57,
+   "meanKE": 2.92,
+   "escapeSeen": false,
+   "phaseLabels": {
+    "fire": "fire 53%",
+    "earth": "earth 44%",
+    "air": "null 100%",
+    "water": "water 96%"
+   }
+  },
+  {
+   "variant": "corrected sign / continuous",
+   "overlap": 0.777,
+   "meanNN": 0.255,
+   "rgRatio": 0.889,
+   "bonds": 470,
+   "meanKE": 14.23,
+   "escapeSeen": false,
+   "phaseLabels": {
+    "fire": "fire 50%",
+    "earth": "water 48%",
+    "air": "water 100%",
+    "water": "water 98%"
+   }
+  }
+ ]
+}

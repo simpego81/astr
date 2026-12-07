@@ -1,0 +1,54 @@
+name: deploy
+
+# GitHub is ONLY the deploy pipeline (Owner requirement, AC-2609):
+# it builds the app, runs the project tests as a deploy quality gate, publishes over FTPS and reads the files back.
+# NO workflow in this repository runs the genetic algorithm or validates research results.
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+
+      - name: Build the client page (purity gate + bundle)
+        run: node lab3d/tools/build.mjs
+
+      - name: Project tests (deploy quality gate, NOT the GA)
+        run: |
+          node lab3d/tests/core.test.mjs
+          node lab3d/tests/pool.test.mjs
+          node lab3d/tests/exact.test.mjs
+          node lab3d/tests/stream.test.mjs
+          node lab3d/tests/live-view.test.mjs
+          node lab3d/tests/worker.test.mjs
+
+      - name: Assemble the publish directory + hash manifest
+        run: node deploy/assemble.mjs
+
+      - name: Upload over FTPS and verify by read-back
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+          FTP_PATH: ${{ secrets.FTP_PATH }}
+          FTP_INSECURE: ${{ vars.FTP_INSECURE }}
+        run: bash deploy/publish.sh

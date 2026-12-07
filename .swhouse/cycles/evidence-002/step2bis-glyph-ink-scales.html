@@ -1,0 +1,12 @@
+﻿<!doctype html><meta charset=utf-8><body><canvas id=c width=200 height=200></canvas><script>
+var x=document.getElementById('c').getContext('2d');
+var G=['\u2609','\u263D','\u263F','\u2640','\u2642','\u2643','\u2644','\u2645','\u2646','\u2647'];
+var stack='"Segoe UI Symbol","Noto Sans Symbols2","Noto Sans Symbols","DejaVu Sans",sans-serif';
+var out=[];
+[['1280x720 scala 0.906 (ruota 580)',20*0.906],['1280x720 scala 0.875 (ruota 560)',20*0.875],['1366x630 scala 0.75',20*0.75],['360 scala 0.52',20*0.52]].forEach(function(c){
+ var fs=c[1],mn=1e9,mx=0,mw=1e9,per=[];
+ G.forEach(function(g){x.font=fs+'px '+stack;var m=x.measureText(g+'\uFE0E');var h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;var w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight;per.push(h.toFixed(1));if(h<mn)mn=h;if(h>mx)mx=h;if(w<mw)mw=w;});
+ out.push(c[0]+' font='+fs.toFixed(1)+' inkH min='+mn.toFixed(1)+' max='+mx.toFixed(1)+' inkW min='+mw.toFixed(1)+' ['+per.join(' ')+']');
+});
+console.log('INKRESULT '+out.join(' || '));
+</script>

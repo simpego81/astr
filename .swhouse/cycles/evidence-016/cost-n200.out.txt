@@ -1,0 +1,5 @@
+﻿t=10s n=200 label=A cycles=0 bonds=1068 nan=0 lit=12878 warm=765 cold=677 yellow=3371 green=1193 casc=0.333 run=927.8ms draw=25.8ms perSimSec=92.8ms
+PASS  at least one frame rendered pixels
+PASS  no NaN in any frame
+PASS  observer hash frozen 704f3459
+--- verify-page: 3 PASS / 0 FAIL ---

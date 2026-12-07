@@ -1,0 +1,17 @@
+version: 1
+last_updated: 2026-12-02
+note: >
+  No reputation votes in cycle 017 (single-model, single-session; ACCEPTED WITH CONDITIONS). P3 delivered: the Lab3D
+  genetic algorithm (lab3d/src/ga/{fitness,evolve,worker}.js, lab3d/src/ui/ga-panel.js, lab3d/tools/run-ga.mjs). The
+  fitness is measured only from the frozen observer 704f3459 with monotone per-phase floors. The cycle produced BOTH
+  the machinery and a measured pair of results on held-out seeds {909,1111,1313}: screening on 1 seed overfits
+  (0.471 vs C15B 0.968, 1.3 vs 3.0 cycles => does NOT improve) while screening on 2 seeds improves (0.979 vs 0.968,
+  cycles 4.33 vs 3.00, mostly a faster cycle: kBond 30->12, gamma 0.5->1.69). Suites: core 66/0, worker 9/0, page GA
+  7/7, live panel + blob worker 5/5, scene regression 6/6. Real defect found by the Critic's own protocol: the level
+  operators neutralised the L2 genes (mu/cBond) so children of C15B were born dead (E-1701). Conditions: C-1701
+  (Owner's visual judgement of the GA best), C-1702 (>=10 held-out seeds), C-1703 (L2 unexplored), C-1704 (browser
+  worker path), C-1705 (robustness at N=500-1000).
+cycle: 017
+decision: accepted-with-conditions
+votes: []
+operators: []

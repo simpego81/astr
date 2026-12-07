@@ -1,0 +1,30 @@
+﻿=== AS IS | default config, N=500, seed 1, default Regista timeline ===
+t= 2 fire  rgRatio=0.93 meanNN=0.72 overlap=36% bonds=1074 KE=2.99 vmaxClamps=0
+t= 4 fire  rgRatio=0.94 meanNN=0.69 overlap=27% bonds=   2 KE=24.28 vmaxClamps=0
+t= 6 fire  rgRatio=0.95 meanNN=0.73 overlap=24% bonds=   0 KE=41.60 vmaxClamps=0
+t= 8 earth rgRatio=0.95 meanNN=0.77 overlap=20% bonds=   0 KE=47.27 vmaxClamps=0
+t=10 earth rgRatio=0.94 meanNN=0.71 overlap=23% bonds= 108 KE=10.75 vmaxClamps=0
+t=14 earth rgRatio=0.91 meanNN=0.83 overlap=23% bonds=1247 KE=0.55 vmaxClamps=0
+t=18 earth rgRatio=0.90 meanNN=0.85 overlap=21% bonds=1277 KE=0.18 vmaxClamps=0
+t=22 air   rgRatio=0.90 meanNN=0.84 overlap=21% bonds=1282 KE=0.28 vmaxClamps=0
+t=26 air   rgRatio=0.88 meanNN=0.75 overlap=23% bonds=1323 KE=0.54 vmaxClamps=0
+t=30 air   rgRatio=0.90 meanNN=0.67 overlap=26% bonds=1355 KE=0.52 vmaxClamps=0
+t=34 water rgRatio=0.88 meanNN=0.72 overlap=25% bonds=1368 KE=0.37 vmaxClamps=0
+t=38 water rgRatio=0.87 meanNN=0.71 overlap=30% bonds=1364 KE=0.15 vmaxClamps=0
+t=42 water rgRatio=0.87 meanNN=0.73 overlap=35% bonds=1330 KE=0.54 vmaxClamps=0
+t=46 fire  rgRatio=0.88 meanNN=0.66 overlap=31% bonds= 171 KE=5.13 vmaxClamps=0
+=== SIGN FLIPPED (scratch) | default config, N=500, seed 1, default Regista timeline ===
+t= 2 fire  rgRatio=0.92 meanNN=0.30 overlap=73% bonds=1327 KE=4.82 vmaxClamps=0
+t= 4 fire  rgRatio=0.94 meanNN=0.82 overlap=13% bonds=   2 KE=24.18 vmaxClamps=0
+t= 6 fire  rgRatio=0.92 meanNN=0.84 overlap=12% bonds=   0 KE=43.93 vmaxClamps=0
+t= 8 earth rgRatio=0.95 meanNN=0.77 overlap=15% bonds=   0 KE=49.03 vmaxClamps=0
+t=10 earth rgRatio=0.91 meanNN=0.75 overlap=13% bonds= 166 KE=11.92 vmaxClamps=0
+t=14 earth rgRatio=0.87 meanNN=0.27 overlap=89% bonds=1443 KE=0.33 vmaxClamps=0
+t=18 earth rgRatio=0.87 meanNN=0.27 overlap=89% bonds=1448 KE=0.10 vmaxClamps=0
+t=22 air   rgRatio=0.87 meanNN=0.29 overlap=87% bonds=1448 KE=0.34 vmaxClamps=0
+t=26 air   rgRatio=0.86 meanNN=0.32 overlap=78% bonds=1454 KE=1.16 vmaxClamps=0
+t=30 air   rgRatio=0.86 meanNN=0.28 overlap=85% bonds=1464 KE=0.77 vmaxClamps=0
+t=34 water rgRatio=0.85 meanNN=0.23 overlap=93% bonds=1470 KE=0.28 vmaxClamps=0
+t=38 water rgRatio=0.84 meanNN=0.20 overlap=95% bonds=1470 KE=0.02 vmaxClamps=0
+t=42 water rgRatio=0.83 meanNN=0.20 overlap=95% bonds=1469 KE=0.02 vmaxClamps=0
+t=46 fire  rgRatio=0.83 meanNN=0.20 overlap=91% bonds= 993 KE=14.42 vmaxClamps=0

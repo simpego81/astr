@@ -1,0 +1,8 @@
+﻿<script>window.addEventListener('load',function(){setTimeout(function(){
+var s=document.querySelector('svg.wheel');var NS='http://www.w3.org/2000/svg';var g=document.createElementNS(NS,'g');g.setAttribute('aria-hidden','true');g.setAttribute('pointer-events','none');s.insertBefore(g,s.firstChild);
+var N=260,P=[],C=[],col=['#ff4b1e','#8c9646','#e6d746','#4682ff'];
+for(var i=0;i<N;i++){var c=document.createElementNS(NS,'circle');c.setAttribute('r','1.6');c.setAttribute('fill',col[i&3]);c.setAttribute('fill-opacity','.35');g.appendChild(c);C.push(c);var a=Math.random()*6.283,r=276+Math.random()*30-15;P.push({a:a,r:r,w:0.002+Math.random()*0.004})}
+var last=0,n=0,A=[];
+function f(t){requestAnimationFrame(f);if(t-last<33)return;last=t;var s0=performance.now();n++;for(var i=0;i<N;i++){var p=P[i];p.a+=p.w;C[i].setAttribute('cx',320+p.r*Math.cos(p.a));C[i].setAttribute('cy',320-p.r*Math.sin(p.a))}A.push(performance.now()-s0);
+if(n%150===0){var q=A.slice().sort(function(u,v){return u-v});console.log('SVGREAL frames='+n+' script p50='+q[q.length>>1].toFixed(2)+' p95='+q[Math.floor(q.length*.95)].toFixed(2)+' connected='+g.isConnected)}}
+requestAnimationFrame(f)},600)})</script>

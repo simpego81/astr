@@ -1,0 +1,7 @@
+﻿<!doctype html><meta charset=utf-8><body><svg id=s width=700 height=100 style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"></svg><pre id=o>pending</pre><script>
+var NS='http://www.w3.org/2000/svg',s=document.getElementById('s'),out=[];
+var labs=['FUOCO · CARDINALE','TERRA · FISSA','ARIA · MUTEVOLE','ACQUA · CARDINALE','ACQUA · MUTEVOLE','FUOCO · MUTEVOLE'];
+[9,11].forEach(function(fs){labs.forEach(function(l){var t=document.createElementNS(NS,'text');t.setAttribute('y',50);t.setAttribute('font-size',fs);t.textContent=l;s.appendChild(t);out.push(fs+'u '+l+' = '+t.getComputedTextLength().toFixed(1)+' u');s.removeChild(t);});});
+['Capricorno','Sagittario','Scorpione','Acquario'].forEach(function(l){var t=document.createElementNS(NS,'text');t.setAttribute('font-size',11);t.textContent=l;s.appendChild(t);out.push('11u '+l+' = '+t.getComputedTextLength().toFixed(1)+' u');s.removeChild(t);});
+document.getElementById('o').textContent='RESULT\n'+out.join('\n')+'\nBAND_RADIAL_WIDTH=54 (300-246)  BAND_ARC_AT_273='+(273*Math.PI/6).toFixed(0);
+</script>

@@ -1,0 +1,4 @@
+selK-ec10-dt240-ks0.5 dt=1/240 ks=0.5 seed 1: meanNN=0.476 rg=0.688 maxOv=15.4% pinned=0.0% bonds=806 spd=4.422 FAIL (12901 ms)
+selK-ec10-dt240-ks0.5 dt=1/240 ks=0.5 seed 7: meanNN=0.468 rg=0.786 maxOv=17.0% pinned=0.0% bonds=802 spd=4.285 FAIL (15429 ms)
+selK-ec10-dt240-ks0.5 dt=1/240 ks=0.5 seed 42: meanNN=0.503 rg=0.639 maxOv=15.6% pinned=0.0% bonds=716 spd=4.052 FAIL (18231 ms)
+JSON {"label":"selK-ec10-dt240-ks0.5","dt":240,"kscale":0.5,"results":[{"seed":1,"meanNN":0.476,"rgRatio":0.688,"maxOverlap":0.154,"pinned":0,"bonds":806,"meanSpeed":4.422,"bondStrainCV":0.759,"escaped":0,"nan":false,"ms":12901,"pass":false},{"seed":7,"meanNN":0.468,"rgRatio":0.786,"maxOverlap":0.17,"pinned":0,"bonds":802,"meanSpeed":4.285,"bondStrainCV":0.735,"escaped":0,"nan":false,"ms":15429,"pass":false},{"seed":42,"meanNN":0.503,"rgRatio":0.639,"maxOverlap":0.156,"pinned":0,"bonds":716,"meanSpeed":4.052,"bondStrainCV":0.747,"escaped":0,"nan":false,"ms":18231,"pass":false}]}

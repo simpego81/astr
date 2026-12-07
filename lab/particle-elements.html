@@ -1,0 +1,3099 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- No network: the page is a single self-contained file (section 12.2). The CSP is defence
+     in depth only; the real anti-injection rule is textContent/createElement in app.js. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Particle Elements — laboratorio dei quattro elementi</title>
+<style>:root {
+  --bg: #05060c; --panel: #0d1020; --panel2: #131735; --line: #2a3060;
+  --fg: #e8ecff; --muted: #9aa3d0; --accent: #6cf; --warn: #ffb454; --err: #ff5a5a; --ok: #6ee7a8;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+  font: 13px/1.4 system-ui, "Segoe UI", Arial, sans-serif; }
+#stage { position: fixed; inset: 0; overflow: hidden; }
+#view { position: absolute; inset: 0; display: block; }
+.hide-ui #topbar, .hide-ui #panel, .hide-ui #diag { display: none; }
+
+#topbar { position: absolute; top: 0; left: 0; right: 0; z-index: 5;
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  padding: 6px 10px; background: rgba(8,10,22,.82); border-bottom: 1px solid var(--line); }
+#topbar button, #panel button, #topbar select, #panel select, #panel input[type=file] {
+  background: var(--panel2); color: var(--fg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 8px; font: inherit; cursor: pointer; }
+#topbar button:hover, #panel button:hover { border-color: var(--accent); }
+#topbar button.on { border-color: var(--accent); color: var(--accent); }
+#phasebadge { padding: 3px 10px; border-radius: 999px; font-weight: 600; letter-spacing: .5px; }
+
+#panel { position: absolute; top: 46px; right: 0; bottom: 0; width: 320px; z-index: 4;
+  background: rgba(10,12,26,.94); border-left: 1px solid var(--line);
+  overflow: auto; padding: 10px 12px; }
+#panel.collapsed { width: 0; padding: 0; overflow: hidden; border: 0; }
+#panel h3 { margin: 12px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.row { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+.row label { flex: 1 1 auto; }
+.row input[type=range] { flex: 0 0 120px; }
+.row .val { flex: 0 0 54px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.row .eff { flex: 0 0 54px; text-align: right; font-variant-numeric: tabular-nums; color: var(--accent); }
+.row .eff.diff { color: var(--warn); }
+.small { font-size: 11px; color: var(--muted); }
+.badge-warn { display: inline-block; padding: 1px 6px; border-radius: 4px; background: var(--warn); color: #241a05; font-weight: 600; }
+.badge-err { display: inline-block; padding: 1px 6px; border-radius: 4px; background: var(--err); color: #fff; font-weight: 600; }
+
+#diag { position: absolute; left: 10px; bottom: 10px; z-index: 4; width: 360px;
+  background: rgba(10,12,26,.9); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+#diag table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+#diag td { padding: 1px 3px; }
+#diag td.k { color: var(--muted); }
+canvas.spark { display: block; width: 100%; height: 26px; margin-top: 4px; border-radius: 4px; background: #070a18; }
+
+#toast { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); z-index: 9;
+  background: rgba(20,24,48,.96); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 14px; max-width: 70vw; }
+#toast.err { border-color: var(--err); }
+#toast.hidden { display: none; }
+
+#fallback { position: absolute; inset: 0; display: none; place-items: center; z-index: 20; text-align: center; padding: 40px; }
+#fallback.show { display: grid; }
+#fallback .box { max-width: 520px; background: var(--panel); border: 1px solid var(--err); border-radius: 10px; padding: 20px; }</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="view"></canvas>
+
+  <div id="topbar">
+    <button id="btn-play" type="button">Pausa</button>
+    <button id="btn-step" type="button">Passo</button>
+    <button id="btn-restart" type="button">Riavvia</button>
+    <button id="btn-reset" type="button">Reset</button>
+    <span id="phasebadge">—</span>
+    <button id="btn-cycle" type="button">Ciclo completo</button>
+    <button id="btn-loop" type="button">Loop fase</button>
+    <label class="small">Vista
+      <select id="viewmode">
+        <option value="bonds">Particelle e legami</option>
+        <option value="particles">Solo particelle</option>
+        <option value="forces">Forze</option>
+        <option value="velocity">Velocità</option>
+        <option value="clusters">Cluster</option>
+        <option value="energy">Energia / Stress</option>
+        <option value="fasi">Fasi (rilevatore emergente)</option>
+        <option value="diagnostics">Diagnostica</option>
+      </select>
+    </label>
+    <button id="btn-hide" type="button">Nascondi UI</button>
+    <span id="perf" class="small"></span>
+    <span id="restartbadge" class="badge-warn" hidden>da riavviare</span>
+  </div>
+
+  <aside id="panel">
+    <h3>Simulazione</h3>
+    <div id="simControls"></div>
+    <h3>Modello e regia</h3>
+    <div class="row"><label>Modello</label>
+      <select id="model"><option value="A">A — forze globali</option><option value="B">B — proprietà locali</option><option value="C">C — ibrido</option></select></div>
+    <div class="row"><label>Regime di rottura</label>
+      <select id="rupture"><option value="S1">S1 — energia interna</option><option value="S2">S2 — elastica (controllo)</option><option value="S3">S3 — attuatore</option><option value="S4">S4 — fatica</option></select></div>
+    <div class="row"><label>Modalità fasi</label>
+      <select id="phaseMode"><option value="timeline">Timeline</option></select></div>
+    <h3>Fasi (durata e keyframe)</h3>
+    <div id="phaseControls"></div>
+    <h3>Popolazione — distribuzioni (M2)</h3>
+    <div id="popControls"></div>
+    <h3>Parametri della fase selezionata</h3>
+    <div class="row"><label>Fase da modificare</label>
+      <select id="editPhase"><option value="fire">Fuoco</option><option value="earth">Terra</option><option value="air">Aria</option><option value="water">Acqua</option></select></div>
+    <div id="phaseParams"></div>
+    <h3>Preset</h3>
+    <div class="row">
+      <button id="btn-save" type="button">Salva JSON</button>
+      <button id="btn-load" type="button">Carica JSON</button>
+      <button id="btn-default" type="button">Valori iniziali</button>
+    </div>
+    <input id="file" type="file" accept="application/json" hidden>
+    <p class="small" id="about"></p>
+  </aside>
+
+  <div id="diag">
+    <div class="row" style="margin:0"><strong id="diagPhase">—</strong><span class="small" id="diagTime"></span></div>
+    <canvas class="spark" id="spark-ke" width="340" height="26"></canvas>
+    <canvas class="spark" id="spark-bonds" width="340" height="26"></canvas>
+    <canvas class="spark" id="spark-deg" width="340" height="26"></canvas>
+    <table>
+      <tr><td class="k">Energia cinetica media</td><td id="m-ke">—</td><td class="k">Velocità media</td><td id="m-speed">—</td></tr>
+      <tr><td class="k">Densità</td><td id="m-density">—</td><td class="k">Distanza media vicini</td><td id="m-nn">—</td></tr>
+      <tr><td class="k">Legami</td><td id="m-bonds">—</td><td class="k">Grado medio</td><td id="m-degree">—</td></tr>
+      <tr><td class="k">Cluster (—0—3)</td><td id="m-clusters">—</td><td class="k">Componente max</td><td id="m-largest">—</td></tr>
+      <tr><td class="k">Stress legami</td><td id="m-strain">—</td><td class="k">Energia interna</td><td id="m-stress">—</td></tr>
+      <tr><td class="k">Frazione ferme</td><td id="m-slow">—</td><td class="k">Sovrapposizione</td><td id="m-collapse">—</td></tr>
+    </table>
+    <div id="diagFlags" class="small"></div>
+    <div id="fasiReadout" class="small"></div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+  <div id="fallback"><div class="box">
+    <h2>Canvas non disponibile</h2>
+    <p id="fallbackMsg">Il contesto 2D non è stato creato. Prova con un browser diverso o con l'accelerazione abilitata.</p>
+  </div></div>
+</div>
+<script>/* ==== lab/src/sim/rng.js ==== */
+/* Particle Elements — deterministic random number generator (pure).
+ * A counter-based hash RNG: unit(seed, step, id, channel) -> [0,1).
+ * No un-seeded randomness, no clock, no transcendentals: identical on any JS engine that
+ * implements 32-bit integer multiplication (Math.imul) exactly.
+ * The Gaussian is a sum of three uniforms (variance 3/12 -> scaled to 1).
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  function mix(x) {
+    x = (x ^ (x >>> 16)) >>> 0;
+    x = Math.imul(x, 0x7feb352d) >>> 0;
+    x = (x ^ (x >>> 15)) >>> 0;
+    x = Math.imul(x, 0x846ca68b) >>> 0;
+    x = (x ^ (x >>> 16)) >>> 0;
+    return x >>> 0;
+  }
+  function unit(seed, step, id, chan) {
+    var h = mix(seed >>> 0);
+    h = mix((h ^ Math.imul(step | 0, 0x9e3779b1)) | 0);
+    h = mix((h ^ Math.imul(id | 0, 0x85ebca6b)) | 0);
+    h = mix((h ^ Math.imul(chan | 0, 0xc2b2ae35)) | 0);
+    return h / 4294967296;
+  }
+  /* ~N(0,1): sum of three uniforms, (s-1.5)*2 has variance 1. */
+  function gauss(seed, step, id, chan) {
+    var s = unit(seed, step, id, chan) + unit(seed, step, id, chan + 1) + unit(seed, step, id, chan + 2);
+    return (s - 1.5) * 2.0;
+  }
+
+  PE.Rng = { mix: mix, unit: unit, gauss: gauss };
+})();
+
+/* ==== lab/src/sim/population.js ==== */
+/* Particle Elements — heterogeneous population generator (pure). Cycle 011, M2.
+ *
+ * Generates the per-particle property MULTIPLIERS from declared distributions
+ * with a deterministic, visit-order-independent RNG (counter-based, indexed by
+ * particle id — same discipline as the rest of the core).
+ *
+ * Properties (multipliers on the phase base parameters, integration §2.1 / §3):
+ *   mass   — particle mass (log-normal by default, always > 0)
+ *   attM   — attraction multiplier (K_ij = kAtt·sqrt(attM_i·attM_j): selective)
+ *   repM   — repulsion multiplier (Q_ij = kRep·(repM_i+repM_j)/2)
+ *   rhoM   — interaction-radius multiplier (rho_ij = min(rhoM_i,rhoM_j)·rc)
+ *   bondPM — bond-formation propensity (p = bondForm·sqrt(bondPM_i·bondPM_j)·dt)
+ *   breakTM— bond-break threshold multiplier (sigma_ij = bondBreak·mean)
+ *
+ * Distributions: normal TRUNCATED BY CLAMPING (declared: the realized moments
+ * differ from the declared ones when the tail is cut — the panel and the tools
+ * report the REALIZED stats, and V1.5 gates on the realized CV), uniform,
+ * bimodal (two modes at mean±sd with gaussian jitter), lognormal (median=mean,
+ * sd is the log-space spread).
+ *
+ * Correlations (integration §3.2): declared pairwise, Gaussian-couplet mixing —
+ * g_B = rho·g_A + sqrt(1-rho²)·g_B,own — applied at the gaussian level, then
+ * transformed to each marginal. Parametric, declared, measurable (F3: pairs
+ * only, not a full multivariate copula).
+ *
+ * mode 'legacy': every multiplier is exactly 1 and mass is 1 — the engine is
+ * bit-identical to the pre-cycle-011 behaviour (non-regression by construction).
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  /* One dedicated RNG channel per property (40..45), drawn per particle id. */
+  var CHAN = { mass: 40, attM: 41, repM: 42, rhoM: 43, bondPM: 44, breakTM: 45 };
+  var ORDER = ['mass', 'attM', 'repM', 'rhoM', 'bondPM', 'breakTM'];
+
+  var DEFAULT_PROPERTIES = {
+    mass: { shape: 'lognormal', mean: 1, sd: 0.18, min: 0.5, max: 2.5 },
+    attM: { shape: 'normal', mean: 1, sd: 0.28, min: 0.2, max: 1.8 },
+    repM: { shape: 'normal', mean: 1, sd: 0.20, min: 0.8, max: 1.5 },
+    rhoM: { shape: 'normal', mean: 0.9, sd: 0.16, min: 0.6, max: 1.0 },
+    bondPM: { shape: 'lognormal', mean: 1, sd: 0.35, min: 0.1, max: 4 },
+    breakTM: { shape: 'normal', mean: 1, sd: 0.25, min: 0.4, max: 2.0 }
+  };
+  var DEFAULT_CORR = { 'attM-bondPM': 0.4, 'repM-breakTM': -0.4 };
+  var SHAPES = ['normal', 'uniform', 'bimodal', 'lognormal'];
+
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+  /* Transform a standard gaussian into the declared marginal. */
+  function marginal(spec, g) {
+    switch (spec.shape) {
+      case 'uniform': return clamp(spec.min + (spec.max - spec.min) * (0.5 * (1 + Math.tanh(0.7978845608 * g))), spec.min, spec.max);
+      case 'bimodal': return clamp(spec.mean + spec.sd * (g >= 0 ? 1 : -1) + 0.25 * spec.sd * g, spec.min, spec.max);
+      case 'lognormal': return clamp(Math.exp(Math.log(spec.mean) + spec.sd * g), spec.min, spec.max);
+      default: return clamp(spec.mean + spec.sd * g, spec.min, spec.max);
+    }
+  }
+
+  /* Generate the population arrays for n particles. config: the validated
+   * engine config (population sub-object + seed). Deterministic: same config,
+   * same seed, same arrays. */
+  function generate(config, n, seedOverride) {
+    var pop = config.population || { mode: 'legacy', properties: DEFAULT_PROPERTIES, corr: {} };
+    var out = {};
+    var i, k;
+    for (k = 0; k < ORDER.length; k++) { out[ORDER[k]] = new Float64Array(n); }
+    if (pop.mode !== 'dist') {
+      for (k = 0; k < ORDER.length; k++) { out[ORDER[k]].fill(1); }
+      return out;
+    }
+    var seed = (pop.seed !== undefined && Number.isFinite(pop.seed)) ? pop.seed : (seedOverride !== undefined ? seedOverride : config.seed);
+    var g = {};
+    for (i = 0; i < n; i++) {
+      for (k = 0; k < ORDER.length; k++) {
+        var name = ORDER[k];
+        var rho = 0, src = null;
+        /* a declared correlation with an EARLIER property mixes its gaussian */
+        for (var earlier = 0; earlier < k; earlier++) {
+          var key = ORDER[earlier] + '-' + name;
+          if (pop.corr && Number.isFinite(pop.corr[key])) { rho = Math.max(-0.9, Math.min(0.9, pop.corr[key])); src = ORDER[earlier]; break; }
+        }
+        var own = PE.Rng.gauss(seed, 0, i, CHAN[name]);
+        var gv = src !== null ? rho * g[src] + Math.sqrt(1 - rho * rho) * own : own;
+        g[name] = gv;
+        out[name][i] = marginal(pop.properties[name], gv);
+      }
+    }
+    return out;
+  }
+
+  /* Realized statistics (what the population ACTUALLY is — V1.5 and the panel
+   * gate on these, not on the declared parameters). */
+  function stats(arrays, n) {
+    var out = {};
+    for (var k = 0; k < ORDER.length; k++) {
+      var name = ORDER[k], a = arrays[name], mean = 0, mn = Infinity, mx = -Infinity, i;
+      for (i = 0; i < n; i++) { mean += a[i]; if (a[i] < mn) { mn = a[i]; } if (a[i] > mx) { mx = a[i]; } }
+      mean /= n;
+      var v = 0;
+      for (i = 0; i < n; i++) { var d = a[i] - mean; v += d * d; }
+      v /= n;
+      var sd = Math.sqrt(v);
+      out[name] = { mean: mean, sd: sd, cv: mean > 1e-12 ? sd / mean : 0, min: mn, max: mx };
+    }
+    /* realized rank-free correlation for the declared pairs (Pearson) */
+    out.corr = {};
+    var pairs = [['attM', 'bondPM'], ['repM', 'breakTM']];
+    for (var p = 0; p < pairs.length; p++) {
+      var A = arrays[pairs[p][0]], B = arrays[pairs[p][1]], sa = 0, sb = 0, saa = 0, sbb = 0, sab = 0;
+      for (i = 0; i < n; i++) { sa += A[i]; sb += B[i]; saa += A[i] * A[i]; sbb += B[i] * B[i]; sab += A[i] * B[i]; }
+      var cov = sab / n - (sa / n) * (sb / n);
+      var va = saa / n - (sa / n) * (sa / n), vb = sbb / n - (sb / n) * (sb / n);
+      out.corr[pairs[p][0] + '-' + pairs[p][1]] = (va > 1e-18 && vb > 1e-18) ? cov / Math.sqrt(va * vb) : 0;
+    }
+    return out;
+  }
+
+  PE.Population = { generate: generate, stats: stats, ORDER: ORDER, CHAN: CHAN, SHAPES: SHAPES, DEFAULT_PROPERTIES: DEFAULT_PROPERTIES, DEFAULT_CORR: DEFAULT_CORR };
+})();
+
+
+/* ==== lab/src/sim/planets.js ==== */
+/* Particle Elements — Planetary Force Engine (pure). Cycle 012, G-M1b.
+ *
+ * Seven planetary channels, each a signed weight vector over a small set of
+ * force components, with a periodic modulation. NO element depends on the
+ * recognized phase: the channels run continuously (spec §1, §3.1, §5.5, §11).
+ *
+ * Design (ratified decisions G-D1…G-D3 in docs/particle-elements/gen-algo-g-m0.md):
+ *   z_i,c(t) = Σ_p W[p][c] · A_p · S_i,p · g_i,p(t)
+ *   m_i,c(t) = exp( clamp( z_i,c(t), −L, +L ) )        (log-linear, bounded)
+ *   g_i,p(t) = (1−κ)·w_p(2π t/T_p + φ_p) + κ·w_p(2π t/(T_p(1+ε_i,p)) + φ_p + φ_i,p)
+ * where w_p ∈ [−1,1] is the waveform, φ_p is the PLANET's initial phase drawn
+ * from the evaluation seed (NOT a genome, G-D3.1), and ε_i,p, φ_i,p are the
+ * INDIVIDUAL cycle dispersion and phase (§4.2).
+ *
+ * Components map onto the engine's existing multiplier slots + two new base
+ * strengths (M momentum exchange, T tangential); see COMP and apply().
+ *
+ * RNG: sensitivities and individual cycles are drawn on channels spaced by 3
+ * (AC-1217): PE.Rng.gauss/unit consume chan, chan+1, chan+2, so consecutive
+ * channels are NOT independent (cycle-012 error: rng-channel-overlap). Base
+ * channel 200; stride 3 → 210, 213, … are unused by other modules.
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  var PLANETS = ['saturn', 'jupiter', 'mars', 'sun', 'venus', 'mercury', 'moon'];
+  var SHAPES = ['sine', 'asym', 'pulse', 'plateau', 'harmonic'];
+
+  /* The components a planet can weight. Each maps to a concrete engine effect
+   * (see apply()). M and T are NEW (spec §2.2): M = momentum exchange between
+   * neighbours (conserves momentum), T = tangential (non-conservative). */
+  var COMP = ['R', 'A', 'rho', 'Bf', 'Bs', 'D', 'H', 'E', 'M', 'T'];
+
+  /* G-D2 initial assignment, signed. Magnitude 1 unless noted.
+   * Deviation (declared): Moon.D = −1 (reduces damping → fluidity, §2.1
+   * "oscillazione, adattamento"); G-M0 wrote "D±". Mercury.Bf = +0.5 (weaker
+   * bond formation). These signs are research hypotheses (stage 2 makes them genes). */
+  var W = {
+    saturn:  { Bs: +1, D: +1, R: +1 },
+    jupiter: { rho: +1, A: +1, M: +1 },
+    mars:    { R: +1, H: +1, Bs: -1 },
+    sun:     { M: +1, E: +1, T: +1 },
+    venus:   { A: +1, Bf: +1 },
+    mercury: { M: +1, Bf: +0.5, E: +1 },
+    moon:    { D: -1, E: +1 }
+  };
+
+  /* Default cycle per planet (stage 1 hypothesis): period in seconds, shape,
+   * amplitude. Durations of the four reference phases are ~5–8 s (O-3), so the
+   * periods are the "clock" that lets a modulation traverse the regime space. */
+  var DEF = {
+    saturn:  { T: 64, shape: 'plateau', A: 1.0 },
+    jupiter: { T: 52, shape: 'asym', A: 0.9 },
+    mars:    { T: 24, shape: 'pulse', A: 1.2 },
+    sun:     { T: 40, shape: 'sine', A: 1.0 },
+    venus:   { T: 30, shape: 'harmonic', A: 0.8 },
+    mercury: { T: 16, shape: 'asym', A: 1.0 },
+    moon:    { T: 12, shape: 'sine', A: 1.1 }
+  };
+
+  var CHAN_BASE = 200;   /* RNG base channel; each planet uses +3 per property */
+  var TAU = 6.283185307179586;
+
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+  /* Bounded waveform w(θ) ∈ [−1, 1]. Not a single sinusoid (spec §3.1). */
+  function wave(shape, th) {
+    switch (shape) {
+      case 'asym': return (Math.sin(th) + 0.35 * Math.sin(2 * th)) / 1.35;
+      case 'pulse': { var c = (1 + Math.cos(th)) * 0.5; var c4 = c * c * c * c; return 2 * c4 - 1; }
+      case 'plateau': return Math.tanh(3 * Math.sin(th)) / Math.tanh(3);
+      case 'harmonic': return 0.7 * Math.sin(th) + 0.3 * Math.sin(2 * th + 0.8);
+      default: return Math.sin(th);
+    }
+  }
+
+  /* Per-particle phase offsets of the individual cycle (AC-1206: reported). */
+  function gaussTrunc(seed, id, chan, mean, sd, lo, hi) {
+    return clamp(mean + sd * PE.Rng.gauss(seed, 0, id, chan), lo, hi);
+  }
+
+  /* Create the planetary state for n particles. config.planets (optional):
+   *   { L, kappa, refresh, sens:{sd,min,max}, kM, kT,
+   *     planets:{ <name>:{T,shape,A,sign?} } }  (all optional, validated upstream) */
+  function create(cfg, n, seed) {
+    var p = cfg.planets || {};
+    var L = Number.isFinite(p.L) ? p.L : 1.0;
+    var kappa = Number.isFinite(p.kappa) ? p.kappa : 0.25;
+    var refresh = Number.isFinite(p.refresh) ? Math.max(1, Math.round(p.refresh)) : 8;
+    var sspec = p.sens || {};
+    var sSd = Number.isFinite(sspec.sd) ? sspec.sd : 0.3;
+    var sMin = Number.isFinite(sspec.min) ? sspec.min : 0.1;
+    var sMax = Number.isFinite(sspec.max) ? sspec.max : 2.5;
+
+    var plan = {};
+    for (var q = 0; q < PLANETS.length; q++) {
+      var name = PLANETS[q], def = DEF[name], ov = (p.planets && p.planets[name]) || {};
+      plan[name] = {
+        T: Number.isFinite(ov.T) ? ov.T : def.T,
+        shape: SHAPES.indexOf(ov.shape) >= 0 ? ov.shape : def.shape,
+        A: Number.isFinite(ov.A) ? ov.A : def.A,
+        phi: PE.Rng.unit(seed, 0, q, CHAN_BASE + 2) * TAU   /* planet phase from seed, NOT a genome */
+      };
+    }
+
+    var sens = {}, eps = {}, phi = {};
+    for (q = 0; q < PLANETS.length; q++) {
+      name = PLANETS[q];
+      var cS = CHAN_BASE + 3 * q, cE = CHAN_BASE + 3 * q + 60, cP = CHAN_BASE + 3 * q + 90;
+      sens[name] = new Float64Array(n); eps[name] = new Float64Array(n); phi[name] = new Float64Array(n);
+      for (var i = 0; i < n; i++) {
+        sens[name][i] = gaussTrunc(seed, i, cS, 1, sSd, sMin, sMax);
+        eps[name][i] = gaussTrunc(seed, i, cE, 0, 0.05, -0.3, 0.3);
+        phi[name][i] = PE.Rng.unit(seed, 0, i, cP) * TAU;
+      }
+    }
+    return { L: L, kappa: kappa, refresh: refresh, plan: plan, sens: sens, eps: eps, phi: phi, tRef: -1, meanS: null };
+  }
+
+  /* g_i,p(t): common cycle + individual cycle (κ coupling, §4.2). */
+  function gi(pl, name, i, t) {
+    var P = pl.plan[name], shape = P.shape;
+    var common = wave(shape, TAU * t / P.T + P.phi);
+    var ind = wave(shape, TAU * t / (P.T * (1 + pl.eps[name][i])) + P.phi + pl.phi[name][i]);
+    return (1 - pl.kappa) * common + pl.kappa * ind;
+  }
+
+  /* Signed weights of one component over the seven planets, given the
+   * per-planet terms wv[q] = A_p·S_i,p·g_i,p. */
+  function weightSum(comp, wv) {
+    var s = 0;
+    for (var q = 0; q < PLANETS.length; q++) {
+      var w = W[PLANETS[q]][comp];
+      if (w) { s += w * wv[q]; }
+    }
+    return s;
+  }
+
+  /* Fill the engine's effective per-particle arrays and global strengths at
+   * time t. Refresh cadence: every `refresh` substeps (the caller decides).
+   * The per-planet term A_p·S_i,p·g_i,p is built once per particle; each
+   * component then sums its signed weights over that. */
+  function apply(pl, eng, t) {
+    var n = eng.n, L = pl.L, i, q, name;
+    var wv = new Array(PLANETS.length);          /* reused per particle */
+    /* A_p·S_i,p·g_i,p computed ONCE per (planet, particle): feeds both the global
+     * mean (M, T) and the per-particle components (Optimizer step, cycle 012). */
+    var term = pl._term;
+    if (!term || term[0].length !== n) {
+      term = pl._term = [];
+      for (q = 0; q < PLANETS.length; q++) { term.push(new Float64Array(n)); }
+    }
+    var gS = new Array(PLANETS.length), s, a;
+    for (q = 0; q < PLANETS.length; q++) {
+      name = PLANETS[q]; a = pl.sens[name]; s = 0;
+      var Aq = pl.plan[name].A, tq = term[q];
+      for (i = 0; i < n; i++) { tq[i] = Aq * a[i] * gi(pl, name, i, t); s += tq[i]; }
+      gS[q] = s / n;
+    }
+    for (i = 0; i < n; i++) {
+      for (q = 0; q < PLANETS.length; q++) { wv[q] = term[q][i]; }
+      var z;
+      z = clamp(weightSum('R', wv), -L, L); eng.repE[i] = eng.repM[i] * Math.exp(z);
+      z = clamp(weightSum('A', wv), -L, L); eng.attS[i] = Math.sqrt(eng.attM[i] * Math.exp(z));
+      z = clamp(weightSum('rho', wv), -L, L); eng.rhoE[i] = eng.rhoM[i] * Math.exp(z);
+      z = clamp(weightSum('Bf', wv), -L, L); eng.formE[i] = Math.exp(z); eng.formS[i] = Math.sqrt(eng.formE[i]);
+      z = clamp(weightSum('Bs', wv), -L, L); eng.breakE[i] = Math.exp(z);
+      z = clamp(weightSum('D', wv), -L, L); eng.dampE[i] = Math.exp(z);
+      z = clamp(weightSum('H', wv), -L, L); eng.noiseE[i] = Math.exp(z);
+      z = clamp(weightSum('E', wv), -L, L); eng.stressE[i] = Math.exp(z);
+    }
+    eng.kM = (eng.config.planets && Number.isFinite(eng.config.planets.kM) ? eng.config.planets.kM : 0) * Math.exp(clamp(weightSum('M', gS), -L, L));
+    eng.kT = (eng.config.planets && Number.isFinite(eng.config.planets.kT) ? eng.config.planets.kT : 0) * Math.exp(clamp(weightSum('T', gS), -L, L));
+    pl.tRef = t;
+    return pl;
+  }
+
+  /* AC-1210 (§8.3 tension, made measurable): given a base vector b_c and a set
+   * of target points v_{point,c} for component c, the minimal symmetric log
+   * clamp L that lets ONE base + exp envelope reach every point:
+   *   L_req(c) = max over points of |ln(v/b)|.  Feasible iff L_req <= L_used. */
+  function requiredL(base, points) {
+    var out = {}, c, k, mx;
+    var comps = Object.keys(base);
+    for (k = 0; k < comps.length; k++) {
+      c = comps[k]; mx = 0;
+      for (var pi = 0; pi < points.length; pi++) {
+        var v = points[pi][c];
+        if (!Number.isFinite(v) || v <= 0 || !Number.isFinite(base[c]) || base[c] <= 0) { mx = Infinity; continue; }
+        var z = Math.abs(Math.log(v / base[c]));
+        if (z > mx) { mx = z; }
+      }
+      out[c] = mx;
+    }
+    return out;
+  }
+
+  PE.Planets = {
+    PLANETS: PLANETS, COMP: COMP, SHAPES: SHAPES, W: W, DEF: DEF,
+    create: create, apply: apply, wave: wave, gi: gi,
+    requiredL: requiredL, CHAN_BASE: CHAN_BASE
+  };
+})();
+
+/* ==== lab/src/sim/registry.js ==== */
+/* Particle Elements — state-field registry (pure).
+ *
+ * Single declared list of every state field that must enter the determinism hash
+ * (AC-801 / M0-01). A field is either:
+ *   - state   : true physical/state data, folded into the hash at its LIVE length
+ *               (a typed array may be allocated with a larger capacity than the
+ *               number of live elements, e.g. the bond pool);
+ *   - derived : recomputed every step from the state (forces, spatial index,
+ *               adjacency). Verified for coherence, NOT folded into the hash.
+ *
+ * The registry is authoritative: lab/tests/registry.test.mjs reflects over the
+ * own typed-array properties of Engine and Bonds and FAILS if any typed array is
+ * not declared here. Adding a state array without registering it is therefore a
+ * test failure, not a silent gap (the cycle-006 missing-state-fields defect).
+ *
+ * Nested state (bond cooldown rings, stored as arrays of typed arrays) is declared
+ * separately in `bondsNested` with its own live length (per particle).
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  var Registry = {
+    /* Engine — flat Float64Array fields sized n. Cycle 011 (M2): the population
+     * property multipliers are STATE (generated once per reset, folded into the
+     * hash — the population is part of the determinism contract). */
+    engineState: ['x', 'y', 'vx', 'vy', 'stress', 'energy', 'susc', 'mass', 'attM', 'repM', 'rhoM', 'bondPM', 'breakTM'],
+    /* Cycle 012 (G-M1b): effective (planetary) multiplier arrays — DERIVED
+     * (recomputed every `refresh` substeps from the planetary state; not hashed).
+     * In legacy mode repE===repM and rhoE===rhoM (aliased) and attS holds
+     * sqrt(attM), so pairCoeffs produces bit-identical values (AC-1202). */
+    engineDerived: ['ax', 'ay', 'attS', 'bondPS', 'repE', 'rhoE', 'repEP', 'rhoEP', 'attSP', 'formE', 'breakE', 'dampE', 'noiseE', 'stressE', 'formS'],
+    engineAll: ['x', 'y', 'vx', 'vy', 'ax', 'ay', 'stress', 'energy', 'susc', 'mass', 'attM', 'repM', 'rhoM', 'bondPM', 'breakTM', 'attS', 'bondPS', 'repE', 'rhoE', 'repEP', 'rhoEP', 'attSP', 'formE', 'breakE', 'dampE', 'noiseE', 'stressE', 'formS'],
+    /* Engine — scalar state folded into the hash */
+    engineScalars: ['t', 'step', 'tick', 'flowPhase'],
+
+    /* Bonds — flat arrays sized capacity, live length = bonds.n */
+    bondsState: ['a', 'b', 'age', 'rest', 'strain', 'fatigue', 'strength'],
+    /* Bonds — nested per-particle rings (cooldown as residual time) */
+    bondsNested: ['cdPartner', 'cdUntil'],
+    /* Bonds — derived / verified for coherence, not hashed */
+    bondsDerived: ['index', 'adj'],
+
+    /* Every typed-array field name, state or derived (reflection check). */
+    everyEngineField: function () { return this.engineAll.slice(); },
+    everyBondsField: function () { return this.bondsState.concat(['index', 'adj', 'cdPartner', 'cdUntil']); },
+
+    /* Fold-ready segments of an engine at its live lengths. */
+    segments: function (eng) {
+      var segs = [], i;
+      for (i = 0; i < this.engineState.length; i++) { segs.push({ name: this.engineState[i], array: eng[this.engineState[i]], len: eng.n }); }
+      var b = eng.bonds;
+      for (i = 0; i < this.bondsState.length; i++) { segs.push({ name: 'bond.' + this.bondsState[i], array: b[this.bondsState[i]], len: b.n }); }
+      /* nested cooldown rings: fold only the live particles */
+      for (i = 0; i < this.bondsNested.length; i++) {
+        segs.push({ name: 'bond.' + this.bondsNested[i], nested: b[this.bondsNested[i]], len: eng.n });
+      }
+      /* Cycle 012 (G-M1b): planetary per-particle state (sens/eps/phi per
+       * planet) folded at the live length. Absent in legacy mode. */
+      if (eng.planets && PE.Planets) {
+        var P = PE.Planets.PLANETS;
+        for (i = 0; i < P.length; i++) {
+          segs.push({ name: 'pl.sens.' + P[i], array: eng.planets.sens[P[i]], len: eng.n });
+          segs.push({ name: 'pl.eps.' + P[i], array: eng.planets.eps[P[i]], len: eng.n });
+          segs.push({ name: 'pl.phi.' + P[i], array: eng.planets.phi[P[i]], len: eng.n });
+        }
+      }
+      return segs;
+    }
+  };
+
+  PE.Registry = Registry;
+})();
+
+/* ==== lab/src/sim/params.js ==== */
+/* Particle Elements — parameter schema, defaults, validation (pure).
+ * Single source of truth (D/AC-640): the UI, the JSON presets, the docs and the
+ * tests all read this schema. No parameter is left as a magic number in the
+ * simulation code; anything tunable lives here.
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  /* group: where it appears; phase=true => editable per phase (a keyframe field). */
+  var SCHEMA = [
+    { id: 'kRep', label: 'Repulsione corto raggio', unit: '', min: 0, max: 120, def: 24, group: 'forze', phase: true, desc: 'Rigidita del nucleo: impedisce la sovrapposizione.' },
+    { id: 'kAtt', label: 'Attrazione (coesione)', unit: '', min: 0, max: 60, def: 6, group: 'forze', phase: true, desc: 'Tira i vicini verso la distanza r0; deve restare < 0.6*kRep.' },
+    { id: 'noise', label: 'Agitazione termica', unit: '', min: 0, max: 30, def: 2, group: 'forze', phase: true, desc: 'Ampiezza del rumore gaussiano (seed deterministico).' },
+    { id: 'damping', label: 'Smorzamento (viscosita)', unit: '1/s', min: 0, max: 12, def: 1, group: 'forze', phase: true, desc: 'Dissipa l\'energia cinetica: distinto dall\'attrazione.' },
+    { id: 'flow', label: 'Forza di campo (flusso)', unit: '', min: 0, max: 12, def: 0, group: 'forze', phase: true, desc: 'Campo di flusso esplicito (Aria). Con 0 l\'Aria perde il flusso.' },
+    { id: 'bondK', label: 'Rigidita del legame', unit: '', min: 0, max: 3600, def: 120, group: 'legami', phase: true, desc: 'Molla: F = -k (r - rest). Limite di stabilita 2/sqrt(dt).' },
+    { id: 'bondForm', label: 'Probabilita di formazione', unit: '1/s', min: 0, max: 60, def: 6, group: 'legami', phase: true, desc: 'Tasso di creazione quando due particelle sono vicine e lente.' },
+    { id: 'bondBreak', label: 'Soglia di rottura (strain)', unit: '', min: 0.02, max: 2, def: 0.5, group: 'legami', phase: true, desc: 'Deformazione a cui il legame cede: |r-rest|/rest.' },
+    { id: 'stressRate', label: 'Accumulo energia interna', unit: '1/s', min: 0, max: 5, def: 0, group: 'energia', phase: true, desc: 'S1: velocita di carica della variabile activation.' },
+    { id: 'stressDecay', label: 'Decadimento energia interna', unit: '1/s', min: 0, max: 5, def: 0.1, group: 'energia', phase: true, desc: 'S1: rilassamento dell\'activation.' },
+    { id: 'actuator', label: 'Accorciamento del riposo', unit: '1/s', min: 0, max: 2, def: 0, group: 'energia', phase: true, desc: 'S3: il riposo dei legami si accorcia: l\'energia elastica cresce davvero.' },
+    { id: 'fatigue', label: 'Tasso di fatica', unit: '1/s', min: 0, max: 5, def: 0, group: 'energia', phase: true, desc: 'S4: danno cumulativo proporzionale a |strain|*dt.' },
+    { id: 'fatigueBreak', label: 'Soglia di fatica', unit: '', min: 0.05, max: 20, def: 4, group: 'energia', phase: true, desc: 'S4: fatica a cui il legame cede.' },
+    { id: 'activationBreak', label: 'Soglia di attivazione', unit: '', min: 0.1, max: 1, def: 0.8, group: 'energia', phase: true, desc: 'S1: energia interna a cui un legame gia sollecitato cede.' },
+
+    { id: 'count', label: 'Numero di particelle', unit: '', min: 50, max: 4000, def: 500, group: 'simulazione', phase: false, desc: 'Richiede un riavvio per avere effetto.' },
+    { id: 'seed', label: 'Seed', unit: '', min: 1, max: 1000000, def: 1, group: 'simulazione', phase: false, desc: 'Seme del generatore deterministico; richiede un riavvio.' },
+    { id: 'fieldW', label: 'Larghezza campo', unit: '', min: 20, max: 120, def: 48, group: 'simulazione', phase: false, desc: 'Dominio in unita di mondo; richiede un riavvio.' },
+    { id: 'fieldH', label: 'Altezza campo', unit: '', min: 12, max: 80, def: 27, group: 'simulazione', phase: false, desc: 'Dominio in unita di mondo; richiede un riavvio.' },
+    { id: 'r0', label: 'Distanza preferita', unit: '', min: 0.4, max: 4, def: 1.2, group: 'simulazione', phase: false, desc: 'Distanza di equilibrio tra le particelle; richiede un riavvio.' },
+    { id: 'rc', label: 'Raggio di interazione', unit: '', min: 0.8, max: 8, def: 3.5, group: 'simulazione', phase: false, desc: 'Oltre questa distanza la coppia non interagisce; richiede un riavvio.' },
+    { id: 'maxBonds', label: 'Max legami per particella', unit: '', min: 1, max: 12, def: 6, group: 'simulazione', phase: false, desc: 'Tetto di coordinazione; richiede un riavvio.' },
+    { id: 'cooldown', label: 'Raffreddamento anti-sfarfallio', unit: 's', min: 0, max: 3, def: 0.6, group: 'simulazione', phase: false, desc: 'Una coppia non si rilega entro questo tempo da una rottura; richiede un riavvio.' },
+    { id: 'rForm', label: 'Raggio di formazione legame', unit: '', min: 0.4, max: 6, def: 2.0, group: 'simulazione', phase: false, desc: 'Distanza sotto cui un legame puo nascere; richiede un riavvio.' },
+    { id: 'simSpeed', label: 'Velocita simulazione', unit: 'x', min: 0.1, max: 4, def: 1, group: 'simulazione', phase: false, desc: 'Moltiplicatore del tempo simulato per secondo reale.' },
+    { id: 'wallK', label: 'Forza delle pareti morbide', unit: '', min: 0, max: 400, def: 60, group: 'simulazione', phase: false, desc: 'Richiamo verso linterno vicino al bordo: evita che le particelle si accumulino sulle pareti.' },
+    { id: 'wallMargin', label: 'Margine delle pareti', unit: '', min: 0.5, max: 12, def: 3, group: 'simulazione', phase: false, desc: 'Spessore della zona di richiamo lungo il bordo.' }
+  ];
+  var BY_ID = {};
+  SCHEMA.forEach(function (p) { BY_ID[p.id] = p; });
+
+  var PHASE_IDS = ['kRep', 'kAtt', 'noise', 'damping', 'flow', 'bondK', 'bondForm', 'bondBreak', 'stressRate', 'stressDecay', 'actuator', 'fatigue', 'fatigueBreak', 'activationBreak'];
+
+  /* M0-09 / D-808: integrator stability bound (a numerical tolerance, A5). */
+  var STABILITY_LIMIT = 2, STABILITY_MARGIN = 0.95;
+
+  /* Default keyframes per phase. Fire = repulsion, no cohesion, no bonds.
+   * Earth = cooling, cohesion, bonds form. Air = flow, elastic bonds.
+   * Water = near-frozen ordered network + energy charging (chosen rupture model).
+   *
+   * Cycle 011 (M1), AIR + EARTH keyframe experiments (BOTH REVERTED): during
+   * V2.2 both keyframes were re-tuned (earth: slow formation bondForm 5 /
+   * bondBreak 0.35 to keep condensation ongoing; air: sub-percolation churning
+   * groups kAtt 5 / noise 1.4 / damping 2.2 / flow 10 / bondK 25 / bondForm 2 /
+   * bondBreak 0.2) to expose each phase's canonical DYNAMICS — and both were
+   * then REVERTED to the historical values below. Reason (reproduced across
+   * ~15 variants): without a saturated bond network the attraction free-fall
+   * penetrates the soft core (rattle regime: overlap up to 89%, meanNN 0.16
+   * at 12 s), and a moderate exclusion core is NOT integrable at dt=1/240
+   * (two documented rejections in forces.js). Those measurements were taken
+   * with the INVERTED pair-force sign (fixed in cycle 013).
+   *
+   * Cycle 014 (C1 of cycle 013): with the CORRECT sign, the collapse comes from
+   * the long-range pair attraction (ablation: kAtt=0 -> network open; bondK=0 &
+   * form=0 & kAtt>0 -> still collapse). The core is reworked by enabling the
+   * exclusion core (EXCL_CORE=10, forces.js) AND scaling cohesion x0.25 here:
+   * earth kAtt 12->3, air 6->1.5, water 12->3. This returns the three sim metrics
+   * (meanNN, overlap, pinning) inside threshold with the thresholds UNCHANGED, on
+   * 5 selection + 3 reserved seeds. The cycle-010 visual defects (Air reads as a
+   * frozen network) and the terra/acqua regimes (0/3) remain OPEN (cycle-013
+   * conditions C5/C6): the reduced cohesion does not create order. The V2.2
+   * validation Regista uses its own DECLARED keyframes (lab/tools/detect.mjs). */
+  function defaultPhases() {
+    return {
+      fire:  { kRep: 24, kAtt: 0,  noise: 6,   damping: 0.4, flow: 0,    bondK: 120, bondForm: 0,  bondBreak: 0.12, stressRate: 0,    stressDecay: 0.5,  actuator: 0, fatigue: 0, fatigueBreak: 4, activationBreak: 0.8 },
+      earth: { kRep: 24, kAtt: 3,  noise: 0.8, damping: 3.0, flow: 0,    bondK: 120, bondForm: 14, bondBreak: 0.5,  stressRate: 0,    stressDecay: 0.5,  actuator: 0, fatigue: 0, fatigueBreak: 4, activationBreak: 0.8 },
+      air:   { kRep: 24, kAtt: 1.5, noise: 1.6, damping: 0.8, flow: 6,    bondK: 40,  bondForm: 5,  bondBreak: 0.7,  stressRate: 0,    stressDecay: 0.3,  actuator: 0, fatigue: 0, fatigueBreak: 4, activationBreak: 0.8 },
+      water: { kRep: 24, kAtt: 3,  noise: 0,    damping: 6.0, flow: 0.15, bondK: 200, bondForm: 24, bondBreak: 0.5,  stressRate: 0.07, stressDecay: 0,    actuator: 0, fatigue: 0, fatigueBreak: 4, activationBreak: 0.8 }
+    };
+  }
+
+  function defaults() {
+    var c = {
+      schema: 'particle-elements/v1',
+      engineVersion: '1.0.0',
+      model: 'C',          /* A | B | C */
+      rupture: 'S1',       /* S1 activation | S2 elastic | S3 actuator | S4 fatigue */
+      schedule: { order: ['fire', 'earth', 'air', 'water'], duration: { fire: 8, earth: 12, air: 12, water: 14 }, transition: 4, mode: 'timeline' },
+      phases: defaultPhases(),
+      /* Cycle 011 (M2): heterogeneous population. mode 'dist' = per-particle
+       * multipliers from the declared distributions; 'legacy' = all 1 (the
+       * pre-cycle-011 engine). seed undefined = follow the engine seed. */
+      population: {
+        mode: 'dist',
+        seed: undefined,
+        properties: JSON.parse(JSON.stringify(PE.Population.DEFAULT_PROPERTIES)),
+        corr: JSON.parse(JSON.stringify(PE.Population.DEFAULT_CORR))
+      },
+      view: { mode: 'bonds', palette: 'spec' }
+    };
+    SCHEMA.forEach(function (p) { if (!p.phase) { c[p.id] = p.def; } });
+    return c;
+  }
+
+  function clampTo(param, v) { return Math.min(param.max, Math.max(param.min, v)); }
+
+  /* Validate a candidate config against the schema. Returns {ok, config, errors[]}. */
+  function validate(raw) {
+    var errors = [];
+    if (!raw || typeof raw !== 'object') { return { ok: false, config: null, errors: ['config non e un oggetto'] }; }
+    if (raw.schema !== 'particle-elements/v1') { errors.push('schema non riconosciuto: ' + raw.schema); }
+    var c = defaults();
+    if (typeof raw.engineVersion === 'string') { c.engineVersion = raw.engineVersion; }
+    if (raw.model === 'A' || raw.model === 'B' || raw.model === 'C') { c.model = raw.model; }
+    if (raw.rupture === 'S1' || raw.rupture === 'S2' || raw.rupture === 'S3' || raw.rupture === 'S4') { c.rupture = raw.rupture; }
+    if (raw.schedule && typeof raw.schedule === 'object') {
+      var s = raw.schedule;
+      if (Array.isArray(s.order) && s.order.length === 4 && s.order.every(function (n) { return ['fire', 'earth', 'air', 'water'].indexOf(n) >= 0; })) { c.schedule.order = s.order.slice(); }
+      if (s.duration) { ['fire', 'earth', 'air', 'water'].forEach(function (n) { if (Number.isFinite(s.duration[n]) && s.duration[n] > 0) { c.schedule.duration[n] = Math.min(120, s.duration[n]); } }); }
+      if (Number.isFinite(s.transition) && s.transition >= 0) { c.schedule.transition = Math.min(30, s.transition); }
+      if (s.mode === 'timeline') { c.schedule.mode = s.mode; }
+      else if (s.mode === 'adaptive') { errors.push('modalita adaptive rimossa (M0-08): usare timeline'); }
+      else if (s.mode !== undefined) { errors.push('modalita sconosciuta: ' + s.mode); }
+      /* M0-09: the order must be a permutation (no duplicates) */
+      if (Array.isArray(s.order)) {
+        var seen = {}, dup = false;
+        s.order.forEach(function (nm) { if (seen[nm]) { dup = true; } seen[nm] = true; });
+        if (dup) { errors.push('schedule.order contiene duplicati'); }
+      }
+    }
+    SCHEMA.forEach(function (p) {
+      if (!p.phase) { if (Number.isFinite(raw[p.id])) { c[p.id] = clampTo(p, raw[p.id]); } }
+    });
+    if (raw.phases && typeof raw.phases === 'object') {
+      Object.keys(c.phases).forEach(function (name) {
+        var src = raw.phases[name];
+        if (!src) { return; }
+        PHASE_IDS.forEach(function (id) {
+          if (Number.isFinite(src[id])) { c.phases[name][id] = clampTo(BY_ID[id], src[id]); }
+        });
+      });
+    }
+    /* cross constraints (AC-643 / M0-09) */
+    Object.keys(c.phases).forEach(function (name) {
+      var k = c.phases[name];
+      /* M0-09 / D-807: anti-collapse WITHOUT the kRep>0 exception. With kRep=0 the
+       * only safe attraction is 0. Applies to each phase (the worst case is the
+       * phase itself; with a population it will be min rep vs max att). */
+      if (k.kAtt >= 0.6 * k.kRep && !(k.kRep === 0 && k.kAtt === 0)) {
+        errors.push('fase ' + name + ': kAtt (' + k.kAtt + ') deve essere < 0.6*kRep (' + (0.6 * k.kRep).toFixed(1) + ')');
+      }
+    });
+    /* Cycle 011 (M2): population distributions — validated, merged with defaults
+     * (a partial population object is legal: the params suite builds one). */
+    c.population = validatePopulation(raw.population, errors);
+    /* Cycle 012 (G-M1b): optional planetary mode. Absent → legacy (no key). */
+    c.planets = validatePlanets(raw.planets, errors);
+    /* M0-09 / D-808: integrator stability on the worst case. omega = sqrt(k/m);
+     * the method is stable for omega*dt < 2. We reject at a declared numerical
+     * margin (A5: a tolerance, not a project threshold). With a population the
+     * worst case uses the DECLARED minimum mass (dist) or 1 (legacy). */
+    var maxK = 0, i2;
+    Object.keys(c.phases).forEach(function (name) { if (c.phases[name].bondK > maxK) { maxK = c.phases[name].bondK; } });
+    /* Cycle 012: the planetary modulation multiplies the base strengths by up
+     * to exp(L). The stability and repulsion-budget checks must use the
+     * ENVELOPE, not the declared maxima (Destroyer c2). */
+    var envUp = c.planets ? Math.exp(c.planets.L) : 1;
+    if (c.planets) { maxK *= envUp; }
+    var minM = c.population.mode === 'dist' ? c.population.properties.mass.min : 1;
+    if (minM <= 0) { errors.push('massa minima non positiva: ' + minM); }
+    else {
+      var omega = Math.sqrt(maxK / minM), wdt = omega * PE.Engine.getDt();
+      if (wdt >= STABILITY_LIMIT * STABILITY_MARGIN) {
+        errors.push('stabilita: omega_max*dt = ' + wdt.toFixed(3) + ' >= ' + (STABILITY_LIMIT * STABILITY_MARGIN).toFixed(2) + ' (limite ' + STABILITY_LIMIT + ' con margine ' + STABILITY_MARGIN + ')');
+      }
+    }
+    /* Cycle 011 (D-813): worst-case short-range repulsion. The soft core reaches
+     * Q_ij at r=0; the per-step velocity kick Q/m·dt must stay far below the
+     * VMAX clamp so the clamp cannot become the hidden integrator. Declared
+     * budget: Q_max/m_min·dt <= 4 (at dt=1/240 that is Q/m <= 960). */
+    if (c.population.mode === 'dist') {
+      var maxRep = 0;
+      Object.keys(c.phases).forEach(function (name) { if (c.phases[name].kRep > maxRep) { maxRep = c.phases[name].kRep; } });
+      var kick = maxRep * c.population.properties.repM.max / c.population.properties.mass.min * PE.Engine.getDt();
+      if (c.planets) { kick *= envUp; }
+      if (kick > 4) { errors.push('stabilita repulsione: Q_max/m_min*dt = ' + kick.toFixed(2) + ' > 4 (riduci repM.max o alza mass.min)'); }
+    }
+    if (c.schedule.transition > Math.min(c.schedule.duration.fire, c.schedule.duration.earth, c.schedule.duration.air, c.schedule.duration.water)) {
+      errors.push('la transizione (' + c.schedule.transition + 's) non puo superare la durata della fase piu corta');
+    }
+    if (c.rForm < c.r0) { errors.push('rForm (' + c.rForm + ') deve essere >= r0 (' + c.r0 + ')'); }
+    /* M0-09: cells must reach the formation radius; else a pair can form a bond
+     * outside the neighbour scan. */
+    if (c.rForm > c.rc) { errors.push('rForm (' + c.rForm + ') deve essere <= rc (' + c.rc + ')'); }
+    return { ok: errors.length === 0, config: c, errors: errors };
+  }
+
+  /* M0-09 / AC-808: the #selftest&t= parameter must be bounded. A declared limit
+   * prevents an unbounded simulated-time loop from a hand-edited URL. */
+  var SELFTEST_MAX_SECONDS = 600;
+  function validateSelftestTime(t) {
+    if (t === undefined || t === null || t === '') { return { ok: true, seconds: 46 }; }
+    var v = Number(t);
+    if (!Number.isFinite(v) || v <= 0) { return { ok: false, seconds: 46, error: 't non numerico o non positivo' }; }
+    if (v > SELFTEST_MAX_SECONDS) { return { ok: false, seconds: SELFTEST_MAX_SECONDS, error: 't (' + v + 's) oltre il limite ' + SELFTEST_MAX_SECONDS + 's' }; }
+    return { ok: true, seconds: v };
+  }
+
+  /* Cycle 011 (M2): validate/merge the population spec. Partial input is legal
+   * (unknown keys dropped, every field clamped/checked). Q1/Q3 of the UX check:
+   * no impossible distribution can survive into the config. */
+  function validatePopulation(raw, errors) {
+    var d = defaults().population;
+    var out = { mode: d.mode, seed: undefined, properties: {}, corr: {} };
+    var hasRaw = raw && typeof raw === 'object';
+    if (hasRaw) {
+      if (raw.mode === 'legacy' || raw.mode === 'dist') { out.mode = raw.mode; }
+      else if (raw.mode !== undefined) { errors.push('population.mode sconosciuto: ' + raw.mode); }
+      if (Number.isFinite(raw.seed)) { out.seed = Math.min(1000000, Math.max(1, Math.round(raw.seed))); }
+    }
+    var src = hasRaw && raw.properties && typeof raw.properties === 'object' ? raw.properties : {};
+    PE.Population.ORDER.forEach(function (name) {
+      var def = d.properties[name], s = src[name] && typeof src[name] === 'object' ? src[name] : {};
+      var spec = { shape: def.shape, mean: def.mean, sd: def.sd, min: def.min, max: def.max };
+      if (PE.Population.SHAPES.indexOf(s.shape) >= 0) { spec.shape = s.shape; }
+      else if (s.shape !== undefined) { errors.push('population.properties.' + name + '.shape sconosciuta: ' + s.shape); }
+      ['mean', 'sd', 'min', 'max'].forEach(function (f) {
+        if (Number.isFinite(s[f])) {
+          var lim = f === 'mean' || f === 'sd' ? [0, 100] : [0.01, 100];
+          spec[f] = Math.min(lim[1], Math.max(lim[0], s[f]));
+        }
+      });
+      if (spec.sd < 0) { spec.sd = 0; }
+      if (spec.min >= spec.max) { errors.push('population.properties.' + name + ': min (' + spec.min + ') deve essere < max (' + spec.max + ')'); spec.max = spec.min + 0.01; }
+      if (name === 'mass' && spec.min <= 0) { errors.push('population.properties.mass.min deve essere > 0'); }
+      if (name === 'rhoM' && spec.max > 1) { spec.max = 1; }  /* per-pair radius cannot exceed the grid's rc */
+      out.properties[name] = spec;
+    });
+    if (hasRaw && raw.corr && typeof raw.corr === 'object') {
+      Object.keys(raw.corr).forEach(function (key) {
+        var parts = key.split('-');
+        if (parts.length === 2 && PE.Population.ORDER.indexOf(parts[0]) >= 0 && PE.Population.ORDER.indexOf(parts[1]) >= 0) {
+          var v = Number(raw.corr[key]);
+          if (Number.isFinite(v)) { out.corr[key] = Math.max(-0.9, Math.min(0.9, v)); }
+        } else { errors.push('population.corr chiave sconosciuta: ' + key); }
+      });
+    }
+    return out;
+  }
+
+  /* Cycle 012 (G-M1b): validate/merge the optional planetary block. Absent →
+   * null (legacy). Unknown keys are dropped; L bounds the log-clamp; kappa ∈
+   * [0,1]; refresh ≥ 1; periods positive and bounded; shapes from the list. */
+  function validatePlanets(raw, errors) {
+    if (raw === undefined || raw === null) { return null; }
+    if (typeof raw !== 'object') { errors.push('planets non e un oggetto'); return null; }
+    var PLAN = PE.Planets.PLANETS, SH = PE.Planets.SHAPES;
+    var out = { L: 1.0, kappa: 0.25, refresh: 8, kM: 0, kT: 0, sens: { sd: 0.3, min: 0.1, max: 2.5 }, planets: {} };
+    if (Number.isFinite(raw.L)) { out.L = Math.min(1.5, Math.max(0.05, raw.L)); }
+    if (Number.isFinite(raw.kappa)) { out.kappa = Math.min(1, Math.max(0, raw.kappa)); }
+    if (Number.isFinite(raw.refresh)) { out.refresh = Math.min(64, Math.max(1, Math.round(raw.refresh))); }
+    if (Number.isFinite(raw.kM)) { out.kM = Math.min(200, Math.max(0, raw.kM)); }
+    if (Number.isFinite(raw.kT)) { out.kT = Math.min(200, Math.max(0, raw.kT)); }
+    if (raw.sens && typeof raw.sens === 'object') {
+      ['sd', 'min', 'max'].forEach(function (f) { if (Number.isFinite(raw.sens[f])) { out.sens[f] = Math.min(10, Math.max(0, raw.sens[f])); } });
+      if (out.sens.min >= out.sens.max) { errors.push('planets.sens: min deve essere < max'); out.sens.max = out.sens.min + 0.1; }
+    }
+    for (var q = 0; q < PLAN.length; q++) {
+      var name = PLAN[q], src = (raw.planets && raw.planets[name]) || {};
+      var def = PE.Planets.DEF[name];
+      var p = { T: def.T, shape: def.shape, A: def.A };
+      if (Number.isFinite(src.T)) { p.T = Math.min(3600, Math.max(0.5, src.T)); }
+      if (Number.isFinite(src.A)) { p.A = Math.min(3, Math.max(0, src.A)); }
+      if (SH.indexOf(src.shape) >= 0) { p.shape = src.shape; }
+      else if (src.shape !== undefined) { errors.push('planets.' + name + '.shape sconosciuta: ' + src.shape); }
+      out.planets[name] = p;
+    }
+    return out;
+  }
+
+  function phaseIds() { return PHASE_IDS.slice(); }
+
+  PE.Params = { SCHEMA: SCHEMA, BY_ID: BY_ID, PHASE_IDS: PHASE_IDS, defaults: defaults, defaultPhases: defaultPhases, validate: validate, clampTo: clampTo, validateSelftestTime: validateSelftestTime, SELFTEST_MAX_SECONDS: SELFTEST_MAX_SECONDS, STABILITY_LIMIT: STABILITY_LIMIT, STABILITY_MARGIN: STABILITY_MARGIN, POP_ORDER: PE.Population.ORDER, POP_SHAPES: PE.Population.SHAPES };
+})();
+
+/* ==== lab/src/sim/grid.js ==== */
+/* Particle Elements — uniform spatial grid (pure).
+ * Counting-style linked-list grid rebuilt each step. Cell size = interaction
+ * radius, so a neighbourhood scan visits 9 cells. Deterministic iteration:
+ * insertion walks id 0..N-1, and buckets are walked in storage order.
+ * Out-of-range positions are clamped AND counted (grid.escaped), so a NaN or a
+ * runaway particle is visible instead of silently dropping out of the scan.
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  function Grid(worldW, worldH, cell) {
+    this.cell = cell;
+    this.nx = Math.max(1, Math.ceil(worldW / cell));
+    this.ny = Math.max(1, Math.ceil(worldH / cell));
+    this.head = new Int32Array(this.nx * this.ny);
+    this.next = new Int32Array(0);
+    this.escaped = 0;
+  }
+  Grid.prototype.ensure = function (n) {
+    if (this.next.length < n) { this.next = new Int32Array(n); }
+    this.escaped = 0;
+  };
+  Grid.prototype.build = function (x, y, n) {
+    this.ensure(n);
+    var head = this.head, next = this.next, nx = this.nx, ny = this.ny, cell = this.cell;
+    head.fill(-1);
+    for (var i = 0; i < n; i++) {
+      var xi = x[i], yi = y[i];
+      var gx = Math.floor(xi / cell), gy = Math.floor(yi / cell);
+      if (!(gx >= 0 && gx < nx && gy >= 0 && gy < ny)) { this.escaped++; gx = gx < 0 ? 0 : (gx >= nx ? nx - 1 : gx); gy = gy < 0 ? 0 : (gy >= ny ? ny - 1 : gy); if (!(gx >= 0)) { gx = 0; } if (!(gy >= 0)) { gy = 0; } }
+      var c = gx + nx * gy;
+      next[i] = head[c];
+      head[c] = i;
+    }
+  };
+
+  PE.Grid = Grid;
+})();
+
+/* ==== lab/src/sim/forces.js ==== */
+/* Particle Elements — force laws (pure).
+ * Pair force f(r): positive = repulsion, negative = attraction.
+ *   r <  r0            -> repulsion, kRep * (r0 - r)/r0      (soft core; stiff near 0)
+ *   r0 <= r < rc       -> attraction, -kAtt * (1 - u),  u = (r-r0)/(rc-r0)
+ *   r >= rc            -> 0
+ * The equilibrium spacing is where repulsion balances attraction: r* = r0*(1 - kAtt/kRep)
+ * for kAtt < kRep. This is the whole anti-collapse mechanism (D-608): with kAtt < 0.6*kRep
+ * no pair settles below ~0.4*r0, so "collapsed" pairs are impossible by construction.
+ * Bond force is signed the same way (r > rest -> attraction, r < rest -> repulsion).
+ *
+ * Cycle 011 (M2), integration §4.2 — SHORT-RANGE EXCLUSION (dist mode only):
+ * with heterogeneous repulsion, weak-rep pairs (Q_ij ~ 0.6·kRep) can be squeezed
+ * to the same point by the bond network tension (reproduced: coincident
+ * strangers at saturated degree, overlap 28% in Air). The declared exclusion is
+ * a stiff quadratic core scaled by the BASE kRep (independent of the individual
+ * multipliers, so it never vanishes for weak-rep pairs):
+ *   F_excl = exclK * u^2,  u = (r0 - r)/r0,  exclK = EXCL_CORE * kRep
+ *   U_excl = exclK * r0 * u^3 / 3            (F = -dU/dr; enters the ledger)
+ * Legacy mode passes exclK = 0 -> bit-identical to the pre-cycle-011 engine.
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  var EXCL_CORE = 10;   /* declared stiffness of the exclusion core (dist mode).
+                        * ADOPTED in cycle 014 (C1 of cycle 013) TOGETHER WITH a
+                        * reduced cohesion: kAtt x0.25 in earth/air/water. The two
+                        * cycle-011 rejections below were measured with the INVERTED
+                        * pair-force sign (corrected in cycle 013, D-012-SIGN) and
+                        * with kAtt UNCHANGED; re-measured with the correct sign and
+                        * kAtt x0.25 the three sim metrics stay in threshold on seeds
+                        * 1,7,42,3,5 (selection) and 101,202,303 (reserved):
+                        * meanNN 0.67-0.69, overlap max 10.8-17.0%, pinning 0%.
+                        * Historical cycle-011 evidence (kept for the record): a stiff
+                        * core passed through at fire speeds; a moderate core (2*kRep)
+                        * was unstable in the network-free rattle (vmax 822, amax 1.2e5)
+                        * with overlap unchanged (89% at 12 s in Air). Legacy mode still
+                        * passes exclK = 0 -> bit-identical to the pre-cycle-011 engine. */
+
+  function pairForce(r, r0, rc, kRep, kAtt, exclK) {
+    if (r < r0) {
+      var u = (r0 - r) / r0;
+      return kRep * u + (exclK || 0) * u * u;
+    }
+    var span = rc - r0;
+    var u2 = (r - r0) / span;
+    if (u2 >= 1) { return 0; }
+    return -kAtt * (1 - u2);
+  }
+
+  /* Pair potential U(r) with F_rep = -dU/dr (f>0 = repulsion) and U(rc) = 0; the attraction well is NEGATIVE (cycle 013).
+   *  Used by the ledger (M0-06):
+   * the SAME kk (clamped) the force loop uses must be passed, so the account is
+   * independent of, but consistent with, the force. */
+  function pairPotential(r, r0, rc, kRep, kAtt, exclK) {
+    if (r >= rc) { return 0; }
+    var span = rc - r0;
+    if (r >= r0) {
+      var u = (r - r0) / span;
+      return -kAtt * span * (1 - u) * (1 - u) / 2;
+    }
+    var ur0 = -kAtt * span / 2;
+    var u2b = (r0 - r) / r0;
+    var uEx = (exclK || 0) * r0 * u2b * u2b * u2b / 3;
+    return ur0 + kRep * (r0 - r) * (r0 - r) / (2 * r0) + uEx;
+  }
+
+  /* Bond spring potential (F = -dU/dr). */
+  function bondPotential(r, rest, k) { var d = r - rest; return 0.5 * k * d * d; }
+
+  /* Divergence-free-ish double-cosine flow (used by the Air regime and as an explicit,
+   * declared field - a "stage direction" the spec allows in 2.2, not an emergent force).
+   * Returns [fx, fy] with zero mean; phase advances with sim time. */
+  function flow(x, y, t, w, h) {
+    var kx = 6.283185307179586 * 2 / w;
+    var ky = 6.283185307179586 * 1.5 / h;
+    var c = Math.cos(kx * x + t), s = Math.sin(ky * y);
+    var sc = Math.sin(kx * x + t), cc = Math.cos(ky * y);
+    return [2 * c * s, -2 * (kx / ky) * sc * cc];
+  }
+
+  /* Cycle 011 (M2): the SINGLE source of the effective pair coefficients.
+   * The force loop, the energy ledger and the regia account all read the pair
+   * through this function, so the account can never diverge from the force
+   * (Critic F7). Writes into `out` (reused, no allocation):
+   *   out[0]=Q_ij  out[1]=K_ij  out[2]=r0_ij  out[3]=rc_ij  out[4]=clamped(0/1)
+   * - dist mode:  Q = kRep·(repM_i+repM_j)/2, K = kAtt·sqrt(attM_i·attM_j)
+   *   (geometric mean -> selective attraction, integration §4.1/§5.3),
+   *   radii scaled by min(rhoM_i,rhoM_j); anti-collapse clamp K <= 0.6·Q by
+   *   construction, signalled (not silently applied) via out[4].
+   * - legacy mode: unit multipliers + the historical susc rule -> the exact
+   *   pre-cycle-011 coefficients.
+   * `p` is the parameter set (current or previous globals). */
+  function pairCoeffs(out, eng, i, j, p, old) {
+    var r0 = eng.config.r0, rc = eng.config.rc;
+    if (eng.popMode === 'dist') {
+      /* Cycle 012: read the EFFECTIVE multipliers (planetary) when present.
+       * In legacy mode repE===repM, rhoE===rhoM and attS===sqrt(attM), so the
+       * result is bit-identical to the pre-cycle-012 code (AC-1202). `old`
+       * selects the PREVIOUS refresh buffers for the modulation ΔU account. */
+      var rep = old ? eng.repEP : eng.repE;
+      var rho = old ? eng.rhoEP : eng.rhoE;
+      var att = old ? eng.attSP : eng.attS;
+      var rm = rho[i] < rho[j] ? rho[i] : rho[j];
+      var q = p.kRep * (rep[i] + rep[j]) * 0.5;
+      var k = p.kAtt * att[i] * att[j];
+      var c = 0.6 * q;
+      var clamped = 0;
+      if (k > c) { k = c; clamped = 1; }
+      out[0] = q; out[1] = k; out[2] = r0; out[3] = rc * rm; out[4] = clamped;
+      out[5] = EXCL_CORE * p.kRep;   /* exclusion core (§4.2), base-scaled */
+    } else {
+      var kk = p.kAtt, cl = 0;
+      if (eng.flags.densityAttr) {
+        kk *= 1 + 0.3 * (eng.susc[i] + eng.susc[j]);
+        if (kk > 0.6 * p.kRep) { kk = 0.6 * p.kRep; cl = 1; }
+      }
+      out[0] = p.kRep; out[1] = kk; out[2] = r0; out[3] = rc; out[4] = cl; out[5] = 0;
+    }
+    return out;
+  }
+
+  PE.Forces = { pairForce: pairForce, pairPotential: pairPotential, bondPotential: bondPotential, flow: flow, pairCoeffs: pairCoeffs, EXCL_CORE: EXCL_CORE };
+})();
+
+/* ==== lab/src/sim/bonds.js ==== */
+/* Particle Elements — bond pool (pure).
+ * Fixed-capacity Structure-of-Arrays pool (indices, not objects) + a Map from
+ * pair key to slot, + per-particle adjacency with a hard degree cap.
+ * Lifecycle: form (hysteresis r < rForm, age 0), age up, reinforce/weaken,
+ * break (strain over a threshold, or the rupture model's state variable).
+ *
+ * M0-04: the swap-remove iterates ONE declared field list (`FIELDS`), so a field
+ * added to the pool is copied on removal by construction. lab/tests/registry.test.mjs
+ * reflects over the typed arrays here and fails if one is not in the registry.
+ *
+ * M0-03: the cooldown is a RESIDUAL TIME (seconds left), decayed every sub-step,
+ * not an absolute instant (`until`). A saved/restored state therefore carries no
+ * hidden clock: the cooldown is state like any other (D-804).
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  function Bonds(capacity, n, cooldownSlots) {
+    this.cap = capacity;
+    this.n = 0;
+    this.particleCount = n;
+    /* The single declared field list: every per-slot field, so swap-remove and
+     * the registry can never disagree. */
+    this.fields = ['a', 'b', 'age', 'rest', 'strain', 'fatigue', 'strength'];
+    this.a = new Int32Array(capacity);
+    this.b = new Int32Array(capacity);
+    this.age = new Float64Array(capacity);
+    this.rest = new Float64Array(capacity);
+    this.strain = new Float64Array(capacity);
+    this.fatigue = new Float64Array(capacity);
+    this.strength = new Float64Array(capacity);
+    this.index = new Map();
+    this.adj = new Array(n);
+    var i;
+    for (i = 0; i < n; i++) { this.adj[i] = []; }
+    /* cooldown: per particle, a small ring of {partner, remaining seconds} */
+    this.cdSlots = cooldownSlots || 4;
+    this.cdPartner = new Array(n);
+    this.cdUntil = new Array(n);
+    for (i = 0; i < n; i++) { this.cdPartner[i] = new Int32Array(this.cdSlots).fill(-1); this.cdUntil[i] = new Float64Array(this.cdSlots); }
+    this.formed = 0;
+    this.broken = 0;
+    this.brokenByCause = { strain: 0, activation: 0, fatigue: 0 };
+  }
+  Bonds.prototype.key = function (i, j) { return i < j ? i * 100000 + j : j * 100000 + i; };
+  Bonds.prototype.has = function (i, j) { return this.index.has(this.key(i, j)); };
+
+  /* Cooldown deadline is now expressed as REMAINING seconds; O(N·slots) decay. */
+  Bonds.prototype.decayCooldown = function (dt) {
+    var n = this.particleCount, slots = this.cdSlots, partners = this.cdPartner, until = this.cdUntil;
+    for (var i = 0; i < n; i++) {
+      var u = until[i];
+      for (var k = 0; k < slots; k++) { if (u[k] > 0) { u[k] -= dt; if (u[k] < 0) { u[k] = 0; } } }
+    }
+  };
+  Bonds.prototype.cooldownBlocks = function (i, j) {
+    var p = this.cdPartner[i], u = this.cdUntil[i];
+    for (var k = 0; k < this.cdSlots; k++) { if (p[k] === j && u[k] > 0) { return true; } }
+    return false;
+  };
+  Bonds.prototype.noteCooldown = function (i, j, seconds) {
+    var p = this.cdPartner[i], u = this.cdUntil[i], slot = 0;
+    for (var k = 1; k < this.cdSlots; k++) { if (u[k] < u[slot]) { slot = k; } }
+    p[slot] = j; u[slot] = seconds;
+  };
+  Bonds.prototype.canAdd = function (i, j, maxDeg) {
+    return this.n < this.cap && this.index.get(this.key(i, j)) === undefined &&
+      this.adj[i].length < maxDeg && this.adj[j].length < maxDeg &&
+      !this.cooldownBlocks(i, j) && !this.cooldownBlocks(j, i);
+  };
+  Bonds.prototype.add = function (i, j, rest) {
+    var s = this.n++;
+    this.a[s] = i; this.b[s] = j; this.age[s] = 0; this.rest[s] = rest;
+    this.strain[s] = 0; this.fatigue[s] = 0; this.strength[s] = 1;
+    this.index.set(this.key(i, j), s);
+    this.adj[i].push(j); this.adj[j].push(i);
+    this.formed++;
+    return s;
+  };
+  /* Returns [i, j] if it removed something, else null. `cooldown` is the residual
+   * time (seconds) the pair must wait before it can re-form. */
+  Bonds.prototype.remove = function (k, cooldown) {
+    var s = this.index.get(k);
+    if (s === undefined) { return null; }
+    var i = this.a[s], j = this.b[s];
+    this.adj[i].splice(this.adj[i].indexOf(j), 1);
+    this.adj[j].splice(this.adj[j].indexOf(i), 1);
+    this.index.delete(k);
+    if (cooldown !== undefined) { this.noteCooldown(i, j, cooldown); this.noteCooldown(j, i, cooldown); }
+    var last = --this.n;
+    if (s !== last) {
+      /* swap the last slot into the freed one — ONE field list (M0-04) */
+      var fields = this.fields;
+      for (var f = 0; f < fields.length; f++) { this[fields[f]][s] = this[fields[f]][last]; }
+      this.index.set(this.key(this.a[s], this.b[s]), s);
+    }
+    this.broken++;
+    return [i, j];
+  };
+
+  PE.Bonds = Bonds;
+})();
+
+/* ==== lab/src/sim/ledger.js ==== */
+/* Particle Elements — energy & momentum ledger (pure).
+ *
+ * M0-06 / V0.4: an energy balance whose accounts have INDEPENDENT formulas and
+ * are not defined as "the difference with the residual" (the tautology the
+ * Destroyer warned about, F-902/D-812). The window residual is
+ *
+ *     residual = ΔE_mechanical − Σ(measured accounts)
+ *
+ * where ΔE_mechanical is recomputed from the full state at the window edges, and
+ * each measured account is an exact kinematic/algebraic quantity accumulated at
+ * the moment the operator acts:
+ *   - noise    : m·v·dv + ½m·|dv|² per kick
+ *   - damping  : m·v·dv + ½m·|dv|² for dv = −γ·v·dt
+ *   - flow     : the drag toward the flow field, same formula
+ *   - clamps   : ½m·(|v_after|² − |v_before|²) for VMAX / boundary reversal
+ *   - events   : ΔU released/absorbed by bond formation, rupture and the actuator
+ * The residual is therefore, by construction, the integration error of the
+ * conservative forces plus any UNDECLARED source (an injected kick shows up here).
+ *
+ * Denominator of the relative residual: the mean mechanical energy of the window,
+ * with an absolute floor for nearly-static states (F-903/F-811). The accounts are
+ * reported separately, never folded into the denominator (no hidden tolerance).
+ *
+ * Momentum (V0.5): pair and bond forces are internal and equal/opposite, so the
+ * total momentum is conserved in isolation; the ledger reports it.
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  /* Cycle 011: mass-aware. Legacy population -> m=1 -> the pre-cycle-011 values. */
+  function kinetic(eng) {
+    var s = 0, vx = eng.vx, vy = eng.vy, m = eng.mass, n = eng.n;
+    for (var i = 0; i < n; i++) { s += m[i] * 0.5 * (vx[i] * vx[i] + vy[i] * vy[i]); }
+    return s;
+  }
+
+  function momentum(eng) {
+    var px = 0, py = 0, vx = eng.vx, vy = eng.vy, m = eng.mass;
+    for (var i = 0; i < eng.n; i++) { px += m[i] * vx[i]; py += m[i] * vy[i]; }
+    return [px, py];
+  }
+
+  /* Potential energy of conservative interactions, from the full state.
+   * Cycle 011: the pair coefficients come from the SAME single source as the
+   * force loop (PE.Forces.pairCoeffs), so the account cannot diverge from the
+   * force (Critic F7). */
+  function potential(eng) {
+    var cfg = eng.config, rc = cfg.rc, rc2 = rc * rc, x = eng.x, y = eng.y, n = eng.n;
+    var U = 0, i, j;
+    var p = eng.currentGlobals, pc = [0, 0, 0, 0, 0];
+    for (i = 0; i < n; i++) {
+      for (j = i + 1; j < n; j++) {
+        var dx = x[j] - x[i], dy = y[j] - y[i], d2 = dx * dx + dy * dy;
+        if (d2 >= rc2 || d2 === 0) { continue; }
+        var d = Math.sqrt(d2);
+        PE.Forces.pairCoeffs(pc, eng, i, j, p);
+        if (d >= pc[3]) { continue; }
+        U += PE.Forces.pairPotential(d, pc[2], pc[3], pc[0], pc[1], pc[5]);
+      }
+    }
+    /* bond springs (only when the spring is active) */
+    var bonds = eng.bonds, k = eng.currentGlobals.bondK;
+    if (k > 0) {
+      for (var s = 0; s < bonds.n; s++) {
+        var a = bonds.a[s], b = bonds.b[s];
+        var r = Math.hypot(x[a] - x[b], y[a] - y[b]);
+        U += PE.Forces.bondPotential(r, bonds.rest[s], k);
+      }
+    }
+    /* soft walls (conservative restoring force) */
+    var wm = cfg.wallMargin, wk = cfg.wallK;
+    if (wm > 0 && wk > 0) {
+      var kw = wk / wm;
+      for (i = 0; i < n; i++) {
+        if (x[i] < wm) { U += 0.5 * kw * (wm - x[i]) * (wm - x[i]); }
+        else if (x[i] > cfg.fieldW - wm) { var dxw = x[i] - (cfg.fieldW - wm); U += 0.5 * kw * dxw * dxw; }
+        if (y[i] < wm) { U += 0.5 * kw * (wm - y[i]) * (wm - y[i]); }
+        else if (y[i] > cfg.fieldH - wm) { var dyw = y[i] - (cfg.fieldH - wm); U += 0.5 * kw * dyw * dyw; }
+      }
+    }
+    return U;
+  }
+
+  function energy(eng) { return kinetic(eng) + potential(eng); }
+
+  /* A fresh, zeroed account set. */
+  function accounts() { return { noise: 0, damping: 0, damper: 0, flow: 0, clamps: 0, events: 0, actuator: 0, regia: 0, planet: 0, mom: 0, tang: 0, wallForm: 0, wallBreak: 0 }; }
+  function zero(a) { for (var k in a) { if (Object.prototype.hasOwnProperty.call(a, k)) { a[k] = 0; } } return a; }
+
+  /* Relative residual of a window: |ΔE − Σaccounts| / max(meanE, floor). */
+  function residual(E0, E1, acc, meanE, floor) {
+    var measured = acc.noise + acc.damping + acc.damper + acc.flow + acc.clamps + acc.events + acc.actuator + acc.regia + (acc.planet || 0) + (acc.mom || 0) + (acc.tang || 0);
+    var denom = Math.max(Math.abs(meanE), floor === undefined ? 1e-9 : floor);
+    return { delta: E1 - E0, measured: measured, residual: (E1 - E0) - measured, relative: Math.abs((E1 - E0) - measured) / denom };
+  }
+
+  PE.Ledger = { kinetic: kinetic, potential: potential, energy: energy, momentum: momentum, accounts: accounts, zero: zero, residual: residual };
+})();
+
+/* ==== lab/src/sim/phase.js ==== */
+/* Particle Elements — Phase Controller (pure).
+ * Timeline mode (mandatory, section 8-A): durations + smoothstep transitions.
+ * M0-08: the broken `adaptive` mode (never called by the engine) is REMOVED.
+ * The controller only produces PARAMETERS. It holds no particle state and
+ * cannot write it (AC-609).
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  var smooth = function (x) { x = x < 0 ? 0 : (x > 1 ? 1 : x); return x * x * (3 - 2 * x); };
+
+  function blend(prev, cur, f, ids) {
+    var out = {};
+    for (var k = 0; k < ids.length; k++) { var id = ids[k]; out[id] = prev[id] + (cur[id] - prev[id]) * f; }
+    return out;
+  }
+
+  function phaseIndexAt(order, duration, t) {
+    var cycle = 0, i;
+    for (i = 0; i < order.length; i++) { cycle += duration[order[i]]; }
+    var tc = ((t % cycle) + cycle) % cycle, acc = 0;
+    for (i = 0; i < order.length; i++) {
+      var d = duration[order[i]];
+      if (tc < acc + d - 1e-9) { return { i: i, tc: tc, local: tc - acc, cycle: cycle }; }
+      acc += d;
+    }
+    return { i: order.length - 1, tc: tc, local: 0, cycle: cycle };
+  }
+
+  function Controller(config) {
+    this.order = config.schedule.order;
+    this.duration = config.schedule.duration;
+    this.transition = config.schedule.transition;
+    this.mode = config.schedule.mode;
+    this.phases = config.phases;
+    this.ids = PE.Params.PHASE_IDS;
+  }
+
+  /* Return {name, i, local, cycle, params, blending} for sim time t. */
+  Controller.prototype.at = function (t) {
+    var r = phaseIndexAt(this.order, this.duration, t);
+    var name = this.order[r.i];
+    var cur = this.phases[name];
+    if (r.local < this.transition) {
+      var prev = this.phases[this.order[(r.i + this.order.length - 1) % this.order.length]];
+      var f = smooth(r.local / this.transition);
+      return { name: name, i: r.i, local: r.local, cycle: r.cycle, params: blend(prev, cur, f, this.ids), blending: true, from: this.order[(r.i + this.order.length - 1) % this.order.length] };
+    }
+    return { name: name, i: r.i, local: r.local, cycle: r.cycle, params: cur, blending: false };
+  };
+
+  PE.Phase = { Controller: Controller, smooth: smooth };
+})();
+
+/* ==== lab/src/sim/metrics.js ==== */
+/* Particle Elements — indicators (pure), section 9.
+ * All read-only. Clusters via union-find over the bond set. A nearest-neighbour
+ * pass (grid-agnostic, O(N^2) but only invoked when metrics are sampled, not
+ * every step) gives spacing and a collapse indicator (AC-603).
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  function Metrics(state, bonds) {
+    var n = state.n, i, j;
+    var meanKE = 0, meanSpeed = 0, slow = 0, slowThr = 0.05;
+    for (i = 0; i < n; i++) {
+      var v2 = state.vx[i] * state.vx[i] + state.vy[i] * state.vy[i];
+      meanKE += 0.5 * v2; meanSpeed += Math.sqrt(v2);
+      if (v2 < slowThr * slowThr) { slow++; }
+    }
+    meanKE /= n; meanSpeed /= n;
+
+    /* nearest neighbour + collapse fraction (fraction with a neighbour < 0.3*r0) */
+    var r0 = state.r0, collapseR2 = (0.3 * r0) * (0.3 * r0), nnSum = 0, collapse = 0, minDist = Infinity;
+    for (i = 0; i < n; i++) {
+      var best = Infinity;
+      for (j = 0; j < n; j++) {
+        if (i === j) { continue; }
+        var dx = state.x[i] - state.x[j], dy = state.y[i] - state.y[j];
+        var d2 = dx * dx + dy * dy;
+        if (d2 < best) { best = d2; }
+      }
+      var d = Math.sqrt(best);
+      nnSum += d; if (d < minDist) { minDist = d; }
+      if (best < collapseR2) { collapse++; }
+    }
+
+    /* bonds: degree, stress, strain spread, clusters */
+    var m = bonds.n, degree = 2 * m / n, meanStrain = 0, meanStress = 0, fatigueSum = 0;
+    var parent = new Int32Array(n);
+    for (i = 0; i < n; i++) { parent[i] = i; }
+    function find(a) { while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; } return a; }
+    var strainSum = 0, strainSq = 0, cnt = 0;
+    for (var s = 0; s < m; s++) {
+      var a = bonds.a[s], b = bonds.b[s];
+      var ra = find(a), rb = find(b); if (ra !== rb) { parent[ra] = rb; }
+      var dr = Math.hypot(state.x[a] - state.x[b], state.y[a] - state.y[b]);
+      var st = Math.abs(dr - bonds.rest[s]) / bonds.rest[s];
+      strainSum += st; strainSq += st * st; cnt++;
+      meanStress += state.stress[a] + state.stress[b];
+      fatigueSum += bonds.fatigue[s];
+    }
+    meanStrain = cnt ? strainSum / cnt : 0;
+    var strainSD = cnt ? Math.sqrt(Math.max(0, strainSq / cnt - meanStrain * meanStrain)) : 0;
+    var strainCV = meanStrain > 1e-9 ? strainSD / meanStrain : 0;
+    meanStress = cnt ? meanStress / (2 * cnt) : 0;
+
+    var sizes = {}, largest = 0, clustersGte3 = 0;
+    for (i = 0; i < n; i++) { var r = find(i); sizes[r] = (sizes[r] || 0) + 1; }
+    Object.keys(sizes).forEach(function (k) { var v = sizes[k]; if (v > largest) { largest = v; } if (v >= 3) { clustersGte3++; } });
+
+    var meanInternalEnergy = 0;
+    for (i = 0; i < n; i++) { meanInternalEnergy += state.stress[i]; }
+    meanInternalEnergy /= n;
+
+    /* Cycle 011 (M2 / V1.5): realized population statistics — the CV of the
+     * effective multipliers (base coefficient is a common factor, so the CV of
+     * a_i(t) equals the CV of attM). Computed only when the arrays exist so the
+     * hand-built fixtures of the other suites keep working. */
+    var pop = null;
+    if (state.attM) {
+      pop = {};
+      ['mass', 'attM', 'repM', 'rhoM', 'bondPM', 'breakTM'].forEach(function (name) {
+        var a = state[name], mean = 0, k;
+        for (k = 0; k < n; k++) { mean += a[k]; }
+        mean /= n;
+        var v = 0;
+        for (k = 0; k < n; k++) { var dd = a[k] - mean; v += dd * dd; }
+        v /= n;
+        var sd = Math.sqrt(v);
+        pop[name] = { mean: mean, sd: sd, cv: mean > 1e-12 ? sd / mean : 0 };
+      });
+    }
+
+    /* radius of gyration: a point-collapse would shrink it toward zero */
+    var cx = 0, cy = 0;
+    for (i = 0; i < n; i++) { cx += state.x[i]; cy += state.y[i]; }
+    cx /= n; cy /= n;
+    var rg = 0;
+    for (i = 0; i < n; i++) { rg += (state.x[i] - cx) * (state.x[i] - cx) + (state.y[i] - cy) * (state.y[i] - cy); }
+    rg = Math.sqrt(rg / n);
+    var rgUniform = Math.sqrt((state.w * state.w + state.h * state.h) / 12);
+
+    return {
+      meanKE: meanKE, meanSpeed: meanSpeed, density: n / (state.w * state.h),
+      meanNN: nnSum / n, minNN: minDist, overlap: collapse / n, rg: rg, rgUniform: rgUniform, rgRatio: rg / rgUniform,
+      bonds: m, meanDegree: degree, clustersGte3: clustersGte3, largestFraction: largest / n,
+      meanBondStrain: meanStrain, bondStrainCV: strainCV, meanStress: meanStress,
+      meanFatigue: cnt ? fatigueSum / cnt : 0, meanInternalEnergy: meanInternalEnergy,
+      fractionSlow: slow / n, speedProp: 0, fps: 0, pop: pop,
+      formedTotal: bonds.formed, brokenTotal: bonds.broken
+    };
+  }
+
+  PE.Metrics = { compute: Metrics };
+})();
+
+/* ==== lab/src/sim/snapshot.js ==== */
+/* Particle Elements — immutable render snapshot (pure).
+ * The renderer never touches live state: the engine copies to a fresh object
+ * once per frame, plus the list of bond edges to draw. Same idea as the
+ * project's "one immutable snapshot -> views" pattern.
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  function snapshot(state, bonds) {
+    var n = state.n;
+    var edges = new Int32Array(bonds.n * 2);
+    for (var s = 0, e = 0; s < bonds.n; s++) { edges[e++] = bonds.a[s]; edges[e++] = bonds.b[s]; }
+    return {
+      n: n, w: state.w, h: state.h, frame: state.step, time: state.t,
+      x: state.x.slice(0, n), y: state.y.slice(0, n),
+      vx: state.vx.slice(0, n), vy: state.vy.slice(0, n),
+      stress: state.stress.slice(0, n), energy: state.energy.slice(0, n),
+      edges: edges, bonds: bonds.n,
+      clusterId: null
+    };
+  }
+
+  PE.Snapshot = { take: snapshot };
+})();
+
+/* ==== lab/src/sim/engine.js ==== */
+/* Particle Elements — simulation engine (pure: no DOM, no clock, no un-seeded
+ * randomness). See lab/tests/static.test.mjs and tools/build.mjs which enforce this.
+ *
+ * Fixed timestep (default dt = 1/240, cycle 010 §V0.4) with an accumulator capped
+ * at `CAP_SECONDS / dt` sub-steps per frame. If real time outruns the cap, the
+ * extra time is DROPPED and counted (simLostTime), never fed back (no spiral of
+ * death) — AC/D-604.
+ *
+ * M0 corrections (cycle 009):
+ *  - M0-01/02: the full-state hash is generated from PE.Registry and folds the EXACT
+ *    bits of every registered state array (no round(v*1e6), no 1e9 substitution);
+ *    a non-finite value makes the hash THROW instead of being hidden.
+ *  - M0-03: a saved `tick` counter drives the noise; the cooldown is residual time;
+ *    the flow field carries its own phase in the state; bond formation is indexed
+ *    by the unordered pair and by `tick` (visit-order independent).
+ *  - M0-05: fail-fast — any non-finite state value is detected and named.
+ *  - M0-06: per-step energy account accumulation for PE.Ledger (independent formulas).
+ *  - M0-07: the fixed rupture impulse is REMOVED; bondK = 0 no longer skips ageing,
+ *    strain or rupture (only the spring force disappears).
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  var DT = 1 / 240, CAP_SECONDS = 1 / 30, VMAX = 30, AMAX = 2000;
+  var CHAN_NOISE_X = 10, CHAN_NOISE_Y = 20, CHAN_FORM = 30;
+
+  function modelFlags(model) {
+    switch (model) {
+      case 'A': return { localNoise: false, densityAttr: false, localStress: false, ambient: false };
+      case 'B': return { localNoise: true, densityAttr: true, localStress: true, ambient: true };
+      default: return { localNoise: true, densityAttr: true, localStress: true, ambient: false };
+    }
+  }
+
+  function Engine(config) {
+    this.config = config;
+    this.flags = modelFlags(config.model);
+    this.ambient = null;
+    if (this.flags.ambient) {
+      var keys = ['kRep', 'kAtt', 'noise', 'flow', 'bondK', 'bondForm', 'bondBreak'];
+      var names = config.schedule.order, avg = {};
+      keys.forEach(function (k) { var s = 0; names.forEach(function (n) { s += config.phases[n][k]; }); avg[k] = s / names.length; });
+      this.ambient = avg;
+    }
+    this.phase = new PE.Phase.Controller(config);
+    this.accumulator = 0;
+    this.allocs(config.count);
+    this.probationMetrics = null;
+    this.history = [];
+  }
+
+  Engine.prototype.allocs = function (n) {
+    this.n = n;
+    this.w = this.config.fieldW; this.h = this.config.fieldH; this.r0 = this.config.r0;
+    this.x = new Float64Array(n); this.y = new Float64Array(n);
+    this.vx = new Float64Array(n); this.vy = new Float64Array(n);
+    this.ax = new Float64Array(n); this.ay = new Float64Array(n);
+    this.stress = new Float64Array(n); this.energy = new Float64Array(n);
+    this.susc = new Float64Array(n);
+    /* Cycle 011 (M2): heterogeneous population state (registered, hashed). */
+    this.mass = new Float64Array(n);
+    this.attM = new Float64Array(n); this.repM = new Float64Array(n); this.rhoM = new Float64Array(n);
+    this.bondPM = new Float64Array(n); this.breakTM = new Float64Array(n);
+    /* derived (recomputed at reset, not hashed): the square roots the hot
+     * pair loop needs — no Math.sqrt in the inner loop. */
+    this.attS = new Float64Array(n); this.bondPS = new Float64Array(n);
+    /* Cycle 012 (G-M1b): effective multipliers used by pairCoeffs. In legacy
+     * mode repE===repM and rhoE===rhoM (aliased → bit-identical), attS already
+     * holds sqrt(attM). In planetary mode separate buffers hold base×mod. */
+    var planetsOn = !!(this.config.planets);
+    this.repE = planetsOn ? new Float64Array(n) : this.repM;
+    this.rhoE = planetsOn ? new Float64Array(n) : this.rhoM;
+    this.repEP = planetsOn ? new Float64Array(n) : null;
+    this.rhoEP = planetsOn ? new Float64Array(n) : null;
+    this.attSP = planetsOn ? new Float64Array(n) : null;
+    this.formE = new Float64Array(n); this.breakE = new Float64Array(n);
+    this.formS = new Float64Array(n);
+    this.dampE = new Float64Array(n); this.noiseE = new Float64Array(n); this.stressE = new Float64Array(n);
+    this.kM = 0; this.kT = 0; this.planets = null; this._planetaryChanged = false;
+    this.popMode = this.config.population ? this.config.population.mode : 'legacy';
+    var cap = Math.max(64, n * this.config.maxBonds);
+    this.bonds = new PE.Bonds(cap, n, 4);
+    this.grid = new PE.Grid(this.config.fieldW, this.config.fieldH, this.config.rc);
+    this.safety = { vmax: 0, amax: 0, boundary: 0, escaped: 0, lostTime: 0, antiCollapse: 0 };
+    this.nan = false; this.nanField = null;
+    this.t = 0; this.step = 0; this.tick = 0; this.flowPhase = 0;
+    this.formedPrev = 0; this.brokenPrev = 0;
+    this.currentGlobals = { kRep: 24, kAtt: 6, bondK: 120 };
+    this.prevGlobals = this.currentGlobals;
+    this._pc = [0, 0, 0, 0, 0, 0]; this._pcOld = [0, 0, 0, 0, 0, 0];  /* pairCoeffs scratch */
+    this.popStats = null;
+    /* M0-06: running energy accounts (independent formulas) */
+    this.ledger = PE.Ledger.accounts();
+    this.momentum0 = null;
+  };
+
+  Engine.prototype.reset = function (seed, count) {
+    var n = count || this.config.count;
+    this.allocs(n);
+    var cfg = this.config, rand = function (i, c) { return PE.Rng.unit(seed, 0, i, c); };
+    for (var i = 0; i < n; i++) {
+      this.x[i] = rand(i, 1) * cfg.fieldW;
+      this.y[i] = rand(i, 2) * cfg.fieldH;
+      this.vx[i] = (rand(i, 3) - 0.5) * 4;
+      this.vy[i] = (rand(i, 4) - 0.5) * 4;
+      this.stress[i] = 0; this.energy[i] = 0;
+      this.susc[i] = this.flags.densityAttr ? (0.6 + 0.8 * rand(i, 5)) : 1;
+    }
+    /* Cycle 011 (M2): the population is generated from the declared
+     * distributions (deterministic: same config + seed -> same arrays; they are
+     * registered state, so the full-state hash certifies it). 'legacy' fills 1. */
+    var pop = PE.Population.generate(cfg, n, seed);
+    for (i = 0; i < n; i++) {
+      this.mass[i] = pop.mass[i]; this.attM[i] = pop.attM[i]; this.repM[i] = pop.repM[i];
+      this.rhoM[i] = pop.rhoM[i]; this.bondPM[i] = pop.bondPM[i]; this.breakTM[i] = pop.breakTM[i];
+      this.attS[i] = Math.sqrt(pop.attM[i]); this.bondPS[i] = Math.sqrt(pop.bondPM[i]);
+      if (this.popMode === 'dist') { this.susc[i] = 1; }  /* superseded by the multipliers */
+    }
+    this.popStats = PE.Population.stats(pop, n);
+    /* Cycle 012 (G-M1b): effective multipliers. Legacy: identity (repE/rhoE
+     * alias the population arrays; form/damp/noise/stress = 1) → pairCoeffs
+     * values are bit-identical to pre-cycle-012 (AC-1202). */
+    for (i = 0; i < n; i++) {
+      this.formE[i] = 1; this.breakE[i] = 1; this.formS[i] = 1;
+      this.dampE[i] = 1; this.noiseE[i] = 1; this.stressE[i] = 1;
+      if (this.repE !== this.repM) { this.repE[i] = this.repM[i]; this.rhoE[i] = this.rhoM[i]; }
+      if (this.repEP) { this.repEP[i] = this.repM[i]; this.rhoEP[i] = this.rhoM[i]; this.attSP[i] = this.attS[i]; }
+    }
+    this.kM = 0; this.kT = 0; this._planetaryChanged = false;
+    /* Cycle 012 (G-M1b): in planetary mode the BASE parameters are CONSTANT
+     * (the mean of the four reference keyframes) — the schedule/Regista must
+     * NOT drive the dynamics (AC-1204). Computed once per reset. */
+    this.planetsBase = null;
+    if (cfg.planets) {
+      var idsP = PE.Params.PHASE_IDS, nmP = ['fire', 'earth', 'air', 'water'], baseP = {};
+      idsP.forEach(function (id) { var sp = 0; nmP.forEach(function (nm) { sp += cfg.phases[nm][id]; }); baseP[id] = sp / nmP.length; });
+      this.planetsBase = baseP;
+    }
+    this.planets = cfg.planets ? PE.Planets.create(cfg, n, seed) : null;
+    if (this.planets) { PE.Planets.apply(this.planets, this, 0); this._planetaryChanged = false; }
+    this.t = 0; this.step = 0; this.tick = 0; this.flowPhase = 0; this.nan = false; this.nanField = null;
+    this.phase = new PE.Phase.Controller(cfg);
+    this.currentGlobals = this.phase.at(0).params;
+    this.prevGlobals = this.currentGlobals;
+    this.momentum0 = PE.Ledger.momentum(this);
+  };
+
+  /* Reset the running ledger accounts (start of a measurement window). */
+  Engine.prototype.resetLedger = function () { PE.Ledger.zero(this.ledger); return this.ledger; };
+
+  /* Independent kinematic energy delta of a velocity increment dv on a particle
+   * of mass m: m·v·dv + ½m|dv|². Cycle 011: mass-aware (legacy m=1 -> identical). */
+  function accelWork(m, vx0, vy0, dvx, dvy) { return m * ((vx0 * dvx + vy0 * dvy) + 0.5 * (dvx * dvx + dvy * dvy)); }
+
+  /* One fixed sub-step with the given effective (interpolated) parameters. */
+  Engine.prototype.substep = function (t) {
+    var cfg = this.config, ph = this.phase.at(t), p = ph.params, flags = this.flags;
+    if (this.planets) { p = this.planetsBase; }   /* no scheduler: constant base */
+    if (this.ambient) {
+      var A = this.ambient;
+      p = Object.assign({}, p, { kRep: A.kRep, kAtt: A.kAtt, noise: A.noise, flow: A.flow, bondK: A.bondK, bondForm: A.bondForm, bondBreak: A.bondBreak });
+    }
+    this.currentGlobals = p;
+    var prevG = this.prevGlobals;
+    /* Cycle 012 (G-M1b): refresh the planetary multipliers on cadence; the
+     * modulation ΔU between refreshes is accounted (acc.planet). */
+    if (this.planets && this.step % this.planets.refresh === 0) {
+      PE.Planets.apply(this.planets, this, t);
+      this._planetaryChanged = true;
+    } else { this._planetaryChanged = false; }
+    var useOld = this._planetaryChanged && this.repEP !== null;
+    var globalsChanged = this._planetaryChanged || (prevG !== null && (prevG.kRep !== p.kRep || prevG.kAtt !== p.kAtt || prevG.bondK !== p.bondK));
+    var acc = this.ledger;
+    var n = this.n, x = this.x, y = this.y, vx = this.vx, vy = this.vy, ax = this.ax, ay = this.ay;
+    var r0 = cfg.r0, rc = cfg.rc, rForm = cfg.rForm, maxDeg = cfg.maxBonds, i;
+    ax.fill(0); ay.fill(0);
+    this.grid.build(x, y, n);
+    if (this.grid.escaped > 0) { this.safety.escaped += this.grid.escaped; }
+
+    var g = this.grid, head = g.head, next = g.next, nx = g.nx, ny = g.ny;
+    var rc2 = rc * rc;
+    var mass = this.mass, pc = this._pc, pcOld = this._pcOld;
+    /* --- pair repulsion + attraction (Cycle 011: effective PER-PAIR coefficients
+     *     through the single source PE.Forces.pairCoeffs; ax is a FORCE, the
+     *     integrator divides by mass; anti-collapse clamps are COUNTED) --- */
+    for (var gy = 0; gy < ny; gy++) {
+      for (var gx = 0; gx < nx; gx++) {
+        for (i = head[gx + nx * gy]; i !== -1; i = next[i]) {
+          for (var ox = 0; ox <= 1; ox++) {
+            for (var oy = (ox === 0 ? 0 : -1); oy <= 1; oy++) {
+              var cx = gx + ox, cy = gy + oy;
+              if (cx < 0 || cy < 0 || cx >= nx || cy >= ny) { continue; }
+              for (var j = head[cx + nx * cy]; j !== -1; j = next[j]) {
+                if (j === i) { continue; }
+                if (ox === 0 && oy === 0 && j < i) { continue; }
+                var dx = x[j] - x[i], dy = y[j] - y[i];
+                var d2 = dx * dx + dy * dy;
+                if (d2 >= rc2 || d2 === 0) { continue; }
+                var d = Math.sqrt(d2);
+                PE.Forces.pairCoeffs(pc, this, i, j, p);
+                if (d >= pc[3]) { continue; }   /* per-pair interaction radius (dist) */
+                var f = PE.Forces.pairForce(d, pc[2], pc[3], pc[0], pc[1], pc[5]);
+                if (pc[4]) { this.safety.antiCollapse++; }
+                var inv = f / d;
+                ax[i] -= dx * inv; ay[i] -= dy * inv;   /* f>0 = repulsion: push i AWAY from j (cycle 013, D-012-SIGN) */
+                ax[j] += dx * inv; ay[j] += dy * inv;
+                /* Cycle 012 (G-M1b): components M (momentum exchange, internal →
+                 * conserves momentum) and T (tangential, non-conservative).
+                 * Off by default (kM=kT=0 → legacy identical). */
+                if (this.kM > 0 || this.kT > 0) {
+                  var ux = dx / d, uy = dy / d, mi2 = mass[i], mj2 = mass[j];
+                  if (this.kM > 0) {
+                    var vr = (vx[i] - vx[j]) * ux + (vy[i] - vy[j]) * uy;
+                    var Fm = -this.kM * vr;
+                    ax[i] += Fm * ux; ay[i] += Fm * uy; ax[j] -= Fm * ux; ay[j] -= Fm * uy;
+                    acc.mom += accelWork(mi2, vx[i], vy[i], Fm * ux * DT / mi2, Fm * uy * DT / mi2)
+                             + accelWork(mj2, vx[j], vy[j], -Fm * ux * DT / mj2, -Fm * uy * DT / mj2);
+                  }
+                  if (this.kT > 0) {
+                    var vt = (vx[i] - vx[j]) * (-uy) + (vy[i] - vy[j]) * ux;
+                    var Ft = -this.kT * vt, tx = -uy, ty = ux;   /* tangential friction (dissipative) */
+                    ax[i] += Ft * tx; ay[i] += Ft * ty; ax[j] -= Ft * tx; ay[j] -= Ft * ty;
+                    acc.tang += accelWork(mi2, vx[i], vy[i], Ft * tx * DT / mi2, Ft * ty * DT / mi2)
+                              + accelWork(mj2, vx[j], vy[j], -Ft * tx * DT / mj2, -Ft * ty * DT / mj2);
+                  }
+                }
+                if (globalsChanged) {
+                  PE.Forces.pairCoeffs(pcOld, this, i, j, useOld ? p : prevG, useOld);
+                  var dU = PE.Forces.pairPotential(d, pc[2], pc[3], pc[0], pc[1], pc[5]) - PE.Forces.pairPotential(d, pcOld[2], pcOld[3], pcOld[0], pcOld[1], pcOld[5]);
+                  if (useOld) { acc.planet += dU; } else { acc.regia += dU; }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    /* --- bonds: strain, age, fatigue, rupture (M0-07: independent of bondK) --- */
+    var bonds = this.bonds, kSpring = p.bondK, dead = null;
+    var breakTM = this.breakTM;
+    bonds.decayCooldown(DT);
+    if (bonds.n > 0) {
+      for (var s = 0; s < bonds.n; s++) {
+        var a = bonds.a[s], b = bonds.b[s];
+        var bdx = x[a] - x[b], bdy = y[a] - y[b];
+        var br = Math.hypot(bdx, bdy) || 1e-9;
+        var rest = bonds.rest[s], strain = (br - rest) / rest;
+        bonds.age[s] += DT;
+        bonds.strain[s] = strain;
+        if (globalsChanged) { acc.regia += PE.Forces.bondPotential(br, rest, kSpring) - PE.Forces.bondPotential(br, rest, prevG.bondK); }
+        if (kSpring > 0) {
+          var ux = bdx / br, uy = bdy / br;
+          var rvn = (vx[a] - vx[b]) * ux + (vy[a] - vy[b]) * uy;
+          var fdamp = -0.3 * rvn;
+          /* M0-06: the spring damper is a declared sink; its work is measured with
+           * an independent formula (the same kinematic identity used elsewhere).
+           * Cycle 011: mass-aware — the damper force is equal/opposite, so the two
+           * velocity increments differ when the masses differ (dv = F·dt/m). */
+          var ma = mass[a], mb = mass[b];
+          var dvax = fdamp * ux * DT / ma, dvay = fdamp * uy * DT / ma;
+          var dvbx = -fdamp * ux * DT / mb, dvby = -fdamp * uy * DT / mb;
+          acc.damper += accelWork(ma, vx[a], vy[a], dvax, dvay) + accelWork(mb, vx[b], vy[b], dvbx, dvby);
+          var fspring = -kSpring * (br - rest) + fdamp;
+          ax[a] += fspring * ux; ay[a] += fspring * uy;
+          ax[b] -= fspring * ux; ay[b] -= fspring * uy;
+        }
+        var restBefore = rest;
+        if (this.config.rupture === 'S3') { rest = rest * (1 - p.actuator * DT); bonds.rest[s] = rest; }
+        if (this.config.rupture === 'S4') { bonds.fatigue[s] += Math.abs(strain) * p.fatigue * DT; }
+        if (rest !== restBefore) {
+          /* actuator changes the spring's rest length at fixed positions: a source */
+          var uAfter = PE.Forces.bondPotential(br, rest, kSpring);
+          var uBefore = PE.Forces.bondPotential(br, restBefore, kSpring);
+          acc.actuator += (uAfter - uBefore);
+        }
+        var sbar = 0.5 * (this.stress[a] + this.stress[b]);
+        var strength = 1 / (1 + 0.8 * sbar);
+        bonds.strength[s] = strength;
+        /* Cycle 011 (M2): the break threshold is per-pair (mean of the two
+         * individual multipliers; legacy = 1 everywhere -> identical behaviour). */
+        var sigma = p.bondBreak * strength * 0.5 * (breakTM[a] * this.breakE[a] + breakTM[b] * this.breakE[b]);
+        var cause = null;
+        if (this.config.rupture === 'S4') { if (bonds.fatigue[s] > p.fatigueBreak) { cause = 'fatigue'; } }
+        if (!cause && Math.abs(strain) > sigma) { cause = 'strain'; }
+        if (!cause && this.config.rupture === 'S1' && sbar > p.activationBreak && Math.abs(strain) > 0.15 * sigma) { cause = 'activation'; }
+        if (cause && bonds.age[s] > 0.15) { (dead || (dead = [])).push([s, cause]); }
+      }
+    }
+    if (dead) {
+      dead.sort(function (u, w) { return w[0] - u[0]; });
+      for (var q = 0; q < dead.length; q++) {
+        var s2 = dead[q][0], cause = dead[q][1];
+        var a2 = bonds.a[s2], b2 = bonds.b[s2];
+        var br2 = Math.hypot(x[a2] - x[b2], y[a2] - y[b2]) || 1e-9;
+        /* M0-07: no fixed rupture impulse. The elastic energy of the spring is
+         * released (removed from U) and accounted; no energy is injected. */
+        if (kSpring > 0) { acc.events -= PE.Forces.bondPotential(br2, bonds.rest[s2], kSpring); }
+        bonds.brokenByCause[cause]++;
+        bonds.remove(bonds.key(a2, b2), cfg.cooldown);
+      }
+    }
+
+    /* --- flow field (own phase in the state), noise, damping (Cycle 011: the
+     *     accounts are mass-aware; the noise/damping increments themselves stay
+     *     per-unit-mass "acceleration" operators — a declared modelling choice,
+     *     documented, so heavy and light particles get the same kick) --- */
+    var sq = Math.sqrt(DT);
+    for (i = 0; i < n; i++) {
+      var vx0, vy0, dvx, dvy, mi = mass[i];
+      /* noise (indexed by the saved tick, not step) */
+      var amp = p.noise * this.noiseE[i];
+      if (flags.localNoise) { amp *= (1 + 1.0 * this.stress[i] * this.susc[i]); }
+      if (amp > 0) {
+        vx0 = vx[i]; vy0 = vy[i];
+        dvx = amp * sq * PE.Rng.gauss(cfg.seed, this.tick, i, CHAN_NOISE_X);
+        dvy = amp * sq * PE.Rng.gauss(cfg.seed, this.tick, i, CHAN_NOISE_Y);
+        acc.noise += accelWork(mi, vx0, vy0, dvx, dvy);
+        vx[i] = vx0 + dvx; vy[i] = vy0 + dvy;
+      }
+      /* explicit flow field (a declared stage direction) */
+      if (p.flow > 0) {
+        var fl = PE.Forces.flow(x[i], y[i], this.flowPhase, cfg.fieldW, cfg.fieldH);
+        vx0 = vx[i]; vy0 = vy[i];
+        dvx = p.flow * (fl[0] - vx0) * DT;
+        dvy = p.flow * (fl[1] - vy0) * DT;
+        acc.flow += accelWork(mi, vx0, vy0, dvx, dvy);
+        vx[i] = vx0 + dvx; vy[i] = vy0 + dvy;
+      }
+      /* soft walls (conservative, part of the pair/bond/wall potential) */
+      var wm = cfg.wallMargin;
+      if (wm > 0 && cfg.wallK > 0) {
+        if (x[i] < wm) { ax[i] += cfg.wallK * (wm - x[i]) / wm; }
+        else if (x[i] > cfg.fieldW - wm) { ax[i] -= cfg.wallK * (x[i] - (cfg.fieldW - wm)) / wm; }
+        if (y[i] < wm) { ay[i] += cfg.wallK * (wm - y[i]) / wm; }
+        else if (y[i] > cfg.fieldH - wm) { ay[i] -= cfg.wallK * (y[i] - (cfg.fieldH - wm)) / wm; }
+      }
+      /* conservative force + damping, applied as one step (damping measured apart).
+       * ax is a FORCE: the increment is F/m·dt (legacy m=1 -> identical). */
+      var vb_x = vx[i], vb_y = vy[i];
+      var dmp = p.damping * this.dampE[i];
+      var dvdx = -dmp * vb_x * DT, dvdy = -dmp * vb_y * DT;
+      acc.damping += accelWork(mi, vb_x, vb_y, dvdx, dvdy);
+      vx[i] = vb_x + (ax[i] * DT) / mi + dvdx;
+      vy[i] = vb_y + (ay[i] * DT) / mi + dvdy;
+      /* safety clamps, counted (and their energy change measured) */
+      var amag = Math.hypot(ax[i], ay[i]);
+      if (amag > AMAX) { this.safety.amax++; }
+      var vmag = Math.hypot(vx[i], vy[i]);
+      if (vmag > VMAX) {
+        vx0 = vx[i]; vy0 = vy[i];
+        vx[i] *= VMAX / vmag; vy[i] *= VMAX / vmag;
+        acc.clamps += accelWork(mi, vx0, vy0, vx[i] - vx0, vy[i] - vy0);
+        this.safety.vmax++;
+      }
+      x[i] += vx[i] * DT; y[i] += vy[i] * DT;
+      if (x[i] < 0) { vx0 = vx[i]; x[i] = 0; vx[i] = Math.abs(vx[i]) * 0.5; acc.clamps += accelWork(mi, vx0, vy[i], vx[i] - vx0, 0); this.safety.boundary++; }
+      else if (x[i] > cfg.fieldW) { vx0 = vx[i]; x[i] = cfg.fieldW; vx[i] = -Math.abs(vx[i]) * 0.5; acc.clamps += accelWork(mi, vx0, vy[i], vx[i] - vx0, 0); this.safety.boundary++; }
+      if (y[i] < 0) { vy0 = vy[i]; y[i] = 0; vy[i] = Math.abs(vy[i]) * 0.5; acc.clamps += accelWork(mi, vx[i], vy0, 0, vy[i] - vy0); this.safety.boundary++; }
+      else if (y[i] > cfg.fieldH) { vy0 = vy[i]; y[i] = cfg.fieldH; vy[i] = -Math.abs(vy[i]) * 0.5; acc.clamps += accelWork(mi, vx[i], vy0, 0, vy[i] - vy0); this.safety.boundary++; }
+      /* internal energy (S1) */
+      if (flags.localStress) {
+        var st = this.stress[i];
+        var rate = p.stressRate * this.stressE[i], dec = p.stressDecay;
+        st += (rate - dec * st) * DT;
+        this.stress[i] = st < 0 ? 0 : (st > 1 ? 1 : st);
+      }
+    }
+
+    /* --- bond formation (M0-03: unordered pair key + tick; visit-order independent) --- */
+    if (p.bondForm > 0) {
+      for (gy = 0; gy < ny; gy++) {
+        for (gx = 0; gx < nx; gx++) {
+          for (i = head[gx + nx * gy]; i !== -1; i = next[i]) {
+            for (ox = 0; ox <= 1; ox++) {
+              for (oy = (ox === 0 ? 0 : -1); oy <= 1; oy++) {
+                cx = gx + ox; cy = gy + oy;
+                if (cx < 0 || cy < 0 || cx >= nx || cy >= ny) { continue; }
+                for (j = head[cx + nx * cy]; j !== -1; j = next[j]) {
+                  if (j === i) { continue; }
+                  if (ox === 0 && oy === 0 && j < i) { continue; }
+                  var fdx = x[j] - x[i], fdy = y[j] - y[i];
+                  if (fdx * fdx + fdy * fdy >= rForm * rForm) { continue; }
+                  var rvx = vx[i] - vx[j], rvy = vy[i] - vy[j];
+                  if (rvx * rvx + rvy * rvy > 4) { continue; }
+                  if (!bonds.canAdd(i, j, maxDeg)) { continue; }
+                  var pk = bonds.key(i, j);
+                  /* Cycle 011 (M2): per-pair formation propensity sqrt(bondPM_i·bondPM_j)
+                   * (legacy = 1 -> identical). */
+                  if (PE.Rng.unit(cfg.seed, this.tick, pk, CHAN_FORM) < p.bondForm * DT * this.bondPS[i] * this.bondPS[j] * this.formS[i] * this.formS[j]) {
+                    var lo = i < j ? i : j, hi = i < j ? j : i;
+                    /* the rest length is the pair's preferred distance (per-pair in dist) */
+                    PE.Forces.pairCoeffs(pc, this, lo, hi, p);
+                    var restF = pc[2];
+                    if (kSpring > 0) { var rr = Math.hypot(x[hi] - x[lo], y[hi] - y[lo]); acc.events += PE.Forces.bondPotential(rr, restF, kSpring); }
+                    bonds.add(lo, hi, restF);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    this.t += DT; this.step++; this.tick++; this.flowPhase += DT * 0.5;
+    this.prevGlobals = p;
+    /* Cycle 012: keep the previous effective buffers for the next refresh's ΔU. */
+    if (this.planets && this._planetaryChanged) {
+      for (i = 0; i < this.n; i++) { this.repEP[i] = this.repE[i]; this.rhoEP[i] = this.rhoE[i]; this.attSP[i] = this.attS[i]; }
+    }
+    /* fail-fast (M0-05) */
+    var nf = this.firstNonFinite();
+    this.nan = nf ? nf.index : false; this.nanField = nf ? nf.field : null;
+    return ph;
+  };
+
+  /* M0-05: first non-finite state value, named. No 0/null substitution anywhere. */
+  Engine.prototype.firstNonFinite = function () {
+    var names = PE.Registry.engineState.concat(['ax', 'ay']), i, a;
+    for (var f = 0; f < names.length; f++) {
+      a = this[names[f]];
+      for (i = 0; i < this.n; i++) { if (!Number.isFinite(a[i])) { return { field: names[f], index: i }; } }
+    }
+    var b = this.bonds, bf = ['age', 'rest', 'strain', 'fatigue', 'strength'];
+    for (f = 0; f < bf.length; f++) {
+      a = b[bf[f]];
+      for (i = 0; i < b.n; i++) { if (!Number.isFinite(a[i])) { return { field: 'bond.' + bf[f], index: i }; } }
+    }
+    for (i = 0; i < this.n; i++) {
+      var u = b.cdUntil[i];
+      for (var k = 0; k < b.cdSlots; k++) { if (!Number.isFinite(u[k])) { return { field: 'bond.cdUntil', index: i }; } }
+    }
+    /* Cycle 012: planetary per-particle state (sens/eps/phi) + global knobs. */
+    if (this.planets) {
+      var P = PE.Planets.PLANETS;
+      for (var pq = 0; pq < P.length; pq++) {
+        var nm = P[pq], arrs = [this.planets.sens[nm], this.planets.eps[nm], this.planets.phi[nm]];
+        for (var ai = 0; ai < 3; ai++) { var aa = arrs[ai]; for (i = 0; i < this.n; i++) { if (!Number.isFinite(aa[i])) { return { field: 'planets.' + nm + '.a' + ai, index: i }; } } }
+      }
+      if (!Number.isFinite(this.kM + this.kT)) { return { field: 'planetary.kMT', index: -1 }; }
+    }
+    if (!Number.isFinite(this.t + this.flowPhase)) { return { field: 'time', index: -1 }; }
+    return null;
+  };
+
+  Engine.prototype.advance = function (realDt) {
+    this.accumulator += realDt;
+    var steps = 0, ph = null;
+    var cap = Math.max(1, Math.round(CAP_SECONDS / DT));
+    while (this.accumulator >= DT && steps < cap) {
+      ph = this.substep(this.t);
+      this.accumulator -= DT; steps++;
+      if (this.nan !== false) { this.accumulator = 0; break; }
+    }
+    if (this.accumulator >= DT) { this.safety.lostTime += this.accumulator; this.accumulator = 0; }
+    return { steps: steps, phase: ph };
+  };
+
+  Engine.prototype.metrics = function () {
+    var m = PE.Metrics.compute(this, this.bonds);
+    m.formedPerSec = 0; m.brokenPerSec = 0;
+    m.time = this.t;
+    return m;
+  };
+
+  Engine.prototype.snapshot = function () { return PE.Snapshot.take(this, this.bonds); };
+
+  /* --- M0-01/02: full-state hash, bit-exact over the registry --- */
+  function foldU32(h, buffer, byteOffset, wordLen) {
+    var u = new Uint32Array(buffer, byteOffset, wordLen);
+    for (var i = 0; i < wordLen; i++) { h = PE.Rng.mix((h ^ u[i]) | 0); }
+    return h;
+  }
+  Engine.hash = function (eng) {
+    var nf = eng.firstNonFinite();
+    if (nf) { throw new Error('Engine.hash: non-finite value in ' + nf.field + '[' + nf.index + ']'); }
+    var h = 0x811c9dc5 >>> 0;
+    /* scalar time values, exact bits */
+    var tarr = [eng.t, eng.flowPhase];
+    for (var s = 0; s < tarr.length; s++) { h = foldU32(h, new Float64Array([tarr[s]]).buffer, 0, 2); }
+    h = PE.Rng.mix((h ^ (eng.step | 0)) | 0);
+    h = PE.Rng.mix((h ^ (eng.tick | 0)) | 0);
+    /* every registered state array, at its live length */
+    var segs = PE.Registry.segments(eng);
+    for (var g = 0; g < segs.length; g++) {
+      var seg = segs[g];
+      if (seg.nested) {
+        for (var i = 0; i < seg.len; i++) { h = foldU32(h, seg.nested[i].buffer, 0, seg.nested[i].length); }
+      } else {
+        h = foldU32(h, seg.array.buffer, seg.array.byteOffset, seg.len * (seg.array.BYTES_PER_ELEMENT / 4));
+      }
+    }
+    /* bond set: sorted pair keys */
+    var keys = [];
+    for (var b = 0; b < eng.bonds.n; b++) { keys.push(eng.bonds.key(eng.bonds.a[b], eng.bonds.b[b])); }
+    keys.sort(function (a, b) { return a - b; });
+    for (var k = 0; k < keys.length; k++) { h = PE.Rng.mix((h ^ keys[k]) | 0); }
+    return h.toString(16);
+  };
+
+  PE.Engine = Engine;
+  /* M0-06: allow the fixed step to be changed for the convergence test
+   * (residual at dt and dt/2 must scale like the integrator order). The default
+   * is 1/240 since cycle 010 (V0.4); the page and the suites read it via getDt(). */
+  PE.Engine.setDt = function (v) { DT = v; return DT; };
+  PE.Engine.getDt = function () { return DT; };
+})();
+
+/* ==== lab/src/sim/detector.js ==== */
+/* Particle Elements — Emergent Phase Detector (pure observer). Cycle 011, M1.
+ *
+ * An observer that READS the engine and never writes to it (the engine does not
+ * reference this module at all — dependency is one-way; the purity seam and the
+ * isolation test V1.3 rely on that). It samples every `sample` seconds of
+ * simulated time over a moving `window`, computes the indicator vector z(t)
+ * (integration §6.1 / convergence §5.2), scores the four phase signatures,
+ * normalises to memberships mu (softmax) and runs the hysteresis state machine
+ * (enter mu >= .55 held >= 1 s; exit mu < .40; "transition k->k'" when the top
+ * two memberships are within .15 — §7.1 of the convergence document).
+ *
+ * Normalisations are PHYSICAL (convergence §5.1.2): speeds against the thermal
+ * reference of the current parameters vRef = sqrt(noise^2 / (2·damping)) with a
+ * declared floor; degree against maxBonds; no min/max of the observed run.
+ *
+ * Declared deviations from §5.2 (Critic F5/F6, to be ratified by the Owner):
+ *  - the attraction/repulsion ratio is the INSTANTANEOUS force-magnitude ratio,
+ *    not a work ratio (work accounting would put the observer inside the force
+ *    loop); V2.2 measures whether it discriminates;
+ *  - the window is 1 s (Owner decision O-3: phases of ~5 s).
+ *
+ * FREEZING (V2.5): PE.Detector.configHash() hashes the whole CONFIG (weights,
+ * hysteresis, normalisation). After validation the hash is recorded append-only;
+ * ANY later change to CONFIG invalidates V3–V6 and requires re-validation.
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  var PHASES = ['fire', 'earth', 'air', 'water'];
+
+  /* Signature table. Each entry: feature -> [weight, centre, scale];
+   * contribution = weight · sat((feature − centre) · scale), sat(x)=x/(1+|x|).
+   * Every phase is supported by at least three features (integration §6.2:
+   * no phase may be decided by a single indicator). */
+  var CONFIG = {
+    sample: 0.25,
+    window: 1.0,
+    enter: 0.55, exit: 0.40, hold: 1.0, gap: 0.15,
+    temp: 1.0,
+    vRefFloor: 0.5,
+    cell: 4.0,          /* cell size, in r0 units (integration §6.3: ~4·r0) */
+    minCell: 3,
+    bias: { fire: 0, earth: 0, air: -0.05, water: 0 },
+    sig: {
+      fire: {
+        keN: [1.1, 0.8, 1.5], rgT: [0.8, 0, 6], radV: [0.7, 0.12, 1.5], nbT: [0.5, 0, -6],
+        degN: [0.9, 0.25, -4], per: [0.9, 0.25, -3], ar: [0.6, 1, -1], coh: [0.5, 0.15, -2]
+      },
+      earth: {
+        rgT: [0.9, 0, -6], radV: [0.6, 0.05, -1.5], nbT: [0.8, 0, 6], degN: [0.6, 0.35, 5], ar: [0.5, 1, 1],
+        per: [0.7, 0.35, 3], churn: [0.5, 0.35, 3], mob: [0.5, 0.35, -2], coh: [0.3, 0.3, -2], keN: [0.3, 0.6, -1.5]
+      },
+      air: {
+        coh: [1.4, 0.42, 3], mob: [1.1, 0.45, 2], churn: [0.9, 0.3, 2],
+        ar: [0.6, 1, 1], per: [0.6, 0.8, -2], degN: [0.5, 0.12, 3]
+      },
+      water: {
+        per: [2.6, 0.8, 3.5], degN: [1.4, 0.5, 6], churn: [0.8, 0.3, -3],
+        keN: [0.4, 1.4, -1], strainT: [0.6, 0, 3], stressT: [0.8, 0, 4], mob: [0.4, 0.3, -2], coh: [0.3, 0.3, -2]
+      }
+    },
+    /* Reduced signature for the LOCAL map (per-cell features only). */
+    localSig: {
+      fire: { keN: [1.4, 0.8, 1.5], degN: [1.0, 0.25, -4], coh: [0.5, 0.15, -2] },
+      earth: { degN: [0.9, 0.35, 5], keN: [0.4, 0.8, -1.5], coh: [0.3, 0.3, -2] },
+      air: { coh: [1.5, 0.5, 2.5], degN: [0.4, 0.15, 3], keN: [0.3, 0.8, 1.5] },
+      water: { degN: [1.3, 0.5, 5], keN: [0.7, 0.7, -2], coh: [0.3, 0.3, -2] }
+    }
+  };
+
+  function sat(x) { return x / (1 + Math.abs(x)); }
+
+  function score(sig, z) {
+    var s = 0;
+    for (var f in sig) {
+      var e = sig[f], v = z[f];
+      if (v === undefined || !Number.isFinite(v)) { continue; }
+      s += e[0] * sat((v - e[1]) * e[2]);
+    }
+    return s;
+  }
+
+  function softmax(scores, temp) {
+    var m = -Infinity, k;
+    for (k = 0; k < scores.length; k++) { if (scores[k] > m) { m = scores[k]; } }
+    var out = [], sum = 0;
+    for (k = 0; k < scores.length; k++) { out[k] = Math.exp((scores[k] - m) / temp); sum += out[k]; }
+    for (k = 0; k < out.length; k++) { out[k] /= sum; }
+    return out;
+  }
+
+  /* Linear slope of a series of (t, v) points; returns dv/dt (0 if <2 points). */
+  function slope(pts) {
+    if (pts.length < 2) { return 0; }
+    var n = pts.length, st = 0, sv = 0, stt = 0, stv = 0, i;
+    for (i = 0; i < n; i++) { st += pts[i][0]; sv += pts[i][1]; stt += pts[i][0] * pts[i][0]; stv += pts[i][0] * pts[i][1]; }
+    var d = n * stt - st * st;
+    return d === 0 ? 0 : (n * stv - st * sv) / d;
+  }
+
+  function create(options) {
+    return {
+      cfg: CONFIG,
+      opt: options || {},
+      lastT: -1, sampleIdx: 0,
+      win: [],            /* [{t, rg, strain, stress}] for the trends */
+      prevKeys: null, prevFormed: 0, prevBroken: 0,
+      state: null, since: 0, cand: null, candSince: 0,
+      last: null, changes: 0
+    };
+  }
+
+  /* Thermal reference speed of the CURRENT parameters (physical scale, §5.1.2):
+   * equilibrium v_rms of the noise/damping pair, with a declared floor so a
+   * noiseless phase never divides by zero. */
+  function vRefOf(p) {
+    var g = Math.max(p.damping, 1e-6);
+    var v2 = (p.noise * p.noise) / (2 * g);
+    var vr = Math.sqrt(v2);
+    return vr < CONFIG.vRefFloor ? CONFIG.vRefFloor : vr;
+  }
+
+  /* The indicator vector z of one sample. O(N·k) via the engine grid — the same
+   * cadence (4 Hz) the page already uses for Metrics. */
+  function computeZ(det, eng) {
+    var n = eng.n, x = eng.x, y = eng.y, vx = eng.vx, vy = eng.vy, m = eng.mass, i;
+    var p = eng.currentGlobals;
+    var vRef = vRefOf(p);
+
+    /* kinetic scale (per unit mass), speed CV */
+    var sumM = 0, ke = 0, vMean = 0, vSq = 0;
+    for (i = 0; i < n; i++) {
+      var v2 = vx[i] * vx[i] + vy[i] * vy[i];
+      ke += m[i] * v2; sumM += m[i];
+      var sp = Math.sqrt(v2); vMean += sp; vSq += sp * sp;
+    }
+    var vRms2 = sumM > 0 ? ke / sumM : 0;
+    vMean /= n; vSq /= n;
+    var vSd = Math.sqrt(Math.max(0, vSq - vMean * vMean));
+    var keN = vRms2 / (vRef * vRef);
+    var speedCV = vMean > 1e-9 ? vSd / vMean : 0;
+
+    /* centroid, radius of gyration, radial velocity */
+    var cx = 0, cy = 0;
+    for (i = 0; i < n; i++) { cx += x[i]; cy += y[i]; }
+    cx /= n; cy /= n;
+    var rg = 0, radV = 0;
+    for (i = 0; i < n; i++) {
+      var rx = x[i] - cx, ry = y[i] - cy;
+      rg += rx * rx + ry * ry;
+      radV += (vx[i] * rx + vy[i] * ry) / Math.hypot(rx, ry || 1e-12);
+    }
+    rg = Math.sqrt(rg / n);
+    radV = rg > 1e-9 ? radV / (n * rg) : 0;
+    var radVN = radV / vRef;
+
+    /* pair scan (grid): instantaneous attraction/repulsion force ratio, the
+     * neighbour coherence of the VELOCITY field (not only bonded pairs) and the
+     * mean number of interaction neighbours (LOCAL density — its trend is the
+     * Terra signature "densita in aumento", which a global radius of gyration
+     * cannot see when clusters condense in place) */
+    var eng2 = eng;
+    var grid = eng2.grid;
+    if (!grid || grid.nx === 0) { grid.build(x, y, n); }
+    var head = grid.head, next = grid.next, nx = grid.nx, ny = grid.ny;
+    var rc = eng2.config.rc, rc2 = rc * rc;
+    var pc = [0, 0, 0, 0, 0];
+    var att = 0, rep = 0;
+    var cohSum = 0, cohCnt = 0;
+    var nb = new Float64Array(n), nbTot = 0;
+    var gy, gx, ox, oy, j;
+    for (gy = 0; gy < ny; gy++) {
+      for (gx = 0; gx < nx; gx++) {
+        for (i = head[gx + nx * gy]; i !== -1; i = next[i]) {
+          for (ox = 0; ox <= 1; ox++) {
+            for (oy = (ox === 0 ? 0 : -1); oy <= 1; oy++) {
+              var cxx = gx + ox, cyy = gy + oy;
+              if (cxx < 0 || cyy < 0 || cxx >= nx || cyy >= ny) { continue; }
+              for (j = head[cxx + nx * cyy]; j !== -1; j = next[j]) {
+                if (j === i) { continue; }
+                if (ox === 0 && oy === 0 && j < i) { continue; }
+                var dx = x[j] - x[i], dy = y[j] - y[i], d2 = dx * dx + dy * dy;
+                if (d2 >= rc2 || d2 === 0) { continue; }
+                var d = Math.sqrt(d2);
+                PE.Forces.pairCoeffs(pc, eng2, i, j, p);
+                if (d >= pc[3]) { continue; }
+                nb[i]++; nb[j]++; nbTot += 2;
+                if (d < pc[2]) {
+                  var uu = (pc[2] - d) / pc[2];
+                  rep += pc[0] * uu;   /* cycle 014 (D-014-DET): the exclusion core (pc[5]) is NOT part of the a/r ratio - original frozen semantics (core was 0) */
+                }
+                else {
+                  var span = pc[3] - pc[2];
+                  var u = span > 0 ? (d - pc[2]) / span : 1;
+                  att += pc[1] * (1 - u);
+                }
+                /* coherence between NEIGHBOURS (mass-free direction alignment) */
+                var vi = Math.hypot(vx[i], vy[i]), vj = Math.hypot(vx[j], vy[j]);
+                if (vi > 1e-6 && vj > 1e-6) {
+                  cohSum += (vx[i] * vx[j] + vy[i] * vy[j]) / (vi * vj);
+                  cohCnt++;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    var ar = rep > 1e-12 ? att / rep : (att > 0 ? 1e6 : 1);
+    var coh = cohCnt > 0 ? cohSum / cohCnt : 0;
+
+    /* global coherence (order parameter of the motion) */
+    var px = 0, py = 0, spSum = 0;
+    for (i = 0; i < n; i++) { px += vx[i]; py += vy[i]; spSum += Math.hypot(vx[i], vy[i]); }
+    var gcoh = spSum > 1e-9 ? Math.hypot(px, py) / spSum : 0;
+
+    /* bonds: degree, largest component, clusters >= 3 with their mobility,
+     * persistence, churn, strain/stress means */
+    var bonds = eng2.bonds;
+    var degN = (2 * bonds.n / n) / eng2.config.maxBonds;
+    var parent = new Int32Array(n);
+    for (i = 0; i < n; i++) { parent[i] = i; }
+    function find(a) { while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; } return a; }
+    var strainSum = 0, cnt = 0, s;
+    for (s = 0; s < bonds.n; s++) {
+      var a2 = bonds.a[s], b2 = bonds.b[s];
+      var ra = find(a2), rb = find(b2); if (ra !== rb) { parent[ra] = rb; }
+      strainSum += Math.abs(bonds.strain[s]); cnt++;
+    }
+    var meanStrain = cnt ? strainSum / cnt : 0;
+    var members = {}, k2;
+    for (i = 0; i < n; i++) { var r2 = find(i); (members[r2] || (members[r2] = [])).push(i); }
+    var largest = 0, mobSum = 0, mobW = 0;
+    var stressSum = 0;
+    for (i = 0; i < n; i++) { stressSum += eng2.stress[i]; }
+    var meanStress = stressSum / n;
+    for (k2 in members) {
+      var mem = members[k2], sz = mem.length;
+      if (sz > largest) { largest = sz; }
+      if (sz >= 3) {
+        var mvx = 0, mvy = 0, t;
+        for (t = 0; t < sz; t++) { mvx += vx[mem[t]]; mvy += vy[mem[t]]; }
+        mvx /= sz; mvy /= sz;
+        var internal = 0;
+        for (t = 0; t < sz; t++) { internal += Math.hypot(vx[mem[t]] - mvx, vy[mem[t]] - mvy); }
+        internal /= sz;
+        var mobc = Math.hypot(mvx, mvy) / Math.max(internal, 0.1 * vRef);
+        mobSum += mobc * sz; mobW += sz;
+      }
+    }
+    var mob = mobW > 0 ? mobSum / mobW : 0;
+
+    /* persistence: bond-key set overlap with the previous sample */
+    var keys = new Set();
+    for (s = 0; s < bonds.n; s++) { keys.add(bonds.key(bonds.a[s], bonds.b[s])); }
+    var per = 0;
+    if (det.prevKeys !== null && det.prevKeys.size > 0) {
+      var inter = 0, self = det.prevKeys;
+      keys.forEach(function (kk) { if (self.has(kk)) { inter++; } });
+      per = inter / det.prevKeys.size;
+    }
+    det.prevKeys = keys;
+
+    return {
+      t: eng2.t, keN: keN, speedCV: speedCV, ar: ar, rg: rg, radVN: radVN, coh: coh, gcoh: gcoh,
+      degN: degN, largest: largest / n, per: per, mob: mob, nb: nbTot / n,
+      strain: meanStrain, stress: meanStress, bonds: bonds.n,
+      formed: bonds.formed, broken: bonds.broken
+    };
+  }
+
+  /* Local phase map: cells of ~cell·r0, reduced signature, per-cell labels and
+   * per-particle labels (-1 = too few particles in the cell: a VISIBLE
+   * "no phase", never silent). */
+  function computeLocal(det, eng, z) {
+    var n = eng.n, x = eng.x, y = eng.y, vx = eng.vx, vy = eng.vy;
+    var cs = CONFIG.cell * eng.config.r0;
+    var nx = Math.max(1, Math.ceil(eng.w / cs)), ny = Math.max(1, Math.ceil(eng.h / cs));
+    var cnt = new Int32Array(nx * ny);
+    var keS = new Float64Array(nx * ny), degS = new Int32Array(nx * ny);
+    var vxS = new Float64Array(nx * ny), vyS = new Float64Array(nx * ny);
+    var cohS = new Float64Array(nx * ny), cohC = new Int32Array(nx * ny);
+    var cellOf = new Int32Array(n);
+    var adj = eng.bonds.adj, i;
+    for (i = 0; i < n; i++) {
+      var gx = Math.min(nx - 1, Math.max(0, Math.floor(x[i] / cs)));
+      var gy = Math.min(ny - 1, Math.max(0, Math.floor(y[i] / cs)));
+      var c = gx + nx * gy;
+      cellOf[i] = c; cnt[c]++;
+      keS[c] += vx[i] * vx[i] + vy[i] * vy[i];
+      vxS[c] += vx[i]; vyS[c] += vy[i];
+      degS[c] += adj[i].length;
+    }
+    /* coherence: alignment of each particle with its cell's mean velocity */
+    for (i = 0; i < n; i++) {
+      var c2 = cellOf[i], vi = Math.hypot(vx[i], vy[i]);
+      var mv = Math.hypot(vxS[c2], vyS[c2]);
+      if (vi > 1e-6 && mv > 1e-6 && cnt[c2] > 1) {
+        cohS[c2] += (vx[i] * vxS[c2] + vy[i] * vyS[c2]) / (vi * mv); cohC[c2]++;
+      }
+    }
+    var vRef = vRefOf(eng.currentGlobals);
+    var labels = new Int8Array(nx * ny).fill(-1);
+    var frac = { fire: 0, earth: 0, air: 0, water: 0, none: 0 };
+    for (var c3 = 0; c3 < nx * ny; c3++) {
+      if (cnt[c3] < CONFIG.minCell) { frac.none += cnt[c3]; continue; }
+      var zL = {
+        keN: (keS[c3] / cnt[c3]) / (vRef * vRef),
+        degN: (degS[c3] / cnt[c3]) / eng.config.maxBonds,
+        coh: cohC[c3] > 0 ? cohS[c3] / cohC[c3] : 0
+      };
+      var best = -1, bestS = -Infinity;
+      for (var ph = 0; ph < 4; ph++) {
+        var sc = score(CONFIG.localSig[PHASES[ph]], zL);
+        if (sc > bestS) { bestS = sc; best = ph; }
+      }
+      labels[c3] = best;
+      frac[PHASES[best]] += cnt[c3];
+    }
+    for (var f in frac) { frac[f] /= n; }
+    var perParticle = new Int8Array(n);
+    for (i = 0; i < n; i++) { perParticle[i] = labels[cellOf[i]]; }
+    return { nx: nx, ny: ny, labels: labels, perParticle: perParticle, fractions: frac, cellSize: cs };
+  }
+
+  /* observe(): call at any cadence; it samples when `sample` simulated seconds
+   * have elapsed and otherwise returns the cached result. */
+  function observe(det, eng) {
+    if (det.last && (eng.t - det.lastT) < CONFIG.sample - 1e-9) { return det.last; }
+    var z = computeZ(det, eng);
+    det.sampleIdx++;
+
+    /* window history for the trends */
+    det.win.push({ t: z.t, rg: z.rg, strain: z.strain, stress: z.stress, nb: z.nb });
+    while (det.win.length && (z.t - det.win[0].t) > CONFIG.window + 1e-9) { det.win.shift(); }
+
+    /* churn from the monotonic totals */
+    var dtChurn = det.last ? Math.max(1e-9, z.t - det.lastT) : CONFIG.sample;
+    var churn = det.last ? Math.max(0, (z.formed - det.prevFormed) + (z.broken - det.prevBroken)) / (eng.n * dtChurn) : 0;
+    det.prevFormed = z.formed; det.prevBroken = z.broken;
+
+    /* trends (normalised: relative per second) */
+    var rgPts = [], stPts = [], ssPts = [], nbPts = [];
+    for (var w = 0; w < det.win.length; w++) {
+      rgPts.push([det.win[w].t, det.win[w].rg]);
+      stPts.push([det.win[w].t, det.win[w].strain]);
+      ssPts.push([det.win[w].t, det.win[w].stress]);
+      nbPts.push([det.win[w].t, det.win[w].nb]);
+    }
+    var rgT = z.rg > 1e-9 ? slope(rgPts) / z.rg : 0;
+    var strainT = z.strain > 1e-9 ? slope(stPts) / z.strain : 0;
+    var stressT = z.stress > 1e-9 ? slope(ssPts) / z.stress : 0;
+    var nbT = z.nb > 1e-9 ? slope(nbPts) / z.nb : 0;
+
+    var zFull = {
+      keN: z.keN, speedCV: z.speedCV, ar: z.ar, rgT: rgT, radV: z.radVN, coh: z.coh, gcoh: z.gcoh,
+      degN: z.degN, per: z.per, mob: z.mob, churn: churn, strainT: strainT, stressT: stressT, nbT: nbT
+    };
+
+    /* optional measurement noise (V2.4): deterministic, per sample index.
+     * NOT part of the frozen CONFIG — a validation-time option. */
+    if (det.opt.zNoise) {
+      var zN = det.opt.zNoise;
+      for (var f2 in zFull) {
+        var eps = 1 + zN * PE.Rng.gauss(eng.config.seed, 0, det.sampleIdx, 60);
+        zFull[f2] = zFull[f2] * eps;
+      }
+    }
+
+    var scores = [], ph;
+    for (ph = 0; ph < 4; ph++) { scores.push(score(CONFIG.sig[PHASES[ph]], zFull) + CONFIG.bias[PHASES[ph]]); }
+    var mu = softmax(scores, CONFIG.temp);
+
+    /* hysteresis (§7.1): a candidate must hold mu >= enter for `hold` seconds
+     * before it becomes the state; the state is left when mu < exit. */
+    var top = 0;
+    for (ph = 1; ph < 4; ph++) { if (mu[ph] > mu[top]) { top = ph; } }
+    var second = -1, secondV = -1;
+    for (ph = 0; ph < 4; ph++) { if (ph !== top && mu[ph] > secondV) { secondV = mu[ph]; second = ph; } }
+    if (det.cand !== top) { det.cand = top; det.candSince = z.t; }
+    var candReady = mu[det.cand] >= CONFIG.enter && (z.t - det.candSince) >= CONFIG.hold - 1e-9;
+    var entered = false;
+    if (det.state === null) {
+      if (candReady) { det.state = det.cand; entered = true; }
+    } else if (det.state !== det.cand && candReady) {
+      det.state = det.cand; entered = true;
+    } else if (mu[det.state] < CONFIG.exit) {
+      det.state = candReady ? det.cand : null;
+      entered = true;
+    }
+    if (entered) { det.changes++; det.since = z.t; }
+
+    var transition = null;
+    if (det.state !== null && second >= 0 && (mu[det.state] - mu[second]) < CONFIG.gap) {
+      transition = PHASES[second];
+    }
+
+    var local = computeLocal(det, eng, zFull);
+    det.lastT = z.t;
+    det.last = {
+      t: z.t, z: zFull, mu: { fire: mu[0], earth: mu[1], air: mu[2], water: mu[3] },
+      scores: { fire: scores[0], earth: scores[1], air: scores[2], water: scores[3] },
+      label: det.state === null ? null : PHASES[det.state],
+      entering: entered, transition: transition,
+      changes: det.changes, local: local
+    };
+    return det.last;
+  }
+
+  /* V2.5: the freeze hash — the whole CONFIG, folded deterministically. */
+  function configHash() {
+    var s = JSON.stringify(CONFIG);
+    var h = 0x811c9dc5 >>> 0;
+    for (var i = 0; i < s.length; i++) { h = PE.Rng.mix((h ^ s.charCodeAt(i)) | 0); }
+    return h.toString(16);
+  }
+
+  PE.Detector = { create: create, observe: observe, configHash: configHash, CONFIG: CONFIG, PHASES: PHASES, vRefOf: vRefOf, score: score, softmax: softmax };
+})();
+
+
+/* ==== lab/src/render/export.js ==== */
+/* Particle Elements — headless export seam (pure: no DOM).
+ * runHeadless(config, opts, onFrame) steps the engine by SIMULATED time (one frame
+ * per 1/fps seconds of sim time), independent of the browser frame rate. The caller
+ * receives the frame index and the immutable snapshot; encoding/transport is the
+ * caller's concern (PNG, WebM, or the frame sink in the tools). This is the AC-629
+ * seam; the full production pipeline is cycle 008.
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  function runHeadless(config, opts, onFrame) {
+    opts = opts || {};
+    var fps = opts.fps || 30;
+    var frames = opts.frames || 300;
+    var v = PE.Params.validate(config);
+    if (!v.ok) { return { ok: false, errors: v.errors }; }
+    var eng = new PE.Engine(v.config);
+    eng.reset(v.config.seed, v.config.count);
+    var meta = { seed: v.config.seed, engineVersion: v.config.engineVersion, fps: fps, frames: frames, model: v.config.model, rupture: v.config.rupture };
+    var dt = 1 / fps;
+    var frameHashes = [];
+    for (var f = 0; f < frames; f++) {
+      eng.advance(dt);
+      if (eng.nan !== false) { return { ok: false, errors: ['NaN alla particella ' + eng.nan + ' al frame ' + f], meta: meta }; }
+      if (onFrame) { onFrame(f, eng.snapshot(), eng.metrics(), eng.phase.at(eng.t).name); }
+      frameHashes.push(PE.Engine.hash(eng));
+    }
+    meta.hash = _fnv(frameHashes.join(''));
+    return { ok: true, meta: meta };
+  }
+  function _fnv(s) { var h = 2166136261 >>> 0; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16); }
+
+  PE.Export = { runHeadless: runHeadless };
+})();
+
+/* ==== lab/src/render/palette.js ==== */
+/* Particle Elements — rendering colours and cached glow sprites.
+ * Two palettes: 'spec' (the section 11.2 proposal) and 'project' (the colours
+ * already used by the site, src/data.js ELEMENTS). Selectable, so they can be
+ * compared instead of assumed.
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  var SPEC = {
+    fire: [255, 120, 40], earth: [210, 150, 70], air: [130, 205, 255], water: [70, 150, 225]
+  };
+  var PROJECT = {
+    fire: [255, 75, 30], earth: [200, 160, 80], air: [150, 200, 255], water: [60, 130, 230]
+  };
+  var cache = {};
+  var spriteCache = {};
+  var SIZE = 48;
+
+  function rgb(c) { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; }
+  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+
+  function phaseColor(name, palette) {
+    var p = palette === 'project' ? PROJECT : SPEC;
+    return p[name] || p.fire;
+  }
+
+  /* A pre-rendered radial glow sprite per colour, so we do not pay per-particle
+   * gradient or shadowBlur (the two costs measured in the spike). */
+  function sprite(c) {
+    var key = c.join(',');
+    if (spriteCache[key]) { return spriteCache[key]; }
+    var cv = document.createElement('canvas');
+    cv.width = cv.height = SIZE;
+    var ctx = cv.getContext('2d');
+    var g = ctx.createRadialGradient(SIZE / 2, SIZE / 2, 0, SIZE / 2, SIZE / 2, SIZE / 2);
+    g.addColorStop(0, rgba([255, 255, 255], 0.9));
+    g.addColorStop(0.25, rgba(c, 0.85));
+    g.addColorStop(0.55, rgba(c, 0.35));
+    g.addColorStop(1, rgba(c, 0));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, SIZE, SIZE);
+    spriteCache[key] = cv;
+    return cv;
+  }
+
+  function mixColor(a, b, t) {
+    return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)];
+  }
+
+  PE.Palette = { phaseColor: phaseColor, rgb: rgb, rgba: rgba, sprite: sprite, mixColor: mixColor, SPEC: SPEC, PROJECT: PROJECT };
+})();
+
+/* ==== lab/src/render/canvas.js ==== */
+/* Particle Elements — Canvas 2D renderer. Reads ONLY the immutable snapshot.
+ * Bonds are drawn in a few alpha buckets (few strokes, not one per bond). Particles
+ * use a cached glow sprite (no per-particle gradient/shadowBlur) with a solid core,
+ * so N particles are legible without the costs the feasibility spike flagged.
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  function Renderer(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.scale = 1; this.ox = 0; this.oy = 0; this.zoom = 1; this.panX = 0; this.panY = 0;
+    this.view = { mode: 'bonds', palette: 'spec' };
+    this.alpha = 0.34;
+  }
+  Renderer.prototype.fit = function (w, h) {
+    var cw = this.canvas.width, ch = this.canvas.height;
+    var s = Math.min(cw / w, ch / h) * 0.9 * this.zoom;
+    this.scale = s;
+    this.ox = (cw - w * s) / 2 + this.panX;
+    this.oy = (ch - h * s) / 2 + this.panY;
+  };
+  Renderer.prototype.sx = function (x) { return this.ox + x * this.scale; };
+  Renderer.prototype.sy = function (y) { return this.oy + y * this.scale; };
+
+  function clustersOf(snap) {
+    var n = snap.n, parent = new Int32Array(n), i;
+    for (i = 0; i < n; i++) { parent[i] = i; }
+    function find(a) { while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; } return a; }
+    for (i = 0; i < snap.edges.length; i += 2) { var ra = find(snap.edges[i]), rb = find(snap.edges[i + 1]); if (ra !== rb) { parent[ra] = rb; } }
+    var id = new Int32Array(n), map = {}, next = 0;
+    for (i = 0; i < n; i++) { var r = find(i); if (map[r] === undefined) { map[r] = next++; } id[i] = map[r]; }
+    return id;
+  }
+  function clusterColor(id) { var h = (id * 47) % 360; return hsl(h, 65, 60); }
+  function hsl(h, s, l) { return 'hsl(' + h + ',' + s + '%,' + l + '%)'; }
+
+  Renderer.prototype.draw = function (snap, phaseName, metrics) {
+    var ctx = this.ctx, cw = this.canvas.width, ch = this.canvas.height;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#05060c';
+    ctx.fillRect(0, 0, cw, ch);
+    this.fit(snap.w, snap.h);
+    var base = PE.Palette.phaseColor(phaseName, this.view.palette);
+    var mode = this.view.mode;
+    var showBonds = (mode === 'bonds' || mode === 'particles' ? mode === 'bonds' : true) && mode !== 'particles';
+    if (mode === 'clusters') { showBonds = true; }
+
+    /* bonds, batched into alpha buckets */
+    if (showBonds && snap.edges.length) {
+      var BUCKETS = 6, b, edges = snap.edges;
+      var per = Math.ceil(edges.length / 2 / BUCKETS) || 1;
+      ctx.lineCap = 'round';
+      for (b = 0; b < BUCKETS; b++) {
+        ctx.beginPath();
+        var lo = b * per, hi = Math.min(edges.length / 2, lo + per);
+        for (var e = lo; e < hi; e++) {
+          var i = edges[e * 2], j = edges[e * 2 + 1];
+          ctx.moveTo(this.sx(snap.x[i]), this.sy(snap.y[i]));
+          ctx.lineTo(this.sx(snap.x[j]), this.sy(snap.y[j]));
+        }
+        ctx.strokeStyle = PE.Palette.rgba(base, 0.06 + 0.06 * b);
+        ctx.lineWidth = (0.6 + 0.25 * b) * Math.max(1, this.scale * 0.02);
+        ctx.stroke();
+      }
+    }
+
+    var radius = Math.max(1.5, snap.w * 0.006 * this.scale);
+    var spriteSize = radius * 6;
+    var detLocal = (mode === 'fasi' && metrics && metrics.detLocal) ? metrics.detLocal : null;
+    var DET_NAMES = ['fire', 'earth', 'air', 'water'];
+    if (mode === 'clusters') {
+      var ids = clustersOf(snap);
+      for (var t = 0; t < snap.n; t++) {
+        ctx.fillStyle = clusterColor(ids[t]);
+        ctx.beginPath(); ctx.arc(this.sx(snap.x[t]), this.sy(snap.y[t]), radius, 0, 6.283185307179586); ctx.fill();
+      }
+    } else {
+      ctx.globalCompositeOperation = 'lighter';
+      var sprites = {};
+      for (var i2 = 0; i2 < snap.n; i2++) {
+        var col = base;
+        if (mode === 'energy') { col = PE.Palette.mixColor([70, 150, 225], [255, 120, 40], Math.min(1, snap.stress[i2])); }
+        /* Cycle 011 (M1): the "Fasi" view colours each particle by the LOCAL
+         * phase of its cell (detector map); label -1 (too few particles in the
+         * cell) stays the phase base colour — a visible "no local phase". */
+        if (detLocal && detLocal[i2] >= 0) { col = PE.Palette.phaseColor(DET_NAMES[detLocal[i2]], this.view.palette); }
+        var key = col.join(',');
+        if (!sprites[key]) { sprites[key] = PE.Palette.sprite(col); }
+        var sp = sprites[key];
+        ctx.globalAlpha = this.alpha;
+        ctx.drawImage(sp, this.sx(snap.x[i2]) - spriteSize / 2, this.sy(snap.y[i2]) - spriteSize / 2, spriteSize, spriteSize);
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = PE.Palette.rgb(base);
+      for (var i3 = 0; i3 < snap.n; i3++) {
+        ctx.beginPath(); ctx.arc(this.sx(snap.x[i3]), this.sy(snap.y[i3]), radius * 0.5, 0, 6.283185307179586); ctx.fill();
+      }
+    }
+
+    /* velocity vectors */
+    if (mode === 'velocity') {
+      ctx.strokeStyle = 'rgba(140,200,255,0.7)'; ctx.lineWidth = 1;
+      ctx.beginPath();
+      var step = Math.max(1, Math.floor(snap.n / 120));
+      for (var v = 0; v < snap.n; v += step) {
+        var x0 = this.sx(snap.x[v]), y0 = this.sy(snap.y[v]);
+        ctx.moveTo(x0, y0); ctx.lineTo(x0 + snap.vx[v] * this.scale * 0.6, y0 + snap.vy[v] * this.scale * 0.6);
+      }
+      ctx.stroke();
+    }
+    /* force arrows (v proportional to acceleration is not snapshotted; show velocity as proxy is misleading,
+       so we draw a distinct field glyph using the world flow only in Aria) — kept minimal and labelled in the panel. */
+  };
+
+  PE.Renderer = Renderer;
+})();
+
+/* ==== lab/src/ui/panels.js ==== */
+/* Particle Elements — controls, generated from the parameter schema (AC-640).
+ * Nothing here hardcodes a parameter: every slider is created from PE.Params.SCHEMA,
+ * so the UI, the JSON presets and the docs stay in step by construction.
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  function slider(container, def, get, set) {
+    var row = document.createElement('div'); row.className = 'row';
+    var label = document.createElement('label'); label.textContent = def.label;
+    var input = document.createElement('input');
+    input.type = 'range'; input.min = def.min; input.max = def.max;
+    input.step = (def.max - def.min) / 200; input.value = get();
+    var val = document.createElement('span'); val.className = 'val'; val.textContent = fmt(get());
+    var eff = document.createElement('span'); eff.className = 'eff'; eff.title = 'Valore effettivo corrente'; eff.textContent = '';
+    input.addEventListener('input', function () { set(Number(input.value)); val.textContent = fmt(get()); });
+    row.appendChild(label); row.appendChild(input); row.appendChild(val); row.appendChild(eff);
+    row.title = def.desc || '';
+    container.appendChild(row);
+    return { def: def, eff: eff, val: val, input: input };
+  }
+  function fmt(v) { return (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(2)); }
+
+  function buildSimControls(container, config, onChange) {
+    container.textContent = '';
+    var rows = [];
+    PE.Params.SCHEMA.forEach(function (def) {
+      if (def.phase || def.group !== 'simulazione') { return; }
+      rows.push(slider(container, def, function () { return config[def.id]; }, function (v) { config[def.id] = v; onChange(def.id, v); }));
+    });
+    return rows;
+  }
+
+  function buildPhaseParams(container, config, phaseName, onChange) {
+    container.textContent = '';
+    var rows = [];
+    PE.Params.SCHEMA.forEach(function (def) {
+      if (!def.phase) { return; }
+      rows.push(slider(container, def, function () { return config.phases[phaseName][def.id]; }, function (v) { config.phases[phaseName][def.id] = v; onChange(phaseName, def.id, v); }));
+    });
+    return rows;
+  }
+
+  function buildPhaseControls(container, config) {
+    container.textContent = '';
+    var names = { fire: 'Fuoco', earth: 'Terra', air: 'Aria', water: 'Acqua' };
+    var rows = [];
+    config.schedule.order.forEach(function (name) {
+      var row = document.createElement('div'); row.className = 'row';
+      var label = document.createElement('label'); label.textContent = 'Durata ' + names[name];
+      var input = document.createElement('input'); input.type = 'range'; input.min = 2; input.max = 40; input.step = 0.5;
+      input.value = config.schedule.duration[name];
+      var val = document.createElement('span'); val.className = 'val'; val.textContent = input.value + 's';
+      input.addEventListener('input', function () { config.schedule.duration[name] = Number(input.value); val.textContent = input.value + 's'; });
+      row.appendChild(label); row.appendChild(input); row.appendChild(val);
+      container.appendChild(row); rows.push(row);
+    });
+    var trow = document.createElement('div'); trow.className = 'row';
+    var tl = document.createElement('label'); tl.textContent = 'Durata transizione';
+    var ti = document.createElement('input'); ti.type = 'range'; ti.min = 0; ti.max = 12; ti.step = 0.5; ti.value = config.schedule.transition;
+    var tv = document.createElement('span'); tv.className = 'val'; tv.textContent = ti.value + 's';
+    ti.addEventListener('input', function () { config.schedule.transition = Number(ti.value); tv.textContent = ti.value + 's'; });
+    trow.appendChild(tl); trow.appendChild(ti); trow.appendChild(tv); container.appendChild(trow);
+    return rows;
+  }
+
+  /* Cycle 011 (M2): the population-distribution panel. Everything is created
+   * from PE.Population.ORDER / SHAPES (no hardcoded parameter); the inputs only
+   * write into config.population and NOTHING is applied until the caller
+   * validates the whole config and restarts (UX Q1/Q3: no impossible
+   * distribution can reach the engine). */
+  var POP_LABELS = { mass: 'Massa', attM: 'Attrazione individuale', repM: 'Repulsione individuale', rhoM: 'Raggio d\'interazione', bondPM: 'Propensione al legame', breakTM: 'Soglia di rottura' };
+  var POP_RANGES = { mean: [0.2, 3, 0.01], sd: [0, 1, 0.01] };
+
+  function buildPopulationPanel(container, config, onApply, statsProvider) {
+    container.textContent = '';
+    var rows = {};
+    var modeRow = document.createElement('div'); modeRow.className = 'row';
+    var modeLbl = document.createElement('label'); modeLbl.textContent = 'Popolazione';
+    var modeSel = document.createElement('select');
+    ['dist', 'legacy'].forEach(function (m) {
+      var o = document.createElement('option'); o.value = m;
+      o.textContent = m === 'dist' ? 'Eterogenea (distribuzioni)' : 'Omogenea (legacy)';
+      modeSel.appendChild(o);
+    });
+    modeSel.value = config.population.mode;
+    modeSel.addEventListener('change', function () { config.population.mode = modeSel.value; });
+    modeRow.appendChild(modeLbl); modeRow.appendChild(modeSel);
+    modeRow.title = 'Eterogenea: le proprietà individuali seguono le distribuzioni dichiarate (integrazione §3). Legacy: comportamento pre-ciclo-011.';
+    container.appendChild(modeRow);
+
+    PE.Params.POP_ORDER.forEach(function (name) {
+      var spec = config.population.properties[name];
+      var head = document.createElement('div'); head.className = 'row pop-head';
+      var hl = document.createElement('label'); hl.textContent = POP_LABELS[name] || name;
+      head.appendChild(hl);
+      var shape = document.createElement('select');
+      PE.Params.POP_SHAPES.forEach(function (sh) {
+        var o = document.createElement('option'); o.value = sh; o.textContent = sh;
+        shape.appendChild(o);
+      });
+      shape.value = spec.shape;
+      shape.addEventListener('change', function () { spec.shape = shape.value; });
+      head.appendChild(shape);
+      container.appendChild(head);
+      ['mean', 'sd'].forEach(function (f) {
+        var r = POP_RANGES[f];
+        var row = document.createElement('div'); row.className = 'row';
+        var lab = document.createElement('label'); lab.textContent = f === 'mean' ? 'media' : 'dev. standard';
+        var input = document.createElement('input'); input.type = 'range';
+        input.min = r[0]; input.max = r[1]; input.step = r[2]; input.value = spec[f];
+        var val = document.createElement('span'); val.className = 'val'; val.textContent = fmt(spec[f]);
+        input.addEventListener('input', function () { spec[f] = Number(input.value); val.textContent = fmt(spec[f]); });
+        row.appendChild(lab); row.appendChild(input); row.appendChild(val);
+        container.appendChild(row);
+        (rows[name] || (rows[name] = {}))[f] = input;
+      });
+    });
+
+    var seedRow = document.createElement('div'); seedRow.className = 'row';
+    var sl = document.createElement('label'); sl.textContent = 'Seed popolazione';
+    var si = document.createElement('input'); si.type = 'range'; si.min = 1; si.max = 100000; si.step = 1;
+    si.value = config.population.seed === undefined ? config.seed : config.population.seed;
+    var sv = document.createElement('span'); sv.className = 'val'; sv.textContent = si.value;
+    si.addEventListener('input', function () { config.population.seed = Number(si.value); sv.textContent = si.value; });
+    sl.title = 'Seme indipendente per la popolazione (vuoto = segue il seed della simulazione).';
+    seedRow.appendChild(sl); seedRow.appendChild(si); seedRow.appendChild(sv);
+    container.appendChild(seedRow);
+
+    var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Rigenera popolazione';
+    btn.addEventListener('click', function () { onApply(); });
+    container.appendChild(btn);
+
+    var stats = document.createElement('div'); stats.id = 'popStats'; stats.className = 'small';
+    container.appendChild(stats);
+    if (statsProvider) { statsProvider(stats); }
+    return { rows: rows, stats: stats };
+  }
+
+  PE.Panels = { buildSimControls: buildSimControls, buildPhaseParams: buildPhaseParams, buildPhaseControls: buildPhaseControls, buildPopulationPanel: buildPopulationPanel, fmt: fmt };
+})();
+
+/* ==== lab/src/app.js ==== */
+/* Particle Elements — application shell. Owns the run loop, the controls and the
+ * diagnostics. All DOM writes use textContent / createElement / setAttribute, so
+ * no HTML-string sink is reachable from data (the project's anti-injection rule).
+ */
+(function () {
+  'use strict';
+  var PE = (globalThis.PE = globalThis.PE || {});
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(v, d) { d = d === undefined ? 2 : d; return (typeof v === 'number' && isFinite(v)) ? v.toFixed(d) : '—'; }
+  function setText(el, t) { if (el) { el.textContent = t; } }
+
+  var toastTimer = null;
+  function toast(msg, isError) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    el.classList.toggle('err', !!isError);
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 4200);
+  }
+
+  var config, engine, renderer, running = false, lastTs = 0, loopPhase = null;
+  var detector = null;
+  var rowsSim = [], rowsPhase = [], rowsPhaseParams = [], editPhase = 'fire', palette = 'spec';
+  var history = { t: [], ke: [], bonds: [], deg: [] };
+  var frameTimes = [], fps = 0, simMs = 0, drawMs = 0;
+
+  function boot() {
+    var canvas = $('view');
+    var ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) { $('fallback').classList.add('show'); return; }
+    renderer = new PE.Renderer(canvas);
+
+    var v = PE.Params.validate(PE.Params.defaults());
+    config = v.config;
+    engine = new PE.Engine(config);
+    engine.reset(config.seed, config.count);
+    detector = PE.Detector.create();
+
+    buildAll();
+    resize();
+    window.addEventListener('resize', resize);
+    wireTop();
+    wireCanvas(canvas);
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { running = false; updatePlay(); toast('Movimento ridotto attivo: la simulazione parte in pausa (usa Passo per avanzare).', false); }
+    else { running = true; updatePlay(); }
+
+    renderer.view.mode = $('viewmode').value;
+    lastTs = 0;
+
+    if ((location.hash || '').indexOf('selftest') >= 0) { runSelfTest(); return; }
+    requestAnimationFrame(frame);
+  }
+
+  /* Headless / manual self-test: advance a fixed number of simulated seconds
+   * deterministically (no rAF), render one frame, and publish the numbers so a
+   * browser harness can read them from the DOM or from globalThis.__pe. */
+  function runSelfTest() {
+    var tm = /t=([\d.]+)/.exec(location.hash || '');
+    var seconds = (function () { var stv = PE.Params.validateSelftestTime(tm ? tm[1] : undefined); if (!stv.ok) { toast('Parametro #selftest&t non valido: ' + stv.error, true); } return stv.seconds; })();
+    for (var k = 0; k < Math.round(seconds / PE.Engine.getDt()); k++) { engine.substep(engine.t); }
+    var m = engine.metrics();
+    renderer.view.mode = 'bonds';
+    renderer.draw(engine.snapshot(), engine.phase.at(engine.t).name, m);
+    var mirror = null;
+    var redraw = function () { renderer.draw(engine.snapshot(), engine.phase.at(engine.t).name, m); if (mirror) { mirror.src = $('view').toDataURL('image/png'); } };
+    var res = {
+      phase: engine.phase.at(engine.t).name, bonds: m.bonds, degree: +m.meanDegree.toFixed(3), overlap: +m.overlap.toFixed(4),
+      ke: +m.meanKE.toFixed(3), nan: engine.nan, safety: engine.safety, hash: PE.Engine.hash(engine),
+      canvasW: $('view').width, canvasH: $('view').height, phaseCount: PE.Params.SCHEMA.length
+    };
+    try {
+      var c2d = $('view').getContext('2d');
+      var px = c2d.getImageData(0, 0, $('view').width, $('view').height).data;
+      var lit = 0, sum = 0;
+      for (var q = 0; q < px.length; q += 4) { var v = px[q] + px[q + 1] + px[q + 2]; sum += v; if (v > 24) { lit++; } }
+      res.litPixels = lit; res.meanBrightness = +(sum / (px.length / 4)).toFixed(2);
+    } catch (e) { res.pixelError = String(e && e.message); }
+    globalThis.__pe = res;
+    var pre = document.createElement('pre');
+    pre.id = 'selftest';
+    pre.style.position = 'absolute'; pre.style.left = '-9999px';
+    pre.textContent = 'SELFTEST ' + JSON.stringify(res);
+    document.body.appendChild(pre);
+
+    /* Mirror the rendered canvas into an <img data:> so a headless screenshot
+     * captures the frame even when the browser does not composite the canvas.
+     * CSP img-src data: allows it; no network is touched. */
+    try {
+      mirror = new Image();
+      mirror.style.position = 'absolute'; mirror.style.inset = '0'; mirror.style.width = '100%'; mirror.style.height = '100%';
+      mirror.style.zIndex = '2'; mirror.alt = 'fotogramma della simulazione';
+      document.getElementById('stage').appendChild(mirror);
+    } catch (e) { /* drawing to image failed: the canvas is still on screen */ }
+    redraw();
+    window.addEventListener('resize', redraw);
+    setInterval(redraw, 200);
+  }
+  void 0;
+
+  function buildAll() {
+    var simBox = $('simControls'); simBox.textContent = '';
+    rowsSim = PE.Panels.buildSimControls(simBox, config, function (id, val) {
+      if (id === 'count' || id === 'seed' || id === 'fieldW' || id === 'fieldH') { showRestartBadge(true); }
+      renderer.fit(config.fieldW, config.fieldH);
+    });
+    var pc = $('phaseControls'); pc.textContent = '';
+    PE.Panels.buildPhaseControls(pc, config);
+    rebuildPhaseParams();
+    buildPopulationUI();
+
+    $('editPhase').addEventListener('change', function () { editPhase = $('editPhase').value; rebuildPhaseParams(); });
+    $('model').addEventListener('change', function () { applyModel($('model').value, $('rupture').value); });
+    $('rupture').addEventListener('change', function () { applyModel($('model').value, $('rupture').value); });
+    $('phaseMode').addEventListener('change', function () { config.schedule.mode = $('phaseMode').value; engine.phase.mode = config.schedule.mode; });
+
+    /* preset textarea (offline: no download, no network) */
+    var ta = document.createElement('textarea');
+    ta.id = 'configJson'; ta.rows = 5; ta.style.width = '100%'; ta.style.marginTop = '6px';
+    ta.style.background = '#0a0c1a'; ta.style.color = '#cfd6ff'; ta.style.border = '1px solid #2a3060';
+    ta.style.borderRadius = '6px'; ta.style.fontFamily = 'monospace'; ta.style.fontSize = '11px';
+    ta.placeholder = 'Qui compare/si incolla la configurazione JSON (preset).';
+    $('panel').appendChild(ta);
+
+    setText($('about'), 'Concept: ' + config.engineVersion + ' · schema ' + config.schema + '. Metafora dichiarata: non si simulano quattro sostanze reali.');
+  }
+
+  function rebuildPhaseParams() {
+    var box = $('phaseParams'); box.textContent = '';
+    rowsPhaseParams = PE.Panels.buildPhaseParams(box, config, editPhase, function () { });
+  }
+
+  /* Cycle 011: the population panel + the realized statistics readout. The
+   * apply path ALWAYS goes through Params.validate (UX Q1): an impossible
+   * distribution is refused with a toast and nothing is applied. */
+  function buildPopulationUI() {
+    var box = $('popControls'); if (!box) { return; }
+    PE.Panels.buildPopulationPanel(box, config, function () {
+      var v = PE.Params.validate(config);
+      if (!v.ok) { toast('Distribuzione rifiutata (nessuna modifica applicata): ' + v.errors.join('; '), true); return; }
+      config = v.config;
+      engine.config.population = config.population;
+      restart();
+      updatePopStats();
+      toast('Popolazione rigenerata (' + config.population.mode + ').', false);
+    }, updatePopStats);
+    updatePopStats();
+  }
+
+  function updatePopStats() {
+    var el = $('popStats'); if (!el || !engine.popStats) { return; }
+    var lines = ['realizzata su N=' + engine.n + ' (seed ' + (config.population.seed === undefined ? config.seed : config.population.seed) + '):'];
+    PE.Params.POP_ORDER.forEach(function (name) {
+      var st = engine.popStats[name];
+      lines.push('  ' + name + ': media ' + st.mean.toFixed(3) + ' · sd ' + st.sd.toFixed(3) + ' · CV ' + st.cv.toFixed(3) + ' [' + st.min.toFixed(2) + ', ' + st.max.toFixed(2) + ']');
+    });
+    var c = engine.popStats.corr || {};
+    Object.keys(c).forEach(function (k) { lines.push('  corr ' + k + ' = ' + c[k].toFixed(3)); });
+    el.textContent = lines.join('\n');
+  }
+
+  function applyModel(model, rupture) {
+    config.model = model; config.rupture = rupture;
+    engine.config.model = model; engine.config.rupture = rupture;
+    engine.flags = (function () {
+      return model === 'A' ? { localNoise: false, densityAttr: false, localStress: false, ambient: false }
+        : model === 'B' ? { localNoise: true, densityAttr: true, localStress: true, ambient: true }
+          : { localNoise: true, densityAttr: true, localStress: true, ambient: false };
+    })();
+    if (model === 'B') {
+      var keys = ['kRep', 'kAtt', 'noise', 'flow', 'bondK', 'bondForm', 'bondBreak'], names = config.schedule.order, avg = {};
+      keys.forEach(function (k) { var s = 0; names.forEach(function (n) { s += config.phases[n][k]; }); avg[k] = s / names.length; });
+      engine.ambient = avg;
+    } else { engine.ambient = null; }
+    restart();
+  }
+
+  function showRestartBadge(on) { $('restartbadge').hidden = !on; }
+  function restart() {
+    engine.config.count = config.count; engine.config.seed = config.seed;
+    engine.config.fieldW = config.fieldW; engine.config.fieldH = config.fieldH;
+    engine.config.r0 = config.r0; engine.config.rc = config.rc; engine.config.rForm = config.rForm;
+    engine.config.maxBonds = config.maxBonds; engine.config.cooldown = config.cooldown;
+    engine.config.wallK = config.wallK; engine.config.wallMargin = config.wallMargin;
+    engine.config.phases = config.phases; engine.config.schedule = config.schedule;
+    engine.config.population = config.population;
+    engine.reset(config.seed, config.count);
+    if (detector) { detector = PE.Detector.create(); }
+    updatePopStats();
+    showRestartBadge(false);
+    history = { t: [], ke: [], bonds: [], deg: [] };
+  }
+
+  function updatePlay() { setText($('btn-play'), running ? 'Pausa' : 'Riprendi'); $('btn-play').classList.toggle('on', running); }
+
+  function wireTop() {
+    $('btn-play').addEventListener('click', function () { running = !running; if (running) { lastTs = 0; } updatePlay(); });
+    $('btn-step').addEventListener('click', function () { running = false; updatePlay(); engine.advance(1 / 60); renderOnce(); });
+    $('btn-restart').addEventListener('click', function () { restart(); });
+    $('btn-reset').addEventListener('click', function () {
+      config = PE.Params.validate(PE.Params.defaults()).config;
+      engine = new PE.Engine(config); engine.reset(config.seed, config.count);
+      buildAll(); restart(); toast('Valori iniziali ripristinati.', false);
+    });
+    $('btn-cycle').addEventListener('click', function () { running = true; updatePlay(); loopPhase = null; config.schedule.mode = 'timeline'; engine.phase.mode = 'timeline'; $('phaseMode').value = 'timeline'; });
+    $('btn-loop').addEventListener('click', function () {
+      loopPhase = loopPhase ? null : editPhase;
+      $('btn-loop').classList.toggle('on', !!loopPhase);
+      toast(loopPhase ? ('Loop della fase ' + loopPhase + ' per calibrazione.') : 'Loop disattivato: ciclo completo.', false);
+    });
+    $('btn-hide').addEventListener('click', function () { document.body.classList.toggle('hide-ui'); });
+    $('viewmode').addEventListener('change', function () { renderer.view.mode = $('viewmode').value; });
+    $('btn-save').addEventListener('click', function () { $('configJson').value = JSON.stringify(config, null, 1); toast('Configurazione scritta nel riquadro JSON (copiala o salvala con il pulsante di download del preset).', false); });
+    $('btn-load').addEventListener('click', function () {
+      var s = $('configJson').value.trim();
+      if (!s) { toast('Il riquadro JSON e vuoto: incolla un preset.', true); return; }
+      loadFromString(s);
+    });
+    $('btn-default').addEventListener('click', function () { $('configJson').value = JSON.stringify(PE.Params.defaults(), null, 1); toast('Riquadro JSON riempito con i valori iniziali.', false); });
+    $('file').addEventListener('change', function (ev) {
+      var f = ev.target.files && ev.target.files[0]; if (!f) { return; }
+      if (f.size > 262144) { toast('File troppo grande (max 256 KiB).', true); return; }
+      var r = new FileReader();
+      r.onload = function () { loadFromString(String(r.result)); };
+      r.readAsText(f);
+    });
+    $('btn-save').addEventListener('contextmenu', function () { $('file').click(); });
+  }
+
+  function loadFromString(s) {
+    var raw;
+    try { raw = JSON.parse(s); } catch (e) { toast('JSON non valido: ' + e.message, true); return; }
+    var v = PE.Params.validate(raw);
+    if (!v.ok) { toast('Preset rifiutato (nessuna modifica applicata): ' + v.errors.join('; '), true); return; }
+    var warnVersion = raw.engineVersion && raw.engineVersion !== v.config.engineVersion;
+    config = v.config;
+    engine = new PE.Engine(config); engine.reset(config.seed, config.count);
+    buildAll(); restart();
+    $('model').value = config.model; $('rupture').value = config.rupture; $('phaseMode').value = config.schedule.mode;
+    renderer.view.mode = $('viewmode').value;
+    toast(warnVersion ? 'Preset caricato con avviso: versione motore diversa, possibile non riproducibilita. Hash config mostrato a lato.' : 'Preset caricato.', !!warnVersion);
+  }
+
+  function wireCanvas(canvas) {
+    var dragging = false, lx = 0, ly = 0;
+    canvas.addEventListener('mousedown', function (e) { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('mouseup', function () { dragging = false; });
+    window.addEventListener('mousemove', function (e) { if (!dragging) { return; } renderer.panX += e.clientX - lx; renderer.panY += e.clientY - ly; lx = e.clientX; ly = e.clientY; });
+    canvas.addEventListener('wheel', function (e) { e.preventDefault(); renderer.zoom *= (e.deltaY < 0 ? 1.1 : 0.9); renderer.zoom = Math.min(6, Math.max(0.4, renderer.zoom)); }, { passive: false });
+  }
+
+  function resize() {
+    var c = $('view');
+    c.width = Math.max(320, window.innerWidth);
+    c.height = Math.max(240, window.innerHeight);
+  }
+
+  function loopPhaseApply() {
+    if (!loopPhase) { return; }
+    var d = config.schedule.duration, names = config.schedule.order, start = 0, i;
+    for (i = 0; i < names.length; i++) { if (names[i] === loopPhase) { break; } start += d[names[i]]; }
+    if (i >= names.length) { return; }
+    var local = engine.t % (d[loopPhase]);
+    var target = start + ((engine.t - start) % d[loopPhase]);
+    engine.t = target;
+  }
+
+  var lastMetricsAt = 0, lastMetrics = null;
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    if (!lastTs) { lastTs = ts; }
+    var real = Math.min(0.1, (ts - lastTs) / 1000);
+    lastTs = ts;
+    frameTimes.push(ts); while (frameTimes.length > 60) { frameTimes.shift(); }
+    if (frameTimes.length > 1) { fps = 1000 * (frameTimes.length - 1) / (frameTimes[frameTimes.length - 1] - frameTimes[0]); }
+
+    if (running) {
+      var t0 = performance.now();
+      if (engine.nan === false) { engine.advance(real * config.simSpeed); }
+      simMs = performance.now() - t0;
+      loopPhaseApply();
+    }
+    draw();
+    var now = ts;
+    if (now - lastMetricsAt > 250) { lastMetricsAt = now; sampleMetrics(); }
+  }
+
+  function renderOnce() { draw(); sampleMetrics(); }
+
+  function draw() {
+    var t0 = performance.now();
+    var ph = engine.phase.at(engine.t);
+    var snap = engine.snapshot();
+    renderer.draw(snap, engine.nan === false ? ph.name : 'fire', lastMetrics);
+    drawMs = performance.now() - t0;
+    var names = { fire: 'FUOCO', earth: 'TERRA', air: 'ARIA', water: 'ACQUA' };
+    var badge = $('phasebadge');
+    setText(badge, names[engine.nan === false ? ph.name : 'fire'] || '—');
+    badge.style.background = PE.Palette.rgba(PE.Palette.phaseColor(ph.name, palette), 0.25);
+    badge.style.color = PE.Palette.rgb(PE.Palette.phaseColor(ph.name, palette));
+    setText($('perf'), 'FPS ' + fmt(fps, 0) + ' · fisica ' + fmt(simMs, 1) + ' ms · disegno ' + fmt(drawMs, 1) + ' ms');
+    updateEffective(ph);
+  }
+
+  function updateEffective(ph) {
+    for (var i = 0; i < rowsPhaseParams.length; i++) {
+      var r = rowsPhaseParams[i], eff = ph.params[r.def.id];
+      r.eff.textContent = PE.Panels.fmt(eff);
+      r.eff.classList.toggle('diff', Math.abs(eff - config.phases[editPhase][r.def.id]) > 1e-6);
+    }
+  }
+
+  function pushHistory(m) {
+    history.t.push(m.time); history.ke.push(m.meanKE); history.bonds.push(m.bonds); history.deg.push(m.meanDegree);
+    while (history.t.length > 480) { history.t.shift(); history.ke.shift(); history.bonds.shift(); history.deg.shift(); }
+  }
+
+  function spark(id, arr, color) {
+    var c = $(id), ctx = c.getContext('2d'), w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+    if (arr.length < 2) { return; }
+    var min = Infinity, max = -Infinity;
+    for (var i = 0; i < arr.length; i++) { if (arr[i] < min) { min = arr[i]; } if (arr[i] > max) { max = arr[i]; } }
+    var span = (max - min) || 1;
+    ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.beginPath();
+    for (var j = 0; j < arr.length; j++) {
+      var x = j / (arr.length - 1) * w, y = h - 2 - (arr[j] - min) / span * (h - 4);
+      if (j === 0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); }
+    }
+    ctx.stroke();
+  }
+
+  function sampleMetrics() {
+    var m = engine.metrics(); lastMetrics = m; pushHistory(m);
+    /* Cycle 011 (M1): the emergent-phase detector observes at its own cadence
+     * (0.25 s of simulated time); its label/memberships feed the "Fasi" view. */
+    if (detector) {
+      var d = PE.Detector.observe(detector, engine);
+      m.det = d;
+      m.detLocal = d.local ? d.local.perParticle : null;
+      var fr = $('fasiReadout');
+      if (fr) {
+        var names = { fire: 'FUOCO', earth: 'TERRA', air: 'ARIA', water: 'ACQUA' };
+        var muTxt = ['fire', 'earth', 'air', 'water'].map(function (k) { return k[0].toUpperCase() + k[1] + ' ' + (d.mu[k] * 100).toFixed(0) + '%'; }).join(' · ');
+        var loc = d.local ? d.local.fractions : null;
+        var locTxt = loc ? (' · locale: F ' + (loc.fire * 100).toFixed(0) + '% / T ' + (loc.earth * 100).toFixed(0) + '% / A ' + (loc.air * 100).toFixed(0) + '% / W ' + (loc.water * 100).toFixed(0) + '%') : '';
+        fr.textContent = 'Rilevatore: ' + (d.label === null ? 'nessuna fase' : names[d.label]) +
+          (d.transition ? (' → transizione verso ' + names[d.transition]) : '') + ' · ' + muTxt + locTxt;
+      }
+    }
+    setText($('diagPhase'), (engine.nan === false ? engine.phase.at(engine.t).name : 'ERRORE'));
+    setText($('diagTime'), ' · t=' + fmt(m.time, 1) + 's · frame ' + engine.step);
+    setText($('m-ke'), fmt(m.meanKE)); setText($('m-speed'), fmt(m.meanSpeed));
+    setText($('m-density'), fmt(m.density, 3)); setText($('m-nn'), fmt(m.meanNN));
+    setText($('m-bonds'), fmt(m.bonds, 0)); setText($('m-degree'), fmt(m.meanDegree));
+    setText($('m-clusters'), fmt(m.clustersGte3, 0)); setText($('m-largest'), fmt(m.largestFraction * 100, 0) + '%');
+    setText($('m-strain'), fmt(m.meanBondStrain, 3)); setText($('m-stress'), fmt(m.meanInternalEnergy));
+    setText($('m-slow'), fmt(m.fractionSlow * 100, 0) + '%'); setText($('m-collapse'), fmt(m.overlap * 100, 0) + '%');
+    var flags = $('diagFlags');
+    var s = engine.safety;
+    var hot = (s.vmax + s.amax + s.boundary) > 0;
+    flags.textContent = (hot ? 'Limitatori: ' : 'Limitatori inattivi. ') + 'v ' + s.vmax + ' · a ' + s.amax + ' · bordo ' + s.boundary + ' · tempo perso ' + fmt(s.lostTime, 2) + 's' + (engine.nan !== false ? ' · NaN su particella ' + engine.nan : '');
+    flags.className = hot ? 'badge-warn' : 'small';
+    globalThis.__pe = { phase: engine.phase.at(engine.t).name, bonds: m.bonds, overlap: m.overlap, ke: m.meanKE, nan: engine.nan, fps: fps, safety: s };
+    spark('spark-ke', history.ke, '#6cf');
+    spark('spark-bonds', history.bonds, '#fc6');
+    spark('spark-deg', history.deg, '#6ee7a8');
+  }
+
+  PE.App = { boot: boot };
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
+})();
+</script>
+</body>
+</html>

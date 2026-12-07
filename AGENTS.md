@@ -20,14 +20,23 @@ Before any task, read:
 
 ---
 
-## Operating model on this instance — Time-Sliced Asynchronous Execution
+## Operating model on this instance — Single-Session Cycle Execution (Owner derogation D-012-EXEC)
 
-Each of the 12 operational steps runs in a **separate session**. Between steps, the session ends. All cycle state lives in `cycles/current.md`. The next session reads the file, identifies the next incomplete step, and executes it.
+> **Derogation, 2026-11-30.** The Owner ordered that on this project all steps of a cycle run in **one
+> session**. This replaces the framework's default Time-Sliced model (`software-house-ai/protocols/session.md`,
+> "one step per session") **for this instance only**. Record and open conditions:
+> `.swhouse/memory/decisions/2026-11-30-single-session-cycle-derogation.md`. Where this file conflicts
+> with `software-house-ai/protocols/session.md` or `operational-cycle.md` on session boundaries, **this file prevails**.
+> No other protocol rule is relaxed: all steps, tracks, outputs, role prefixes, close checklist and Article 20/25 duties still apply.
 
-**Three rules:**
-1. One step per session.
-2. `cycles/current.md` is the single source of truth.
-3. `/close-cycle` validates all 12 step headings are present before closing.
+A cycle is opened and carried through **all the steps of its track in the same session**, in order, until the Arbiter's decision (Step 12) or an escalation to the Owner. The session ends early only if: (a) an `ESCALATION TO OWNER` blocks progress, (b) the Arbiter cannot decide, (c) a `PENDING_HUMAN` item must wait for the human, (d) the Owner interrupts.
+
+**Rules:**
+1. All steps of the track run in one session; each step is written to `cycles/current.md` **before** the next begins. Nothing is held only in chat.
+2. `cycles/current.md` remains the single source of truth (a crashed or interrupted session resumes from the first step without its heading).
+3. `/close-cycle` validates all step headings of the track are present before closing.
+4. **Independence is declared, not assumed.** In a single session the Critic and Destroyer see the Architect's and Explorer's full text. Each of Steps 4–6 and 9 must state in its output whether it was run as a **subagent** (fresh context) or **inline**. Running them as subagents is *recommended*, not required (subagents still read `cycles/current.md`, so the file stays the state carrier).
+5. The Step 1 **cognitive-diversity note** is applied after Steps 3–6 as before; in single-session mode it must be answered with evidence (what each step added that the previous did not), because the structural guarantee of a session break is gone.
 
 When executing a step, read the agent definition (`software-house-ai/agents/NN-name.md`) and produce output following that agent's format. Role framing is explicit:
 

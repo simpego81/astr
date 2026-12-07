@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>Particle Elements — dashboard ottimizzazione</title>
+<style>
+ body{background:#0a0c1a;color:#cfd6ff;font:13px/1.5 system-ui,Segoe UI,sans-serif;margin:0;padding:24px}
+ h1{font-size:18px} h2{font-size:14px;margin-top:24px;color:#9fb0ff}
+ table{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+ th,td{border:1px solid #2a3060;padding:4px 8px;text-align:right} th:first-child,td:first-child{text-align:left}
+ .ok{color:#7ee787}.warn{color:#ffb454}.bad{color:#ff6b6b} .muted{color:#6673a8}
+</style></head><body>
+<h1>Particle Elements — dashboard di validazione e ottimizzazione</h1>
+<p class="muted">Generato da <code>lab/tools/dashboard.mjs</code> — livello 1 (screening) + livello 2 (validazione su seed non usati). Le metriche sono PROXY: non sostituiscono il giudizio visivo né quello umano (§2, §5.3, §10.5).</p>
+
+<h2>Stato dell'ottimizzazione</h2>
+<p>Run corrente: <b>2026-11-30-8g12p</b> · generazioni registrate: 8 · candidati registrati: 96</p>
+<table><thead><tr><th>gen</th><th>best</th><th>mean</th><th>candidati</th><th>validi</th></tr></thead><tbody>
+<tr><td>0</td><td>-0.181</td><td>-0.844</td><td>12</td><td class="ok">12/12</td></tr><tr><td>1</td><td>0.962</td><td>-0.589</td><td>12</td><td class="ok">12/12</td></tr><tr><td>2</td><td>0.962</td><td>-0.393</td><td>12</td><td class="ok">12/12</td></tr><tr><td>3</td><td>0.962</td><td>-0.463</td><td>12</td><td class="ok">12/12</td></tr><tr><td>4</td><td>2.557</td><td>-0.226</td><td>12</td><td class="ok">12/12</td></tr><tr><td>5</td><td>2.557</td><td>0.099</td><td>12</td><td class="ok">12/12</td></tr><tr><td>6</td><td>2.557</td><td>0.353</td><td>12</td><td class="ok">12/12</td></tr><tr><td>7</td><td>2.557</td><td>0.797</td><td>12</td><td class="ok">12/12</td></tr>
+</tbody></table>
+
+<h2>Best-known (storico, mai sovrascritto)</h2>
+<p>Screening <b>2.557</b> · Validazione (seed non usati) <b class="bad">-0.340</b> · floorsOk <b>false</b> · miglioramento validazione non ancora assestato.</p>
+<table><thead><tr><th>fase</th><th>fire</th><th>earth</th><th>air</th><th>water</th></tr></thead><tbody><tr><td>fase</td><td>0.600</td><td>0.632</td><td>0.533</td><td>0.414</td></tr></tbody></table>
+
+<h2>Confronto candidati (generazione finale)</h2>
+<table><thead><tr><th>rank</th><th>id</th><th>total</th><th>floor</th><th>fire</th><th>earth</th><th>air</th><th>water</th></tr></thead><tbody>
+<tr><td>0</td><td>55</td><td>2.557</td><td class="ok">true</td><td>0.600</td><td>0.611</td><td>0.666</td><td>0.797</td></tr><tr><td>0</td><td>60</td><td>2.557</td><td class="ok">true</td><td>0.600</td><td>0.611</td><td>0.666</td><td>0.797</td></tr><tr><td>0</td><td>72</td><td>2.557</td><td class="ok">true</td><td>0.600</td><td>0.611</td><td>0.666</td><td>0.797</td></tr><tr><td>0</td><td>84</td><td>2.557</td><td class="ok">true</td><td>0.600</td><td>0.611</td><td>0.666</td><td>0.797</td></tr><tr><td>1</td><td>95</td><td>2.550</td><td class="ok">true</td><td>0.600</td><td>0.607</td><td>0.601</td><td>0.760</td></tr><tr><td>2</td><td>92</td><td>1.430</td><td class="bad">false</td><td>0.800</td><td>0.535</td><td>0.658</td><td>0.767</td></tr><tr><td>1</td><td>82</td><td>1.373</td><td class="bad">false</td><td>0.600</td><td>0.612</td><td>0.704</td><td>0.635</td></tr><tr><td>3</td><td>85</td><td>1.373</td><td class="bad">false</td><td>0.600</td><td>0.612</td><td>0.704</td><td>0.635</td></tr>
+</tbody></table>
+
+<h2>Diagnostica per fase</h2>
+<p class="muted">Rubriche: Fuoco = espansione/dispersione/agitazione; Terra = contrazione/cluster/legami/rallentamento; Aria = mobilità/coerenza/ricambio/trasferimento; Acqua = connettività/persistenza/micro-moto/deformazione. Soglia minima obbligatoria per fase: 0.50 (nessuna fase compensa l'altra).</p>
+
+<h2>Controlli e limiti</h2>
+<ul>
+<li>Avvia/pausa/congela parametri e confronto video affiancato: <b>incremento successivo</b> (non in questo ciclo).</li>
+<li>Per riprodurre: <code>node lab/tools/optimize.mjs</code>, <code>node lab/tools/baseline.mjs</code>, <code>node lab/tools/capture.mjs</code>.</li>
+<li>Genoma: 31 geni (blocchi 1–2). Rendering e regia video ESCLUSI dal genoma (§6.2).</li>
+</ul>
+<p class="muted">hash dati: F415DC84161F · schematico: dashboard statica offline.</p>
+</body></html>

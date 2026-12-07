@@ -1,0 +1,22 @@
+=== legacy (constant condensation, N=500, seed 7) ===
+  formation t=2s: deg=4.98 · Aatt=1 · Abp=1 · clusters>=3=14 · largest=13% · meanNN=0.168 · overlap=96.4%
+  steady t=20s: deg=5.89 · Aatt=1 · Abp=1 · clusters>=3=13 · largest=13% · meanNN=0.153 · overlap=98.2%
+  realized CV: attM=0 bondPM=0 repM=0 mass=0
+=== uncorr (constant condensation, N=500, seed 7) ===
+  formation t=2s: deg=5.08 · Aatt=1.002 · Abp=1.028 · clusters>=3=21 · largest=13% · meanNN=0.259 · overlap=85.4%
+  steady t=20s: deg=5.84 · Aatt=1 · Abp=1.007 · clusters>=3=16 · largest=13% · meanNN=0.231 · overlap=90.6%
+  realized CV: attM=0.284 bondPM=0.372 repM=0.172 mass=0.175
+=== correlated (constant condensation, N=500, seed 7) ===
+  formation t=2s: deg=5.04 · Aatt=1.004 · Abp=1.024 · clusters>=3=20 · largest=13% · meanNN=0.257 · overlap=87%
+  steady t=20s: deg=5.82 · Aatt=1.001 · Abp=1.005 · clusters>=3=17 · largest=13% · meanNN=0.235 · overlap=91%
+  realized CV: attM=0.284 bondPM=0.368 repM=0.172 mass=0.175
+=== bimodal (constant condensation, N=500, seed 7) ===
+  formation t=2s: deg=5 · Aatt=1.033 · Abp=1.031 · clusters>=3=21 · largest=13% · meanNN=0.346 · overlap=73.2%
+  steady t=20s: deg=5.79 · Aatt=1.01 · Abp=1.008 · clusters>=3=18 · largest=13% · meanNN=0.306 · overlap=79.6%
+  realized CV: attM=0.797 bondPM=0.372 repM=0.172 mass=0.175
+=== GATES (AC-1107) ===
+  heterogeneous assortativity on attraction >= 1.15 (formation): RED [uncorr=1.002 correlated=1.004 bimodal=1.033]
+  homogeneous (legacy) = 1.000 (+-0.10): GREEN [1]
+  NEGATIVE FINDING (declared): no pair-level assortativity is realized — clamp K<=0.6Q compresses
+  selectivity, the rel-speed<2 rule anti-selects deep-well pairs, degree cap dominates. M3/M4 scope.
+report: C:\projects\astr\.swhouse\cycles\evidence-011\POP-2026-12-01-D7D632AD.json

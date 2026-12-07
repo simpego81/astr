@@ -1,0 +1,6069 @@
+{
+ "run": {
+  "version": "lab3d-ga/1",
+  "config": {
+   "seed": 7,
+   "popSize": 16,
+   "elite": 2,
+   "tournament": 3,
+   "mutRate": 0.25,
+   "mutSigma": 0.08,
+   "bigJump": 0.04,
+   "crossoverBias": 0.5,
+   "stallGens": 3,
+   "reinject": 3,
+   "levelUpGens": 4,
+   "level": 1,
+   "budget": 20000,
+   "archiveMax": 24,
+   "init": "seeded",
+   "initJitter": 0.08,
+   "initRandom": 2,
+   "fidelity": {
+    "n": 120,
+    "t": 20,
+    "seeds": [
+     11,
+     22
+    ],
+    "minCycle": 1
+   },
+   "validation": {
+    "n": 200,
+    "t": 40,
+    "seeds": [
+     11,
+     22
+    ],
+    "minCycle": 1
+   },
+   "topK": 2
+  },
+  "gen": 6,
+  "evaluations": 184,
+  "level": 2,
+  "reinjected": 3,
+  "stall": 0,
+  "pop": [
+   {
+    "genes": {
+     "sigma": 0.9833485643491513,
+     "vS": 0.6153379931857115,
+     "drain": 0,
+     "qTh": 4.188865681471242,
+     "qBond": 0.3832355296933682,
+     "kRep": 200,
+     "eta": 3.0397714513259095,
+     "kBond": 11.98906310193464,
+     "rForm": 1.5770543712766756,
+     "vCap": 5,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 3.0819949698141667,
+     "gamma": 1.6924980981493147,
+     "mu": 0.840871522645466,
+     "cBond": 0,
+     "valence": 12,
+     "sBreak": 9.370076006962918,
+     "sunFree": 0.961807374889031
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": true,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 1.2095235441863512,
+     "vS": 1.2259587096695523,
+     "drain": 0.06202491544567096,
+     "qTh": 6.137866316200502,
+     "qBond": 0.37121694502471514,
+     "kRep": 200,
+     "eta": 4.885909052183004,
+     "kBond": 20.587333676519112,
+     "rForm": 1.5082501096722516,
+     "vCap": 4.891908128359565,
+     "kAtt": 1.2295679108483433,
+     "rAtt": 3.411992879342156,
+     "gamma": 1.3471097128778717,
+     "mu": 0.7765665751881898,
+     "cBond": 0.8158627687953413,
+     "valence": 12,
+     "sBreak": 9.49127660454018,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": true,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 0.7591475132033593,
+     "vS": 1.0559822800007885,
+     "drain": 0,
+     "qTh": 4.188865681471242,
+     "qBond": 0.3832355296933682,
+     "kRep": 176.61361206434668,
+     "eta": 3.0397714513259095,
+     "kBond": 11.98906310193464,
+     "rForm": 1.5770543712766756,
+     "vCap": 4.932409754420444,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 2.8343387303753644,
+     "gamma": 1.6924980981493147,
+     "mu": 0.5016913793515414,
+     "cBond": 1.7895617634058,
+     "valence": 12,
+     "sBreak": 9.370076006962918,
+     "sunFree": 0.961807374889031
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 0.9833485643491513,
+     "vS": 0.6153379931857115,
+     "drain": 0,
+     "qTh": 4.188865681471242,
+     "qBond": 0.3832355296933682,
+     "kRep": 200,
+     "eta": 3.4125662936734122,
+     "kBond": 11.98906310193464,
+     "rForm": 1.5770543712766756,
+     "vCap": 5,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 3.0819949698141667,
+     "gamma": 1.6924980981493147,
+     "mu": 0.840871522645466,
+     "cBond": 0,
+     "valence": 12,
+     "sBreak": 9.370076006962918,
+     "sunFree": 0.8724044738803058
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 0.9833485643491513,
+     "vS": 0.6153379931857115,
+     "drain": 0,
+     "qTh": 4.188865681471242,
+     "qBond": 0.3885038575479419,
+     "kRep": 186.10532986540346,
+     "eta": 3.0397714513259095,
+     "kBond": 14.217409875395148,
+     "rForm": 1.5770543712766756,
+     "vCap": 4.8157491503506895,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 3.0819949698141667,
+     "gamma": 1.6924980981493147,
+     "mu": 0.840871522645466,
+     "cBond": 0,
+     "valence": 12,
+     "sBreak": 9.370076006962918,
+     "sunFree": 0.961807374889031
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 1.8460419642851122,
+     "vS": 0.6153379931857115,
+     "drain": 0,
+     "qTh": 0.19495957664953067,
+     "qBond": 0.35058201472699957,
+     "kRep": 196.13468105811626,
+     "eta": 2.2248491956757466,
+     "kBond": 11.98906310193464,
+     "rForm": 1.5770543712766756,
+     "vCap": 4.8812655425522475,
+     "kAtt": 0.9815200859974116,
+     "rAtt": 3.014650283283636,
+     "gamma": 1.692498098149315,
+     "mu": 0.9207766475481913,
+     "cBond": 0,
+     "valence": 12,
+     "sBreak": 7.835208980008029,
+     "sunFree": 0.961807374889031
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 0,
+     "vS": 0.6153379931857115,
+     "drain": 0,
+     "qTh": 4.419881883637919,
+     "qBond": 0.3832355296933682,
+     "kRep": 200,
+     "eta": 3.0397714513259095,
+     "kBond": 11.98906310193464,
+     "rForm": 1.5770543712766756,
+     "vCap": 5,
+     "kAtt": 1.9627018215428085,
+     "rAtt": 3.0819949698141667,
+     "gamma": 1.6924980981493147,
+     "mu": 0.840871522645466,
+     "cBond": 0,
+     "valence": 12,
+     "sBreak": 9.370076006962918,
+     "sunFree": 0.9768126799631863
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 0.9833485643491513,
+     "vS": 0.6153379931857115,
+     "drain": 0,
+     "qTh": 6.941565217101886,
+     "qBond": 0.3832355296933682,
+     "kRep": 200,
+     "eta": 3.0397714513259095,
+     "kBond": 11.98906310193464,
+     "rForm": 1.2695608896424908,
+     "vCap": 5,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 3.0819949698141667,
+     "gamma": 1.6924980981493147,
+     "mu": 0.840871522645466,
+     "cBond": 0,
+     "valence": 12,
+     "sBreak": 9.370076006962918,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 0.9833485643491513,
+     "vS": 0.6153379931857115,
+     "drain": 0,
+     "qTh": 4.188865681471242,
+     "qBond": 0.3832355296933682,
+     "kRep": 200,
+     "eta": 3.0397714513259095,
+     "kBond": 11.98906310193464,
+     "rForm": 1.5770543712766756,
+     "vCap": 5,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 3.226425246614114,
+     "gamma": 1.692498098149315,
+     "mu": 0.8708476627198979,
+     "cBond": 0,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 0.961807374889031
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 0.9833485643491513,
+     "vS": 0.6153379931857115,
+     "drain": 0,
+     "qTh": 4.188865681471242,
+     "qBond": 0.3832355296933682,
+     "kRep": 200,
+     "eta": 3.754743198575274,
+     "kBond": 11.98906310193464,
+     "rForm": 1.5770543712766756,
+     "vCap": 5,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 3.0819949698141667,
+     "gamma": 1.6924980981493147,
+     "mu": 0.840871522645466,
+     "cBond": 0,
+     "valence": 12,
+     "sBreak": 9.370076006962918,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 0.9833485643491513,
+     "vS": 0.6629929665473526,
+     "drain": 0,
+     "qTh": 4.188865681471242,
+     "qBond": 0.38323552969336816,
+     "kRep": 200,
+     "eta": 3.0397714513259095,
+     "kBond": 11.98906310193464,
+     "rForm": 1.5770543712766756,
+     "vCap": 4.825913444186002,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 2.5319472543663237,
+     "gamma": 1.6924980981493147,
+     "mu": 0.840871522645466,
+     "cBond": 0,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 0.842441101083532
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 2.4884032133147485,
+     "vS": 0.05,
+     "drain": 0,
+     "qTh": 4.188865681471242,
+     "qBond": 0.3832355296933682,
+     "kRep": 200,
+     "eta": 3.0397714513259095,
+     "kBond": 11.98906310193464,
+     "rForm": 1.5770543712766756,
+     "vCap": 5,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 3.0819949698141667,
+     "gamma": 1.6924980981493145,
+     "mu": 0.7347389932675288,
+     "cBond": 0,
+     "valence": 12,
+     "sBreak": 9.370076006962918,
+     "sunFree": 0.961807374889031
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 0.9833485643491513,
+     "vS": 0.6153379931857115,
+     "drain": 0,
+     "qTh": 4.188865681471242,
+     "qBond": 0.3832355296933682,
+     "kRep": 200,
+     "eta": 2.0001886605190196,
+     "kBond": 11.98906310193464,
+     "rForm": 1.5770543712766756,
+     "vCap": 5,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 3.0819949698141667,
+     "gamma": 1.692498098149315,
+     "mu": 0.8309935664338991,
+     "cBond": 0,
+     "valence": 12,
+     "sBreak": 9.370076006962918,
+     "sunFree": 0.961807374889031
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 0.867161112569309,
+     "vS": 1.3382745360487376,
+     "drain": 0,
+     "qTh": 7.88915784463094,
+     "qBond": 0.4602469708347352,
+     "kRep": 200,
+     "eta": 3.0397714513259095,
+     "kBond": 25.93109359096959,
+     "rForm": 1.5770543712766756,
+     "vCap": 5,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 3.0819949698141667,
+     "gamma": 0.37515106557251543,
+     "mu": 0.840871522645466,
+     "cBond": 1.4613711029291154,
+     "valence": 12,
+     "sBreak": 9.370076006962918,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 0.9833485643491513,
+     "vS": 0.6153379931857115,
+     "drain": 0,
+     "qTh": 18.1029676358914,
+     "qBond": 0.3832355296933682,
+     "kRep": 174.58113246746362,
+     "eta": 3.0397714513259095,
+     "kBond": 11.98906310193464,
+     "rForm": 1.5770543712766756,
+     "vCap": 5,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 3.0819949698141667,
+     "gamma": 1.692498098149315,
+     "mu": 0.840871522645466,
+     "cBond": 0,
+     "valence": 11,
+     "sBreak": 9.370076006962918,
+     "sunFree": 0.9642147357482462
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 0.9181274055615432,
+     "vS": 0.6153379931857115,
+     "drain": 0,
+     "qTh": 14.18079450605437,
+     "qBond": 0.23862935669213844,
+     "kRep": 200,
+     "eta": 3.0397714513259095,
+     "kBond": 11.98906310193464,
+     "rForm": 1.5770543712766756,
+     "vCap": 5,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 3.0819949698141667,
+     "gamma": 3.012618433892146,
+     "mu": 0.840871522645466,
+     "cBond": 0,
+     "valence": 12,
+     "sBreak": 9.748307833666914,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   }
+  ],
+  "history": [
+   {
+    "gen": 0,
+    "best": 0.8416069100391135,
+    "mean": 0.19541549270682,
+    "level": 1,
+    "floorsPassed": 2,
+    "bestVal": 0.9766022410927288,
+    "bestValFloors": true,
+    "stall": 0,
+    "evaluations": 36
+   },
+   {
+    "gen": 1,
+    "best": 0.9834166158967775,
+    "mean": 0.33669166564054936,
+    "level": 1,
+    "floorsPassed": 5,
+    "bestVal": 0.9850529786103099,
+    "bestValFloors": true,
+    "stall": 0,
+    "evaluations": 68
+   },
+   {
+    "gen": 2,
+    "best": 0.9916397308216128,
+    "mean": 0.544973678151,
+    "level": 1,
+    "floorsPassed": 8,
+    "bestVal": 0.9804108944969323,
+    "bestValFloors": true,
+    "stall": 0,
+    "evaluations": 96
+   },
+   {
+    "gen": 3,
+    "best": 0.9916397308216128,
+    "mean": 0.5325384416703499,
+    "level": 1,
+    "floorsPassed": 5,
+    "bestVal": 0.9804108944969323,
+    "bestValFloors": true,
+    "stall": 1,
+    "evaluations": 124
+   },
+   {
+    "gen": 4,
+    "best": 0.9916397308216128,
+    "mean": 0.44506026888075567,
+    "level": 1,
+    "floorsPassed": 5,
+    "bestVal": 0.9804108944969323,
+    "bestValFloors": true,
+    "stall": 2,
+    "evaluations": 154
+   },
+   {
+    "gen": 5,
+    "best": 0.9916397308216128,
+    "mean": 0.5203378103231553,
+    "level": 1,
+    "floorsPassed": 8,
+    "bestVal": 0.9804108944969323,
+    "bestValFloors": true,
+    "stall": 3,
+    "evaluations": 184,
+    "reinjectedNow": true,
+    "promotedTo": 2
+   }
+  ],
+  "archive": [
+   {
+    "gen": 1,
+    "score": 0.9834166158967775,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9006464113027675
+    },
+    "genes": {
+     "sigma": 0.9808674454689026,
+     "vS": 0.9211359399403183,
+     "drain": 0.10789258407397101,
+     "qTh": 4.069690555615762,
+     "qBond": 0.4677722844340955,
+     "kRep": 177.71708671034895,
+     "eta": 3.0237317142396773,
+     "kBond": 39.2845155881912,
+     "rForm": 1.6797581821880412,
+     "vCap": 4.439757680621118,
+     "kAtt": 1.0808102026152173,
+     "rAtt": 2.5932404213183915,
+     "gamma": 1.6021493255297783,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "val": {
+     "score": 0.9850529786103099,
+     "vector": {
+      "cycles": 4,
+      "minPhase": 1,
+      "robustness": 1,
+      "cascade": 0.8954184161147738
+     },
+     "floorsPassed": true,
+     "fidelity": "200|40|11,22|1"
+    }
+   },
+   {
+    "gen": 2,
+    "score": 0.9916397308216128,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9729166666666667
+    },
+    "genes": {
+     "sigma": 0.9833485643491513,
+     "vS": 0.6153379931857115,
+     "drain": 0,
+     "qTh": 4.188865681471242,
+     "qBond": 0.3832355296933682,
+     "kRep": 200,
+     "eta": 3.0397714513259095,
+     "kBond": 11.98906310193464,
+     "rForm": 1.5770543712766756,
+     "vCap": 5,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 3.0819949698141667,
+     "gamma": 1.6924980981493147,
+     "mu": 0.840871522645466,
+     "cBond": 0,
+     "valence": 12,
+     "sBreak": 9.370076006962918,
+     "sunFree": 0.961807374889031
+    },
+    "val": {
+     "score": 0.9804108944969323,
+     "vector": {
+      "cycles": 2,
+      "minPhase": 1,
+      "robustness": 1,
+      "cascade": 0.9629098360655737
+     },
+     "floorsPassed": true,
+     "fidelity": "200|40|11,22|1"
+    }
+   },
+   {
+    "gen": 4,
+    "score": 0.9865094666931008,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9645833333333333
+    },
+    "genes": {
+     "sigma": 0.9714866539012208,
+     "vS": 0.6279147242016282,
+     "drain": 0,
+     "qTh": 4.203409274523501,
+     "qBond": 0.40599703297835527,
+     "kRep": 200,
+     "eta": 3.2864872885457297,
+     "kBond": 2.2589210233543824,
+     "rForm": 1.4651976473063881,
+     "vCap": 4.571142713194713,
+     "kAtt": 1.827081363126068,
+     "rAtt": 3.1095478384537185,
+     "gamma": 1.2330823493142806,
+     "mu": 0.827598646748811,
+     "cBond": 1.9691523108631372,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "val": {
+     "score": 0.9901401532291083,
+     "vector": {
+      "cycles": 3,
+      "minPhase": 1,
+      "robustness": 1,
+      "cascade": 0.9733996683250414
+     },
+     "floorsPassed": true,
+     "fidelity": "200|40|11,22|1"
+    }
+   },
+   {
+    "gen": 5,
+    "score": 0.9903585680935162,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9854166666666666
+    },
+    "genes": {
+     "sigma": 1.2095235441863512,
+     "vS": 1.2259587096695523,
+     "drain": 0.06202491544567096,
+     "qTh": 6.137866316200502,
+     "qBond": 0.37121694502471514,
+     "kRep": 200,
+     "eta": 4.885909052183004,
+     "kBond": 20.587333676519112,
+     "rForm": 1.5082501096722516,
+     "vCap": 4.891908128359565,
+     "kAtt": 1.2295679108483433,
+     "rAtt": 3.411992879342156,
+     "gamma": 1.3471097128778717,
+     "mu": 0.7765665751881898,
+     "cBond": 0.8158627687953413,
+     "valence": 12,
+     "sBreak": 9.49127660454018,
+     "sunFree": 1
+    },
+    "val": {
+     "score": 0.9926713511724671,
+     "vector": {
+      "cycles": 3,
+      "minPhase": 1,
+      "robustness": 1,
+      "cascade": 0.9775
+     },
+     "floorsPassed": true,
+     "fidelity": "200|40|11,22|1"
+    }
+   }
+  ],
+  "cache": {
+   "{\"sigma\":1,\"vS\":0.8,\"drain\":0,\"qTh\":4,\"qBond\":0.4,\"kRep\":200,\"eta\":3,\"kBond\":30,\"rForm\":1.5,\"vCap\":5,\"kAtt\":1,\"rAtt\":3,\"gamma\":0.5,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.8360459516585187,
+    "raw": 0.8366841391327973,
+    "dispersion": 0.005085052964272821,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 0.808457711442786,
+     "robustness": 1,
+     "cascade": 0.9247793808656675
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8409387222946545,
+      "cycles": 1,
+      "seq": "FTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9322033898305084,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.8324295559709399,
+      "cycles": 1,
+      "seq": "FTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 0.808457711442786,
+      "cascade": 0.9173553719008265,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":3.917662038002163,\"vS\":0.9397508994443343,\"drain\":0.48276126058772206,\"qTh\":17.61223525120877,\"qBond\":0.8643218784127384,\"kRep\":59.51193501939997,\"eta\":5.631970283575356,\"kBond\":197.01445708679967,\"rForm\":1.6563799624331295,\"vCap\":2.6713394799293018,\"kAtt\":4.69170737080276,\"rAtt\":3.3081428547622638,\"gamma\":6.997722464147955,\"mu\":0,\"cBond\":0,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.003608256792958286,
+    "raw": 0.003971488710294681,
+    "dispersion": 0.6097325945555289,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.12437810945273631,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.006393034825870648,
+      "cycles": 0,
+      "seq": "TAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0.12437810945273631,
+      "cascade": 0,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.0015499425947187143,
+      "cycles": 0,
+      "seq": "TW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0.12437810945273631,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":4.888281167950481,\"vS\":0.950720759225078,\"drain\":0.15962482243776321,\"qTh\":39.11928235478699,\"qBond\":0.72847088589333,\"kRep\":195.3168358048424,\"eta\":8.055685118306428,\"kBond\":86.65826315921731,\"rForm\":1.2050450585782528,\"vCap\":2.855534399792086,\"kAtt\":4.586949108634144,\"rAtt\":2.982718699215911,\"gamma\":7.9872394585981965,\"mu\":0,\"cBond\":0,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.037000345736353205,
+    "raw": 0.03791162196012943,
+    "dispersion": 0.16024571123767584,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.12437810945273631,
+     "robustness": 0,
+     "cascade": 0.015151515151515152
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.03183644713495459,
+      "cycles": 0,
+      "seq": "TWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.12437810945273631,
+      "cascade": 0.030303030303030304,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.043986796785304254,
+      "cycles": 0,
+      "seq": "TAWAWAWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.12437810945273631,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.7494917195290327,\"vS\":0.8940806180126966,\"drain\":0,\"qTh\":3.8817431940548124,\"qBond\":0.3749491719529033,\"kRep\":200,\"eta\":2.9763012412935494,\"kBond\":25.01488521862775,\"rForm\":1.4511508853081614,\"vCap\":5,\"kAtt\":1.5271397400647402,\"rAtt\":3.3057410492375494,\"gamma\":0.2494917195290327,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.46317883850896424,
+    "raw": 0.5118270169212825,
+    "dispersion": 0.6336539078501489,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 0.9328358208955223,
+     "robustness": 0.5,
+     "cascade": 0.9153907496012759
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.1875058275058275,
+      "cycles": 0,
+      "seq": "FTAWAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9272727272727272,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.8361482063367375,
+      "cycles": 1,
+      "seq": "FTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 0.9328358208955223,
+      "cascade": 0.9035087719298246,
+      "passes": true
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.7501344840973616,\"vS\":0.9896078631617129,\"drain\":0.07501344840973616,\"qTh\":0.9166456000879406,\"qBond\":0.4750134484097362,\"kRep\":200,\"eta\":2.38209330663085,\"kBond\":44.9276762335375,\"rForm\":1.6462762243989855,\"vCap\":5,\"kAtt\":1.1199766792356969,\"rAtt\":3.0695864739567043,\"gamma\":1.2501344840973616,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.005183209836319875,
+    "raw": 0.005205176408276993,
+    "dispersion": 0.028134265116276234,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.4536382972208417
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.005058732595229542,
+      "cycles": 0,
+      "seq": "FTFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0,
+      "cascade": 0.4573304157549234,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.0053516202213244445,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0,
+      "cascade": 0.44994617868675996,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.9672288831323383,\"vS\":0.7722291542012245,\"drain\":0.09672288831323385,\"qTh\":9.291384615186601,\"qBond\":0.49672288831323386,\"kRep\":200,\"eta\":4.060397718474269,\"kBond\":49.24785477433353,\"rForm\":1.688609632210806,\"vCap\":5,\"kAtt\":1.2640318086370825,\"rAtt\":3.153138449009508,\"gamma\":1.4672288831323383,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.20326864063155192,
+    "raw": 0.2032875399774702,
+    "dispersion": 0.0006197902708115811,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9704814129041447
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.20341353561692546,
+      "cycles": 0,
+      "seq": "FTAWAWAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9745762711864406,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.20316154433801495,
+      "cycles": 0,
+      "seq": "FTAWAWAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9663865546218487,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9768050115555524,\"vS\":0.3036782083194703,\"drain\":0,\"qTh\":2.0508704521283505,\"qBond\":0.39768050115555525,\"kRep\":185.8696260035038,\"eta\":2.6093928761780263,\"kBond\":29.538419729955493,\"rForm\":1.4954769772533327,\"vCap\":4.638407352602481,\"kAtt\":0.6376827180385589,\"rAtt\":2.789855976462364,\"gamma\":0.4768050115555525,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.5401950672485124,
+    "raw": 0.5786344250647804,
+    "dispersion": 0.44287442008500727,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 0.24875621890547261,
+     "robustness": 0.5,
+     "cascade": 0.8531858574399698
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8348968105065666,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.8536585365853658,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.32237203962299416,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 0.24875621890547261,
+      "cascade": 0.8527131782945736,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0,\"vS\":0.8433314546681941,\"drain\":0,\"qTh\":8.270118312887847,\"qBond\":0.21225529558956624,\"kRep\":200,\"eta\":3.855735132843256,\"kBond\":1,\"rForm\":1.1338978263996542,\"vCap\":5,\"kAtt\":1.7450273983180522,\"rAtt\":3.4321158910244702,\"gamma\":0,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0,
+    "raw": 0,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9499216780066491,\"vS\":0.5027025461383164,\"drain\":0,\"qTh\":4.332379869412631,\"qBond\":0.39499216780066493,\"kRep\":200,\"eta\":3.06660919226706,\"kBond\":29.003441392332316,\"rForm\":1.4902347272112966,\"vCap\":5,\"kAtt\":1.4213807042688131,\"rAtt\":3.2444008084759117,\"gamma\":0.449921678006649,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.8416069100391135,
+    "raw": 0.8416097860265358,
+    "dispersion": 0.000022781637999754214,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9409272183449651
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8415906127770535,
+      "cycles": 1,
+      "seq": "FTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.940677966101695,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.8416289592760181,
+      "cycles": 1,
+      "seq": "FTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9411764705882353,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.38953763544559483,\"vS\":0.7490959381628782,\"drain\":0,\"qTh\":2.8542512985095385,\"qBond\":0.3389537635445595,\"kRep\":200,\"eta\":2.7703910417854787,\"kBond\":17.851798945367335,\"rForm\":1.380959838911891,\"vCap\":5,\"kAtt\":1.2222368160262704,\"rAtt\":3.128897353295237,\"gamma\":0,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0,
+    "raw": 0,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":2.4684478465467694,\"vS\":0.8998902153316886,\"drain\":0.14684478465467693,\"qTh\":7.0594410856850445,\"qBond\":0.5468447846546769,\"kRep\":182.25891830381005,\"eta\":3.613114446029067,\"kBond\":59.22211214628071,\"rForm\":1.78634733007662,\"vCap\":4.546010268389806,\"kAtt\":0.5451004693284631,\"rAtt\":2.7361582722105084,\"gamma\":1.9684478465467694,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.1363192081544664,
+    "raw": 0.15907528489602113,
+    "dispersion": 0.9536816380759227,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 0.3109452736318408,
+     "robustness": 0,
+     "cascade": 0.7072874886790012
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.007368106618989609,
+      "cycles": 0,
+      "seq": "FTAWT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0.3109452736318408,
+      "cascade": 0.6984732824427481,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.31078246317305264,
+      "cycles": 1,
+      "seq": "FTAWFTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 1,
+      "minPhase": 0.43532338308457713,
+      "cascade": 0.7161016949152542,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":2.8769389878958465,\"vS\":0.9642269668318332,\"drain\":0.18769389878958465,\"qTh\":4.344900975458324,\"qBond\":0.5876938987895847,\"kRep\":169.43657167684287,\"eta\":3.0691184319555758,\"kBond\":67.35108585912735,\"rForm\":1.8660031026396902,\"vCap\":4.217889705986902,\"kAtt\":0.21632235068827865,\"rAtt\":2.5454669633992015,\"gamma\":2.3769389878958465,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.05227140017287079,
+    "raw": 0.060252559783449504,
+    "dispersion": 0.8830783443628368,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 0.24875621890547261,
+     "robustness": 0,
+     "cascade": 0.5687442183163738
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.11346029052064094,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.3731343283582089,
+      "cascade": 0.5869565217391305,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.007044829046258071,
+      "cycles": 0,
+      "seq": "FTAWT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0.24875621890547261,
+      "cascade": 0.550531914893617,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.6016725063323974,\"vS\":0.7035945494286716,\"drain\":0,\"qTh\":1.5805769428797065,\"qBond\":0.3601672506332398,\"kRep\":200,\"eta\":2.515145679935813,\"kBond\":22.07328287601471,\"rForm\":1.4223261387348174,\"vCap\":5,\"kAtt\":1.0458471152931452,\"rAtt\":3.026591326870024,\"gamma\":0.10167250633239744,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.003132425564792534,
+    "raw": 0.003342111202318396,
+    "dispersion": 0.4182698197482778,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.8004817342432757
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.0047400154524908115,
+      "cycles": 0,
+      "seq": "FTF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0,
+      "cascade": 0.7924528301886793,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.0019442069521459805,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 5,
+      "minPhase": 0,
+      "cascade": 0.8085106382978723,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.6822088800370694,\"vS\":1.1288749471046031,\"drain\":0.06822088800370693,\"qTh\":1.3198571643866601,\"qBond\":0.468220888003707,\"kRep\":188.51718426533043,\"eta\":2.462897227331996,\"kBond\":43.57595671273768,\"rForm\":1.6330307316072286,\"vCap\":4.7061576896615325,\"kAtt\":0.7055688273161649,\"rAtt\":2.8292299198433755,\"gamma\":1.1822088800370694,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.00426340235735066,
+    "raw": 0.004273290627165876,
+    "dispersion": 0.015426472131111455,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.4822408977075708
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.004339212425933991,
+      "cycles": 0,
+      "seq": "FTF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0,
+      "cascade": 0.47844827586206895,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.004207368828397762,
+      "cycles": 0,
+      "seq": "FTF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0,
+      "cascade": 0.4860335195530726,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.144632813334465,\"vS\":1.20186087984778,\"drain\":0.014463281333446503,\"qTh\":0.1,\"qBond\":0.4144632813334465,\"kRep\":200,\"eta\":2.02978120110929,\"kBond\":32.87819298535585,\"rForm\":1.5282033986002206,\"vCap\":5,\"kAtt\":1.0250576330348848,\"rAtt\":3.014533427160233,\"gamma\":0.644632813334465,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.000574226607347876,
+    "raw": 0.000581386337543054,
+    "dispersion": 0.08209951206668151,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.333125
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.0005336548029085343,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0.322,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.0006291178721775738,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0.34425,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.10434784591197965,\"vS\":0.9099439343530685,\"drain\":0,\"qTh\":9.60278233937174,\"qBond\":0.310434784591198,\"kRep\":200,\"eta\":4.122802072018385,\"kBond\":12.176522133648394,\"rForm\":1.325347829952836,\"vCap\":5,\"kAtt\":1.097619740664959,\"rAtt\":3.056619449585676,\"gamma\":0,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0,
+    "raw": 0,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9499216780066491,\"vS\":0.5027025461383164,\"drain\":0,\"qTh\":4.332379869412631,\"qBond\":0.39499216780066493,\"kRep\":200,\"eta\":3.06660919226706,\"kBond\":29.003441392332316,\"rForm\":1.4902347272112966,\"vCap\":5,\"kAtt\":1.4213807042688131,\"rAtt\":3.2444008084759117,\"gamma\":0.449921678006649,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#200|40|11,22|1": {
+    "score": 0.9766022410927288,
+    "raw": 0.9770201265585972,
+    "dispersion": 0.002851428573536536,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1.5,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9564359690941969
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9742342234528076,
+      "cycles": 1,
+      "seq": "FTAWAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 6
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9544303797468354,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9798060296643866,
+      "cycles": 2,
+      "seq": "FTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 6
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9584415584415584,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 80
+   },
+   "{\"sigma\":1,\"vS\":0.8,\"drain\":0,\"qTh\":4,\"qBond\":0.4,\"kRep\":200,\"eta\":3,\"kBond\":30,\"rForm\":1.5,\"vCap\":5,\"kAtt\":1,\"rAtt\":3,\"gamma\":0.5,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#200|40|11,22|1": {
+    "score": 0.5637652161562556,
+    "raw": 0.6184021835496241,
+    "dispersion": 0.5890122301935464,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 0.5,
+     "cascade": 0.9124715076522305
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.982648632838747,
+      "cycles": 2,
+      "seq": "FTAWFTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.918918918918919,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.25415573426050114,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWAFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9060240963855422,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 80
+   },
+   "{\"sigma\":0.9673509064790561,\"vS\":0.7071837614371673,\"drain\":0,\"qTh\":4.158038682554158,\"qBond\":0.3983644286478686,\"kRep\":200,\"eta\":3.0206153735101435,\"kBond\":10.199649535643484,\"rForm\":1.4966956021986906,\"vCap\":5,\"kAtt\":1.201393040791045,\"rAtt\":3.099700351412876,\"gamma\":0,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0,
+    "raw": 0,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0,\"vS\":0.8016095891887807,\"drain\":0.051743946030746855,\"qTh\":6.158860790565246,\"qBond\":0.46313516483279543,\"kRep\":200,\"eta\":3.7896428426587674,\"kBond\":63.48881706669134,\"rForm\":1.551872835568131,\"vCap\":5,\"kAtt\":1.3713324276113799,\"rAtt\":3.3519447767453765,\"gamma\":0.7666913086660756,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.004591130884041332,
+    "raw": 0.004595292766934558,
+    "dispersion": 0.006037892983551951,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.004623038652889399,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": true,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.004567546880979717,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": true,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.2832405259462591,\"vS\":0.5519202568380006,\"drain\":0.04188802602625235,\"qTh\":5.878558751331854,\"qBond\":0.3780076963680433,\"kRep\":195.5187754724417,\"eta\":3.0252179368878007,\"kBond\":43.051117616934064,\"rForm\":1.6281078544081256,\"vCap\":4.909449229063815,\"kAtt\":1.0703322820682633,\"rAtt\":2.5516820408015213,\"gamma\":1.2121105969704413,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.17203552318764623,
+    "raw": 0.19190742248160328,
+    "dispersion": 0.6903293625293735,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 0.3109452736318408,
+     "robustness": 0,
+     "cascade": 0.9099349417186229
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.05942809385522292,
+      "cycles": 0,
+      "seq": "FTWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.43532338308457713,
+      "cascade": 0.9327731092436975,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.32438675110798365,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 0.3109452736318408,
+      "cascade": 0.8870967741935484,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":2.09411198314344,\"vS\":0.6258438876182282,\"drain\":0,\"qTh\":5.198753114808628,\"qBond\":0.26255443310943716,\"kRep\":191.66800537975013,\"eta\":3.090336082317843,\"kBond\":14.257082351609169,\"rForm\":1.21883414250356,\"vCap\":4.785939284783932,\"kAtt\":1.3115370620173517,\"rAtt\":3.376942470894666,\"gamma\":0.14240061267026421,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.004053392168489757,
+    "raw": 0.00443902633914115,
+    "dispersion": 0.579157291395277,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.510989010989011
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.0070099208101504305,
+      "cycles": 0,
+      "seq": "FTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0.12437810945273631,
+      "cascade": 0.3076923076923077,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.0018681318681318686,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0,
+      "cascade": 0.7142857142857143,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.6309757181405875,\"vS\":0.6567301323027175,\"drain\":0.03815766298827844,\"qTh\":0.1,\"qBond\":0.4399925421702661,\"kRep\":200,\"eta\":2.6646961506683997,\"kBond\":37.28228477893503,\"rForm\":1.5715610115529115,\"vCap\":5,\"kAtt\":1.338820945930404,\"rAtt\":2.9319687767474933,\"gamma\":0.6924816832070388,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.005778914532249454,
+    "raw": 0.005785552714858584,
+    "dispersion": 0.007649148302439285,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.2941913542103182
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.0058298072655861176,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0,
+      "cascade": 0.2918622848200313,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.0057412981641310505,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0,
+      "cascade": 0.29652042360060515,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9808674454689026,\"vS\":0.9211359399403183,\"drain\":0.10789258407397101,\"qTh\":4.069690555615762,\"qBond\":0.4677722844340955,\"kRep\":177.71708671034895,\"eta\":3.0237317142396773,\"kBond\":39.2845155881912,\"rForm\":1.6797581821880412,\"vCap\":4.439757680621118,\"kAtt\":1.0808102026152173,\"rAtt\":2.5932404213183915,\"gamma\":1.6021493255297783,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.9834166158967775,
+    "raw": 0.9847053824240147,
+    "dispersion": 0.008725225840746625,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9006464113027675
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9761136055757664,
+      "cycles": 2,
+      "seq": "FTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.8884297520661157,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.993297159272263,
+      "cycles": 2,
+      "seq": "FTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9128630705394191,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.4597673263024313,\"vS\":0.7428051325001066,\"drain\":0.0724458198244989,\"qTh\":3.4165436706808587,\"qBond\":0.4447276641123423,\"kRep\":196.64441470199506,\"eta\":2.776618244664104,\"kBond\":39.28699207796331,\"rForm\":1.5852055933166322,\"vCap\":4.901343106301213,\"kAtt\":1.0050001256318835,\"rAtt\":3.0513409361445545,\"gamma\":0.8629530674623141,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.461122805740077,
+    "raw": 0.5064645923042722,
+    "dispersion": 0.5968404932699282,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 1,
+     "robustness": 0.5,
+     "cascade": 0.8526311260272794
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8087431693989071,
+      "cycles": 1,
+      "seq": "FTAWFTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.8469945355191257,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.20418601520963728,
+      "cycles": 0,
+      "seq": "FTAWAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.8582677165354331,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":4.21767519630903,\"vS\":0.9428604393440285,\"drain\":0.2628508390698369,\"qTh\":23.546609658574006,\"qBond\":0.7719114151937037,\"kRep\":162.62692021905613,\"eta\":6.958847423740404,\"kBond\":150.8339428304537,\"rForm\":1.35328262346096,\"vCap\":3.2943354805382508,\"kAtt\":4.638833446458811,\"rAtt\":3.0990209036121303,\"gamma\":7.588549423618778,\"mu\":0,\"cBond\":0,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.031315093488600954,
+    "raw": 0.031624159422666887,
+    "dispersion": 0.06515397082658021,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.12437810945273631,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.029563719862227326,
+      "cycles": 0,
+      "seq": "TWAWA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.12437810945273631,
+      "cascade": 0,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.03368459898310645,
+      "cycles": 0,
+      "seq": "TWAWAWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.12437810945273631,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9768050115555524,\"vS\":0.3036782083194703,\"drain\":0,\"qTh\":28.665633016056383,\"qBond\":0.39768050115555525,\"kRep\":189.9338162112981,\"eta\":2.6093928761780263,\"kBond\":28.517880979143083,\"rForm\":1.4954769772533327,\"vCap\":4.630233372472599,\"kAtt\":0.6376827180385589,\"rAtt\":2.789855976462364,\"gamma\":0.47680501155555255,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.006329936854190586,
+    "raw": 0.00633467278989667,
+    "dispersion": 0.004984141368373393,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.006303099885189437,
+      "cycles": 0,
+      "seq": "FTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": true,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 5,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.0063662456946039035,
+      "cycles": 0,
+      "seq": "FTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": true,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 5,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1,\"vS\":0.8,\"drain\":0.10054228510707618,\"qTh\":0.1,\"qBond\":0.41434860676527024,\"kRep\":200,\"eta\":3,\"kBond\":30,\"rForm\":1.5,\"vCap\":5,\"kAtt\":1,\"rAtt\":3,\"gamma\":0.5,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.005216568810157895,
+    "raw": 0.005224912607974662,
+    "dispersion": 0.01064617208975779,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.21211359319348055
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.005169287289196218,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 5,
+      "minPhase": 0,
+      "cascade": 0.2157581310123683,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.005280537926753105,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 5,
+      "minPhase": 0,
+      "cascade": 0.20846905537459284,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.9092481520026925,\"vS\":1.078491587650031,\"drain\":0.14684478465467693,\"qTh\":7.1396137376092375,\"qBond\":0.5468447846546769,\"kRep\":182.25891830381005,\"eta\":3.6131144460290665,\"kBond\":92.50190173320473,\"rForm\":1.78634733007662,\"vCap\":4.546010268389806,\"kAtt\":0.398296619206667,\"rAtt\":2.7361582722105084,\"gamma\":1.9684478465467694,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.05859477896124859,
+    "raw": 0.05883238956993944,
+    "dispersion": 0.026925146780287543,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.24875621890547261,
+     "robustness": 0,
+     "cascade": 0.7126308345120226
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.05724831884533376,
+      "cycles": 0,
+      "seq": "FTAFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 2,
+      "minPhase": 0.24875621890547261,
+      "cascade": 0.7371428571428571,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.060416460294545116,
+      "cycles": 0,
+      "seq": "FTAWAFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 2,
+      "minPhase": 0.24875621890547261,
+      "cascade": 0.6881188118811881,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.9272959839791781,\"vS\":0.9409697544306533,\"drain\":0.09144770270736297,\"qTh\":4.023767052684005,\"qBond\":0.4388964017501525,\"kRep\":180.23807349117635,\"eta\":3.031561228533412,\"kBond\":44.10966391645981,\"rForm\":1.614439440817753,\"vCap\":4.662525423094239,\"kAtt\":0.7072922758457172,\"rAtt\":2.835640948390542,\"gamma\":2.8179677395956473,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.935378730309213,
+    "raw": 0.9366484942176885,
+    "dispersion": 0.009037640881748464,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1.5,
+     "minPhase": 0.6218905472636816,
+     "robustness": 1,
+     "cascade": 0.8125746228155867
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9451135869408583,
+      "cycles": 1,
+      "seq": "FTAWFTAFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 0.6218905472636816,
+      "cascade": 0.7837837837837838,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9281834014945185,
+      "cycles": 2,
+      "seq": "FTAWFTAWFTATFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.8413654618473896,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9833485643491513,\"vS\":0.6153379931857115,\"drain\":0,\"qTh\":4.188865681471242,\"qBond\":0.3975730503672393,\"kRep\":200,\"eta\":3.0397714513259095,\"kBond\":29.272210237721353,\"rForm\":1.5770543712766756,\"vCap\":5,\"kAtt\":1.7019873818675966,\"rAtt\":3.0819949698141667,\"gamma\":0.4806660218382033,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.8400824175824176,
+    "raw": 0.8403684550743374,
+    "dispersion": 0.0022691434944809735,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9247899159663866
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8422753716871364,
+      "cycles": 1,
+      "seq": "FTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9495798319327731,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.8384615384615385,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.4734649599055754,\"vS\":0.9370690084753699,\"drain\":0.07582095106315512,\"qTh\":4.468441228470091,\"qBond\":0.5027194914189266,\"kRep\":194.77485389308234,\"eta\":3.0575178259640396,\"kBond\":41.165404292785155,\"rForm\":1.5070537531785122,\"vCap\":4.614642428578417,\"kAtt\":0.5742753838204073,\"rAtt\":2.8516817911706487,\"gamma\":0.9181127199208572,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.20149788013604764,
+    "raw": 0.22318041477347894,
+    "dispersion": 0.6476833151462803,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 0.062189054726368154,
+     "robustness": 0,
+     "cascade": 0.8522607521570178
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.36773064568968766,
+      "cycles": 1,
+      "seq": "FTAWFTAF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 0.3109452736318408,
+      "cascade": 0.8373015873015873,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.07863018385727023,
+      "cycles": 0,
+      "seq": "FTAFTAFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.062189054726368154,
+      "cascade": 0.8672199170124482,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9808674454689026,\"vS\":0.9211359399403183,\"drain\":0.10789258407397101,\"qTh\":4.069690555615762,\"qBond\":0.4677722844340955,\"kRep\":177.71708671034895,\"eta\":3.0237317142396773,\"kBond\":39.2845155881912,\"rForm\":1.6797581821880412,\"vCap\":4.439757680621118,\"kAtt\":1.0808102026152173,\"rAtt\":2.5932404213183915,\"gamma\":1.6021493255297783,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#200|40|11,22|1": {
+    "score": 0.9850529786103099,
+    "raw": 0.9850760586367189,
+    "dispersion": 0.00015619793149712,
+    "robustness": 1,
+    "vector": {
+     "cycles": 4,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.8954184161147738
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9849221917939925,
+      "cycles": 4,
+      "seq": "FTAWFTAWFTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.8863080684596577,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9852299254794453,
+      "cycles": 4,
+      "seq": "FTAWFTAWFTAWFTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9045287637698899,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 80
+   },
+   "{\"sigma\":1.9272959839791781,\"vS\":0.9409697544306533,\"drain\":0.09144770270736297,\"qTh\":4.023767052684005,\"qBond\":0.4388964017501525,\"kRep\":180.23807349117635,\"eta\":3.031561228533412,\"kBond\":44.10966391645981,\"rForm\":1.614439440817753,\"vCap\":4.662525423094239,\"kAtt\":0.7072922758457172,\"rAtt\":2.835640948390542,\"gamma\":2.8179677395956473,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#200|40|11,22|1": {
+    "score": 0.06096923348893008,
+    "raw": 0.07003832938083311,
+    "dispersion": 0.8632507344742492,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 0.21820448877805484,
+     "robustness": 0,
+     "cascade": 0.7446761526972554
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.00957769010147955,
+      "cycles": 0,
+      "seq": "FTWAWFTFTFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0.34289276807980046,
+      "cascade": 0.7428734321550741,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.13049896866018668,
+      "cycles": 1,
+      "seq": "FTAWFTFTFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.21820448877805484,
+      "cascade": 0.7464788732394366,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 80
+   },
+   "{\"sigma\":1.1578590467416618,\"vS\":0.6328715530063225,\"drain\":0.026378412156070553,\"qTh\":4.370538022679689,\"qBond\":0.44677677935728416,\"kRep\":197.52448881657722,\"eta\":3.0626943590959854,\"kBond\":36.86787356582899,\"rForm\":1.5001826815495327,\"vCap\":4.711145541508208,\"kAtt\":0.8600572349468713,\"rAtt\":3.078376514952847,\"gamma\":0.775755985299069,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.4772194199243379,
+    "raw": 0.5250945775535939,
+    "dispersion": 0.6078290105667628,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 1,
+     "robustness": 0.5,
+     "cascade": 0.959016393442623
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8442622950819672,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9754098360655737,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.2059268600252207,
+      "cycles": 0,
+      "seq": "FTAWAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9426229508196722,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":2.026057169549552,\"vS\":0.8795110673034181,\"drain\":0.15859234293996266,\"qTh\":5.160834981677881,\"qBond\":0.45230886692236694,\"kRep\":189.5876476594197,\"eta\":3.471826603414252,\"kBond\":28.296896529399604,\"rForm\":1.5766425650319131,\"vCap\":5,\"kAtt\":0.8398758320662147,\"rAtt\":3.0549806347929738,\"gamma\":1.6323431116051066,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.5623989654580223,
+    "raw": 0.616688902709143,
+    "dispersion": 0.5868970779553246,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 1,
+     "robustness": 0.5,
+     "cascade": 0.9409719917700936
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.25475598770167146,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWAFTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9352226720647774,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.9786218177166146,
+      "cycles": 1,
+      "seq": "FTAWFTAWAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9467213114754098,
+      "passes": true
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.4870945155169917,\"vS\":0.865741858196432,\"drain\":0.08800873161065806,\"qTh\":3.8968928940239262,\"qBond\":0.46091585265594875,\"kRep\":183.40723688853322,\"eta\":2.9352306251480056,\"kBond\":39.285561525876176,\"rForm\":1.653036412697931,\"vCap\":4.592700582601123,\"kAtt\":0.9993424564438642,\"rAtt\":2.806026336062937,\"gamma\":1.3778792482922528,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.9787617549220551,
+    "raw": 0.9792801512334455,
+    "dispersion": 0.0035290977815863596,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.8998243559718969
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9758241758241759,
+      "cycles": 2,
+      "seq": "FTAWFTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.8857142857142857,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9827361266427149,
+      "cycles": 2,
+      "seq": "FTAWFTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9139344262295082,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9718177588035413,\"vS\":0.9423743949500376,\"drain\":0,\"qTh\":0.8808899330633411,\"qBond\":0.39577221877926827,\"kRep\":200,\"eta\":3.0483816895731564,\"kBond\":29.15833601255676,\"rForm\":1.8042645002532993,\"vCap\":5,\"kAtt\":1.5317976770714052,\"rAtt\":3.129464419085545,\"gamma\":0.46744620580111196,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.0049868380998915095,
+    "raw": 0.0050051661401195905,
+    "dispersion": 0.02441216363917829,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.7826489086200519
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.005127353074973464,
+      "cycles": 0,
+      "seq": "FAFAF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0,
+      "cascade": 0.7849056603773585,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.004882979205265717,
+      "cycles": 0,
+      "seq": "FAFAF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0,
+      "cascade": 0.7803921568627451,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.2161574579621242,\"vS\":0.47804655054146594,\"drain\":0.01879391273670402,\"qTh\":13.973617526096415,\"qBond\":0.4171225552839647,\"kRep\":186.21392897654277,\"eta\":2.9024928186166887,\"kBond\":32.95782989413165,\"rForm\":1.6275856214700062,\"vCap\":4.487772341821686,\"kAtt\":0.8348276264864213,\"rAtt\":2.7228863590909507,\"gamma\":1.5343092599459895,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.004797338855174676,
+    "raw": 0.00488313924881089,
+    "dispersion": 0.11713829876563941,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.18656716417910446,
+     "robustness": 0,
+     "cascade": 0.44642857142857145
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.0043111366245694605,
+      "cycles": 0,
+      "seq": "FTWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": true,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 5,
+      "minPhase": 0.3109452736318408,
+      "cascade": 0,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.005455141873052321,
+      "cycles": 0,
+      "seq": "FTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 4,
+      "minPhase": 0.18656716417910446,
+      "cascade": 0.8928571428571429,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9634625327461244,\"vS\":0.7205325031843166,\"drain\":0,\"qTh\":4.2236915239050195,\"qBond\":0.3971314831549766,\"kRep\":200,\"eta\":3.769594573830942,\"kBond\":29.410536479797543,\"rForm\":1.494939303203665,\"vCap\":5,\"kAtt\":1.1168762326424377,\"rAtt\":3.1739425622121873,\"gamma\":0.4755647075729802,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.8407886231415643,
+    "raw": 0.8409825468648998,
+    "dispersion": 0.0015372790161414243,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9327731092436975
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8422753716871364,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9495798319327731,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.8396897220426632,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9159663865546218,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":9.68830387108028,\"vS\":0.7743962176015435,\"drain\":0.04361394942695878,\"qTh\":3.5644776917653016,\"qBond\":0.47352154729917245,\"kRep\":197.72618826154869,\"eta\":2.9437319855895785,\"kBond\":36.86756101514502,\"rForm\":1.5460126715800322,\"vCap\":4.935905035934125,\"kAtt\":1.0019094272259195,\"rAtt\":3.033524335315951,\"gamma\":0.6133546501952971,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.0004417605919310824,
+    "raw": 0.0004504322723728089,
+    "dispersion": 0.12834604998505675,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.20074117604730096
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.0005082434753176521,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0.20100502512562815,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.00039262106942796566,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0.20047732696897375,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.6364191300322453,\"vS\":0.9737434534090292,\"drain\":0.1288547689284296,\"qTh\":4.612548842252844,\"qBond\":0.5179645809549067,\"kRep\":190.29287740779972,\"eta\":3.4535516618464333,\"kBond\":67.17742965506274,\"rForm\":1.6255963985358741,\"vCap\":4.429609225851091,\"kAtt\":0.48034898582066493,\"rAtt\":2.7715542941635714,\"gamma\":1.5867041751592712,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.17952963164848806,
+    "raw": 0.19797064684584928,
+    "dispersion": 0.6210016650168814,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 0.12437810945273631,
+     "robustness": 0,
+     "cascade": 0.7513830450366215
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.07503054553010786,
+      "cycles": 0,
+      "seq": "FTAFTFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.12437810945273631,
+      "cascade": 0.7572463768115942,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.3209107481615907,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 0.43532338308457713,
+      "cascade": 0.7455197132616488,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.4175159533215862,\"vS\":1.1494674590081009,\"drain\":0.10177795786349977,\"qTh\":1.7311656715076724,\"qBond\":0.4495951665272919,\"kRep\":179.2405206822437,\"eta\":3.027516332211276,\"kBond\":41.90985869549459,\"rForm\":1.6483873483241849,\"vCap\":4.538236884454058,\"kAtt\":0.9478516228540002,\"rAtt\":2.8918710999291344,\"gamma\":1.9224761631335843,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.0669490237213273,
+    "raw": 0.06705271772227979,
+    "dispersion": 0.010309699042273681,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.6894877214170693
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.06636142438259655,
+      "cycles": 0,
+      "seq": "FTAFTFTFTAT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0,
+      "cascade": 0.7037037037037037,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.06774401106196302,
+      "cycles": 0,
+      "seq": "FTAFTFTF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0,
+      "cascade": 0.6752717391304348,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9499216780066491,\"vS\":0.5027025461383164,\"drain\":0,\"qTh\":4.332379869412631,\"qBond\":0.39499216780066493,\"kRep\":200,\"eta\":3.06660919226706,\"kBond\":14.796356756873427,\"rForm\":1.4902347272112966,\"vCap\":5,\"kAtt\":1.4213807042688131,\"rAtt\":3.3814649290405216,\"gamma\":0.449921678006649,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.8427871382564994,
+    "raw": 0.8428832503148018,
+    "dispersion": 0.0007601848240668405,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9574822540924236
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8435239973701513,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9658119658119658,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.8422425032594524,
+      "cycles": 1,
+      "seq": "FTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9491525423728814,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9833485643491513,\"vS\":0.6153379931857115,\"drain\":0,\"qTh\":4.188865681471242,\"qBond\":0.3832355296933682,\"kRep\":200,\"eta\":3.0397714513259095,\"kBond\":11.98906310193464,\"rForm\":1.5770543712766756,\"vCap\":5,\"kAtt\":1.7019873818675966,\"rAtt\":3.0819949698141667,\"gamma\":1.6924980981493147,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.9916397308216128,
+    "raw": 0.991837072103926,
+    "dispersion": 0.001326436151417331,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9729166666666667
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9905214635551715,
+      "cycles": 2,
+      "seq": "FTAWFTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 3
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9666666666666667,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9931526806526806,
+      "cycles": 2,
+      "seq": "FTAWFTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 3
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9791666666666666,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9779391193028755,\"vS\":0.6129105552159542,\"drain\":0,\"qTh\":4.230819086709225,\"qBond\":0.3983949201898003,\"kRep\":200,\"eta\":3.0234932182413976,\"kBond\":29.51884691398051,\"rForm\":1.496293699024723,\"vCap\":5,\"kAtt\":1.610930395806971,\"rAtt\":3.070819954957033,\"gamma\":0.47107440698903796,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.8406800203784253,
+    "raw": 0.8409688516866982,
+    "dispersion": 0.0022896710755591406,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9325950719270759
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8428943937418514,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9576271186440678,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.8390433096315449,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.907563025210084,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9892312776135771,\"vS\":0.8353199270987941,\"drain\":0.04556070205194552,\"qTh\":4.0223842221653054,\"qBond\":0.4407920172727917,\"kRep\":188.82068791218904,\"eta\":3.0065029479311116,\"kBond\":34.88427354808802,\"rForm\":1.6087416477924472,\"vCap\":4.7378634005379325,\"kAtt\":1.0552888214908824,\"rAtt\":2.561663741799572,\"gamma\":0.9009800175192906,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.8377677352030316,
+    "raw": 0.8379715121087965,
+    "dispersion": 0.001621191992172428,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.8936296574143536
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.836612999403697,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.875968992248062,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.8393300248138958,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9112903225806451,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9833485643491513,\"vS\":0.6153379931857115,\"drain\":0,\"qTh\":4.188865681471242,\"qBond\":0.3832355296933682,\"kRep\":200,\"eta\":3.0397714513259095,\"kBond\":11.98906310193464,\"rForm\":1.5770543712766756,\"vCap\":5,\"kAtt\":1.7019873818675966,\"rAtt\":3.0819949698141667,\"gamma\":1.6924980981493147,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#200|40|11,22|1": {
+    "score": 0.9804108944969323,
+    "raw": 0.9813613263947367,
+    "dispersion": 0.00645655425948623,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9629098360655737
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9876975390467657,
+      "cycles": 3,
+      "seq": "FTAWFTAWFTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 6
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9508196721311475,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9750251137427077,
+      "cycles": 1,
+      "seq": "FTAWAWFTAWAWFTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 3
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.975,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 80
+   },
+   "{\"sigma\":0.970783499085804,\"vS\":0.6812758527499945,\"drain\":0,\"qTh\":9.24595654235388,\"qBond\":0.3258881392259212,\"kRep\":200,\"eta\":8.07412774534896,\"kBond\":24.894092811139593,\"rForm\":1.525047064376716,\"vCap\":5,\"kAtt\":1.1040191897462797,\"rAtt\":3.1357013562670115,\"gamma\":2.0203527240279664,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.47861858974358984,
+    "raw": 0.526474358974359,
+    "dispersion": 0.6059905028613174,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 1,
+     "robustness": 0.5,
+     "cascade": 0.9916666666666667
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8455128205128205,
+      "cycles": 1,
+      "seq": "FTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 10
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9916666666666667,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.20743589743589746,
+      "cycles": 0,
+      "seq": "FTAWAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 10
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9916666666666667,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9632670023275083,\"vS\":0.14733915422228977,\"drain\":0,\"qTh\":4.250140487452934,\"qBond\":0.3918765615112938,\"kRep\":200,\"eta\":3.0502011651564445,\"kBond\":13.888759676965293,\"rForm\":1.4639940645059903,\"vCap\":4.731161436983198,\"kAtt\":1.5635312607410228,\"rAtt\":3.273551684754951,\"gamma\":0.6256230693412412,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.457178291236127,
+    "raw": 0.5074961729812476,
+    "dispersion": 0.660995220903598,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 0.9328358208955223,
+     "robustness": 0.5,
+     "cascade": 0.5416666666666667
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.842948717948718,
+      "cycles": 1,
+      "seq": "FTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9583333333333334,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.1720436280137773,
+      "cycles": 0,
+      "seq": "FTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 0.9328358208955223,
+      "cascade": 0.125,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":2.030037445493079,\"vS\":0.6153379931857115,\"drain\":0,\"qTh\":0.1,\"qBond\":0.47542666878044915,\"kRep\":200,\"eta\":3.0397714513259095,\"kBond\":11.98906310193464,\"rForm\":1.5770543712766756,\"vCap\":5,\"kAtt\":1.7019873818675966,\"rAtt\":3.0819949698141667,\"gamma\":2.9185835490220935,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.004195659395331037,
+    "raw": 0.00419773631840796,
+    "dispersion": 0.003298481085015998,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.08424999999999999
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.004183890164561807,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0.07525,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.004211582472254114,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0.09325,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":2.026057169549552,\"vS\":0.8795110673034181,\"drain\":0.14808344857840708,\"qTh\":11.85199219360744,\"qBond\":0.45230886692236694,\"kRep\":170.8034109584006,\"eta\":3.471826603414252,\"kBond\":28.296896529399604,\"rForm\":1.7690848250551199,\"vCap\":4.3853568677216765,\"kAtt\":0.8398758320662147,\"rAtt\":3.0450533597946965,\"gamma\":1.4479295243031371,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.2026335269009066,
+    "raw": 0.2027377969623959,
+    "dispersion": 0.003428732844478061,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9707965830960483
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.2020426632191338,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9663865546218487,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.203432930705658,
+      "cycles": 0,
+      "seq": "FTAWAWAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 4
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9752066115702479,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.3262256622662891,\"vS\":0.9036818357327374,\"drain\":0.10085878686988553,\"qTh\":4.007663312260221,\"qBond\":0.46263053512675006,\"kRep\":181.8545092785625,\"eta\":2.9836563530760847,\"kBond\":39.285013151005344,\"rForm\":1.6648558501010633,\"vCap\":4.499971276864878,\"kAtt\":1.0549106065008893,\"rAtt\":2.6855510739857213,\"gamma\":1.4499650513703108,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.9812334186321942,
+    "raw": 0.9815742885069372,
+    "dispersion": 0.002315123631729516,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.8803739548357363
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9838467543385576,
+      "cycles": 2,
+      "seq": "FTAWFTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.8852459016393442,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9793018226753166,
+      "cycles": 2,
+      "seq": "FTAWFTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.8755020080321285,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.505151632879892,\"vS\":0.7209998898791561,\"drain\":0.03409232408876928,\"qTh\":4.1704047360880665,\"qBond\":0.38781105163242197,\"kRep\":193.02414724419648,\"eta\":3.0412604741536238,\"kBond\":45.551673091806734,\"rForm\":1.5537276136820204,\"vCap\":4.834788867403681,\"kAtt\":0.9393220776736204,\"rAtt\":3.1161891149531997,\"gamma\":1.410799110445673,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.9792757489567949,
+    "raw": 0.979363241362105,
+    "dispersion": 0.0005955734067117154,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9581223628691983
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9787799586600386,
+      "cycles": 1,
+      "seq": "FTAWAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9662447257383966,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9799465240641712,
+      "cycles": 1,
+      "seq": "FTAWAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.95,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.1644804992816598,\"vS\":0.9577085692116025,\"drain\":0.1187850763870979,\"qTh\":4.292071231162675,\"qBond\":0.49221793901419675,\"kRep\":181.4078520069244,\"eta\":3.277720510468013,\"kBond\":59.735326927269796,\"rForm\":1.6515432337318625,\"vCap\":4.3110003368820955,\"kAtt\":0.8427385277345661,\"rAtt\":2.6503913646707025,\"gamma\":1.592457708250894,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.5300727943803872,
+    "raw": 0.5877219463500741,
+    "dispersion": 0.6539277326373476,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 1,
+     "robustness": 0.5,
+     "cascade": 0.8547925327476664
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.20339426655216128,
+      "cycles": 0,
+      "seq": "FTAWAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.8325358851674641,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.972049626147987,
+      "cycles": 1,
+      "seq": "FTAWAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.8770491803278688,
+      "passes": true
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.1147162056558724,\"vS\":1.0269216705100703,\"drain\":0.029768767535985844,\"qTh\":2.8358836157614276,\"qBond\":0.43040838517550317,\"kRep\":189.94544162126198,\"eta\":3.5345453449616904,\"kBond\":32.875240781561324,\"rForm\":1.551389417364773,\"vCap\":4.666446221954965,\"kAtt\":1.0392752998189403,\"rAtt\":3.05752231661097,\"gamma\":1.551417628068547,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.4925382771837816,
+    "raw": 0.5543190138061733,
+    "dispersion": 0.7430226407976488,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 0.43532338308457713,
+     "robustness": 0.5,
+     "cascade": 0.9419763840495547
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.14244743632356205,
+      "cycles": 1,
+      "seq": "FTAWFTAFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 2,
+      "minPhase": 0.43532338308457713,
+      "cascade": 0.959349593495935,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.9661905912887845,
+      "cycles": 1,
+      "seq": "FTAFTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 0.7462686567164178,
+      "cascade": 0.9246031746031746,
+      "passes": true
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9654815170992157,\"vS\":0.8113535977022022,\"drain\":0.07594304058346205,\"qTh\":4.1690739976437685,\"qBond\":0.42544951317564517,\"kRep\":195.50528070802483,\"eta\":2.314458629496321,\"kBond\":21.904914691875824,\"rForm\":1.5397156156758998,\"vCap\":4.434723908574453,\"kAtt\":1.7730512298979566,\"rAtt\":3.0006128252551125,\"gamma\":2.298736355773446,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.5321951088202523,
+    "raw": 0.5908365292062192,
+    "dispersion": 0.6616767637883508,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 0.9328358208955223,
+     "robustness": 0.5,
+     "cascade": 0.9875
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9817793317793317,
+      "cycles": 1,
+      "seq": "FTAWAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9833333333333333,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.19989372663310667,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWAWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 0.9328358208955223,
+      "cascade": 0.9916666666666667,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.7039602375187457,\"vS\":0.6884051773092199,\"drain\":0.12486744014285275,\"qTh\":4.848682038260022,\"qBond\":0.4154082196087515,\"kRep\":195.06679136493702,\"eta\":3.7732590588277177,\"kBond\":1,\"rForm\":1.576756107313454,\"vCap\":5,\"kAtt\":1.2490555287263432,\"rAtt\":3.0647791603766295,\"gamma\":1.6731009593043382,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.08490806124619099,
+    "raw": 0.08514888437567118,
+    "dispersion": 0.01885506241966312,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.3109452736318408,
+     "robustness": 0,
+     "cascade": 0.9751800411522633
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.08354339684580323,
+      "cycles": 0,
+      "seq": "FTWFTWAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 2,
+      "minPhase": 0.3109452736318408,
+      "cascade": 0.9791666666666666,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.08675437190553914,
+      "cycles": 0,
+      "seq": "FTWAWAWFTWAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.8706467661691543,
+      "cascade": 0.9711934156378601,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9672748519443709,\"vS\":0.6494840523751093,\"drain\":0,\"qTh\":4.228669013765397,\"qBond\":0.44664370680873444,\"kRep\":200,\"eta\":3.49573858033381,\"kBond\":29.483861806984073,\"rForm\":1.4954336994727262,\"vCap\":5,\"kAtt\":2.023314782267042,\"rAtt\":3.1286278754294012,\"gamma\":0.8865001651221539,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.8425500969618617,
+    "raw": 0.8425985778926955,
+    "dispersion": 0.00038358266206367335,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.953781512605042
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8422753716871364,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9495798319327731,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.8429217840982547,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.957983193277311,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9790453912037967,\"vS\":1.0219183490071873,\"drain\":0.05606018110163375,\"qTh\":8.029273286793423,\"qBond\":0.43853790268032383,\"kRep\":191.79823244717952,\"eta\":3.7742046130125386,\"kBond\":32.70583393072723,\"rForm\":1.5514180270652365,\"vCap\":4.682424587488399,\"kAtt\":1.3743374160345718,\"rAtt\":2.7622940671192304,\"gamma\":1.0980872966663766,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.4783461538461538,
+    "raw": 0.5261538461538461,
+    "dispersion": 0.6057504873294346,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 1,
+     "robustness": 0.5,
+     "cascade": 0.9875
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8448717948717948,
+      "cycles": 1,
+      "seq": "FTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9833333333333333,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.20743589743589746,
+      "cycles": 0,
+      "seq": "FTAWAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9916666666666667,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.12049395604379631,\"vS\":0.05,\"drain\":0.06288824438766928,\"qTh\":4.118000037397587,\"qBond\":0.41343509831217923,\"kRep\":192.2431587198589,\"eta\":3.247827179593102,\"kBond\":27.98478350029613,\"rForm\":1.579653321358844,\"vCap\":4.906339028578011,\"kAtt\":0.5325355046299745,\"rAtt\":2.9944032044196516,\"gamma\":2.0939991524644546,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.0036611653272101037,
+    "raw": 0.00366532721010333,
+    "dispersion": 0.007569825110937038,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.003693073096058171,
+      "cycles": 0,
+      "seq": "FTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": true,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.003637581324148489,
+      "cycles": 0,
+      "seq": "FTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": true,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9616741830687865,\"vS\":0.7055891623696873,\"drain\":0.045032841138834115,\"qTh\":4.135947837774216,\"qBond\":0.4214234762295662,\"kRep\":191.45377193323247,\"eta\":3.0520531871834864,\"kBond\":16.831985568345132,\"rForm\":1.6162283609725323,\"vCap\":4.6815255680107235,\"kAtt\":1.3216279748810473,\"rAtt\":2.8758467928738147,\"gamma\":0.9033519852903984,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.47815182737642636,
+    "raw": 0.5258204065690697,
+    "dispersion": 0.6043708535857518,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 1,
+     "robustness": 0.5,
+     "cascade": 0.9750677130356274
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8436109345200253,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9669421487603306,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.20802987861811395,
+      "cycles": 0,
+      "seq": "FTAWAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9831932773109243,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.3234872139259748,\"vS\":0.698055683467921,\"drain\":0.009129621225995529,\"qTh\":7.812498846558135,\"qBond\":0.3531371346342919,\"kRep\":197.3661459612435,\"eta\":6.332466296094183,\"kBond\":34.670418845883546,\"rForm\":1.541847101358277,\"vCap\":5,\"kAtt\":0.9601681984935316,\"rAtt\":3.126808373252671,\"gamma\":1.6667954846746946,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.8448762979444797,
+    "raw": 0.8448770926043653,
+    "dispersion": 0.00000627041804884188,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9834022038567494
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8448823903369358,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 5
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9834710743801653,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.8448717948717948,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 5
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9833333333333333,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.821783761005324,\"vS\":0.7861869278217544,\"drain\":0,\"qTh\":5.7517589533655675,\"qBond\":0.46973428199765976,\"kRep\":188.45640586555763,\"eta\":3.125729595139629,\"kBond\":32.69443123872891,\"rForm\":1.736046361243557,\"vCap\":4.4596241885718655,\"kAtt\":1.1649773950066002,\"rAtt\":2.7763137223811496,\"gamma\":1.3123364169124399,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.5678147146310849,
+    "raw": 0.6225865511253175,
+    "dispersion": 0.5864976941249712,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 0.5,
+     "cascade": 0.9061702460112155
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9877321277535347,
+      "cycles": 2,
+      "seq": "FTAWFTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.8870292887029289,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.2574409744971003,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWAFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 4
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9253112033195021,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.96988782194117,\"vS\":0.8352486146578463,\"drain\":0.09354244176135862,\"qTh\":6.379377260009031,\"qBond\":0.44754982098650803,\"kRep\":186.2705200311458,\"eta\":2.7368867143149407,\"kBond\":53.762077735115014,\"rForm\":1.686382373556878,\"vCap\":4.436310446195928,\"kAtt\":1.4988739368824266,\"rAtt\":2.7164515496384243,\"gamma\":1.9355684858836653,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.20586437804619626,
+    "raw": 0.20590379317652047,
+    "dispersion": 0.0012761665603193378,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9418732782369146
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.20616656071201525,
+      "cycles": 0,
+      "seq": "FTAWAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9504132231404959,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.20564102564102568,
+      "cycles": 0,
+      "seq": "FTAWAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9333333333333333,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.6928390742383153,\"vS\":0.7236997247782502,\"drain\":0.1187850763870979,\"qTh\":4.292071231162675,\"qBond\":0.49221793901419675,\"kRep\":188.5166474283087,\"eta\":3.277720510468013,\"kBond\":59.735326927269796,\"rForm\":1.8500906323139634,\"vCap\":4.3110003368820955,\"kAtt\":0.842738527734566,\"rAtt\":2.556545234534302,\"gamma\":1.592457708250894,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.03004592656869642,
+    "raw": 0.03384909565375904,
+    "dispersion": 0.7490439575235289,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.3731343283582089,
+     "robustness": 0,
+     "cascade": 0.6409204563213002
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.0592035562208432,
+      "cycles": 0,
+      "seq": "FTAWT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.3731343283582089,
+      "cascade": 0.6645569620253164,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.008494635086674888,
+      "cycles": 0,
+      "seq": "FTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0.3731343283582089,
+      "cascade": 0.6172839506172839,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.4531405965783475,\"vS\":0.7698330216394799,\"drain\":0.0764706299317473,\"qTh\":4.126913662310145,\"qBond\":0.43009347571896467,\"kRep\":187.43900872144337,\"eta\":3.0075476829338545,\"kBond\":41.308640483751134,\"rForm\":1.5919064920444304,\"vCap\":4.549601457656826,\"kAtt\":1.5828251484875455,\"rAtt\":2.98947606203913,\"gamma\":1.4272396716628948,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.19957337057139207,
+    "raw": 0.19991312437327136,
+    "dispersion": 0.011330048254524728,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9456613906161673
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.20217814971913334,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9344262295081968,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.1976480990274094,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWAWAWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9568965517241379,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0,\"vS\":0.6439103282219292,\"drain\":0,\"qTh\":5.934948279923735,\"qBond\":0.38012042000669016,\"kRep\":200,\"eta\":6.682268279792182,\"kBond\":5.12571069300675,\"rForm\":1.556416000118571,\"vCap\":5,\"kAtt\":1.2767024595203087,\"rAtt\":3.1103576815385297,\"gamma\":1.8464145043892672,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.00417910447761194,
+    "raw": 0.00417910447761194,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.00417910447761194,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": true,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 7,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.00417910447761194,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": true,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 7,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.2731311985869627,\"vS\":1.2051658805265693,\"drain\":0.021429350832008878,\"qTh\":0.1,\"qBond\":0.44524678452998745,\"kRep\":187.90644843803943,\"eta\":3.1840186674611997,\"kBond\":37.20071062493692,\"rForm\":1.6223798065673938,\"vCap\":4.608961716843364,\"kAtt\":0.6172606970161627,\"rAtt\":2.8440352783577785,\"gamma\":1.515104670554141,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.0014083361557596632,
+    "raw": 0.0014246201683888252,
+    "dispersion": 0.07620282697330388,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.30162500000000003
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.0013160600841944125,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0,
+      "cascade": 0.29325,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.0015331802525832378,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0,
+      "cascade": 0.31,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9714866539012208,\"vS\":0.6279147242016282,\"drain\":0,\"qTh\":4.203409274523501,\"qBond\":0.40599703297835527,\"kRep\":200,\"eta\":3.2864872885457297,\"kBond\":2.2589210233543824,\"rForm\":1.4651976473063881,\"vCap\":4.571142713194713,\"kAtt\":1.827081363126068,\"rAtt\":3.1095478384537185,\"gamma\":1.2330823493142806,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.9865094666931008,
+    "raw": 0.9869002775574941,
+    "dispersion": 0.00263998888425732,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9645833333333333
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9842948717948719,
+      "cycles": 2,
+      "seq": "FTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9625,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9895056833201163,
+      "cycles": 2,
+      "seq": "FTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9666666666666667,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.1704303180303564,\"vS\":0.6768107970718658,\"drain\":0.020538574927245454,\"qTh\":4.2119894506923865,\"qBond\":0.41563547308795523,\"kRep\":195.92834355521939,\"eta\":3.233017251566481,\"kBond\":36.94786196029535,\"rForm\":1.5832060481268064,\"vCap\":4.906028896648065,\"kAtt\":1.5135445234779956,\"rAtt\":3.299623699654815,\"gamma\":1.0798376228264046,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.4777545240943728,
+    "raw": 0.5256350977031936,
+    "dispersion": 0.6072726601659457,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 1,
+     "robustness": 0.5,
+     "cascade": 0.9709611881743029
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.2064312736443884,
+      "cycles": 0,
+      "seq": "FTAWAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9590163934426229,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.8448389217619987,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9829059829059829,
+      "passes": true
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9778516769701957,\"vS\":0.6353817329012776,\"drain\":0,\"qTh\":4.199573431721131,\"qBond\":0.4643139294112413,\"kRep\":200,\"eta\":3.5266180516634567,\"kBond\":17.808854620432584,\"rForm\":1.5239852072622047,\"vCap\":5,\"kAtt\":1.8501802947526085,\"rAtt\":3.1102046017375224,\"gamma\":2.209815417564988,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.9767265113893921,
+    "raw": 0.9769524264028064,
+    "dispersion": 0.0015416309420240406,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9791666666666667
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9754463263133784,
+      "cycles": 1,
+      "seq": "FTAWFTAWAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9666666666666667,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9784585264922344,
+      "cycles": 1,
+      "seq": "FTAWFTAWAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 3
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9916666666666667,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.982038656505759,\"vS\":0.8389306926459431,\"drain\":0.07815566554705768,\"qTh\":4.145882619947164,\"qBond\":0.4371340487992818,\"kRep\":200,\"eta\":3.0295635235146694,\"kBond\":28.335870793114633,\"rForm\":1.5164947863289249,\"vCap\":4.092605254775679,\"kAtt\":1.5150048540009513,\"rAtt\":2.905910626867778,\"gamma\":1.6482541368322767,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.20240584221979574,
+    "raw": 0.20254598115063233,
+    "dispersion": 0.004612579986052208,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.964562569213732
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.20348024068954304,
+      "cycles": 0,
+      "seq": "FTAWAWAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9767441860465116,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.2016117216117216,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9523809523809523,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.1627298246888147,\"vS\":0.795212062299262,\"drain\":0.11998911280179803,\"qTh\":4.134947102607965,\"qBond\":0.4437583336889842,\"kRep\":181.94884106110612,\"eta\":3.036635196201794,\"kBond\":42.874608174672396,\"rForm\":1.6110826324296625,\"vCap\":4.603655305887102,\"kAtt\":1.0259747435145372,\"rAtt\":2.950513023936373,\"gamma\":1.503599848982581,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.18901500938086307,
+    "raw": 0.19005628517823642,
+    "dispersion": 0.03652517275419545,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9268292682926829
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.19699812382739212,
+      "cycles": 0,
+      "seq": "FTWFTAWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9024390243902439,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.18311444652908068,
+      "cycles": 0,
+      "seq": "FTAWAWFTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9512195121951219,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9826755721644689,\"vS\":0.8017702379966274,\"drain\":0.03443338548462541,\"qTh\":4.122504966952908,\"qBond\":0.35311333181504806,\"kRep\":188.31169275053475,\"eta\":3.45123413741999,\"kBond\":21.534756001971623,\"rForm\":1.624837418409797,\"vCap\":4.598095619059414,\"kAtt\":1.5615366639515904,\"rAtt\":2.7303076282008036,\"gamma\":1.6340203652320417,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.2616095720371022,
+    "raw": 0.2620124803606262,
+    "dispersion": 0.010251631855333163,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9625691562932227
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.25932642487046637,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9583333333333334,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.26469853585078607,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.966804979253112,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9818624506786813,\"vS\":0.7165589481156497,\"drain\":0.07649698250371012,\"qTh\":4.129448086472669,\"qBond\":0.4332942777896006,\"kRep\":192.18272841856015,\"eta\":3.032946304834626,\"kBond\":5.176875226767823,\"rForm\":1.6089152522332058,\"vCap\":4.714962171193518,\"kAtt\":1.277397892355065,\"rAtt\":2.8394110458747215,\"gamma\":1.642143152139388,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.198124901163851,
+    "raw": 0.2029188365423246,
+    "dispersion": 0.15749927278514547,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.9950248756218905,
+     "robustness": 0,
+     "cascade": 0.9730290456431535
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.17095926735250067,
+      "cycles": 0,
+      "seq": "FTWAWAWFTWAWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.979253112033195,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.23487840573214852,
+      "cycles": 0,
+      "seq": "FTWAWAWFTWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 0.9950248756218905,
+      "cascade": 0.966804979253112,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9714866539012208,\"vS\":0.6279147242016282,\"drain\":0,\"qTh\":4.203409274523501,\"qBond\":0.40599703297835527,\"kRep\":200,\"eta\":3.2864872885457297,\"kBond\":2.2589210233543824,\"rForm\":1.4651976473063881,\"vCap\":4.571142713194713,\"kAtt\":1.827081363126068,\"rAtt\":3.1095478384537185,\"gamma\":1.2330823493142806,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#200|40|11,22|1": {
+    "score": 0.9901401532291083,
+    "raw": 0.9903831092228705,
+    "dispersion": 0.0016354344192647681,
+    "robustness": 1,
+    "vector": {
+     "cycles": 3,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9733996683250414
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.992002815847952,
+      "cycles": 3,
+      "seq": "FTAWFTAWFTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 6
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9733333333333334,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9887634025977889,
+      "cycles": 3,
+      "seq": "FTAWFTAWFTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 11
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9734660033167496,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 80
+   },
+   "{\"sigma\":0.63268495634255,\"vS\":3.2008296199259347,\"drain\":0.14231485776450487,\"qTh\":5.737209800217357,\"qBond\":0.45876333042404577,\"kRep\":180.5222150210613,\"eta\":2.810685252945408,\"kBond\":42.295515628484345,\"rForm\":1.801634888361251,\"vCap\":4.437378208845686,\"kAtt\":1.2332474690344617,\"rAtt\":2.6337253875260376,\"gamma\":1.7545682260868607,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.8423076923076922,
+    "raw": 0.8423076923076922,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.95
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8423076923076922,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.95,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.8423076923076922,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.95,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9777029019855752,\"vS\":0.6200054054661601,\"drain\":0,\"qTh\":4.193837411649193,\"qBond\":0.49578639913159656,\"kRep\":200,\"eta\":3.14000516334316,\"kBond\":6.289873612040123,\"rForm\":1.529620757414334,\"vCap\":4.750826553042728,\"kAtt\":1.7437963900247673,\"rAtt\":3.0940213225959745,\"gamma\":1.5090470172744785,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.9895367503259452,
+    "raw": 0.9897734680573664,
+    "dispersion": 0.0015944236336941854,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.96875
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9913515862668405,
+      "cycles": 2,
+      "seq": "FTAWFTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9666666666666667,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9881953498478923,
+      "cycles": 2,
+      "seq": "FTAWFTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9708333333333333,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.2095235441863512,\"vS\":1.2259587096695523,\"drain\":0.06202491544567096,\"qTh\":6.137866316200502,\"qBond\":0.37121694502471514,\"kRep\":200,\"eta\":4.885909052183004,\"kBond\":20.587333676519112,\"rForm\":1.5082501096722516,\"vCap\":4.891908128359565,\"kAtt\":1.2295679108483433,\"rAtt\":3.411992879342156,\"gamma\":1.3471097128778717,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.9903585680935162,
+    "raw": 0.9904202198565254,
+    "dispersion": 0.0004149872399153778,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9854166666666666
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.99083123160992,
+      "cycles": 2,
+      "seq": "FTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 7
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9791666666666666,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9900092081031308,
+      "cycles": 2,
+      "seq": "FTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 5
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9916666666666667,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9786706761404544,\"vS\":0.533781458904073,\"drain\":0.0738887582978887,\"qTh\":4.111541903718482,\"qBond\":0.4653485406475445,\"kRep\":189.97199627935237,\"eta\":3.979210430834586,\"kBond\":7.654049386846527,\"rForm\":1.6268510741801174,\"vCap\":4.795998009525694,\"kAtt\":1.59513555384882,\"rAtt\":2.759481361362033,\"gamma\":1.9584364449189493,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.007052127129029204,
+    "raw": 0.007065587367371132,
+    "dispersion": 0.012700277784959827,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.9398954703832753
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.007155322289650648,
+      "cycles": 0,
+      "seq": "FTWFTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0.24875621890547261,
+      "cascade": 0.9285714285714286,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.006975852445091615,
+      "cycles": 0,
+      "seq": "FTWFTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0,
+      "cascade": 0.9512195121951219,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.1724528885352332,\"vS\":0.8620622193363384,\"drain\":0.0638826535604208,\"qTh\":6.8535522772117154,\"qBond\":0.3360459448523495,\"kRep\":189.8725055083126,\"eta\":5.23920622942079,\"kBond\":22.177749341739442,\"rForm\":1.5969313539887022,\"vCap\":5,\"kAtt\":1.282388527934799,\"rAtt\":2.8909417410694767,\"gamma\":1.6462919720244562,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.20131155965246877,
+    "raw": 0.2015882602246239,
+    "dispersion": 0.009150684067507927,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9834366391184572
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.19974358974358977,
+      "cycles": 0,
+      "seq": "FTAWAWAWFTAWA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 3
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9916666666666667,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.203432930705658,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 4
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9752066115702479,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.17025682592864,\"vS\":0.3048810435525794,\"drain\":0.08584367701988277,\"qTh\":0.1,\"qBond\":0.45603717089224016,\"kRep\":162.218139152539,\"eta\":3.0187672796273333,\"kBond\":40.409112380193406,\"rForm\":1.6375932841961822,\"vCap\":4.504901262108897,\"kAtt\":1.357963263368708,\"rAtt\":2.9195026525077283,\"gamma\":1.5059342432469336,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.00440620693473801,
+    "raw": 0.004410600619304969,
+    "dispersion": 0.006641097885441297,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.09636801448852855
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.004439891849751362,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0.0973724884080371,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.004381309388858577,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0.09536354056902002,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9746924384831195,\"vS\":0.7028757555469022,\"drain\":0.16889626523265278,\"qTh\":6.484122766940791,\"qBond\":0.4206187124919473,\"kRep\":191.72917693106027,\"eta\":2.9236949030788173,\"kBond\":27.153669750571126,\"rForm\":1.576058220803941,\"vCap\":4.788698412204066,\"kAtt\":1.5937948347572135,\"rAtt\":2.9593557749915007,\"gamma\":1.8415113829562924,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.05841671172352703,
+    "raw": 0.05912660465813423,
+    "dispersion": 0.08004213317188785,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.062189054726368154,
+     "robustness": 0,
+     "cascade": 0.9832609609188963
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.05439398509408628,
+      "cycles": 0,
+      "seq": "FTWFTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.062189054726368154,
+      "cascade": 0.9830508474576272,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.06385922422218217,
+      "cycles": 0,
+      "seq": "FTWAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 2,
+      "minPhase": 0.43532338308457713,
+      "cascade": 0.9834710743801653,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9792698002125284,\"vS\":0.7990491093570589,\"drain\":0.7625967671629041,\"qTh\":4.1058753831918064,\"qBond\":0.3928254321441895,\"kRep\":187.73033651954955,\"eta\":3.2625417687011886,\"kBond\":32.6919141118211,\"rForm\":1.5950626002477377,\"vCap\":4.640804369102589,\"kAtt\":1.6447014647422689,\"rAtt\":2.957449258227344,\"gamma\":1.8059016797768954,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.006828230641663478,
+    "raw": 0.006842064188859623,
+    "dispersion": 0.01347892177399725,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.9003267973856208
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.00693428783683393,
+      "cycles": 0,
+      "seq": "FTWFTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0,
+      "cascade": 0.9117647058823529,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.006749840540885317,
+      "cycles": 0,
+      "seq": "FTWFTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0,
+      "cascade": 0.8888888888888888,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9805837815788965,\"vS\":0.48371312350085427,\"drain\":0,\"qTh\":6.649665083891771,\"qBond\":0.4317377742810926,\"kRep\":200,\"eta\":3.2765887277347865,\"kBond\":14.15206609601573,\"rForm\":1.5633425729746877,\"vCap\":5,\"kAtt\":2.159380996457898,\"rAtt\":3.100543468985576,\"gamma\":1.8699635786888162,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.8451442307692306,
+    "raw": 0.8451923076923076,
+    "dispersion": 0.0003792188092530033,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9875
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8448717948717948,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9833333333333333,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.8455128205128205,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9916666666666667,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.2444580159357805,\"vS\":0.7582624649230036,\"drain\":0.08415858445517699,\"qTh\":0.1,\"qBond\":0.42940332385656077,\"kRep\":187.92633012129923,\"eta\":3.1735380917681892,\"kBond\":38.08336396055964,\"rForm\":1.6329713468039233,\"vCap\":4.781726848051152,\"kAtt\":1.2220746526962476,\"rAtt\":3.081645604626946,\"gamma\":1.3962654846630809,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.004635288270187525,
+    "raw": 0.004637977420589362,
+    "dispersion": 0.003865406775374553,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.22675
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.004620049751243781,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0.2095,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.0046559050899349416,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0.244,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.4195201099176131,\"vS\":0.7944015859924367,\"drain\":0.01473131709329075,\"qTh\":5.3052244353028355,\"qBond\":0.41919036630112944,\"kRep\":186.0480006986723,\"eta\":3.3471266002987363,\"kBond\":25.432522260497432,\"rForm\":1.6022418947267973,\"vCap\":4.534092450892562,\"kAtt\":1.450128651997379,\"rAtt\":2.9671654900660998,\"gamma\":0.6160876723931763,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.8400160256410255,
+    "raw": 0.8400641025641025,
+    "dispersion": 0.0003815337657383326,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9208333333333334
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8403846153846154,
+      "cycles": 1,
+      "seq": "FTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.925,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.8397435897435896,
+      "cycles": 1,
+      "seq": "FTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9166666666666666,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":2.248609238560497,\"vS\":0.6737880040774533,\"drain\":0.0033906593044156857,\"qTh\":6.352863961420689,\"qBond\":0.34921348863187834,\"kRep\":198.9132248546918,\"eta\":4.409511847010959,\"kBond\":13.83389841813239,\"rForm\":1.5206458974904384,\"vCap\":4.9005241948347775,\"kAtt\":1.5076250651661052,\"rAtt\":3.1212676253309812,\"gamma\":1.5376657104138416,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.9903025982167539,
+    "raw": 0.9906592858080315,
+    "dispersion": 0.002400338147786323,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9625
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9930372030832153,
+      "cycles": 2,
+      "seq": "FTAWFTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 4
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9708333333333333,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9882813685328478,
+      "cycles": 2,
+      "seq": "FTAWFTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 5
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9541666666666667,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":3.55014763539657,\"vS\":0.6808133196079955,\"drain\":0.023326414423015692,\"qTh\":4.149632077539388,\"qBond\":0.3908930133559178,\"kRep\":192.82224986397637,\"eta\":3.387528619132481,\"kBond\":10.891266195802158,\"rForm\":1.574132478241236,\"vCap\":4.589588420288646,\"kAtt\":1.96954626549146,\"rAtt\":2.8297443837789213,\"gamma\":2.3597622528000812,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.5599035922816981,
+    "raw": 0.6136810012851569,
+    "dispersion": 0.5842058973184157,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 1.5,
+     "minPhase": 0.9950248756218905,
+     "robustness": 0.5,
+     "cascade": 0.8634370759607951
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.25516494126209804,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWAFTAFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 0.9950248756218905,
+      "cascade": 0.8684863523573201,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.9721970613082157,
+      "cycles": 3,
+      "seq": "FTAWFTAWFTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.8583877995642701,
+      "passes": true
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":0.9813303274115104,\"vS\":0.4524335543638816,\"drain\":0.09144993723234529,\"qTh\":4.0939699915859515,\"qBond\":0.4538649678225489,\"kRep\":189.16491992466393,\"eta\":3.0266892735730404,\"kBond\":34.04440233941983,\"rForm\":1.6703320528424115,\"vCap\":4.174586800871627,\"kAtt\":1.3591810421478563,\"rAtt\":2.8272356253081554,\"gamma\":1.9902629856277156,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11,22|1": {
+    "score": 0.0070361856682971706,
+    "raw": 0.007043645701679065,
+    "dispersion": 0.0070607690939710555,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.9623249299719888
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.006993912145799767,
+      "cycles": 0,
+      "seq": "FTWFTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0,
+      "cascade": 0.957983193277311,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.007093379257558362,
+      "cycles": 0,
+      "seq": "FTWFTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0,
+      "cascade": 0.9666666666666667,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 40
+   },
+   "{\"sigma\":1.2095235441863512,\"vS\":1.2259587096695523,\"drain\":0.06202491544567096,\"qTh\":6.137866316200502,\"qBond\":0.37121694502471514,\"kRep\":200,\"eta\":4.885909052183004,\"kBond\":20.587333676519112,\"rForm\":1.5082501096722516,\"vCap\":4.891908128359565,\"kAtt\":1.2295679108483433,\"rAtt\":3.411992879342156,\"gamma\":1.3471097128778717,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#200|40|11,22|1": {
+    "score": 0.9926713511724671,
+    "raw": 0.9927346993430868,
+    "dispersion": 0.0004254118826952923,
+    "robustness": 1,
+    "vector": {
+     "cycles": 3,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9775
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9923123782056223,
+      "cycles": 3,
+      "seq": "FTAWFTAWFTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 10
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9716666666666667,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9931570204805513,
+      "cycles": 3,
+      "seq": "FTAWFTAWFTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 9
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9833333333333333,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 80
+   }
+  },
+  "bestEver": {
+   "score": 0.9916397308216128,
+   "vector": {
+    "cycles": 2,
+    "minPhase": 1,
+    "robustness": 1,
+    "cascade": 0.9729166666666667
+   },
+   "genes": {
+    "sigma": 0.9833485643491513,
+    "vS": 0.6153379931857115,
+    "drain": 0,
+    "qTh": 4.188865681471242,
+    "qBond": 0.3832355296933682,
+    "kRep": 200,
+    "eta": 3.0397714513259095,
+    "kBond": 11.98906310193464,
+    "rForm": 1.5770543712766756,
+    "vCap": 5,
+    "kAtt": 1.7019873818675966,
+    "rAtt": 3.0819949698141667,
+    "gamma": 1.6924980981493147,
+    "mu": 0.8,
+    "cBond": 1,
+    "valence": 12,
+    "sBreak": 10,
+    "sunFree": 1
+   },
+   "gen": 2,
+   "val": {
+    "score": 0.9804108944969323,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9629098360655737
+    },
+    "floorsPassed": true,
+    "fidelity": "200|40|11,22|1"
+   },
+   "floor": "screen"
+  },
+  "stopped": null,
+  "engine": "lab3d-engine/1",
+  "observer": "704f3459",
+  "fitness": "dbafced1"
+ },
+ "comparison": {
+  "candidate": {
+   "genes": {
+    "sigma": 0.9833485643491513,
+    "vS": 0.6153379931857115,
+    "drain": 0,
+    "qTh": 4.188865681471242,
+    "qBond": 0.3832355296933682,
+    "kRep": 200,
+    "eta": 3.0397714513259095,
+    "kBond": 11.98906310193464,
+    "rForm": 1.5770543712766756,
+    "vCap": 5,
+    "kAtt": 1.7019873818675966,
+    "rAtt": 3.0819949698141667,
+    "gamma": 1.6924980981493147,
+    "mu": 0.8,
+    "cBond": 1,
+    "valence": 12,
+    "sBreak": 10,
+    "sunFree": 1
+   },
+   "score": 0.9786430171864468,
+   "vector": {
+    "cycles": 4.333333333333333,
+    "minPhase": 1,
+    "robustness": 1,
+    "cascade": 0.9731951997657587
+   },
+   "perSeed": [
+    {
+     "seed": 909,
+     "score": 0.9683430019613849,
+     "cycles": 3,
+     "seq": "FTAWFTAWAWFTAWAFTAWFTAWFTAW",
+     "flags": {
+      "invalid": false,
+      "frozen": false,
+      "rigid": false,
+      "monopoly": false,
+      "nan": 0,
+      "outside": 0,
+      "clamps": 12
+     },
+     "violations": 0,
+     "minPhase": 1,
+     "cascade": 0.9850249584026622,
+     "passes": true
+    },
+    {
+     "seed": 1111,
+     "score": 0.9849178783075241,
+     "cycles": 5,
+     "seq": "FTAWFTAWFTAWFTAWFTAWFTA",
+     "flags": {
+      "invalid": false,
+      "frozen": false,
+      "rigid": false,
+      "monopoly": false,
+      "nan": 0,
+      "outside": 0,
+      "clamps": 9
+     },
+     "violations": 0,
+     "minPhase": 1,
+     "cascade": 0.971028971028971,
+     "passes": true
+    },
+    {
+     "seed": 1313,
+     "score": 0.9863449569693764,
+     "cycles": 5,
+     "seq": "FTAWFTAWFTAWFTAWFTAWFTAW",
+     "flags": {
+      "invalid": false,
+      "frozen": false,
+      "rigid": false,
+      "monopoly": false,
+      "nan": 0,
+      "outside": 0,
+      "clamps": 8
+     },
+     "violations": 0,
+     "minPhase": 1,
+     "cascade": 0.963531669865643,
+     "passes": true
+    }
+   ],
+   "floorsPassed": true
+  },
+  "baseline": {
+   "genes": {
+    "sigma": 1,
+    "vS": 0.8,
+    "drain": 0,
+    "qTh": 4,
+    "qBond": 0.4,
+    "kRep": 200,
+    "eta": 3,
+    "kBond": 30,
+    "rForm": 1.5,
+    "vCap": 5,
+    "kAtt": 1,
+    "rAtt": 3,
+    "gamma": 0.5,
+    "mu": 0.8,
+    "cBond": 1,
+    "valence": 12,
+    "sBreak": 10,
+    "sunFree": 1
+   },
+   "score": 0.9675304994835771,
+   "vector": {
+    "cycles": 3,
+    "minPhase": 1,
+    "robustness": 1,
+    "cascade": 0.9405357543236385
+   },
+   "perSeed": [
+    {
+     "seed": 909,
+     "score": 0.9681325887174027,
+     "cycles": 3,
+     "seq": "FTAWFTAWAWFTAWFTAWFT",
+     "flags": {
+      "invalid": false,
+      "frozen": false,
+      "rigid": false,
+      "monopoly": false,
+      "nan": 0,
+      "outside": 0,
+      "clamps": 1
+     },
+     "violations": 0,
+     "minPhase": 1,
+     "cascade": 0.9385964912280702,
+     "passes": true
+    },
+    {
+     "seed": 1111,
+     "score": 0.9817593034170623,
+     "cycles": 4,
+     "seq": "FTAWFTAWFTAWFTAWFT",
+     "flags": {
+      "invalid": false,
+      "frozen": false,
+      "rigid": false,
+      "monopoly": false,
+      "nan": 0,
+      "outside": 0,
+      "clamps": 1
+     },
+     "violations": 0,
+     "minPhase": 1,
+     "cascade": 0.9382871536523929,
+     "passes": true
+    },
+    {
+     "seed": 1313,
+     "score": 0.9572174046059552,
+     "cycles": 2,
+     "seq": "FTAWAWFTAWFTAWAFTAWFT",
+     "flags": {
+      "invalid": false,
+      "frozen": false,
+      "rigid": false,
+      "monopoly": false,
+      "nan": 0,
+      "outside": 0,
+      "clamps": 1
+     },
+     "violations": 0,
+     "minPhase": 1,
+     "cascade": 0.9447236180904522,
+     "passes": true
+    }
+   ],
+   "floorsPassed": true
+  },
+  "improves": true,
+  "delta": 0.011112517702869695,
+  "fidelity": {
+   "n": 200,
+   "t": 60,
+   "seeds": [
+    909,
+    1111,
+    1313
+   ],
+   "minCycle": 2
+  }
+ },
+ "config": {
+  "seed": 7,
+  "popSize": 16,
+  "fidelity": {
+   "n": 120,
+   "t": 20,
+   "seeds": [
+    11,
+    22
+   ],
+   "minCycle": 1
+  },
+  "validation": {
+   "n": 200,
+   "t": 40,
+   "seeds": [
+    11,
+    22
+   ],
+   "minCycle": 1
+  },
+  "init": "seeded",
+  "budget": 20000,
+  "seedsTag": "11-22"
+ },
+ "heldOut": {
+  "n": 200,
+  "t": 60,
+  "seeds": [
+   909,
+   1111,
+   1313
+  ],
+  "minCycle": 2
+ }
+}

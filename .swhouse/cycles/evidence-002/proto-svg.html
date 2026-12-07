@@ -1,0 +1,11 @@
+﻿<!doctype html><meta charset=utf-8><body style="margin:0;background:#05060c"><div style="width:600px;height:600px"><svg id=s viewBox="0 0 640 640" width=600 height=600 style="background:#05060c"></svg></div><script>
+const NS="http://www.w3.org/2000/svg",s=document.getElementById("s");
+for(let i=0;i<150;i++){const e=document.createElementNS(NS,"path");e.setAttribute("d","M"+(Math.random()*640)+" "+(Math.random()*640)+"l30 12l-10 30z");e.setAttribute("fill","#12182b");e.setAttribute("stroke","#334");s.appendChild(e)}
+const N=260,P=[],C=[];const col=["#ff4b1e","#8c9646","#e6d746","#4682ff"];
+for(let i=0;i<N;i++){const c=document.createElementNS(NS,"circle");c.setAttribute("r","1.6");c.setAttribute("fill",col[i&3]);s.appendChild(c);C.push(c);P.push({x:Math.random()*640,y:Math.random()*640,vx:Math.random()-.5,vy:Math.random()-.5})}
+let last=0,f=0,A=[];
+function fr(t){requestAnimationFrame(fr);if(t-last<33)return;last=t;const s0=performance.now();
+ for(let i=0;i<N;i++){const p=P[i];p.x=(p.x+p.vx+640)%640;p.y=(p.y+p.vy+640)%640;C[i].setAttribute("cx",p.x);C[i].setAttribute("cy",p.y)}
+ A.push(performance.now()-s0);f++;if(f%150===0){const q=A.slice().sort((u,v)=>u-v);console.log("SVGPROTO frames="+f+" script p50="+q[q.length>>1].toFixed(2)+" p95="+q[Math.floor(q.length*.95)].toFixed(2))}}
+requestAnimationFrame(fr)
+</script>

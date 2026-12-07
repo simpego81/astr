@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="result">PENDING</div>
+<iframe id="f" style="border:0;width:1280px;height:900px"></iframe>
+<script>
+var log = [];
+try { localStorage.setItem('astr.v1.natal', JSON.stringify({ date: '1990-06-15', time: '10:30', unknownTime: false, mode: 'list', placeIndex: 0 })); } catch (e) {}
+var f = document.getElementById('f');
+f.addEventListener('load', function () {
+  setTimeout(function () {
+    try {
+      var win = f.contentWindow, doc = f.contentDocument, X = win.Astr.fx;
+      var b = doc.getElementById('fx');
+      log.push('canvasInStage=' + (b.parentNode.className === 'wheel-stage'));
+      log.push('canvasAriaHidden=' + b.getAttribute('aria-hidden'));
+      X.setRunning(false);
+      var f1 = X.frames();
+      log.push('pausedIsRunning=' + X.isRunning());
+      // wait a bit; with no rAF pumping, frames must not move (AC-123)
+      setTimeout(function () {
+        var f1b = X.frames();
+        log.push('pausedNoFrames=' + (f1b - f1 === 0));
+        // Now drive the loop deterministically with a stubbed rAF (headless has
+        // no real frames), so we can observe the simulation advancing.
+        var vt = 0;
+        win.requestAnimationFrame = function (cb) { return win.setTimeout(function () { vt += 100; cb(vt); }, 0); };
+        win.cancelAnimationFrame = function (id) { win.clearTimeout(id); };
+        X.setRunning(true);
+        setTimeout(function () {
+          var f2 = X.frames();
+          log.push('runningFramesIncrease=' + (f2 > f1b) + ' (+' + (f2 - f1b) + ')');
+          document.getElementById('result').textContent = 'FX ' + log.join(' | ');
+        }, 300);
+      }, 500);
+    } catch (e) { document.getElementById('result').textContent = 'FX EXC ' + e.message; }
+  }, 1400);
+});
+f.src = 'file:///C:/projects/astr/transiti.html#asof=2026-11-15T09:30:00Z';
+</script>
+</body>

@@ -1,0 +1,11 @@
+version: 1
+last_updated: 2026-11-19
+note: >
+  No reputation votes were recorded in cycle 003 (Sprint). The defect was
+  reported by the operator and fixed; no Step-11 nominations were produced, so
+  the per-operator scores are unchanged (still empty). This file records the
+  per-cycle reputation history for the close procedure.
+cycle: 003
+decision: ACCEPTED
+votes: []
+operators: []

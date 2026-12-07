@@ -1,0 +1,9 @@
+﻿<!doctype html><meta charset="utf-8"><pre id="o"></pre><script>
+var f64=new Float64Array(1),u32=new Uint32Array(f64.buffer);
+function hex(x){f64[0]=x;return ('00000000'+u32[1].toString(16)).slice(-8)+('00000000'+u32[0].toString(16)).slice(-8);}
+var s=12345,out=[];
+function rnd(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;}
+for(var i=0;i<20000;i++){var g=rnd()*10;out.push('e '+hex(g)+' '+hex(Math.exp(-g*(1/240))));}
+for(var n=1;n<=6000;n++){out.push('c '+n+' '+hex(Math.cbrt(n/200)));}
+document.getElementById('o').textContent=out.join('\n');
+</script>

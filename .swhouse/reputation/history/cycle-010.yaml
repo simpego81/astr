@@ -1,0 +1,15 @@
+version: 1
+last_updated: 2026-11-30
+note: >
+  No reputation votes were recorded in cycle 010 (Track F, Visual Validation Loop and evolutionary
+  optimisation in the Particle Elements lab; decision ESCALATED). Step 11 produced process
+  observations (the Owner's §16 ordering — instrument, baseline, diagnose BEFORE adding a genetic
+  algorithm — proved decisive: the first GA search improved screening fitness but overfit the
+  screening seeds and was rejected on held-out seeds, validating the anti-opportunism protocol;
+  and the energy residual V0.4 was shown NOT to be integration error) and no per-operator
+  nominations (single-model instance), so the per-operator scores are unchanged (still empty).
+  This file records the per-cycle reputation history for the close procedure.
+cycle: 010
+decision: ESCALATED
+votes: []
+operators: []

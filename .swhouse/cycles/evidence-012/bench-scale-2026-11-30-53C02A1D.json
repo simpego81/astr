@@ -1,0 +1,46 @@
+{
+ "tool": "bench.mjs",
+ "cycle": 12,
+ "date": "2026-11-30T15:18:19.573Z",
+ "node": "v26.13.1",
+ "cpus": 16,
+ "cpuModel": "12th Gen Intel(R) Core(TM) i5-1250P",
+ "dt": 0.004166666666666667,
+ "mode": "scale",
+ "scale": {
+  "n": 120,
+  "simSeconds": 6,
+  "rows": [
+   {
+    "workers": 1,
+    "individuals": 32,
+    "wallMs": 3147,
+    "msPerIndividual": 98.3
+   },
+   {
+    "workers": 2,
+    "individuals": 32,
+    "wallMs": 3334,
+    "msPerIndividual": 104.2
+   },
+   {
+    "workers": 4,
+    "individuals": 32,
+    "wallMs": 2371,
+    "msPerIndividual": 74.1
+   },
+   {
+    "workers": 8,
+    "individuals": 32,
+    "wallMs": 2712,
+    "msPerIndividual": 84.7
+   },
+   {
+    "workers": 16,
+    "individuals": 32,
+    "wallMs": 3838,
+    "msPerIndividual": 119.9
+   }
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "protocol": {
+  "url": "file:///C:/projects/astr/lab/particle-elements.html",
+  "size": "960x540",
+  "page": "lab/particle-elements.html"
+ },
+ "frames": [
+  {
+   "label": "phase-fire",
+   "t": 50,
+   "file": "phase-fire.png",
+   "ok": true
+  },
+  {
+   "label": "phase-earth",
+   "t": 60,
+   "file": "phase-earth.png",
+   "ok": true
+  },
+  {
+   "label": "phase-air",
+   "t": 72,
+   "file": "phase-air.png",
+   "ok": true
+  },
+  {
+   "label": "phase-water",
+   "t": 85,
+   "file": "phase-water.png",
+   "ok": true
+  },
+  {
+   "label": "transition-fire-earth",
+   "t": 56,
+   "file": "transition-fire-earth.png",
+   "ok": true
+  },
+  {
+   "label": "transition-earth-air",
+   "t": 68,
+   "file": "transition-earth-air.png",
+   "ok": true
+  },
+  {
+   "label": "transition-air-water",
+   "t": 80,
+   "file": "transition-air-water.png",
+   "ok": true
+  },
+  {
+   "label": "transition-water-fire",
+   "t": 48,
+   "file": "transition-water-fire.png",
+   "ok": true
+  }
+ ]
+}

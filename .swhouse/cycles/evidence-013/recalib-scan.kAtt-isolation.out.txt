@@ -1,0 +1,10 @@
+{"e":1,"a":0.01,"w":0.01}
+   seed 1: meanNN=0.481 (>=0.60) rg=0.81 maxOv=88.0% pinned=2.0% bonds=632 FAIL
+{"e":0.01,"a":1,"w":0.01}
+   seed 1: meanNN=0.421 (>=0.60) rg=0.92 maxOv=90.0% pinned=2.8% bonds=721 FAIL
+{"e":0.01,"a":0.01,"w":1}
+   seed 1: meanNN=0.169 (>=0.60) rg=0.78 maxOv=95.4% pinned=10.2% bonds=1105 FAIL
+{"e":0.01,"a":0.01,"w":0.01}
+   seed 1: meanNN=0.531 (>=0.60) rg=0.81 maxOv=42.0% pinned=2.0% bonds=495 FAIL
+{"e":0.5,"a":0.5,"w":0.01}
+   seed 1: meanNN=0.436 (>=0.60) rg=0.94 maxOv=84.6% pinned=1.2% bonds=706 FAIL

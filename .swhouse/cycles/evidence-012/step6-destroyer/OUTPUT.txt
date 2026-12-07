@@ -1,0 +1,33 @@
+﻿### registry_wide
+{
+ "S[0] 1ulp changes hash": true,
+ "S[99] 1ulp changes hash": true,
+ "S[100] 1ulp changes hash": false,
+ "S[350] 1ulp changes hash": false,
+ "S[699] 1ulp changes hash": false
+}
+NaN planted in S[500]: eng.firstNonFinite() = null
+hash throws? null
+NaN planted in S[50]: firstNonFinite = {"field":"S","index":50}
+### stab_scale
+baseline                           nan=no vmax=0 amax=0 bnd=24 esc=0 overlap=0.11 meanNN=1.167 KE=9.28e+0
+repM x2.7 (exp(L), L=1.0)          nan=no vmax=0 amax=0 bnd=17 esc=0 overlap=0.21 meanNN=1.031 KE=1.00e+1
+repM x7.4 (exp(L), L=2.0)          nan=no vmax=1178 amax=28231 bnd=7 esc=0 overlap=0.90 meanNN=0.369 KE=5.64e+1
+repM x20 (exp(L), L=3.0)           nan=no vmax=4185 amax=124443 bnd=0 esc=0 overlap=0.98 meanNN=0.113 KE=9.53e+1
+repM x55 (exp(L), L=4.0)           nan=no vmax=37988 amax=298512 bnd=1 esc=0 overlap=0.98 meanNN=0.097 KE=1.94e+2
+repM x148 (exp(L), L=5.0)          nan=no vmax=116558 amax=427273 bnd=0 esc=0 overlap=0.99 meanNN=0.082 KE=2.69e+2
+bondK x8 (=1600)                   nan=no vmax=13 amax=2 bnd=29 esc=0 overlap=0.11 meanNN=1.194 KE=1.29e+1
+bondK x30 (=6000)                  nan=no vmax=713 amax=3624 bnd=28 esc=0 overlap=0.07 meanNN=1.145 KE=1.86e+1
+bondK x100 (=20000)                nan=no vmax=1431 amax=19422 bnd=17 esc=0 overlap=0.17 meanNN=0.966 KE=4.48e+1
+bondK x500 (=100000)               nan=no vmax=23320 amax=200612 bnd=24 esc=0 overlap=0.20 meanNN=0.934 KE=7.99e+1
+bondK x2000 (=400000)              nan=no vmax=175644 amax=175801 bnd=148 esc=0 overlap=0.07 meanNN=1.139 KE=1.73e+2
+mass /30 (inertia mod)             nan=no vmax=9500 amax=0 bnd=0 esc=0 overlap=0.99 meanNN=0.066 KE=1.24e+2
+mass /100 (inertia mod)            nan=no vmax=69393 amax=0 bnd=0 esc=0 overlap=0.96 meanNN=0.109 KE=2.12e+2
+mass /500 (inertia mod)            nan=no vmax=284777 amax=0 bnd=0 esc=0 overlap=1.00 meanNN=0.099 KE=3.98e+2
+### degenerate
+A gas noise30 damp0.1 (Fire by heat)     labels(last6s)={"fire":24} | meanSpd=20.37 strainCV=0.000 overlap=0.10 largest=0.00 bounds/part/s=0.64 wallfrac=0.04 esc=0 vmax=131307 speedCV=0.38 keN=0.11
+B gas noise12 damp12  (cold dense?)      labels(last6s)={"water":24} | meanSpd=0.01 strainCV=0.763 overlap=0.01 largest=0.14 bounds/part/s=0.00 wallfrac=0.00 esc=0 vmax=0 speedCV=0.70 keN=0.00
+C frozen net bondK3600 damp12 noise0     labels(last6s)={"water":24} | meanSpd=0.01 strainCV=0.880 overlap=0.09 largest=0.09 bounds/part/s=0.00 wallfrac=0.00 esc=0 vmax=373 speedCV=1.85 keN=0.00
+D uniform flow12 damp0 noise0 (Air?)     labels(last6s)={"fire":24} | meanSpd=1.53 strainCV=0.000 overlap=0.96 largest=0.00 bounds/part/s=0.00 wallfrac=0.00 esc=0 vmax=0 speedCV=0.72 keN=12.89
+E indiscriminate bonds bondForm60        labels(last6s)={"water":24} | meanSpd=0.56 strainCV=0.524 overlap=0.05 largest=0.40 bounds/part/s=0.00 wallfrac=0.00 esc=0 vmax=0 speedCV=0.53 keN=1.54
+F air-ish hand VKEY air                  labels(last6s)={"air":24} | meanSpd=1.04 strainCV=0.680 overlap=0.81 largest=0.02 bounds/part/s=0.00 wallfrac=0.00 esc=0 vmax=0 speedCV=0.43 keN=2.87

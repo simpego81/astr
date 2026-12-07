@@ -1,0 +1,363 @@
+{
+ "tool": "baseline.mjs",
+ "level": 1,
+ "cycle": 10,
+ "date": "2026-11-30",
+ "version": {
+  "sourceHash": "5C8574AEE37E",
+  "engineVersion": "1.0.0",
+  "schema": "particle-elements/v1",
+  "dt": 0.004166666666666667
+ },
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "count": 300,
+ "dtSample": 0.5,
+ "config": {
+  "schema": "particle-elements/v1",
+  "engineVersion": "1.0.0",
+  "model": "C",
+  "rupture": "S1",
+  "schedule": {
+   "order": [
+    "fire",
+    "earth",
+    "air",
+    "water"
+   ],
+   "duration": {
+    "fire": 8,
+    "earth": 12,
+    "air": 12,
+    "water": 14
+   },
+   "transition": 4,
+   "mode": "timeline"
+  },
+  "phases": {
+   "fire": {
+    "kRep": 24,
+    "kAtt": 0,
+    "noise": 6,
+    "damping": 0.4,
+    "flow": 0,
+    "bondK": 120,
+    "bondForm": 0,
+    "bondBreak": 0.12,
+    "stressRate": 0,
+    "stressDecay": 0.5,
+    "actuator": 0,
+    "fatigue": 0,
+    "fatigueBreak": 4,
+    "activationBreak": 0.8
+   },
+   "earth": {
+    "kRep": 24,
+    "kAtt": 12,
+    "noise": 0.8,
+    "damping": 3,
+    "flow": 0,
+    "bondK": 120,
+    "bondForm": 14,
+    "bondBreak": 0.5,
+    "stressRate": 0,
+    "stressDecay": 0.5,
+    "actuator": 0,
+    "fatigue": 0,
+    "fatigueBreak": 4,
+    "activationBreak": 0.8
+   },
+   "air": {
+    "kRep": 24,
+    "kAtt": 6,
+    "noise": 1.6,
+    "damping": 0.8,
+    "flow": 6,
+    "bondK": 40,
+    "bondForm": 5,
+    "bondBreak": 0.7,
+    "stressRate": 0,
+    "stressDecay": 0.3,
+    "actuator": 0,
+    "fatigue": 0,
+    "fatigueBreak": 4,
+    "activationBreak": 0.8
+   },
+   "water": {
+    "kRep": 24,
+    "kAtt": 12,
+    "noise": 0,
+    "damping": 6,
+    "flow": 0.15,
+    "bondK": 200,
+    "bondForm": 24,
+    "bondBreak": 0.5,
+    "stressRate": 0.07,
+    "stressDecay": 0,
+    "actuator": 0,
+    "fatigue": 0,
+    "fatigueBreak": 4,
+    "activationBreak": 0.8
+   }
+  },
+  "view": {
+   "mode": "bonds",
+   "palette": "spec"
+  },
+  "count": 300,
+  "seed": 1,
+  "fieldW": 48,
+  "fieldH": 27,
+  "r0": 1.2,
+  "rc": 3.5,
+  "maxBonds": 6,
+  "cooldown": 0.6,
+  "rForm": 2,
+  "simSpeed": 1,
+  "wallK": 60,
+  "wallMargin": 3
+ },
+ "fitness": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "V": 0.7015874637764891,
+  "E": 1,
+  "T": 0.7811290695530483,
+  "R": 0.9964731633728044,
+  "D": 0.9990654481329472,
+  "P": 0,
+  "floorPenalty": 0,
+  "phaseScores": {
+   "fire": 0.6,
+   "earth": 0.6873548848845132,
+   "air": 0.6472956407443359,
+   "water": 0.871699329477107
+  },
+  "floorsOk": true,
+  "minPhase": 0.6,
+  "total": 2.624000796695789,
+  "perSeed": [
+   {
+    "seed": 1,
+    "total": 2.0272808678932766,
+    "phases": {
+     "fire": 0.6,
+     "earth": 0.726388888888889,
+     "air": 0.6289186100109149,
+     "water": 0.8749684883018215
+    },
+    "transitions": [
+     0.75,
+     0.8541666666666667,
+     0.75,
+     0.75
+    ]
+   },
+   {
+    "seed": 2,
+    "total": 2.0342284294588624,
+    "phases": {
+     "fire": 0.6,
+     "earth": 0.6666666666666667,
+     "air": 0.673481964403696,
+     "water": 0.8867650867650869
+    },
+    "transitions": [
+     0.75,
+     0.8875,
+     0.75,
+     0.75
+    ]
+   },
+   {
+    "seed": 3,
+    "total": 2.016841398664181,
+    "phases": {
+     "fire": 0.6,
+     "earth": 0.6690090990979842,
+     "air": 0.6394863478183967,
+     "water": 0.8533644133644132
+    },
+    "transitions": [
+     0.7527155013032469,
+     0.8791666666666667,
+     0.75,
+     0.75
+    ]
+   }
+  ]
+ },
+ "diagnosis": [
+  {
+   "seed": 1,
+   "nan": false,
+   "phaseScores": {
+    "fire": 0.6,
+    "earth": 0.726388888888889,
+    "air": 0.6289186100109149,
+    "water": 0.8749684883018215
+   },
+   "failing": [
+    {
+     "phase": "fire",
+     "criterion": "expansion",
+     "value": 0,
+     "hint": "Fuoco non si espande: rivedere kRep/noise della fase Fuoco (calibrazione)."
+    },
+    {
+     "phase": "fire",
+     "criterion": "dispersion",
+     "value": 0,
+     "hint": "Fuoco non disperde: attrazione residua o damping troppo alto (calibrazione)."
+    },
+    {
+     "phase": "earth",
+     "criterion": "contraction",
+     "value": 0,
+     "hint": "Terra non condensa: alzare kAtt o abbassare noise (calibrazione)."
+    },
+    {
+     "phase": "air",
+     "criterion": "coherence",
+     "value": 0.47,
+     "hint": "Aria: movimento incoerente: trasferimento del moto via legami debole (possibile modello, §8B)."
+    },
+    {
+     "phase": "air",
+     "criterion": "churn",
+     "value": 0.497,
+     "hint": "Aria: nessun ricambio di legami: bondForm/bondBreak (calibrazione)."
+    },
+    {
+     "phase": "water",
+     "criterion": "frozen",
+     "value": 0,
+     "hint": ""
+    },
+    {
+     "phase": "water",
+     "criterion": "rigid",
+     "value": 0,
+     "hint": ""
+    }
+   ],
+   "total": 2.0272808678932766
+  },
+  {
+   "seed": 2,
+   "nan": false,
+   "phaseScores": {
+    "fire": 0.6,
+    "earth": 0.6666666666666667,
+    "air": 0.673481964403696,
+    "water": 0.8867650867650869
+   },
+   "failing": [
+    {
+     "phase": "fire",
+     "criterion": "expansion",
+     "value": 0,
+     "hint": "Fuoco non si espande: rivedere kRep/noise della fase Fuoco (calibrazione)."
+    },
+    {
+     "phase": "fire",
+     "criterion": "dispersion",
+     "value": 0,
+     "hint": "Fuoco non disperde: attrazione residua o damping troppo alto (calibrazione)."
+    },
+    {
+     "phase": "earth",
+     "criterion": "contraction",
+     "value": 0,
+     "hint": "Terra non condensa: alzare kAtt o abbassare noise (calibrazione)."
+    },
+    {
+     "phase": "earth",
+     "criterion": "clustering",
+     "value": 0.333,
+     "hint": "Terra non aggrega in cluster: bondForm/rForm (calibrazione)."
+    },
+    {
+     "phase": "water",
+     "criterion": "frozen",
+     "value": 0,
+     "hint": ""
+    },
+    {
+     "phase": "water",
+     "criterion": "rigid",
+     "value": 0,
+     "hint": ""
+    }
+   ],
+   "total": 2.0342284294588624
+  },
+  {
+   "seed": 3,
+   "nan": false,
+   "phaseScores": {
+    "fire": 0.6,
+    "earth": 0.6690090990979842,
+    "air": 0.6394863478183967,
+    "water": 0.8533644133644132
+   },
+   "failing": [
+    {
+     "phase": "fire",
+     "criterion": "expansion",
+     "value": 0,
+     "hint": "Fuoco non si espande: rivedere kRep/noise della fase Fuoco (calibrazione)."
+    },
+    {
+     "phase": "fire",
+     "criterion": "dispersion",
+     "value": 0,
+     "hint": "Fuoco non disperde: attrazione residua o damping troppo alto (calibrazione)."
+    },
+    {
+     "phase": "earth",
+     "criterion": "contraction",
+     "value": 0.005,
+     "hint": "Terra non condensa: alzare kAtt o abbassare noise (calibrazione)."
+    },
+    {
+     "phase": "earth",
+     "criterion": "clustering",
+     "value": 0.34,
+     "hint": "Terra non aggrega in cluster: bondForm/rForm (calibrazione)."
+    },
+    {
+     "phase": "air",
+     "criterion": "coherence",
+     "value": 0.496,
+     "hint": "Aria: movimento incoerente: trasferimento del moto via legami debole (possibile modello, §8B)."
+    },
+    {
+     "phase": "water",
+     "criterion": "lowChurn",
+     "value": 0.361,
+     "hint": "Acqua: rete instabile: ridurre rotture (calibrazione)."
+    },
+    {
+     "phase": "water",
+     "criterion": "frozen",
+     "value": 0,
+     "hint": ""
+    },
+    {
+     "phase": "water",
+     "criterion": "rigid",
+     "value": 0,
+     "hint": ""
+    }
+   ],
+   "total": 2.016841398664181
+  }
+ ]
+}

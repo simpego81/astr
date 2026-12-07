@@ -1,0 +1,14 @@
+version: 1
+last_updated: 2026-12-02
+note: >
+  No reputation votes in cycle 014 (single-model; ACCEPTED WITH CONDITIONS). Core redesign (C1 of
+  cycle 013) resolved: EXCL_CORE=10 + kAtt x0.25 bring the three sim metrics back inside threshold
+  with the thresholds UNCHANGED (sim 27/0; 8/8 seeds incl. 3 reserved). The remedy has a measured,
+  declared cost: V0.4 case constant regressed from <2% to 6-8% (integration error of the stiff core,
+  scales with dt) and detector.js:191 was restored to the frozen a/r semantics (D-014-DET, config
+  bceeaf72 unchanged). Step 11 recorded one process improvement: measure the cost on adjacent gates
+  together with the benefit BEFORE applying a remedy to the defaults.
+cycle: 014
+decision: accepted-with-conditions
+votes: []
+operators: []

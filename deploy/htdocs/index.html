@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>astr — ricerca sull'emergenza Fuoco-Terra-Aria-Acqua</title>
+<meta name="description" content="Ricerca evolutiva su un sistema di particelle da cui emerge il ciclo Fuoco-Terra-Aria-Acqua. Il calcolo gira nel browser, la ricerca e' gestita dal server.">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0d1117; color: #e6edf3; font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+  h1 { font-size: 1.8rem; margin: 0 0 .25rem; }
+  .sub { color: #9da7b3; margin: 0 0 2rem; }
+  h2 { font-size: 1.05rem; margin: 2rem 0 .5rem; color: #c9d1d9; }
+  ul { padding-left: 1.1rem; }
+  li { margin: .3rem 0; }
+  code { background: #161b22; padding: .1rem .35rem; border-radius: 4px; font-size: .9em; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 1rem 1.25rem; margin: 1rem 0; }
+  .muted { color: #8b949e; font-size: .9rem; }
+  a { color: #58a6ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>astr</h1>
+  <p class="sub">Ricerca evolutiva: da un sistema di particelle emerge da solo il ciclo <strong>Fuoco &rarr; Terra &rarr; Aria &rarr; Acqua</strong>.</p>
+
+  <div class="card">
+    <p><strong>Come funziona.</strong> Un algoritmo genetico cerca i parametri delle forze fra le particelle. La bonta' di un
+    individuo viene misurata da un riconoscitore <em>congelato</em> (mai dai geni): premia avere tutte e quattro le fasi,
+    chiudere giri completi nell'ordine giusto, con regolarita'.</p>
+    <ul>
+      <li><strong>La fisica gira nel browser</strong> (nessuna installazione, nessun dato personale).</li>
+      <li><strong>La ricerca e' gestita dal server</strong>: sopravvive alla chiusura del browser e prosegue su piu' macchine.</li>
+      <li>Il risultato migliore viene <strong>riconfermato</strong> su semi mai visti prima di essere dichiarato.</li>
+    </ul>
+  </div>
+
+  <h2>Stato</h2>
+  <p class="muted">Questa e' la pagina di atterraggio. Il client per contribuire al calcolo e la dashboard della ricerca
+  vengono pubblicati dai cicli successivi. Il client attuale, in locale, e' la pagina <code>lab3d.html</code> del progetto.</p>
+
+  <h2>Per chi vuole estendere la ricerca</h2>
+  <p class="muted">Nel repository del progetto trovi il codice, la documentazione e le decisioni. Lo stato di una corsa si
+  esporta dal server in un file che si puo' rigiocare in locale con gli strumenti del progetto.</p>
+
+  <p class="muted">&copy; 2026 &middot; progetto <code>astr</code></p>
+</main>
+</body>
+</html>

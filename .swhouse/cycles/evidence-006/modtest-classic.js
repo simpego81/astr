@@ -1,0 +1,1 @@
+put('classic-external', 'RAN');

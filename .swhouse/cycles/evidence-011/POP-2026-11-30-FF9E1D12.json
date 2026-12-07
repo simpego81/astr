@@ -1,0 +1,166 @@
+{
+  "what": "M2 population experiments A/F (cycle 011): selective attraction and assortativity — HONEST NEGATIVE",
+  "date": "2026-11-30T13:16:16.778Z",
+  "regime": {
+    "kRep": 24,
+    "kAtt": 12,
+    "noise": 0.8,
+    "damping": 3,
+    "flow": 0,
+    "bondK": 120,
+    "bondForm": 3,
+    "bondBreak": 0.5,
+    "stressRate": 0,
+    "stressDecay": 0.5,
+    "actuator": 0,
+    "fatigue": 0,
+    "fatigueBreak": 4,
+    "activationBreak": 0.8
+  },
+  "n": 500,
+  "seed": 7,
+  "measurementTimes": {
+    "formation": 2,
+    "steady": 20
+  },
+  "results": [
+    {
+      "variant": "legacy",
+      "formation": {
+        "bonds": 731,
+        "meanDegree": 2.92,
+        "assortAtt": 1,
+        "assortBP": 1,
+        "clustersGte3": 30,
+        "largestFraction": 0.268,
+        "meanNN": 0.754,
+        "overlapPct": 30,
+        "formed": 799,
+        "broken": 68
+      },
+      "steady": {
+        "bonds": 1062,
+        "meanDegree": 4.25,
+        "assortAtt": 1,
+        "assortBP": 1,
+        "clustersGte3": 3,
+        "largestFraction": 0.978,
+        "meanNN": 1.074,
+        "overlapPct": 1.2,
+        "formed": 1277,
+        "broken": 215
+      },
+      "cv": {
+        "attM": 0,
+        "bondPM": 0,
+        "repM": 0,
+        "mass": 0
+      }
+    },
+    {
+      "variant": "uncorr",
+      "formation": {
+        "bonds": 839,
+        "meanDegree": 3.36,
+        "assortAtt": 0.992,
+        "assortBP": 1.023,
+        "clustersGte3": 14,
+        "largestFraction": 0.418,
+        "meanNN": 0.789,
+        "overlapPct": 28.4,
+        "formed": 937,
+        "broken": 98
+      },
+      "steady": {
+        "bonds": 1221,
+        "meanDegree": 4.88,
+        "assortAtt": 0.984,
+        "assortBP": 1.004,
+        "clustersGte3": 1,
+        "largestFraction": 1,
+        "meanNN": 0.954,
+        "overlapPct": 14.2,
+        "formed": 1567,
+        "broken": 346
+      },
+      "cv": {
+        "attM": 0.284,
+        "bondPM": 0.372,
+        "repM": 0.172,
+        "mass": 0.175
+      }
+    },
+    {
+      "variant": "correlated",
+      "formation": {
+        "bonds": 842,
+        "meanDegree": 3.37,
+        "assortAtt": 0.981,
+        "assortBP": 1.012,
+        "clustersGte3": 16,
+        "largestFraction": 0.342,
+        "meanNN": 0.782,
+        "overlapPct": 29.2,
+        "formed": 952,
+        "broken": 110
+      },
+      "steady": {
+        "bonds": 1199,
+        "meanDegree": 4.8,
+        "assortAtt": 0.979,
+        "assortBP": 0.996,
+        "clustersGte3": 2,
+        "largestFraction": 0.988,
+        "meanNN": 0.956,
+        "overlapPct": 15.8,
+        "formed": 1457,
+        "broken": 258
+      },
+      "cv": {
+        "attM": 0.284,
+        "bondPM": 0.368,
+        "repM": 0.172,
+        "mass": 0.175
+      }
+    },
+    {
+      "variant": "bimodal",
+      "formation": {
+        "bonds": 878,
+        "meanDegree": 3.51,
+        "assortAtt": 0.894,
+        "assortBP": 1.035,
+        "clustersGte3": 15,
+        "largestFraction": 0.514,
+        "meanNN": 0.703,
+        "overlapPct": 36.4,
+        "formed": 1000,
+        "broken": 122
+      },
+      "steady": {
+        "bonds": 1248,
+        "meanDegree": 4.99,
+        "assortAtt": 0.898,
+        "assortBP": 1.005,
+        "clustersGte3": 2,
+        "largestFraction": 0.5,
+        "meanNN": 0.801,
+        "overlapPct": 27.6,
+        "formed": 1571,
+        "broken": 323
+      },
+      "cv": {
+        "attM": 0.797,
+        "bondPM": 0.372,
+        "repM": 0.172,
+        "mass": 0.175
+      }
+    }
+  ],
+  "gates": {
+    "heteroAssortAtt": false,
+    "legacyControl": true
+  },
+  "negativeFinding": "bonded pairs do not assort on attraction (Aatt 0.89-1.00; bimodal anti-assortative 0.89); the direct bondPM channel enriches only ~5% at formation and decays to 1.00 at saturation. Mechanisms: K<=0.6Q clamp, rel-speed<2 anti-selection of deep wells, degree-cap dominance. The integration 4.1/5.3 pathway needs an M3/M4 bonding-rule redesign; gate stays RED until then.",
+  "verdict": "RED"
+}

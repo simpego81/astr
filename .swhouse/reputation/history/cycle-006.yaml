@@ -1,0 +1,12 @@
+version: 1
+last_updated: 2026-11-29
+note: >
+  No reputation votes were recorded in cycle 006 (Track F, Particle Elements lab). Step 11
+  produced process observations (age-5 H-item trigger unhandled; single-model role diversity;
+  the "#hash self-test + --dump-dom" verification technique worth generalising), not operator
+  nominations, so the per-operator scores are unchanged (still empty). This file records the
+  per-cycle reputation history for the close procedure.
+cycle: 006
+decision: DEFERRED
+votes: []
+operators: []

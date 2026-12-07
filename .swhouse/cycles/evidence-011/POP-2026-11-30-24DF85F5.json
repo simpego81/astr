@@ -1,0 +1,106 @@
+{
+  "what": "M2 population experiments A/F (cycle 011): selective attraction and assortativity",
+  "date": "2026-11-30T13:14:32.841Z",
+  "regime": {
+    "kRep": 24,
+    "kAtt": 12,
+    "noise": 0.8,
+    "damping": 3,
+    "flow": 0,
+    "bondK": 120,
+    "bondForm": 14,
+    "bondBreak": 0.5,
+    "stressRate": 0,
+    "stressDecay": 0.5,
+    "actuator": 0,
+    "fatigue": 0,
+    "fatigueBreak": 4,
+    "activationBreak": 0.8
+  },
+  "seconds": 20,
+  "n": 500,
+  "seed": 7,
+  "results": [
+    {
+      "variant": "legacy",
+      "bonds": 1169,
+      "meanDegree": 4.676,
+      "clustersGte3": 1,
+      "largestFraction": 1,
+      "meanNN": 0.99,
+      "overlapPct": 9,
+      "assortAtt": 1,
+      "assortBP": 1,
+      "cv": {
+        "attM": 0,
+        "bondPM": 0,
+        "repM": 0,
+        "mass": 0
+      },
+      "formed": 1565,
+      "broken": 396
+    },
+    {
+      "variant": "uncorr",
+      "bonds": 1248,
+      "meanDegree": 4.992,
+      "clustersGte3": 2,
+      "largestFraction": 0.99,
+      "meanNN": 0.843,
+      "overlapPct": 21.8,
+      "assortAtt": 0.9885309044800799,
+      "assortBP": 1.0050751536320588,
+      "cv": {
+        "attM": 0.284,
+        "bondPM": 0.372,
+        "repM": 0.172,
+        "mass": 0.175
+      },
+      "formed": 1664,
+      "broken": 416
+    },
+    {
+      "variant": "correlated",
+      "bonds": 1272,
+      "meanDegree": 5.088,
+      "clustersGte3": 4,
+      "largestFraction": 0.952,
+      "meanNN": 0.796,
+      "overlapPct": 27,
+      "assortAtt": 0.9850169599698387,
+      "assortBP": 0.9982531998748647,
+      "cv": {
+        "attM": 0.284,
+        "bondPM": 0.368,
+        "repM": 0.172,
+        "mass": 0.175
+      },
+      "formed": 1757,
+      "broken": 485
+    },
+    {
+      "variant": "bimodal",
+      "bonds": 1269,
+      "meanDegree": 5.076,
+      "clustersGte3": 4,
+      "largestFraction": 0.612,
+      "meanNN": 0.755,
+      "overlapPct": 29.2,
+      "assortAtt": 0.9405186192942679,
+      "assortBP": 1.0035799056123262,
+      "cv": {
+        "attM": 0.797,
+        "bondPM": 0.372,
+        "repM": 0.172,
+        "mass": 0.175
+      },
+      "formed": 1641,
+      "broken": 372
+    }
+  ],
+  "gates": {
+    "hetero": false,
+    "legacy": true
+  },
+  "verdict": "RED"
+}

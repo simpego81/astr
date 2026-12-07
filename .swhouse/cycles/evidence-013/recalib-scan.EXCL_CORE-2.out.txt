@@ -1,0 +1,4 @@
+{"e":1,"a":1,"w":1}
+   seed 1: meanNN=0.212 (>=0.60) rg=1.00 maxOv=91.6% pinned=6.8% bonds=1060 FAIL
+{"e":0.5,"a":0.5,"w":0.5}
+   seed 1: meanNN=0.227 (>=0.60) rg=0.87 maxOv=80.0% pinned=7.4% bonds=1093 FAIL

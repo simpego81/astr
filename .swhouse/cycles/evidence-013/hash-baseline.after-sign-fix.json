@@ -1,0 +1,42 @@
+{
+ "detectorConfigHash": "bceeaf72",
+ "runs": [
+  {
+   "mode": "legacy",
+   "seed": 1,
+   "hash": "239a6660",
+   "bonds": 405
+  },
+  {
+   "mode": "legacy",
+   "seed": 7,
+   "hash": "2d97a838",
+   "bonds": 383
+  },
+  {
+   "mode": "legacy",
+   "seed": 42,
+   "hash": "fc2dbf60",
+   "bonds": 394
+  },
+  {
+   "mode": "dist",
+   "seed": 1,
+   "hash": "ea1d8f5d",
+   "bonds": 379
+  },
+  {
+   "mode": "dist",
+   "seed": 7,
+   "hash": "c7da2373",
+   "bonds": 364
+  },
+  {
+   "mode": "dist",
+   "seed": 42,
+   "hash": "6d90f29c",
+   "bonds": 350
+  }
+ ]
+}
+

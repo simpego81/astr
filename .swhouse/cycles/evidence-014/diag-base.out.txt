@@ -1,0 +1,13 @@
+base seed 1 bondK x1 form x1 kAtt x1 noise x1
+  t= 0 fire  nn=0.83 ov=15% bonds=   0 spd=1.54
+  t= 4 fire  nn=0.82 ov=13% bonds=   2 spd=6.17
+  t= 8 earth nn=0.77 ov=15% bonds=   0 spd=8.82
+  t=12 earth nn=0.28 ov=84% bonds=1386 spd=2.88
+  t=16 earth nn=0.27 ov=89% bonds=1449 spd=0.38
+  t=20 air   nn=0.27 ov=89% bonds=1449 spd=0.42
+  t=24 air   nn=0.34 ov=75% bonds=1450 spd=1.40
+  t=28 air   nn=0.30 ov=81% bonds=1454 spd=1.63
+  t=32 water nn=0.28 ov=87% bonds=1465 spd=1.05
+  t=36 water nn=0.20 ov=95% bonds=1470 spd=0.11
+  t=40 water nn=0.20 ov=95% bonds=1471 spd=0.13
+  t=44 water nn=0.20 ov=96% bonds=1475 spd=0.18

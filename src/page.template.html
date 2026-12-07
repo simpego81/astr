@@ -24,13 +24,33 @@
     dell’equinozio vero della data. Case: <strong>Placidus</strong>.
   </div>
   <div id="banner" hidden></div>
-  <div id="verifyBanner" hidden></div>
-  <button id="btn-verify-exit" class="ghost" hidden type="button">Torna all’ora reale</button>
 </header>
 
 <main>
+  <section id="col-wheel">
+    <h2>Diagramma</h2>
+    <div class="wheel-stage">
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <div class="wheel-wrap" id="wheelHost"></div>
+    </div>
+    <div class="fx-controls">
+      <button id="btn-fx" class="ghost" type="button">Pausa sfondo</button>
+      <span class="small">Sfondo decorativo: non rappresenta dati e non è letto dai calcoli.</span>
+    </div>
+    <div id="lastUpdate" class="small"></div>
+    <div id="clockInfo" class="small"></div>
+    <div id="legend"></div>
+  </section>
+
   <section id="col-input">
+    <div id="verifyBanner" hidden></div>
+    <button id="btn-verify-exit" class="ghost" hidden type="button">Torna all’ora reale</button>
     <h2>Dati di nascita</h2>
+    <div class="form-controls">
+      <button id="btn-form-toggle" class="ghost" type="button" aria-expanded="true">Comprimi il modulo</button>
+      <span id="dirtyIndicator" class="dirty" hidden>Modifiche non applicate — premi “Calcola i transiti”.</span>
+    </div>
+    <div id="formSummary" class="form-summary" hidden></div>
     <form id="form" autocomplete="off">
       <div class="row">
         <div>
@@ -82,14 +102,6 @@
     <div id="interpreted" hidden></div>
     <p class="small">Sono richiesti solo data, ora e luogo locali di nascita. Offset UTC, ora legale,
       istante UTC, Ascendente, Medio Cielo e case sono <em>derivati</em>, mai chiesti.</p>
-  </section>
-
-  <section id="col-wheel">
-    <h2>Diagramma</h2>
-    <div class="wheel-wrap" id="wheelHost"></div>
-    <div id="lastUpdate" class="small"></div>
-    <div id="clockInfo" class="small"></div>
-    <div id="legend"></div>
   </section>
 
   <section id="col-table">

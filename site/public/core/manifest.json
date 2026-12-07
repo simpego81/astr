@@ -1,0 +1,20 @@
+{
+  "built_at": "2026-11-19T23:28:41.799Z",
+  "files": {
+    "data.js": {
+      "bytes": 15195,
+      "sha256": "26D30A8610496980C6D747A6D434CB4E7DDF9A5E8813FEC74B72B949116B1FAA",
+      "origin": "src/data.js"
+    },
+    "format.js": {
+      "bytes": 1310,
+      "sha256": "8F0B19C2792F9B9C4C57EF44750FF0FBD972E627EC8B61E7206B6CF5005F5ACF",
+      "origin": "src/format.js"
+    },
+    "timeres.js": {
+      "bytes": 5135,
+      "sha256": "F25E549B1BDE5C5AC3A332382CE3665B12564FB30BC526C5363C2B05472D974F",
+      "origin": "src/timeres.js"
+    }
+  }
+}

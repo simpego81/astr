@@ -1,0 +1,4476 @@
+{
+ "run": {
+  "version": "lab3d-ga/1",
+  "config": {
+   "seed": 7,
+   "popSize": 16,
+   "elite": 2,
+   "tournament": 3,
+   "mutRate": 0.25,
+   "mutSigma": 0.08,
+   "bigJump": 0.04,
+   "crossoverBias": 0.5,
+   "stallGens": 3,
+   "reinject": 3,
+   "levelUpGens": 4,
+   "level": 1,
+   "budget": 20000,
+   "archiveMax": 24,
+   "init": "seeded",
+   "initJitter": 0.08,
+   "initRandom": 2,
+   "fidelity": {
+    "n": 120,
+    "t": 20,
+    "seeds": [
+     11
+    ],
+    "minCycle": 1
+   },
+   "validation": {
+    "n": 200,
+    "t": 40,
+    "seeds": [
+     11,
+     22
+    ],
+    "minCycle": 2
+   },
+   "topK": 2
+  },
+  "gen": 6,
+  "evaluations": 99,
+  "level": 1,
+  "reinjected": 0,
+  "stall": 1,
+  "pop": [
+   {
+    "genes": {
+     "sigma": 1.25883473214863,
+     "vS": 0.6925956365495954,
+     "drain": 0.024695935333024988,
+     "qTh": 4.182207346139086,
+     "qBond": 0.3861527679692871,
+     "kRep": 200,
+     "eta": 3.0407190876526693,
+     "kBond": 32.089170670943076,
+     "rForm": 1.4699036242719177,
+     "vCap": 4.377762552454993,
+     "kAtt": 1.4724150613486642,
+     "rAtt": 3.0943141463782537,
+     "gamma": 1.554549582041708,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": 0.9951297136480749,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9874476987447699
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9951297136480749,
+      "cycles": 2,
+      "seq": "FTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9874476987447699,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "val": {
+     "score": 0.32672954536057724,
+     "vector": {
+      "cycles": 1,
+      "minPhase": 1,
+      "robustness": 0,
+      "cascade": 0.9488351254480287
+     },
+     "floorsPassed": false,
+     "fidelity": "200|40|11,22|2"
+    },
+    "fidelity": "screen"
+   },
+   {
+    "genes": {
+     "sigma": 0.9833485643491513,
+     "vS": 0.6153379931857115,
+     "drain": 0,
+     "qTh": 4.188865681471242,
+     "qBond": 0.3832355296933682,
+     "kRep": 200,
+     "eta": 3.0397714513259095,
+     "kBond": 11.98906310193464,
+     "rForm": 1.5770543712766756,
+     "vCap": 5,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 3.0819949698141667,
+     "gamma": 1.6924980981493147,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": 0.9905214635551715,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9666666666666667
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9905214635551715,
+      "cycles": 2,
+      "seq": "FTAWFTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 3
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9666666666666667,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "val": {
+     "score": 0.6086426148710828,
+     "vector": {
+      "cycles": 2,
+      "minPhase": 1,
+      "robustness": 0.5,
+      "cascade": 0.9629098360655737
+     },
+     "floorsPassed": false,
+     "fidelity": "200|40|11,22|2"
+    },
+    "fidelity": "screen"
+   },
+   {
+    "genes": {
+     "sigma": 0.5788426744314099,
+     "vS": 2.781564320440604,
+     "drain": 0.063082657087198,
+     "qTh": 5.126058154548151,
+     "qBond": 0.41282664290174054,
+     "kRep": 172.922477169576,
+     "eta": 2.7781272791266254,
+     "kBond": 17.85282281816791,
+     "rForm": 1.6499893182118746,
+     "vCap": 4.7252564770670835,
+     "kAtt": 1.6906611567264558,
+     "rAtt": 2.789567070174499,
+     "gamma": 1.9760403686791996,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 3.55014763539657,
+     "vS": 0.6860083596856756,
+     "drain": 0.023326414423015692,
+     "qTh": 4.148345924366375,
+     "qBond": 0.43255412495025863,
+     "kRep": 192.82224986397637,
+     "eta": 3.853178983911648,
+     "kBond": 19.477434313069708,
+     "rForm": 1.5928046405076457,
+     "vCap": 4.724949490499755,
+     "kAtt": 1.9807584247587013,
+     "rAtt": 2.8299165870642238,
+     "gamma": 2.796478436979291,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 1.2313332016024514,
+     "vS": 0.718827531198033,
+     "drain": 0.03347055136527702,
+     "qTh": 5.977767746216209,
+     "qBond": 0.3697445197779879,
+     "kRep": 184.21220589668496,
+     "eta": 4.268699267731311,
+     "kBond": 26.286362907806428,
+     "rForm": 1.509165796220811,
+     "vCap": 4.392335562767902,
+     "kAtt": 1.5566573934884889,
+     "rAtt": 3.079323180500386,
+     "gamma": 1.7874254359098618,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 2.5126088679776393,
+     "vS": 0.8819416197336514,
+     "drain": 0.04556954748433131,
+     "qTh": 1.3227217559226485,
+     "qBond": 0.37783721738701925,
+     "kRep": 196.13468105811626,
+     "eta": 2.3503560066249216,
+     "kBond": 29.39038200342164,
+     "rForm": 1.6095212289897933,
+     "vCap": 4.331001033110301,
+     "kAtt": 0.502675284571525,
+     "rAtt": 3.0064444809995954,
+     "gamma": 1.419417771757482,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 1.1089096002622751,
+     "vS": 0.6878481020386588,
+     "drain": 0,
+     "qTh": 4.396567745105191,
+     "qBond": 0.3980912684671445,
+     "kRep": 195.66463146058553,
+     "eta": 3.31647816774894,
+     "kBond": 26.8331225035749,
+     "rForm": 1.523847903922893,
+     "vCap": 4.501600870361953,
+     "kAtt": 1.9915399872593467,
+     "rAtt": 2.9489668277800742,
+     "gamma": 2.0910269854670966,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 1.9911367051709528,
+     "vS": 0.7501717564804897,
+     "drain": 0.022823451578319505,
+     "qTh": 10.102948790132723,
+     "qBond": 0.31112894409414826,
+     "kRep": 200,
+     "eta": 5.525950888967479,
+     "kBond": 25.774780360886396,
+     "rForm": 1.2341149745922877,
+     "vCap": 5,
+     "kAtt": 1.4664931774445895,
+     "rAtt": 3.1046928622832333,
+     "gamma": 1.7638496619606208,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 1.5256149847652605,
+     "vS": 0.9030167711154307,
+     "drain": 0.03620183674530959,
+     "qTh": 7.3458078626738175,
+     "qBond": 0.41350179552865163,
+     "kRep": 200,
+     "eta": 3.107248943011532,
+     "kBond": 30.39041814252869,
+     "rForm": 1.5689724078346003,
+     "vCap": 4.431921765982951,
+     "kAtt": 1.155894293750182,
+     "rAtt": 3.216613540321374,
+     "gamma": 1.2955432368849187,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 1.8443380899117687,
+     "vS": 2.5098899351471378,
+     "drain": 0.09863055571767387,
+     "qTh": 7.1317030897276705,
+     "qBond": 0.40274778987785587,
+     "kRep": 195.00093417370044,
+     "eta": 4.457636196634404,
+     "kBond": 32.135234874140515,
+     "rForm": 1.6159519388915644,
+     "vCap": 4.720751251551533,
+     "kAtt": 1.3537822841740326,
+     "rAtt": 3.0371518076804622,
+     "gamma": 1.9173674717400555,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 1.5677327678280288,
+     "vS": 1.1132599929689908,
+     "drain": 0.027474224446292765,
+     "qTh": 7.032801173091247,
+     "qBond": 0.48722256254008073,
+     "kRep": 199.20864031296054,
+     "eta": 3.1099352993271743,
+     "kBond": 18.251649375995093,
+     "rForm": 1.6088727043599917,
+     "vCap": 4.424534727361782,
+     "kAtt": 1.4272121504311608,
+     "rAtt": 2.4706637255722033,
+     "gamma": 1.382496741471276,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 3.086807476775669,
+     "vS": 0.06736414092977017,
+     "drain": 0.01984288111517286,
+     "qTh": 6.173404676850837,
+     "qBond": 0.3591879190841665,
+     "kRep": 198.11996251583614,
+     "eta": 4.512415708887909,
+     "kBond": 32.783403978067454,
+     "rForm": 1.5164362649435505,
+     "vCap": 4.570165007869219,
+     "kAtt": 1.1307369233008886,
+     "rAtt": 3.1033428762052737,
+     "gamma": 1.5920711979299476,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 1.278340726434624,
+     "vS": 0.7067143759185666,
+     "drain": 0.00390757470023322,
+     "qTh": 6.010536224936082,
+     "qBond": 0.4019276351770466,
+     "kRep": 197.07905338901858,
+     "eta": 2.0541125870208425,
+     "kBond": 22.567974750006897,
+     "rForm": 1.5397972166445517,
+     "vCap": 4.628736314022317,
+     "kAtt": 1.4755003552869548,
+     "rAtt": 3.073138629672278,
+     "gamma": 0.819257777257327,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 1.4545321726141527,
+     "vS": 1.6981714403716746,
+     "drain": 0.5396184653900271,
+     "qTh": 9.446657420818303,
+     "qBond": 0.48877142499033144,
+     "kRep": 198.49850828981442,
+     "eta": 3.1644556550144993,
+     "kBond": 37.22908274891126,
+     "rForm": 1.5849396777288678,
+     "vCap": 4.581966633467047,
+     "kAtt": 1.330850363660618,
+     "rAtt": 3.0679853482728525,
+     "gamma": 0.3589258062108529,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 1.1629976622346425,
+     "vS": 0.6541975958544317,
+     "drain": 0,
+     "qTh": 18.1029676358914,
+     "qBond": 0.3849576221144181,
+     "kRep": 174.58113246746362,
+     "eta": 3.040230469200275,
+     "kBond": 20.342327515501772,
+     "rForm": 1.5062435414844364,
+     "vCap": 4.556462235806055,
+     "kAtt": 1.638348546108274,
+     "rAtt": 3.088366578916095,
+     "gamma": 1.6007187149103208,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   },
+   {
+    "genes": {
+     "sigma": 1.5049238847141693,
+     "vS": 0.4789237180646688,
+     "drain": 0.024477569911670157,
+     "qTh": 14.18079450605437,
+     "qBond": 0.21325789984474366,
+     "kRep": 197.515221992955,
+     "eta": 4.502498719385828,
+     "kBond": 30.151764776869634,
+     "rForm": 1.5510667106199216,
+     "vCap": 4.838673193475199,
+     "kAtt": 1.404073377928652,
+     "rAtt": 3.1002362889258066,
+     "gamma": 3.385362554038209,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "score": null,
+    "vector": null,
+    "perSeed": null,
+    "floorsPassed": false,
+    "val": null,
+    "fidelity": null
+   }
+  ],
+  "history": [
+   {
+    "gen": 0,
+    "best": 0.8415906127770535,
+    "mean": 0.19262968769237787,
+    "level": 1,
+    "floorsPassed": 3,
+    "bestVal": 0.6051068186168947,
+    "bestValFloors": false,
+    "stall": 0,
+    "evaluations": 20
+   },
+   {
+    "gen": 1,
+    "best": 0.9761136055757664,
+    "mean": 0.3134618071007555,
+    "level": 1,
+    "floorsPassed": 5,
+    "bestVal": 0.9850529786103099,
+    "bestValFloors": true,
+    "stall": 0,
+    "evaluations": 38
+   },
+   {
+    "gen": 2,
+    "best": 0.9905214635551715,
+    "mean": 0.4705379198508276,
+    "level": 1,
+    "floorsPassed": 8,
+    "bestVal": 0.6086426148710828,
+    "bestValFloors": false,
+    "stall": 0,
+    "evaluations": 53
+   },
+   {
+    "gen": 3,
+    "best": 0.9905214635551715,
+    "mean": 0.5414543922846027,
+    "level": 1,
+    "floorsPassed": 8,
+    "bestVal": 0.6086426148710828,
+    "bestValFloors": false,
+    "stall": 1,
+    "evaluations": 69
+   },
+   {
+    "gen": 4,
+    "best": 0.9951297136480749,
+    "mean": 0.45334181098217263,
+    "level": 1,
+    "floorsPassed": 6,
+    "bestVal": 0.32672954536057724,
+    "bestValFloors": false,
+    "stall": 0,
+    "evaluations": 85
+   },
+   {
+    "gen": 5,
+    "best": 0.9951297136480749,
+    "mean": 0.5267134334585378,
+    "level": 1,
+    "floorsPassed": 9,
+    "bestVal": 0.32672954536057724,
+    "bestValFloors": false,
+    "stall": 1,
+    "evaluations": 99
+   }
+  ],
+  "archive": [
+   {
+    "gen": 1,
+    "score": 0.9761136055757664,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.8884297520661157
+    },
+    "genes": {
+     "sigma": 0.9808674454689026,
+     "vS": 0.9211359399403183,
+     "drain": 0.10789258407397101,
+     "qTh": 4.069690555615762,
+     "qBond": 0.4677722844340955,
+     "kRep": 177.71708671034895,
+     "eta": 3.0237317142396773,
+     "kBond": 39.2845155881912,
+     "rForm": 1.6797581821880412,
+     "vCap": 4.439757680621118,
+     "kAtt": 1.0808102026152173,
+     "rAtt": 2.5932404213183915,
+     "gamma": 1.6021493255297783,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "val": {
+     "score": 0.9850529786103099,
+     "vector": {
+      "cycles": 4,
+      "minPhase": 1,
+      "robustness": 1,
+      "cascade": 0.8954184161147738
+     },
+     "floorsPassed": true,
+     "fidelity": "200|40|11,22|2"
+    }
+   },
+   {
+    "gen": 2,
+    "score": 0.9905214635551715,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9666666666666667
+    },
+    "genes": {
+     "sigma": 0.9833485643491513,
+     "vS": 0.6153379931857115,
+     "drain": 0,
+     "qTh": 4.188865681471242,
+     "qBond": 0.3832355296933682,
+     "kRep": 200,
+     "eta": 3.0397714513259095,
+     "kBond": 11.98906310193464,
+     "rForm": 1.5770543712766756,
+     "vCap": 5,
+     "kAtt": 1.7019873818675966,
+     "rAtt": 3.0819949698141667,
+     "gamma": 1.6924980981493147,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "val": {
+     "score": 0.6086426148710828,
+     "vector": {
+      "cycles": 2,
+      "minPhase": 1,
+      "robustness": 0.5,
+      "cascade": 0.9629098360655737
+     },
+     "floorsPassed": false,
+     "fidelity": "200|40|11,22|2"
+    }
+   },
+   {
+    "gen": 4,
+    "score": 0.9951297136480749,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9874476987447699
+    },
+    "genes": {
+     "sigma": 1.25883473214863,
+     "vS": 0.6925956365495954,
+     "drain": 0.024695935333024988,
+     "qTh": 4.182207346139086,
+     "qBond": 0.3861527679692871,
+     "kRep": 200,
+     "eta": 3.0407190876526693,
+     "kBond": 32.089170670943076,
+     "rForm": 1.4699036242719177,
+     "vCap": 4.377762552454993,
+     "kAtt": 1.4724150613486642,
+     "rAtt": 3.0943141463782537,
+     "gamma": 1.554549582041708,
+     "mu": 0.8,
+     "cBond": 1,
+     "valence": 12,
+     "sBreak": 10,
+     "sunFree": 1
+    },
+    "val": {
+     "score": 0.32672954536057724,
+     "vector": {
+      "cycles": 1,
+      "minPhase": 1,
+      "robustness": 0,
+      "cascade": 0.9488351254480287
+     },
+     "floorsPassed": false,
+     "fidelity": "200|40|11,22|2"
+    }
+   }
+  ],
+  "cache": {
+   "{\"sigma\":1,\"vS\":0.8,\"drain\":0,\"qTh\":4,\"qBond\":0.4,\"kRep\":200,\"eta\":3,\"kBond\":30,\"rForm\":1.5,\"vCap\":5,\"kAtt\":1,\"rAtt\":3,\"gamma\":0.5,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8409387222946545,
+    "raw": 0.8409387222946545,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9322033898305084
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8409387222946545,
+      "cycles": 1,
+      "seq": "FTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9322033898305084,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":3.917662038002163,\"vS\":0.9397508994443343,\"drain\":0.48276126058772206,\"qTh\":17.61223525120877,\"qBond\":0.8643218784127384,\"kRep\":59.51193501939997,\"eta\":5.631970283575356,\"kBond\":197.01445708679967,\"rForm\":1.6563799624331295,\"vCap\":2.6713394799293018,\"kAtt\":4.69170737080276,\"rAtt\":3.3081428547622638,\"gamma\":6.997722464147955,\"mu\":0,\"cBond\":0,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.006393034825870648,
+    "raw": 0.006393034825870648,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.12437810945273631,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.006393034825870648,
+      "cycles": 0,
+      "seq": "TAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0.12437810945273631,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":4.888281167950481,\"vS\":0.950720759225078,\"drain\":0.15962482243776321,\"qTh\":39.11928235478699,\"qBond\":0.72847088589333,\"kRep\":195.3168358048424,\"eta\":8.055685118306428,\"kBond\":86.65826315921731,\"rForm\":1.2050450585782528,\"vCap\":2.855534399792086,\"kAtt\":4.586949108634144,\"rAtt\":2.982718699215911,\"gamma\":7.9872394585981965,\"mu\":0,\"cBond\":0,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.03183644713495459,
+    "raw": 0.03183644713495459,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.12437810945273631,
+     "robustness": 0,
+     "cascade": 0.030303030303030304
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.03183644713495459,
+      "cycles": 0,
+      "seq": "TWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.12437810945273631,
+      "cascade": 0.030303030303030304,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.7494917195290327,\"vS\":0.8940806180126966,\"drain\":0,\"qTh\":3.8817431940548124,\"qBond\":0.3749491719529033,\"kRep\":200,\"eta\":2.9763012412935494,\"kBond\":25.01488521862775,\"rForm\":1.4511508853081614,\"vCap\":5,\"kAtt\":1.5271397400647402,\"rAtt\":3.3057410492375494,\"gamma\":0.2494917195290327,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.1875058275058275,
+    "raw": 0.1875058275058275,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9272727272727272
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.1875058275058275,
+      "cycles": 0,
+      "seq": "FTAWAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9272727272727272,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.7501344840973616,\"vS\":0.9896078631617129,\"drain\":0.07501344840973616,\"qTh\":0.9166456000879406,\"qBond\":0.4750134484097362,\"kRep\":200,\"eta\":2.38209330663085,\"kBond\":44.9276762335375,\"rForm\":1.6462762243989855,\"vCap\":5,\"kAtt\":1.1199766792356969,\"rAtt\":3.0695864739567043,\"gamma\":1.2501344840973616,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.005058732595229542,
+    "raw": 0.005058732595229542,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.4573304157549234
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.005058732595229542,
+      "cycles": 0,
+      "seq": "FTFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0,
+      "cascade": 0.4573304157549234,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.9672288831323383,\"vS\":0.7722291542012245,\"drain\":0.09672288831323385,\"qTh\":9.291384615186601,\"qBond\":0.49672288831323386,\"kRep\":200,\"eta\":4.060397718474269,\"kBond\":49.24785477433353,\"rForm\":1.688609632210806,\"vCap\":5,\"kAtt\":1.2640318086370825,\"rAtt\":3.153138449009508,\"gamma\":1.4672288831323383,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.20341353561692546,
+    "raw": 0.20341353561692546,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9745762711864406
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.20341353561692546,
+      "cycles": 0,
+      "seq": "FTAWAWAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9745762711864406,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9768050115555524,\"vS\":0.3036782083194703,\"drain\":0,\"qTh\":2.0508704521283505,\"qBond\":0.39768050115555525,\"kRep\":185.8696260035038,\"eta\":2.6093928761780263,\"kBond\":29.538419729955493,\"rForm\":1.4954769772533327,\"vCap\":4.638407352602481,\"kAtt\":0.6376827180385589,\"rAtt\":2.789855976462364,\"gamma\":0.4768050115555525,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8348968105065666,
+    "raw": 0.8348968105065666,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.8536585365853658
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8348968105065666,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.8536585365853658,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0,\"vS\":0.8433314546681941,\"drain\":0,\"qTh\":8.270118312887847,\"qBond\":0.21225529558956624,\"kRep\":200,\"eta\":3.855735132843256,\"kBond\":1,\"rForm\":1.1338978263996542,\"vCap\":5,\"kAtt\":1.7450273983180522,\"rAtt\":3.4321158910244702,\"gamma\":0,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0,
+    "raw": 0,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9499216780066491,\"vS\":0.5027025461383164,\"drain\":0,\"qTh\":4.332379869412631,\"qBond\":0.39499216780066493,\"kRep\":200,\"eta\":3.06660919226706,\"kBond\":29.003441392332316,\"rForm\":1.4902347272112966,\"vCap\":5,\"kAtt\":1.4213807042688131,\"rAtt\":3.2444008084759117,\"gamma\":0.449921678006649,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8415906127770535,
+    "raw": 0.8415906127770535,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.940677966101695
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8415906127770535,
+      "cycles": 1,
+      "seq": "FTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.940677966101695,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.38953763544559483,\"vS\":0.7490959381628782,\"drain\":0,\"qTh\":2.8542512985095385,\"qBond\":0.3389537635445595,\"kRep\":200,\"eta\":2.7703910417854787,\"kBond\":17.851798945367335,\"rForm\":1.380959838911891,\"vCap\":5,\"kAtt\":1.2222368160262704,\"rAtt\":3.128897353295237,\"gamma\":0,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0,
+    "raw": 0,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":2.4684478465467694,\"vS\":0.8998902153316886,\"drain\":0.14684478465467693,\"qTh\":7.0594410856850445,\"qBond\":0.5468447846546769,\"kRep\":182.25891830381005,\"eta\":3.613114446029067,\"kBond\":59.22211214628071,\"rForm\":1.78634733007662,\"vCap\":4.546010268389806,\"kAtt\":0.5451004693284631,\"rAtt\":2.7361582722105084,\"gamma\":1.9684478465467694,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.007368106618989609,
+    "raw": 0.007368106618989609,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.3109452736318408,
+     "robustness": 0,
+     "cascade": 0.6984732824427481
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.007368106618989609,
+      "cycles": 0,
+      "seq": "FTAWT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0.3109452736318408,
+      "cascade": 0.6984732824427481,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":2.8769389878958465,\"vS\":0.9642269668318332,\"drain\":0.18769389878958465,\"qTh\":4.344900975458324,\"qBond\":0.5876938987895847,\"kRep\":169.43657167684287,\"eta\":3.0691184319555758,\"kBond\":67.35108585912735,\"rForm\":1.8660031026396902,\"vCap\":4.217889705986902,\"kAtt\":0.21632235068827865,\"rAtt\":2.5454669633992015,\"gamma\":2.3769389878958465,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.11346029052064094,
+    "raw": 0.11346029052064094,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 0.3731343283582089,
+     "robustness": 0,
+     "cascade": 0.5869565217391305
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.11346029052064094,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.3731343283582089,
+      "cascade": 0.5869565217391305,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.6016725063323974,\"vS\":0.7035945494286716,\"drain\":0,\"qTh\":1.5805769428797065,\"qBond\":0.3601672506332398,\"kRep\":200,\"eta\":2.515145679935813,\"kBond\":22.07328287601471,\"rForm\":1.4223261387348174,\"vCap\":5,\"kAtt\":1.0458471152931452,\"rAtt\":3.026591326870024,\"gamma\":0.10167250633239744,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.0047400154524908115,
+    "raw": 0.0047400154524908115,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.7924528301886793
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.0047400154524908115,
+      "cycles": 0,
+      "seq": "FTF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0,
+      "cascade": 0.7924528301886793,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.6822088800370694,\"vS\":1.1288749471046031,\"drain\":0.06822088800370693,\"qTh\":1.3198571643866601,\"qBond\":0.468220888003707,\"kRep\":188.51718426533043,\"eta\":2.462897227331996,\"kBond\":43.57595671273768,\"rForm\":1.6330307316072286,\"vCap\":4.7061576896615325,\"kAtt\":0.7055688273161649,\"rAtt\":2.8292299198433755,\"gamma\":1.1822088800370694,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.004339212425933991,
+    "raw": 0.004339212425933991,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.47844827586206895
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.004339212425933991,
+      "cycles": 0,
+      "seq": "FTF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0,
+      "cascade": 0.47844827586206895,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.144632813334465,\"vS\":1.20186087984778,\"drain\":0.014463281333446503,\"qTh\":0.1,\"qBond\":0.4144632813334465,\"kRep\":200,\"eta\":2.02978120110929,\"kBond\":32.87819298535585,\"rForm\":1.5282033986002206,\"vCap\":5,\"kAtt\":1.0250576330348848,\"rAtt\":3.014533427160233,\"gamma\":0.644632813334465,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.0005336548029085343,
+    "raw": 0.0005336548029085343,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.322
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.0005336548029085343,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0.322,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.10434784591197965,\"vS\":0.9099439343530685,\"drain\":0,\"qTh\":9.60278233937174,\"qBond\":0.310434784591198,\"kRep\":200,\"eta\":4.122802072018385,\"kBond\":12.176522133648394,\"rForm\":1.325347829952836,\"vCap\":5,\"kAtt\":1.097619740664959,\"rAtt\":3.056619449585676,\"gamma\":0,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0,
+    "raw": 0,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9499216780066491,\"vS\":0.5027025461383164,\"drain\":0,\"qTh\":4.332379869412631,\"qBond\":0.39499216780066493,\"kRep\":200,\"eta\":3.06660919226706,\"kBond\":29.003441392332316,\"rForm\":1.4902347272112966,\"vCap\":5,\"kAtt\":1.4213807042688131,\"rAtt\":3.2444008084759117,\"gamma\":0.449921678006649,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#200|40|11,22|2": {
+    "score": 0.6051068186168947,
+    "raw": 0.6539806287535241,
+    "dispersion": 0.4982187339889258,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 1.5,
+     "minPhase": 1,
+     "robustness": 0.5,
+     "cascade": 0.9564359690941969
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.3281552278426616,
+      "cycles": 1,
+      "seq": "FTAWAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 6
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9544303797468354,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.9798060296643866,
+      "cycles": 2,
+      "seq": "FTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 6
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9584415584415584,
+      "passes": true
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 80
+   },
+   "{\"sigma\":1,\"vS\":0.8,\"drain\":0,\"qTh\":4,\"qBond\":0.4,\"kRep\":200,\"eta\":3,\"kBond\":30,\"rForm\":1.5,\"vCap\":5,\"kAtt\":1,\"rAtt\":3,\"gamma\":0.5,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#200|40|11,22|2": {
+    "score": 0.5637652161562556,
+    "raw": 0.6184021835496241,
+    "dispersion": 0.5890122301935464,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 0.5,
+     "cascade": 0.9124715076522305
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.982648632838747,
+      "cycles": 2,
+      "seq": "FTAWFTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.918918918918919,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.25415573426050114,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWAFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9060240963855422,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 80
+   },
+   "{\"sigma\":0.9673509064790561,\"vS\":0.7071837614371673,\"drain\":0,\"qTh\":4.158038682554158,\"qBond\":0.3983644286478686,\"kRep\":200,\"eta\":3.0206153735101435,\"kBond\":10.199649535643484,\"rForm\":1.4966956021986906,\"vCap\":5,\"kAtt\":1.201393040791045,\"rAtt\":3.099700351412876,\"gamma\":0,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0,
+    "raw": 0,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0,\"vS\":0.8016095891887807,\"drain\":0.051743946030746855,\"qTh\":6.158860790565246,\"qBond\":0.46313516483279543,\"kRep\":200,\"eta\":3.7896428426587674,\"kBond\":63.48881706669134,\"rForm\":1.551872835568131,\"vCap\":5,\"kAtt\":1.3713324276113799,\"rAtt\":3.3519447767453765,\"gamma\":0.7666913086660756,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.004623038652889399,
+    "raw": 0.004623038652889399,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.004623038652889399,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": true,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.2832405259462591,\"vS\":0.5519202568380006,\"drain\":0.04188802602625235,\"qTh\":5.878558751331854,\"qBond\":0.3780076963680433,\"kRep\":195.5187754724417,\"eta\":3.0252179368878007,\"kBond\":43.051117616934064,\"rForm\":1.6281078544081256,\"vCap\":4.909449229063815,\"kAtt\":1.0703322820682633,\"rAtt\":2.5516820408015213,\"gamma\":1.2121105969704413,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.05942809385522292,
+    "raw": 0.05942809385522292,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.43532338308457713,
+     "robustness": 0,
+     "cascade": 0.9327731092436975
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.05942809385522292,
+      "cycles": 0,
+      "seq": "FTWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.43532338308457713,
+      "cascade": 0.9327731092436975,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":2.09411198314344,\"vS\":0.6258438876182282,\"drain\":0,\"qTh\":5.198753114808628,\"qBond\":0.26255443310943716,\"kRep\":191.66800537975013,\"eta\":3.090336082317843,\"kBond\":14.257082351609169,\"rForm\":1.21883414250356,\"vCap\":4.785939284783932,\"kAtt\":1.3115370620173517,\"rAtt\":3.376942470894666,\"gamma\":0.14240061267026421,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.0070099208101504305,
+    "raw": 0.0070099208101504305,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.12437810945273631,
+     "robustness": 0,
+     "cascade": 0.3076923076923077
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.0070099208101504305,
+      "cycles": 0,
+      "seq": "FTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0.12437810945273631,
+      "cascade": 0.3076923076923077,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.866704331271561,\"vS\":0.6409583846828306,\"drain\":0.2455698528173764,\"qTh\":2.848332036699621,\"qBond\":0.6589221189282617,\"kRep\":133.54639385260737,\"eta\":4.572859230640215,\"kBond\":116.35061380148254,\"rForm\":1.576826915091953,\"vCap\":4.376000807407987,\"kAtt\":2.3171795551535457,\"rAtt\":2.9943294492291033,\"gamma\":2.434686956253782,\"mu\":0,\"cBond\":0,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.003620189650040396,
+    "raw": 0.003620189650040396,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.12437810945273631,
+     "robustness": 0,
+     "cascade": 0.014814814814814815
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.003620189650040396,
+      "cycles": 0,
+      "seq": "FTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 5,
+      "minPhase": 0.12437810945273631,
+      "cascade": 0.014814814814814815,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9808674454689026,\"vS\":0.9211359399403183,\"drain\":0.10789258407397101,\"qTh\":4.069690555615762,\"qBond\":0.4677722844340955,\"kRep\":177.71708671034895,\"eta\":3.0237317142396773,\"kBond\":39.2845155881912,\"rForm\":1.6797581821880412,\"vCap\":4.439757680621118,\"kAtt\":1.0808102026152173,\"rAtt\":2.5932404213183915,\"gamma\":1.6021493255297783,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.9761136055757664,
+    "raw": 0.9761136055757664,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.8884297520661157
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9761136055757664,
+      "cycles": 2,
+      "seq": "FTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.8884297520661157,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.7074576226354449,\"vS\":0.5797335514892095,\"drain\":0.02929831437766552,\"qTh\":3.4958050188097527,\"qBond\":0.37133977384194883,\"kRep\":200,\"eta\":2.801715607581201,\"kBond\":24.1129585350443,\"rForm\":1.4450700358679738,\"vCap\":5,\"kAtt\":1.2029365877210862,\"rAtt\":3.1013692127971564,\"gamma\":0.2534989645486234,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.005210103329506315,
+    "raw": 0.005210103329506315,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.3731343283582089,
+     "robustness": 0,
+     "cascade": 0.2
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.005210103329506315,
+      "cycles": 0,
+      "seq": "FTWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": true,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0.3731343283582089,
+      "cascade": 0.2,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":4.21767519630903,\"vS\":0.9428604393440285,\"drain\":0.2628508390698369,\"qTh\":23.546609658574006,\"qBond\":0.7719114151937037,\"kRep\":162.62692021905613,\"eta\":6.958847423740404,\"kBond\":150.8339428304537,\"rForm\":1.35328262346096,\"vCap\":3.2943354805382508,\"kAtt\":4.638833446458811,\"rAtt\":3.0990209036121303,\"gamma\":7.588549423618778,\"mu\":0,\"cBond\":0,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.029563719862227326,
+    "raw": 0.029563719862227326,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.12437810945273631,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.029563719862227326,
+      "cycles": 0,
+      "seq": "TWAWA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.12437810945273631,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9768050115555524,\"vS\":0.3036782083194703,\"drain\":0,\"qTh\":28.665633016056383,\"qBond\":0.39768050115555525,\"kRep\":189.9338162112981,\"eta\":2.6093928761780263,\"kBond\":28.517880979143083,\"rForm\":1.4954769772533327,\"vCap\":4.630233372472599,\"kAtt\":0.6376827180385589,\"rAtt\":2.789855976462364,\"gamma\":0.47680501155555255,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.006303099885189437,
+    "raw": 0.006303099885189437,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.006303099885189437,
+      "cycles": 0,
+      "seq": "FTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": true,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 5,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1,\"vS\":0.8,\"drain\":0.10054228510707618,\"qTh\":0.1,\"qBond\":0.41434860676527024,\"kRep\":200,\"eta\":3,\"kBond\":30,\"rForm\":1.5,\"vCap\":5,\"kAtt\":1,\"rAtt\":3,\"gamma\":0.5,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.005169287289196218,
+    "raw": 0.005169287289196218,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.2157581310123683
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.005169287289196218,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 5,
+      "minPhase": 0,
+      "cascade": 0.2157581310123683,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":2.047867982857645,\"vS\":1.1137689091993708,\"drain\":0.16216490062151098,\"qTh\":5.428190368486148,\"qBond\":0.5639565419485529,\"kRep\":176.13634712184887,\"eta\":3.394028331938066,\"kBond\":96.82295921592006,\"rForm\":1.8068313988303037,\"vCap\":4.304688445967516,\"kAtt\":0.2050180598330102,\"rAtt\":2.6728432128223734,\"gamma\":2.264944436501582,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.08069891531250771,
+    "raw": 0.08069891531250771,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.3731343283582089,
+     "robustness": 0,
+     "cascade": 0.7052980132450332
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.08069891531250771,
+      "cycles": 0,
+      "seq": "FTAWAFTF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.3731343283582089,
+      "cascade": 0.7052980132450332,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.9272959839791781,\"vS\":0.9409697544306533,\"drain\":0.09144770270736297,\"qTh\":4.023767052684005,\"qBond\":0.4388964017501525,\"kRep\":180.23807349117635,\"eta\":3.031561228533412,\"kBond\":44.10966391645981,\"rForm\":1.614439440817753,\"vCap\":4.662525423094239,\"kAtt\":0.7072922758457172,\"rAtt\":2.835640948390542,\"gamma\":2.8179677395956473,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.9451135869408583,
+    "raw": 0.9451135869408583,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 0.6218905472636816,
+     "robustness": 1,
+     "cascade": 0.7837837837837838
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9451135869408583,
+      "cycles": 1,
+      "seq": "FTAWFTAFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 0.6218905472636816,
+      "cascade": 0.7837837837837838,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9833485643491513,\"vS\":0.6153379931857115,\"drain\":0,\"qTh\":4.188865681471242,\"qBond\":0.3975730503672393,\"kRep\":200,\"eta\":3.0397714513259095,\"kBond\":29.272210237721353,\"rForm\":1.5770543712766756,\"vCap\":5,\"kAtt\":1.7019873818675966,\"rAtt\":3.0819949698141667,\"gamma\":0.4806660218382033,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8422753716871364,
+    "raw": 0.8422753716871364,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9495798319327731
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8422753716871364,
+      "cycles": 1,
+      "seq": "FTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9495798319327731,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.4734649599055754,\"vS\":0.9370690084753699,\"drain\":0.07582095106315512,\"qTh\":4.468441228470091,\"qBond\":0.5027194914189266,\"kRep\":194.77485389308234,\"eta\":3.0575178259640396,\"kBond\":41.165404292785155,\"rForm\":1.5070537531785122,\"vCap\":4.614642428578417,\"kAtt\":0.5742753838204073,\"rAtt\":2.8516817911706487,\"gamma\":0.9181127199208572,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.36773064568968766,
+    "raw": 0.36773064568968766,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 0.3109452736318408,
+     "robustness": 0,
+     "cascade": 0.8373015873015873
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.36773064568968766,
+      "cycles": 1,
+      "seq": "FTAWFTAF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 0.3109452736318408,
+      "cascade": 0.8373015873015873,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9808674454689026,\"vS\":0.9211359399403183,\"drain\":0.10789258407397101,\"qTh\":4.069690555615762,\"qBond\":0.4677722844340955,\"kRep\":177.71708671034895,\"eta\":3.0237317142396773,\"kBond\":39.2845155881912,\"rForm\":1.6797581821880412,\"vCap\":4.439757680621118,\"kAtt\":1.0808102026152173,\"rAtt\":2.5932404213183915,\"gamma\":1.6021493255297783,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#200|40|11,22|2": {
+    "score": 0.9850529786103099,
+    "raw": 0.9850760586367189,
+    "dispersion": 0.00015619793149712,
+    "robustness": 1,
+    "vector": {
+     "cycles": 4,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.8954184161147738
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9849221917939925,
+      "cycles": 4,
+      "seq": "FTAWFTAWFTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.8863080684596577,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.9852299254794453,
+      "cycles": 4,
+      "seq": "FTAWFTAWFTAWFTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9045287637698899,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 2,
+    "simSeconds": 80
+   },
+   "{\"sigma\":1.9272959839791781,\"vS\":0.9409697544306533,\"drain\":0.09144770270736297,\"qTh\":4.023767052684005,\"qBond\":0.4388964017501525,\"kRep\":180.23807349117635,\"eta\":3.031561228533412,\"kBond\":44.10966391645981,\"rForm\":1.614439440817753,\"vCap\":4.662525423094239,\"kAtt\":0.7072922758457172,\"rAtt\":2.835640948390542,\"gamma\":2.8179677395956473,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#200|40|11,22|2": {
+    "score": 0.011594421058069012,
+    "raw": 0.011950314756290681,
+    "dispersion": 0.19854076676617863,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0.5,
+     "minPhase": 0.21820448877805484,
+     "robustness": 0,
+     "cascade": 0.7446761526972554
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.00957769010147955,
+      "cycles": 0,
+      "seq": "FTWAWFTFTFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0.34289276807980046,
+      "cascade": 0.7428734321550741,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.014322939411101812,
+      "cycles": 1,
+      "seq": "FTAWFTFTFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0.21820448877805484,
+      "cascade": 0.7464788732394366,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 80
+   },
+   "{\"sigma\":1.1578590467416618,\"vS\":0.6328715530063225,\"drain\":0.026378412156070553,\"qTh\":4.370538022679689,\"qBond\":0.44677677935728416,\"kRep\":197.52448881657722,\"eta\":3.0626943590959854,\"kBond\":36.86787356582899,\"rForm\":1.5001826815495327,\"vCap\":4.711145541508208,\"kAtt\":0.8600572349468713,\"rAtt\":3.078376514952847,\"gamma\":0.775755985299069,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8442622950819672,
+    "raw": 0.8442622950819672,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9754098360655737
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8442622950819672,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9754098360655737,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":3.3203137625725643,\"vS\":0.8019973154951079,\"drain\":0.13942225974536998,\"qTh\":4.6495189550723905,\"qBond\":0.34131796902529965,\"kRep\":185.64569384046138,\"eta\":3.0656954596673835,\"kBond\":1,\"rForm\":1.3754518169736092,\"vCap\":5,\"kAtt\":0.8058632161881709,\"rAtt\":3.0656003243911707,\"gamma\":1.2715070911460957,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.006205429508795895,
+    "raw": 0.006205429508795895,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.6570841889117043
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.006205429508795895,
+      "cycles": 0,
+      "seq": "FTFTFTFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0,
+      "cascade": 0.6570841889117043,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.9207650858804333,\"vS\":0.8294107225230536,\"drain\":0.047370269300362956,\"qTh\":4.368397285326132,\"qBond\":0.4067141208531935,\"kRep\":181.9111717067924,\"eta\":3.0475853678802673,\"kBond\":28.714257687239403,\"rForm\":1.549495160435672,\"vCap\":4.5544623836015985,\"kAtt\":1.178958265738764,\"rAtt\":2.9572669877795623,\"gamma\":1.1592656488235809,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.25868198321434627,
+    "raw": 0.25868198321434627,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.890295358649789
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.25868198321434627,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.890295358649789,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9718177588035413,\"vS\":0.9423743949500376,\"drain\":0,\"qTh\":0.8808899330633411,\"qBond\":0.39577221877926827,\"kRep\":200,\"eta\":3.0483816895731564,\"kBond\":29.15833601255676,\"rForm\":1.8042645002532993,\"vCap\":5,\"kAtt\":1.5317976770714052,\"rAtt\":3.129464419085545,\"gamma\":0.46744620580111196,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.005127353074973464,
+    "raw": 0.005127353074973464,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.7849056603773585
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.005127353074973464,
+      "cycles": 0,
+      "seq": "FAFAF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0,
+      "cascade": 0.7849056603773585,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.2161574579621242,\"vS\":0.47804655054146594,\"drain\":0.01879391273670402,\"qTh\":13.973617526096415,\"qBond\":0.4171225552839647,\"kRep\":186.21392897654277,\"eta\":2.9024928186166887,\"kBond\":32.95782989413165,\"rForm\":1.6275856214700062,\"vCap\":4.487772341821686,\"kAtt\":0.8348276264864213,\"rAtt\":2.7228863590909507,\"gamma\":1.5343092599459895,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.0043111366245694605,
+    "raw": 0.0043111366245694605,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.3109452736318408,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.0043111366245694605,
+      "cycles": 0,
+      "seq": "FTWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": true,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 5,
+      "minPhase": 0.3109452736318408,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9634625327461244,\"vS\":0.7205325031843166,\"drain\":0,\"qTh\":4.2236915239050195,\"qBond\":0.3971314831549766,\"kRep\":200,\"eta\":3.769594573830942,\"kBond\":29.410536479797543,\"rForm\":1.494939303203665,\"vCap\":5,\"kAtt\":1.1168762326424377,\"rAtt\":3.1739425622121873,\"gamma\":0.4755647075729802,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8422753716871364,
+    "raw": 0.8422753716871364,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9495798319327731
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8422753716871364,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9495798319327731,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":9.68830387108028,\"vS\":0.8613601398164283,\"drain\":0.04564585138498344,\"qTh\":4.34966902378738,\"qBond\":0.5044229822586463,\"kRep\":196.45933645015774,\"eta\":3.0144882640721224,\"kBond\":38.256612538887865,\"rForm\":1.50380916341024,\"vCap\":4.74964263756175,\"kAtt\":0.8374260503188179,\"rAtt\":2.9031519535939783,\"gamma\":0.6305816794446959,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.000306216565209371,
+    "raw": 0.000306216565209371,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.19904076738609114
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.000306216565209371,
+      "cycles": 0,
+      "seq": "F",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0.19904076738609114,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.6882538035802652,\"vS\":0.9828917534479531,\"drain\":0.14029436883136906,\"qTh\":4.080598479495626,\"qBond\":0.5238766158204733,\"kRep\":188.10037490798342,\"eta\":3.297385279585375,\"kBond\":69.36689450826391,\"rForm\":1.6342906038402432,\"vCap\":4.254657255093062,\"kAtt\":0.3771890452881044,\"rAtt\":2.7276387583723167,\"gamma\":1.775439257444793,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.006867367030927467,
+    "raw": 0.006867367030927467,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.24875621890547261,
+     "robustness": 0,
+     "cascade": 0.6839378238341969
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.006867367030927467,
+      "cycles": 0,
+      "seq": "FTAFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0.24875621890547261,
+      "cascade": 0.6839378238341969,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.4175159533215862,\"vS\":1.1494674590081009,\"drain\":0.10177795786349977,\"qTh\":1.7311656715076724,\"qBond\":0.4495951665272919,\"kRep\":179.2405206822437,\"eta\":3.027516332211276,\"kBond\":41.90985869549459,\"rForm\":1.6483873483241849,\"vCap\":4.538236884454058,\"kAtt\":0.9478516228540002,\"rAtt\":2.8918710999291344,\"gamma\":1.9224761631335843,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.06636142438259655,
+    "raw": 0.06636142438259655,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.7037037037037037
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.06636142438259655,
+      "cycles": 0,
+      "seq": "FTAFTFTFTAT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0,
+      "cascade": 0.7037037037037037,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9499216780066491,\"vS\":0.5027025461383164,\"drain\":0,\"qTh\":4.332379869412631,\"qBond\":0.39499216780066493,\"kRep\":200,\"eta\":3.06660919226706,\"kBond\":14.796356756873427,\"rForm\":1.4902347272112966,\"vCap\":5,\"kAtt\":1.4213807042688131,\"rAtt\":3.3814649290405216,\"gamma\":0.449921678006649,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8435239973701513,
+    "raw": 0.8435239973701513,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9658119658119658
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8435239973701513,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9658119658119658,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9833485643491513,\"vS\":0.6153379931857115,\"drain\":0,\"qTh\":4.188865681471242,\"qBond\":0.3832355296933682,\"kRep\":200,\"eta\":3.0397714513259095,\"kBond\":11.98906310193464,\"rForm\":1.5770543712766756,\"vCap\":5,\"kAtt\":1.7019873818675966,\"rAtt\":3.0819949698141667,\"gamma\":1.6924980981493147,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.9905214635551715,
+    "raw": 0.9905214635551715,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9666666666666667
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9905214635551715,
+      "cycles": 2,
+      "seq": "FTAWFTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 3
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9666666666666667,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9779391193028755,\"vS\":0.6129105552159542,\"drain\":0,\"qTh\":4.230819086709225,\"qBond\":0.3983949201898003,\"kRep\":200,\"eta\":3.0234932182413976,\"kBond\":29.51884691398051,\"rForm\":1.496293699024723,\"vCap\":5,\"kAtt\":1.610930395806971,\"rAtt\":3.070819954957033,\"gamma\":0.47107440698903796,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8428943937418514,
+    "raw": 0.8428943937418514,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9576271186440678
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8428943937418514,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9576271186440678,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9892312776135771,\"vS\":0.8353199270987941,\"drain\":0.04556070205194552,\"qTh\":4.0223842221653054,\"qBond\":0.4407920172727917,\"kRep\":188.82068791218904,\"eta\":3.0065029479311116,\"kBond\":34.88427354808802,\"rForm\":1.6087416477924472,\"vCap\":4.7378634005379325,\"kAtt\":1.0552888214908824,\"rAtt\":2.561663741799572,\"gamma\":0.9009800175192906,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.836612999403697,
+    "raw": 0.836612999403697,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.875968992248062
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.836612999403697,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.875968992248062,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9833485643491513,\"vS\":0.6153379931857115,\"drain\":0,\"qTh\":4.188865681471242,\"qBond\":0.3832355296933682,\"kRep\":200,\"eta\":3.0397714513259095,\"kBond\":11.98906310193464,\"rForm\":1.5770543712766756,\"vCap\":5,\"kAtt\":1.7019873818675966,\"rAtt\":3.0819949698141667,\"gamma\":1.6924980981493147,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#200|40|11,22|2": {
+    "score": 0.6086426148710828,
+    "raw": 0.6580845615026937,
+    "dispersion": 0.5008672089061352,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 0.5,
+     "cascade": 0.9629098360655737
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9876975390467657,
+      "cycles": 3,
+      "seq": "FTAWFTAWFTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 6
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9508196721311475,
+      "passes": true
+     },
+     {
+      "seed": 22,
+      "score": 0.3284715839586216,
+      "cycles": 1,
+      "seq": "FTAWAWFTAWAWFTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 3
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.975,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 80
+   },
+   "{\"sigma\":0.970783499085804,\"vS\":0.6812758527499945,\"drain\":0,\"qTh\":9.24595654235388,\"qBond\":0.3258881392259212,\"kRep\":200,\"eta\":8.07412774534896,\"kBond\":24.894092811139593,\"rForm\":1.525047064376716,\"vCap\":5,\"kAtt\":1.1040191897462797,\"rAtt\":3.1357013562670115,\"gamma\":2.0203527240279664,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8455128205128205,
+    "raw": 0.8455128205128205,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9916666666666667
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8455128205128205,
+      "cycles": 1,
+      "seq": "FTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 10
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9916666666666667,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.0881876163531112,\"vS\":0.24105866102100854,\"drain\":0.013293739598836308,\"qTh\":4.266432489460523,\"qBond\":0.42993782290726557,\"kRep\":198.31594484255223,\"eta\":3.048679778175397,\"kBond\":28.824562639344947,\"rForm\":1.4702539902454401,\"vCap\":4.6148425557282575,\"kAtt\":1.2865646863006561,\"rAtt\":3.0796804160332583,\"gamma\":0.7457363306444076,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.0042920015308075005,
+    "raw": 0.0042920015308075005,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.0042920015308075005,
+      "cycles": 0,
+      "seq": "FTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": true,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":2.030037445493079,\"vS\":0.6153379931857115,\"drain\":0,\"qTh\":0.1,\"qBond\":0.47542666878044915,\"kRep\":200,\"eta\":3.0397714513259095,\"kBond\":11.98906310193464,\"rForm\":1.5770543712766756,\"vCap\":5,\"kAtt\":1.7019873818675966,\"rAtt\":3.0819949698141667,\"gamma\":2.9185835490220935,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.004183890164561807,
+    "raw": 0.004183890164561807,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.07525
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.004183890164561807,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0.07525,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.563278196170996,\"vS\":0.8658528500096757,\"drain\":0.06446535621625762,\"qTh\":11.852761349105663,\"qBond\":0.4539780318437098,\"kRep\":173.58103136701914,\"eta\":3.093419828551382,\"kBond\":62.299860407442345,\"rForm\":1.8224000188600746,\"vCap\":3.873712877419229,\"kAtt\":0.8177836871418694,\"rAtt\":2.6012932737393224,\"gamma\":1.357962671714166,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.18892017073835254,
+    "raw": 0.18892017073835254,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9256198347107438
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.18892017073835254,
+      "cycles": 0,
+      "seq": "FTAWAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 3
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9256198347107438,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9689934664245148,\"vS\":0.857927864649413,\"drain\":0.06972620974579354,\"qTh\":4.124970560270165,\"qBond\":0.4147976027337824,\"kRep\":193.9194408562226,\"eta\":3.3614758457911944,\"kBond\":34.58736689325314,\"rForm\":1.5766874513523648,\"vCap\":4.6603249928731,\"kAtt\":1.0922760360898236,\"rAtt\":2.845160261480632,\"gamma\":0.8376761310902257,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.2072755527300982,
+    "raw": 0.2072755527300982,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9586776859504132
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.2072755527300982,
+      "cycles": 0,
+      "seq": "FTAWAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9586776859504132,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.505151632879892,\"vS\":0.7209998898791561,\"drain\":0.03409232408876928,\"qTh\":4.1704047360880665,\"qBond\":0.38781105163242197,\"kRep\":193.02414724419648,\"eta\":3.0412604741536238,\"kBond\":45.551673091806734,\"rForm\":1.5537276136820204,\"vCap\":4.834788867403681,\"kAtt\":0.9393220776736204,\"rAtt\":3.1161891149531997,\"gamma\":1.410799110445673,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.9787799586600386,
+    "raw": 0.9787799586600386,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9662447257383966
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9787799586600386,
+      "cycles": 1,
+      "seq": "FTAWAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9662447257383966,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.0655589290003638,\"vS\":0.6644579977814242,\"drain\":0.07359491204417808,\"qTh\":4.810689341561515,\"qBond\":0.42405334217613483,\"kRep\":182.9415578139343,\"eta\":3.024609951518859,\"kBond\":42.04615129590306,\"rForm\":1.652851547328782,\"vCap\":4.45937552256527,\"kAtt\":1.0952858342016705,\"rAtt\":2.579920646402193,\"gamma\":1.3574054421449966,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.3162657631168735,
+    "raw": 0.3162657631168735,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 0.43532338308457713,
+     "robustness": 0,
+     "cascade": 0.8943089430894309
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.3162657631168735,
+      "cycles": 1,
+      "seq": "FTAWFTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 0.43532338308457713,
+      "cascade": 0.8943089430894309,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.1147162056558724,\"vS\":1.0269216705100703,\"drain\":0.029768767535985844,\"qTh\":2.8358836157614276,\"qBond\":0.43040838517550317,\"kRep\":189.94544162126198,\"eta\":3.5345453449616904,\"kBond\":32.875240781561324,\"rForm\":1.551389417364773,\"vCap\":4.666446221954965,\"kAtt\":1.0392752998189403,\"rAtt\":3.05752231661097,\"gamma\":1.551417628068547,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.14244743632356205,
+    "raw": 0.14244743632356205,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 0.43532338308457713,
+     "robustness": 0,
+     "cascade": 0.959349593495935
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.14244743632356205,
+      "cycles": 1,
+      "seq": "FTAWFTAFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 2,
+      "minPhase": 0.43532338308457713,
+      "cascade": 0.959349593495935,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9654815170992157,\"vS\":0.8113535977022022,\"drain\":0.07594304058346205,\"qTh\":4.1690739976437685,\"qBond\":0.42544951317564517,\"kRep\":195.50528070802483,\"eta\":2.314458629496321,\"kBond\":21.904914691875824,\"rForm\":1.5397156156758998,\"vCap\":4.434723908574453,\"kAtt\":1.7730512298979566,\"rAtt\":3.0006128252551125,\"gamma\":2.298736355773446,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.9817793317793317,
+    "raw": 0.9817793317793317,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9833333333333333
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9817793317793317,
+      "cycles": 1,
+      "seq": "FTAWAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9833333333333333,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":2.5984157012576703,\"vS\":0.6669657796931019,\"drain\":0.11319628691018324,\"qTh\":4.501577785305917,\"qBond\":0.36371134372690733,\"kRep\":193.19915569697028,\"eta\":3.5417143171309533,\"kBond\":1,\"rForm\":1.4310372148911445,\"vCap\":5,\"kAtt\":1.2311861507515633,\"rAtt\":3.0715469209846518,\"gamma\":1.5567484041596624,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.3620507567741984,
+    "raw": 0.3620507567741984,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 0.18656716417910446,
+     "robustness": 0,
+     "cascade": 0.8455882352941176
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.3620507567741984,
+      "cycles": 1,
+      "seq": "FTAWFTWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 0.18656716417910446,
+      "cascade": 0.8455882352941176,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9672748519443709,\"vS\":0.6494840523751093,\"drain\":0,\"qTh\":4.228669013765397,\"qBond\":0.44664370680873444,\"kRep\":200,\"eta\":3.49573858033381,\"kBond\":29.483861806984073,\"rForm\":1.4954336994727262,\"vCap\":5,\"kAtt\":2.023314782267042,\"rAtt\":3.1286278754294012,\"gamma\":0.8865001651221539,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8422753716871364,
+    "raw": 0.8422753716871364,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9495798319327731
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8422753716871364,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9495798319327731,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.09099462519645,\"vS\":1.0283740738097151,\"drain\":0.0687325672566123,\"qTh\":8.105134506032208,\"qBond\":0.4589251537133687,\"kRep\":190.2338932921589,\"eta\":3.791613578178737,\"kBond\":37.656535049884035,\"rForm\":1.5541385134062338,\"vCap\":4.557308337693598,\"kAtt\":0.9585794249804097,\"rAtt\":2.7649689388987477,\"gamma\":1.2338682356676562,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8435897435897436,
+    "raw": 0.8435897435897436,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9666666666666667
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8435897435897436,
+      "cycles": 1,
+      "seq": "FTAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 3
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9666666666666667,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.12049395604379631,\"vS\":0.05,\"drain\":0.06288824438766928,\"qTh\":4.118000037397587,\"qBond\":0.41343509831217923,\"kRep\":192.2431587198589,\"eta\":3.247827179593102,\"kBond\":27.98478350029613,\"rForm\":1.579653321358844,\"vCap\":4.906339028578011,\"kAtt\":0.5325355046299745,\"rAtt\":2.9944032044196516,\"gamma\":2.0939991524644546,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.003693073096058171,
+    "raw": 0.003693073096058171,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.003693073096058171,
+      "cycles": 0,
+      "seq": "FTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": true,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.0906416254109053,\"vS\":0.7726428688509739,\"drain\":0.06040127652667195,\"qTh\":4.145572346252,\"qBond\":0.45440164581773246,\"kRep\":189.9277004788235,\"eta\":3.049467357819565,\"kBond\":23.047964037758142,\"rForm\":1.619562997103167,\"vCap\":4.556872842257958,\"kAtt\":0.9247155389938985,\"rAtt\":2.7671788738651344,\"gamma\":1.100962368780275,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.9755693367191234,
+    "raw": 0.9755693367191234,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.958904109589041
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9755693367191234,
+      "cycles": 1,
+      "seq": "FTAWAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.958904109589041,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9654815170992157,\"vS\":0.8113535977022022,\"drain\":0.07594304058346205,\"qTh\":4.1690739976437685,\"qBond\":0.42544951317564517,\"kRep\":195.50528070802483,\"eta\":2.314458629496321,\"kBond\":21.904914691875824,\"rForm\":1.5397156156758998,\"vCap\":4.434723908574453,\"kAtt\":1.7730512298979566,\"rAtt\":3.0006128252551125,\"gamma\":2.298736355773446,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#200|40|11,22|2": {
+    "score": 0.5562652204906541,
+    "raw": 0.6083202049566698,
+    "dispersion": 0.5704778946116995,
+    "robustness": 0.5,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 0.5,
+     "cascade": 0.9562641008119778
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.2612869751832313,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWAWFTAWAWAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9458204334365325,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.9553534347301084,
+      "cycles": 2,
+      "seq": "FTAWFTAWFTAWAWFTAWAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.966707768187423,
+      "passes": true
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 80
+   },
+   "{\"sigma\":1.3234872139259748,\"vS\":0.698055683467921,\"drain\":0.009129621225995529,\"qTh\":7.812498846558135,\"qBond\":0.3531371346342919,\"kRep\":197.3661459612435,\"eta\":6.332466296094183,\"kBond\":34.670418845883546,\"rForm\":1.541847101358277,\"vCap\":5,\"kAtt\":0.9601681984935316,\"rAtt\":3.126808373252671,\"gamma\":1.6667954846746946,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8448823903369358,
+    "raw": 0.8448823903369358,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9834710743801653
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8448823903369358,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 5
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9834710743801653,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.8494085705299603,\"vS\":0.8543952572697002,\"drain\":0,\"qTh\":8.553727979506583,\"qBond\":0.45748853005614165,\"kRep\":189.98847490580826,\"eta\":3.2917650325491556,\"kBond\":28.449120606501403,\"rForm\":1.6838736665375864,\"vCap\":4.557133653208979,\"kAtt\":0.935792829187279,\"rAtt\":2.766203241499364,\"gamma\":1.179842036467038,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.975915621022004,
+    "raw": 0.975915621022004,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9422222222222222
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.975915621022004,
+      "cycles": 2,
+      "seq": "FTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 7
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9422222222222222,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.96988782194117,\"vS\":0.8352486146578463,\"drain\":0.09354244176135862,\"qTh\":6.379377260009031,\"qBond\":0.44754982098650803,\"kRep\":186.2705200311458,\"eta\":2.7368867143149407,\"kBond\":53.762077735115014,\"rForm\":1.686382373556878,\"vCap\":4.436310446195928,\"kAtt\":1.4988739368824266,\"rAtt\":2.7164515496384243,\"gamma\":1.9355684858836653,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.20616656071201525,
+    "raw": 0.20616656071201525,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9504132231404959
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.20616656071201525,
+      "cycles": 0,
+      "seq": "FTAWAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9504132231404959,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":2.1573514880871447,\"vS\":0.4315620827854685,\"drain\":0.0938004691845208,\"qTh\":4.6297204951058575,\"qBond\":0.3880126782347217,\"kRep\":193.99563794778547,\"eta\":3.2830909545776805,\"kBond\":19.631230864653556,\"rForm\":1.7242515169192152,\"vCap\":4.78151824060436,\"kAtt\":1.1459982859059645,\"rAtt\":2.7359053976046095,\"gamma\":1.5031429498666178,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.0043480590359240585,
+    "raw": 0.0043480590359240585,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.7043478260869566
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.0043480590359240585,
+      "cycles": 0,
+      "seq": "FTWTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0,
+      "cascade": 0.7043478260869566,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.3773687738518572,\"vS\":0.7058855464563004,\"drain\":0.05916558219219139,\"qTh\":4.341514613097444,\"qBond\":0.40829250682387797,\"kRep\":188.01169048367512,\"eta\":3.0315157617478867,\"kBond\":43.17815299836333,\"rForm\":1.5877823303539644,\"vCap\":4.521207334826999,\"kAtt\":1.6125549765867033,\"rAtt\":2.9583948460609575,\"gamma\":1.38838622180862,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.19943233751864148,
+    "raw": 0.19943233751864148,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.943089430894309
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.19943233751864148,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWAWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.943089430894309,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0,\"vS\":0.6439103282219292,\"drain\":0,\"qTh\":5.934948279923735,\"qBond\":0.38012042000669016,\"kRep\":200,\"eta\":6.682268279792182,\"kBond\":5.12571069300675,\"rForm\":1.556416000118571,\"vCap\":5,\"kAtt\":1.2767024595203087,\"rAtt\":3.1103576815385297,\"gamma\":1.8464145043892672,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.00417910447761194,
+    "raw": 0.00417910447761194,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.00417910447761194,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": true,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 7,
+      "minPhase": 0,
+      "cascade": 0,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.1003575862751989,\"vS\":1.2042381930600552,\"drain\":0,\"qTh\":1.8616542571525327,\"qBond\":0.38715209438967835,\"kRep\":197.53884667916182,\"eta\":5.349194983071737,\"kBond\":33.50649834595584,\"rForm\":1.5432481590905462,\"vCap\":4.847136690083038,\"kAtt\":0.6104423327822204,\"rAtt\":2.922925322265548,\"gamma\":1.738846046316707,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.07007263574058248,
+    "raw": 0.07007263574058248,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.7268847795163584
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.07007263574058248,
+      "cycles": 0,
+      "seq": "FTAFTAFTFTFTFTF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0,
+      "cascade": 0.7268847795163584,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.0625275772584752,\"vS\":0.6732767760408794,\"drain\":0.0293518681265083,\"qTh\":4.1730468890985195,\"qBond\":0.4087818844323997,\"kRep\":195.81839535722523,\"eta\":3.0450177367179996,\"kBond\":1,\"rForm\":1.5575632208327408,\"vCap\":4.349524143372283,\"kAtt\":1.3993924919692877,\"rAtt\":2.895987119287553,\"gamma\":1.3553249877294427,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.17188034188034185,
+    "raw": 0.17188034188034185,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.975
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.17188034188034185,
+      "cycles": 0,
+      "seq": "FTWAWFTWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.975,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.1704303180303564,\"vS\":0.6768107970718658,\"drain\":0.020538574927245454,\"qTh\":4.2119894506923865,\"qBond\":0.41563547308795523,\"kRep\":195.92834355521939,\"eta\":3.233017251566481,\"kBond\":36.94786196029535,\"rForm\":1.5832060481268064,\"vCap\":4.906028896648065,\"kAtt\":1.5135445234779956,\"rAtt\":3.299623699654815,\"gamma\":1.0798376228264046,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.2064312736443884,
+    "raw": 0.2064312736443884,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9590163934426229
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.2064312736443884,
+      "cycles": 0,
+      "seq": "FTAWAWFTA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9590163934426229,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9778516769701957,\"vS\":0.6353817329012776,\"drain\":0,\"qTh\":4.199573431721131,\"qBond\":0.4643139294112413,\"kRep\":200,\"eta\":3.5266180516634567,\"kBond\":17.808854620432584,\"rForm\":1.5239852072622047,\"vCap\":5,\"kAtt\":1.8501802947526085,\"rAtt\":3.1102046017375224,\"gamma\":2.209815417564988,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.9754463263133784,
+    "raw": 0.9754463263133784,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9666666666666667
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9754463263133784,
+      "cycles": 1,
+      "seq": "FTAWFTAWAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9666666666666667,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.25883473214863,\"vS\":0.6925956365495954,\"drain\":0.024695935333024988,\"qTh\":4.182207346139086,\"qBond\":0.3861527679692871,\"kRep\":200,\"eta\":3.0407190876526693,\"kBond\":32.089170670943076,\"rForm\":1.4699036242719177,\"vCap\":4.377762552454993,\"kAtt\":1.4724150613486642,\"rAtt\":3.0943141463782537,\"gamma\":1.554549582041708,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.9951297136480749,
+    "raw": 0.9951297136480749,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9874476987447699
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9951297136480749,
+      "cycles": 2,
+      "seq": "FTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9874476987447699,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.1627298246888147,\"vS\":0.795212062299262,\"drain\":0.11998911280179803,\"qTh\":4.134947102607965,\"qBond\":0.4437583336889842,\"kRep\":181.94884106110612,\"eta\":3.036635196201794,\"kBond\":42.874608174672396,\"rForm\":1.6110826324296625,\"vCap\":4.603655305887102,\"kAtt\":1.0259747435145372,\"rAtt\":2.950513023936373,\"gamma\":1.503599848982581,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.19699812382739212,
+    "raw": 0.19699812382739212,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9024390243902439
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.19699812382739212,
+      "cycles": 0,
+      "seq": "FTWFTAWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9024390243902439,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9826755721644689,\"vS\":0.8017702379966274,\"drain\":0.03443338548462541,\"qTh\":4.122504966952908,\"qBond\":0.35311333181504806,\"kRep\":188.31169275053475,\"eta\":3.45123413741999,\"kBond\":21.534756001971623,\"rForm\":1.624837418409797,\"vCap\":4.598095619059414,\"kAtt\":1.5615366639515904,\"rAtt\":2.7303076282008036,\"gamma\":1.6340203652320417,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.25932642487046637,
+    "raw": 0.25932642487046637,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9583333333333334
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.25932642487046637,
+      "cycles": 0,
+      "seq": "FTAWAWFTAWAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9583333333333334,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9818624506786813,\"vS\":0.7165589481156497,\"drain\":0.07649698250371012,\"qTh\":4.129448086472669,\"qBond\":0.4332942777896006,\"kRep\":192.18272841856015,\"eta\":3.032946304834626,\"kBond\":5.176875226767823,\"rForm\":1.6089152522332058,\"vCap\":4.714962171193518,\"kAtt\":1.277397892355065,\"rAtt\":2.8394110458747215,\"gamma\":1.642143152139388,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.17095926735250067,
+    "raw": 0.17095926735250067,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.979253112033195
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.17095926735250067,
+      "cycles": 0,
+      "seq": "FTWAWAWFTWAWAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.979253112033195,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.25883473214863,\"vS\":0.6925956365495954,\"drain\":0.024695935333024988,\"qTh\":4.182207346139086,\"qBond\":0.3861527679692871,\"kRep\":200,\"eta\":3.0407190876526693,\"kBond\":32.089170670943076,\"rForm\":1.4699036242719177,\"vCap\":4.377762552454993,\"kAtt\":1.4724150613486642,\"rAtt\":3.0943141463782537,\"gamma\":1.554549582041708,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#200|40|11,22|2": {
+    "score": 0.32672954536057724,
+    "raw": 0.32705263543605034,
+    "dispersion": 0.00658589353244466,
+    "robustness": 0,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9488351254480287
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.3292065692725376,
+      "cycles": 1,
+      "seq": "FTAWAWFTAWAWFTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9444444444444444,
+      "passes": false
+     },
+     {
+      "seed": 22,
+      "score": 0.3248987015995631,
+      "cycles": 1,
+      "seq": "FTAWAWFTAWAWFTAWFTAWA",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 1,
+      "minPhase": 1,
+      "cascade": 0.9532258064516129,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 2,
+    "simSeconds": 80
+   },
+   "{\"sigma\":0.6242378342657259,\"vS\":3.2008296199259347,\"drain\":0.1340333613284636,\"qTh\":5.764841605167823,\"qBond\":0.4352950325997269,\"kRep\":192.47670871291947,\"eta\":2.6282058053074246,\"kBond\":31.08006606079443,\"rForm\":1.7637154495073022,\"vCap\":4.435819024550139,\"kAtt\":1.6730788246502868,\"rAtt\":2.9072425282882537,\"gamma\":2.132718159975981,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8442307692307692,
+    "raw": 0.8442307692307692,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.975
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8442307692307692,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 3
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.975,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.0210337226657247,\"vS\":0.6368399388240671,\"drain\":0.015899033964972616,\"qTh\":4.183458024151925,\"qBond\":0.4976186345210294,\"kRep\":198.23300407250233,\"eta\":3.0419028696615817,\"kBond\":5.552491834162174,\"rForm\":1.5687890147466916,\"vCap\":4.6220623588657785,\"kAtt\":1.6008538813362128,\"rAtt\":3.0008057455673787,\"gamma\":1.5578601983705096,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8435897435897436,
+    "raw": 0.8435897435897436,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9666666666666667
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8435897435897436,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9666666666666667,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.8494085705299603,\"vS\":1.4314914246124375,\"drain\":0.05916577909141779,\"qTh\":8.553727979506583,\"qBond\":0.45748853005614165,\"kRep\":200,\"eta\":3.2917650325491556,\"kBond\":28.449120606501403,\"rForm\":1.6838736665375864,\"vCap\":4.557133653208979,\"kAtt\":0.935792829187279,\"rAtt\":3.064065724110454,\"gamma\":1.179842036467038,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.9841014147639726,
+    "raw": 0.9841014147639726,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9628099173553719
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9841014147639726,
+      "cycles": 2,
+      "seq": "FTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 6
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9628099173553719,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9744922842732283,\"vS\":0.48342014609982126,\"drain\":0.05200855108105534,\"qTh\":4.178901639830196,\"qBond\":0.4526871411075556,\"kRep\":194.5277741864546,\"eta\":3.789557312190103,\"kBond\":1,\"rForm\":1.5343729019134622,\"vCap\":4.793174923280255,\"kAtt\":1.8246121545778884,\"rAtt\":3.0358544157434855,\"gamma\":2.2466001820706056,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.007469575200918483,
+    "raw": 0.007469575200918483,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.062189054726368154,
+     "robustness": 0,
+     "cascade": 0.9833333333333333
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.007469575200918483,
+      "cycles": 0,
+      "seq": "FTWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0.062189054726368154,
+      "cascade": 0.9833333333333333,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.1622364974225547,\"vS\":0.7813512593674435,\"drain\":0.04617020005192602,\"qTh\":6.879015352895616,\"qBond\":0.3098252281794755,\"kRep\":196.65646032383376,\"eta\":4.828847444884034,\"kBond\":16.933902517181764,\"rForm\":1.5409957463032677,\"vCap\":5,\"kAtt\":1.7443552857676439,\"rAtt\":3.0710229408727985,\"gamma\":1.8672251438556882,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8455128205128205,
+    "raw": 0.8455128205128205,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9916666666666667
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8455128205128205,
+      "cycles": 1,
+      "seq": "FTAWFTAW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 3
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9916666666666667,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.306368852326384,\"vS\":0.1228710575048313,\"drain\":0.04888342018342516,\"qTh\":0.1,\"qBond\":0.3930482181734045,\"kRep\":168.73775215430277,\"eta\":3.037895977093439,\"kBond\":38.25017090336014,\"rForm\":1.5264801523869354,\"vCap\":4.46283343331527,\"kAtt\":1.5497836870465833,\"rAtt\":3.1865908093982416,\"gamma\":1.4631456999587447,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.004447352978696262,
+    "raw": 0.004447352978696262,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.10222222222222223
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.004447352978696262,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0.10222222222222223,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.9746924384831195,\"vS\":0.7028757555469022,\"drain\":0.16889626523265278,\"qTh\":6.484122766940791,\"qBond\":0.4206187124919473,\"kRep\":191.72917693106027,\"eta\":2.9236949030788173,\"kBond\":27.153669750571126,\"rForm\":1.576058220803941,\"vCap\":4.788698412204066,\"kAtt\":1.5937948347572135,\"rAtt\":2.9593557749915007,\"gamma\":1.8415113829562924,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.05439398509408628,
+    "raw": 0.05439398509408628,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.062189054726368154,
+     "robustness": 0,
+     "cascade": 0.9830508474576272
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.05439398509408628,
+      "cycles": 0,
+      "seq": "FTWFTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 2,
+      "minPhase": 0.062189054726368154,
+      "cascade": 0.9830508474576272,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":0.972034781133552,\"vS\":0.7361706372552348,\"drain\":0.7625967671629041,\"qTh\":4.177571012772699,\"qBond\":0.37397752375106263,\"kRep\":197.52506808985174,\"eta\":2.854031713087248,\"kBond\":20.64750558512759,\"rForm\":1.5311628092896132,\"vCap\":4.637576999688404,\"kAtt\":1.8295811186628583,\"rAtt\":3.077821836941539,\"gamma\":2.11243683364619,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.006871947952544968,
+    "raw": 0.006871947952544968,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.9533333333333334
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.006871947952544968,
+      "cycles": 0,
+      "seq": "FTWFTW",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 3,
+      "minPhase": 0,
+      "cascade": 0.9533333333333334,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.1175080037413814,\"vS\":0.5093236851153714,\"drain\":0.016304336630866893,\"qTh\":6.645973281616138,\"qBond\":0.43290987939119124,\"kRep\":200,\"eta\":3.277075404379844,\"kBond\":26.781701103433456,\"rForm\":1.4838770073388305,\"vCap\":4.776698101098109,\"kAtt\":2.065145062201626,\"rAtt\":3.104762496036467,\"gamma\":1.7793382407968545,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.06455828770957672,
+    "raw": 0.06455828770957672,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0.6169154228855722,
+     "robustness": 0,
+     "cascade": 0.9669421487603306
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.06455828770957672,
+      "cycles": 0,
+      "seq": "FTAWAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 1
+      },
+      "violations": 2,
+      "minPhase": 0.6169154228855722,
+      "cascade": 0.9669421487603306,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.2866029265338579,\"vS\":0.7321864616808778,\"drain\":0.06201925175729387,\"qTh\":0.1,\"qBond\":0.39652992203229837,\"kRep\":198.0250235081267,\"eta\":2.834315136392491,\"kBond\":27.140108945501154,\"rForm\":1.5058864084666213,\"vCap\":4.39294773441162,\"kAtt\":1.6749097121650682,\"rAtt\":3.2252861604206147,\"gamma\":2.0053942183006064,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.005131490623804057,
+    "raw": 0.005131490623804057,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.57925
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.005131490623804057,
+      "cycles": 0,
+      "seq": "FT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 6,
+      "minPhase": 0,
+      "cascade": 0.57925,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.5662908610098898,\"vS\":0.7691034571677656,\"drain\":0.010565433784274079,\"qTh\":7.355612231132633,\"qBond\":0.42657136860770645,\"kRep\":193.89232377251858,\"eta\":3.1210122068956574,\"kBond\":30.817801744919727,\"rForm\":1.515282993433762,\"vCap\":4.460670042363989,\"kAtt\":1.3216582369915355,\"rAtt\":3.055081715307727,\"gamma\":0.5046352244763586,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.8428943937418514,
+    "raw": 0.8428943937418514,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9576271186440678
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.8428943937418514,
+      "cycles": 1,
+      "seq": "FTAWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 2
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9576271186440678,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":2.4219339641943147,\"vS\":0.698055683467921,\"drain\":0.009129621225995529,\"qTh\":7.812498846558135,\"qBond\":0.31253079614076595,\"kRep\":197.3661459612435,\"eta\":6.332466296094183,\"kBond\":34.670418845883546,\"rForm\":1.541847101358277,\"vCap\":5,\"kAtt\":0.9601681984935316,\"rAtt\":3.126808373252671,\"gamma\":1.6667954846746946,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.9848443223443224,
+    "raw": 0.9848443223443224,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.9458333333333333
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9848443223443224,
+      "cycles": 2,
+      "seq": "FTAWFTAWF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 9
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.9458333333333333,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":3.55014763539657,\"vS\":0.6860083596856756,\"drain\":0.023326414423015692,\"qTh\":4.148345924366375,\"qBond\":0.43255412495025863,\"kRep\":192.82224986397637,\"eta\":3.480384141564145,\"kBond\":19.477434313069708,\"rForm\":1.5928046405076457,\"vCap\":4.724949490499755,\"kAtt\":1.9807584247587013,\"rAtt\":2.8299165870642238,\"gamma\":2.796478436979291,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.9466156880616932,
+    "raw": 0.9466156880616932,
+    "dispersion": 0,
+    "robustness": 1,
+    "vector": {
+     "cycles": 2,
+     "minPhase": 1,
+     "robustness": 1,
+     "cascade": 0.902970297029703
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.9466156880616932,
+      "cycles": 2,
+      "seq": "FTAWFTAWAFTAWFTAWAF",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": false,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 0,
+      "minPhase": 1,
+      "cascade": 0.902970297029703,
+      "passes": true
+     }
+    ],
+    "floorsPassed": true,
+    "evaluations": 1,
+    "simSeconds": 20
+   },
+   "{\"sigma\":1.0814195519872432,\"vS\":0.3277061452374522,\"drain\":0.04760661249909508,\"qTh\":4.17325908301538,\"qBond\":0.40761192344292874,\"kRep\":197.81444002354363,\"eta\":2.6827762981971435,\"kBond\":26.779185040731004,\"rForm\":1.554949529132107,\"vCap\":4.329534681074636,\"kAtt\":1.5803073940035006,\"rAtt\":3.0707367429203556,\"gamma\":2.4830222195342233,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}#120|20|11|1": {
+    "score": 0.00710196632856063,
+    "raw": 0.00710196632856063,
+    "dispersion": 0,
+    "robustness": 0,
+    "vector": {
+     "cycles": 0,
+     "minPhase": 0,
+     "robustness": 0,
+     "cascade": 0.9421487603305785
+    },
+    "perSeed": [
+     {
+      "seed": 11,
+      "score": 0.00710196632856063,
+      "cycles": 0,
+      "seq": "FTWFT",
+      "flags": {
+       "invalid": false,
+       "frozen": false,
+       "rigid": false,
+       "monopoly": true,
+       "nan": 0,
+       "outside": 0,
+       "clamps": 0
+      },
+      "violations": 4,
+      "minPhase": 0,
+      "cascade": 0.9421487603305785,
+      "passes": false
+     }
+    ],
+    "floorsPassed": false,
+    "evaluations": 1,
+    "simSeconds": 20
+   }
+  },
+  "bestEver": {
+   "score": 0.9951297136480749,
+   "vector": {
+    "cycles": 2,
+    "minPhase": 1,
+    "robustness": 1,
+    "cascade": 0.9874476987447699
+   },
+   "genes": {
+    "sigma": 1.25883473214863,
+    "vS": 0.6925956365495954,
+    "drain": 0.024695935333024988,
+    "qTh": 4.182207346139086,
+    "qBond": 0.3861527679692871,
+    "kRep": 200,
+    "eta": 3.0407190876526693,
+    "kBond": 32.089170670943076,
+    "rForm": 1.4699036242719177,
+    "vCap": 4.377762552454993,
+    "kAtt": 1.4724150613486642,
+    "rAtt": 3.0943141463782537,
+    "gamma": 1.554549582041708,
+    "mu": 0.8,
+    "cBond": 1,
+    "valence": 12,
+    "sBreak": 10,
+    "sunFree": 1
+   },
+   "gen": 4,
+   "val": {
+    "score": 0.32672954536057724,
+    "vector": {
+     "cycles": 1,
+     "minPhase": 1,
+     "robustness": 0,
+     "cascade": 0.9488351254480287
+    },
+    "floorsPassed": false,
+    "fidelity": "200|40|11,22|2"
+   },
+   "floor": "screen"
+  },
+  "stopped": null,
+  "engine": "lab3d-engine/1",
+  "observer": "704f3459",
+  "fitness": "dbafced1"
+ },
+ "comparison": {
+  "candidate": {
+   "genes": {
+    "sigma": 1.25883473214863,
+    "vS": 0.6925956365495954,
+    "drain": 0.024695935333024988,
+    "qTh": 4.182207346139086,
+    "qBond": 0.3861527679692871,
+    "kRep": 200,
+    "eta": 3.0407190876526693,
+    "kBond": 32.089170670943076,
+    "rForm": 1.4699036242719177,
+    "vCap": 4.377762552454993,
+    "kAtt": 1.4724150613486642,
+    "rAtt": 3.0943141463782537,
+    "gamma": 1.554549582041708,
+    "mu": 0.8,
+    "cBond": 1,
+    "valence": 12,
+    "sBreak": 10,
+    "sunFree": 1
+   },
+   "score": 0.4707604366638608,
+   "vector": {
+    "cycles": 1.3333333333333333,
+    "minPhase": 1,
+    "robustness": 0.3333333333333333,
+    "cascade": 0.9656962356883737
+   },
+   "perSeed": [
+    {
+     "seed": 909,
+     "score": 0.2602418347786793,
+     "cycles": 0,
+     "seq": "FTAWAWFTAWAWAWFTAWAWFTAWAWFTAWAWFT",
+     "flags": {
+      "invalid": false,
+      "frozen": false,
+      "rigid": false,
+      "monopoly": false,
+      "nan": 0,
+      "outside": 0,
+      "clamps": 0
+     },
+     "violations": 1,
+     "minPhase": 1,
+     "cascade": 0.9594059405940594,
+     "passes": false
+    },
+    {
+     "seed": 1111,
+     "score": 0.9715554843611947,
+     "cycles": 3,
+     "seq": "FTAWFTAWAWFTAWFTAWFTAWAWAWFT",
+     "flags": {
+      "invalid": false,
+      "frozen": false,
+      "rigid": false,
+      "monopoly": false,
+      "nan": 0,
+      "outside": 0,
+      "clamps": 0
+     },
+     "violations": 0,
+     "minPhase": 1,
+     "cascade": 0.9605911330049262,
+     "passes": true
+    },
+    {
+     "seed": 1313,
+     "score": 0.32499842757561076,
+     "cycles": 1,
+     "seq": "FTAWAWAWFTAWAWFTAWFTAWAWFTAWAWFT",
+     "flags": {
+      "invalid": false,
+      "frozen": false,
+      "rigid": false,
+      "monopoly": false,
+      "nan": 0,
+      "outside": 0,
+      "clamps": 0
+     },
+     "violations": 1,
+     "minPhase": 1,
+     "cascade": 0.9770916334661355,
+     "passes": false
+    }
+   ],
+   "floorsPassed": false
+  },
+  "baseline": {
+   "genes": {
+    "sigma": 1,
+    "vS": 0.8,
+    "drain": 0,
+    "qTh": 4,
+    "qBond": 0.4,
+    "kRep": 200,
+    "eta": 3,
+    "kBond": 30,
+    "rForm": 1.5,
+    "vCap": 5,
+    "kAtt": 1,
+    "rAtt": 3,
+    "gamma": 0.5,
+    "mu": 0.8,
+    "cBond": 1,
+    "valence": 12,
+    "sBreak": 10,
+    "sunFree": 1
+   },
+   "score": 0.9675304994835771,
+   "vector": {
+    "cycles": 3,
+    "minPhase": 1,
+    "robustness": 1,
+    "cascade": 0.9405357543236385
+   },
+   "perSeed": [
+    {
+     "seed": 909,
+     "score": 0.9681325887174027,
+     "cycles": 3,
+     "seq": "FTAWFTAWAWFTAWFTAWFT",
+     "flags": {
+      "invalid": false,
+      "frozen": false,
+      "rigid": false,
+      "monopoly": false,
+      "nan": 0,
+      "outside": 0,
+      "clamps": 1
+     },
+     "violations": 0,
+     "minPhase": 1,
+     "cascade": 0.9385964912280702,
+     "passes": true
+    },
+    {
+     "seed": 1111,
+     "score": 0.9817593034170623,
+     "cycles": 4,
+     "seq": "FTAWFTAWFTAWFTAWFT",
+     "flags": {
+      "invalid": false,
+      "frozen": false,
+      "rigid": false,
+      "monopoly": false,
+      "nan": 0,
+      "outside": 0,
+      "clamps": 1
+     },
+     "violations": 0,
+     "minPhase": 1,
+     "cascade": 0.9382871536523929,
+     "passes": true
+    },
+    {
+     "seed": 1313,
+     "score": 0.9572174046059552,
+     "cycles": 2,
+     "seq": "FTAWAWFTAWFTAWAFTAWFT",
+     "flags": {
+      "invalid": false,
+      "frozen": false,
+      "rigid": false,
+      "monopoly": false,
+      "nan": 0,
+      "outside": 0,
+      "clamps": 1
+     },
+     "violations": 0,
+     "minPhase": 1,
+     "cascade": 0.9447236180904522,
+     "passes": true
+    }
+   ],
+   "floorsPassed": true
+  },
+  "improves": false,
+  "delta": -0.49677006281971625,
+  "fidelity": {
+   "n": 200,
+   "t": 60,
+   "seeds": [
+    909,
+    1111,
+    1313
+   ],
+   "minCycle": 2
+  }
+ },
+ "config": {
+  "seed": 7,
+  "popSize": 16,
+  "fidelity": {
+   "n": 120,
+   "t": 20,
+   "seeds": [
+    11
+   ],
+   "minCycle": 1
+  },
+  "validation": {
+   "n": 200,
+   "t": 40,
+   "seeds": [
+    11,
+    22
+   ],
+   "minCycle": 2
+  }
+ },
+ "heldOut": {
+  "n": 200,
+  "t": 60,
+  "seeds": [
+   909,
+   1111,
+   1313
+  ],
+  "minCycle": 2
+ }
+}

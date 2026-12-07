@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><body><div id="result">PENDING</div>
+<script>
+var n = 0, last = 0;
+function loop(ts){ n++; last = ts; requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+setTimeout(function(){ document.getElementById('result').textContent = 'RAF frames=' + n + ' lastTs=' + Math.round(last); }, 3000);
+</script></body>

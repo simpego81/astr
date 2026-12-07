@@ -1,10 +1,15 @@
 <!doctype html><meta charset="utf-8"><title>view-harness</title>
-<style>/* Transiti — page styles. No remote fonts; system stack only.
-   Contrast: body text #1a1a1a on #f7f7f5 (>4.5:1). */
+<style>/* Transiti — page styles (cycle 002: dark theme on the WHOLE page, D11/D15).
+   No remote fonts; system stack only. Palette contrast (WCAG) checked in Node
+   and in the browser during cycle 002 Step 9 (AC-115/AC-116).
+   Panel #0b0e17, page #05060c, text #e6e9f2, muted #a4abc0, accent #6aa8ff. */
 :root {
-  --fg: #1a1a1a; --bg: #f7f7f5; --panel: #ffffff; --line: #cfcfca;
-  --accent: #0b5fa5; --warn: #8a4b00; --err: #a11212; --ok: #1d6b2f;
-  --natal: #6a3fa0; --trans: #0b5fa5;
+  color-scheme: dark;
+  --fg: #e6e9f2; --bg: #05060c; --panel: #0b0e17; --panel2: #121727; --panel3: #16203a;
+  --line: #2a3142; --ring: #7a82a0; --muted: #a4abc0;
+  --accent: #6aa8ff; --accent-ink: #05060c; --warn: #f0c060; --err: #f08a8a; --ok: #5fd18b;
+  --natal: #b18cff; --trans: #6aa8ff;
+  --notice-bg: #241d08; --notice-line: #6b5a1e; --notice-fg: #f2dfa0;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -16,18 +21,24 @@ body {
 header { padding: 12px 16px 4px; }
 header h1 { font-size: 20px; margin: 0 0 4px; }
 .notice-disclaimer {
-  background: #fff7e0; border: 1px solid #e6c76a; color: #4a3a00;
+  background: var(--notice-bg); border: 1px solid var(--notice-line); color: var(--notice-fg);
   padding: 6px 10px; border-radius: 6px; font-size: 13px; margin: 6px 0;
 }
 main { display: block; padding: 8px 16px 24px; }
+
+/* Two columns (AC-109): wheel on the LEFT, form/summary + table on the right. */
 @media (min-width: 1000px) {
-  main { display: grid; grid-template-columns: minmax(420px, 640px) 1fr; gap: 16px; align-items: start; }
-  #col-input { grid-column: 1 / -1; }
-  #col-wheel { grid-column: 1; } #col-table { grid-column: 2; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 1fr); gap: 14px; align-items: start; }
+  #col-wheel { grid-column: 1; grid-row: 1 / span 2; }
+  #col-input { grid-column: 2; grid-row: 1; }
+  #col-table { grid-column: 2; grid-row: 2; }
 }
-@media (min-width: 1000px) {
-  #ascii-layout-anchor { display: none; }
+@media (max-width: 560px) {
+  main { padding: 8px 4px 24px; }
+  header { padding: 8px 8px 4px; }
+  #col-wheel { padding: 4px; }
 }
+
 section, .card {
   background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
   padding: 12px; margin: 0 0 14px;
@@ -35,11 +46,13 @@ section, .card {
 h2 { font-size: 16px; margin: 0 0 8px; }
 h3 { font-size: 15px; margin: 10px 0 6px; }
 h4 { font-size: 14px; margin: 8px 0 4px; }
-label { display: block; font-size: 13px; margin: 6px 0 2px; }
+label { display: block; font-size: 13px; margin: 6px 0 2px; color: var(--fg); }
 input[type=date], input[type=time], input[type=number], input[type=text], select {
   width: 100%; max-width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
-  font: inherit; background: #fff; color: var(--fg);
+  font: inherit; background: var(--panel2); color: var(--fg); color-scheme: dark;
 }
+input[type=date]::-webkit-calendar-picker-indicator,
+input[type=time]::-webkit-calendar-picker-indicator { filter: invert(0.85); }
 fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 8px 0; padding: 8px; }
 legend { font-size: 13px; padding: 0 4px; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -47,96 +60,145 @@ legend { font-size: 13px; padding: 0 4px; }
 .radios { display: flex; gap: 12px; margin: 4px 0; }
 .tabs { display: flex; gap: 6px; margin: 6px 0; flex-wrap: wrap; }
 .tabs button {
-  flex: 1 1 140px; min-width: 0; padding: 7px 8px; border: 1px solid var(--line); background: #eee;
-  border-radius: 6px; cursor: pointer; font: inherit; white-space: normal;
+  flex: 1 1 140px; min-width: 0; padding: 7px 8px; border: 1px solid var(--line); background: var(--panel2);
+  color: var(--fg); border-radius: 6px; cursor: pointer; font: inherit; white-space: normal;
 }
 @media (max-width: 560px) {
   .row > div { flex: 1 1 100%; }
   .tabs button { flex: 1 1 100%; }
 }
-.tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tabs button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 button.primary {
-  background: var(--accent); color: #fff; border: none; padding: 9px 14px;
-  border-radius: 6px; cursor: pointer; font: inherit; margin-top: 8px;
+  background: var(--accent); color: var(--accent-ink); border: none; padding: 9px 14px;
+  border-radius: 6px; cursor: pointer; font: inherit; margin-top: 8px; font-weight: 600;
 }
-button.ghost { background: #fff; color: var(--fg); border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px; cursor: pointer; font: inherit; }
+button.ghost { background: var(--panel2); color: var(--fg); border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px; cursor: pointer; font: inherit; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .form-errors { color: var(--err); font-size: 13px; min-height: 18px; margin-top: 6px; }
 #banner {
-  background: var(--err); color: #fff; padding: 8px 12px; border-radius: 6px;
+  background: #5a1a16; color: #ffd9d4; padding: 8px 12px; border-radius: 6px;
   margin: 8px 16px; font-weight: 600;
 }
-#verifyBanner { background: #8a1a1a; color: #fff; padding: 8px 12px; border-radius: 6px; margin: 8px 16px; font-weight: 600; }
+#verifyBanner { background: #5a1a16; color: #ffd9d4; padding: 8px 12px; border-radius: 6px; font-weight: 600; margin-bottom: 8px; }
+#btn-verify-exit { margin-bottom: 8px; }
 #staleOverlay {
-  position: fixed; top: 0; left: 0; right: 0; background: repeating-linear-gradient(45deg,#a11212,#a11212 12px,#7d0d0d 12px,#7d0d0d 24px);
-  color: #fff; text-align: center; padding: 6px; font-weight: 700; z-index: 50;
+  position: fixed; top: 0; left: 0; right: 0; background: repeating-linear-gradient(45deg,#6f1c1c,#6f1c1c 12px,#4f1212 12px,#4f1212 24px);
+  color: #ffe2dd; text-align: center; padding: 6px; font-weight: 700; z-index: 50;
 }
 #interpreted { margin: 8px 0 0; }
+#interpreted h3 { font-size: 14px; }
 #interpreted dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 6px 0; font-size: 13px; }
-#interpreted dt { color: #555; }
+#interpreted dt { color: var(--muted); }
 #interpreted dd { margin: 0; font-variant-numeric: tabular-nums; }
-.notes { font-size: 13px; color: #4a3a00; background: #fff7e0; border-radius: 6px; padding: 6px 8px 6px 24px; margin: 6px 0 0; }
-.wheel-wrap { position: relative; width: 100%; max-width: 640px; margin: 0 auto; }
+.notes { font-size: 13px; color: var(--notice-fg); background: var(--notice-bg); border: 1px solid var(--notice-line); border-radius: 6px; padding: 6px 8px 6px 24px; margin: 6px 0 0; }
+
+/* collapsible form (AC-111): same #interpreted record, compact form */
+.form-summary { font-size: 13px; color: var(--fg); background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; margin: 6px 0; }
+.form-summary dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 4px 0 0; }
+.form-summary dt { color: var(--muted); }
+.form-summary dd { margin: 0; font-variant-numeric: tabular-nums; }
+.form-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+#col-input.collapsed form, #col-input.collapsed .small { display: none; }
+#col-input.collapsed #formSummary { display: block; }
+#formSummary[hidden] { display: none; }
+.dirty { display: block; color: var(--warn); font-size: 13px; font-weight: 600; margin: 4px 0; }
+
+/* ---- Wheel + decorative canvas (C2/C9) ---- */
+.wheel-stage { position: relative; width: 100%; max-width: 640px; margin: 0 auto; }
+@media (min-width: 1000px) {
+  /* AC-109: the wheel must fit in the first screen at 1280x720 and 1366x630.
+     The panel heading is dropped in the two-column layout to free vertical
+     space; the legend and the controls stay. */
+  #col-wheel > h2 { display: none; }
+  .wheel-stage { width: min(100%, calc(100vh - 160px)); aspect-ratio: 1 / 1; }
+}
+.wheel-wrap { position: relative; width: 100%; }
+#col-wheel .wheel-stage > #fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+#col-wheel .wheel-stage > .wheel-wrap { position: relative; z-index: 1; }
 svg.wheel { width: 100%; height: auto; display: block; }
-.sign-sector { fill: #f0f0ee; stroke: #c4c4be; stroke-width: 1; }
-.sign-sector.alt { fill: #e7e7e3; }
-.sign-label { fill: #333; font-size: 11px; text-anchor: middle; dominant-baseline: middle; }
+
+.ring { fill: none; stroke: var(--ring); }
+.ring-sign-out { stroke-width: 1.5; }
+.ring-sign-in { stroke-width: 1; }
+.ring-sep { stroke-width: 1.5; }
+
+.sign-sector { stroke-width: 1; }
+.sign-label { font-size: 11px; text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: var(--panel); stroke-width: 2.5px; font-weight: 600; }
 .sign-name { font-size: 11px; }
+.sign-glyph { font-size: 16px; }
 .glyph { font-family: "Segoe UI Symbol", "Noto Sans Symbols2", "Noto Sans Symbols", "DejaVu Sans", sans-serif; font-variant-emoji: text; }
-.house-cusp { stroke: #9a9a94; stroke-width: 1; stroke-dasharray: 4 3; }
-.house-cusp.angle { stroke: #555; stroke-width: 1.5; stroke-dasharray: none; }
-.house-num { fill: #777; font-size: 10px; text-anchor: middle; dominant-baseline: middle; }
+
+.house-cusp { stroke: var(--ring); stroke-width: 1; stroke-dasharray: 4 3; }
+.house-cusp.angle { stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: none; }
+.house-num { fill: var(--muted); font-size: 10px; text-anchor: middle; dominant-baseline: middle; }
+
 .stem { stroke-width: 1; }
 .natal-stem { stroke: var(--natal); }
 .trans-stem { stroke: var(--trans); }
+.ref-dot { stroke: none; }
+.natal-ref { fill: var(--natal); }
+.trans-ref { fill: var(--trans); }
+
+.marker { cursor: pointer; }
 .marker .disc { stroke-width: 2; }
-.natal-marker .disc { fill: #efe6fb; stroke: var(--natal); }
-.trans-marker .disc { fill: #e2eefb; stroke: var(--trans); }
+.natal-marker .disc { fill: var(--panel3); stroke: var(--natal); }
+.trans-marker .disc { fill: #1c1730; stroke: var(--trans); }
 .trans-marker.retro .disc { stroke-dasharray: 3 2; }
-.disc-num { font-size: 8px; text-anchor: middle; dominant-baseline: central; fill: #222; }
+.disc-glyph { font-size: 20px; text-anchor: middle; dominant-baseline: central; fill: var(--fg); }
+.marker:hover .disc, .marker:focus .disc { stroke-width: 3.5; }
+
+.angle-tick .tick { stroke: var(--fg); stroke-width: 1.5; }
+.angle-label { fill: var(--fg); font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+
 .aspect-line .asp-main { fill: none; }
-.asp-congiunzione .asp-main { stroke: #b3470f; }
-.asp-sestile .asp-main { stroke: #176b3a; }
-.asp-quadrato .asp-main { stroke: #a11212; }
-.asp-trigono .asp-main { stroke: #0b5fa5; }
-.asp-opposizione .asp-main { stroke: #6a3fa0; }
-.aspect-line.tight .asp-main { stroke-width: 6 !important; }
-.aspect-line { opacity: 0.85; cursor: pointer; }
-.aspect-line.selected { opacity: 1; }
-.asp-label { font-size: 9px; fill: #444; text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: #fff; stroke-width: 2; }
-.wheel-empty-note { font-size: 16px; fill: #444; text-anchor: middle; }
-body.has-selection .aspect-line { opacity: 0.18; }
-body.has-selection .aspect-line.selected { opacity: 1; }
-.empty-state { padding: 24px 12px; text-align: center; color: #444; font-size: 15px; border: 1px dashed var(--line); border-radius: 6px; }
+.asp-label { font-size: 12px; fill: var(--fg); text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; }
+.aspect-line { cursor: pointer; }
+.aspect-line.selected { opacity: 1 !important; }
+body.has-selection .aspect-line { opacity: 0.18 !important; }
+body.has-selection .aspect-line.selected { opacity: 1 !important; }
+body.has-selection .aspect-line.hovered { opacity: 1 !important; }
+.aspect-line.hovered { opacity: 1 !important; }
+.wheel-empty-note { font-size: 16px; fill: var(--muted); text-anchor: middle; }
+.empty-state { padding: 24px 12px; text-align: center; color: var(--muted); font-size: 15px; border: 1px dashed var(--line); border-radius: 6px; }
+
+.fx-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0 0; }
+
 .table-scroll { max-height: 560px; overflow: auto; }
 table.transits { width: 100%; border-collapse: collapse; font-size: 13px; }
 table.transits th, table.transits td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
-table.transits th { background: #eee; position: sticky; top: 0; }
+table.transits th { background: var(--panel2); position: sticky; top: 0; }
 tr.transit-row { cursor: pointer; }
-tr.transit-row.tight { background: #fff3d6; }
-tr.transit-row.selected { outline: 3px solid var(--accent); background: #e2eefb; }
+tr.transit-row.tight { background: rgba(255,150,70,0.14); }
+tr.transit-row.selected { outline: 3px solid var(--accent); background: rgba(106,168,255,0.16); }
 tr.transit-row:focus { outline: 2px solid var(--accent); }
-.cell-num { display: inline-block; min-width: 16px; height: 16px; line-height: 16px; text-align: center; border-radius: 50%; background: #dfe8f5; border: 1px solid var(--trans); font-size: 10px; margin-right: 2px; }
 .cell-name { font-weight: 600; }
-.cell-house { color: #666; }
+.cell-house { color: var(--muted); }
 .cell-desc { min-width: 220px; }
-.notice { background: #fff7e0; border: 1px solid #e6c76a; border-radius: 6px; padding: 4px 8px; margin-bottom: 6px; font-size: 13px; }
+.notice { background: var(--notice-bg); border: 1px solid var(--notice-line); border-radius: 6px; padding: 4px 8px; margin-bottom: 6px; font-size: 13px; color: var(--notice-fg); }
 #descpanel { } #descpanel p { margin: 4px 0 0; }
-.legend-list, .legend-aspects, .legend-bodies, .legend-signs { list-style: none; margin: 4px 0; padding: 0; font-size: 12px; }
-.legend-bodies, .legend-signs { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.legend-bodies li, .legend-signs li { white-space: nowrap; }
+
+.legend-list, .legend-aspects, .legend-bodies, .legend-zodiac, .legend-strength { list-style: none; margin: 4px 0; padding: 0; font-size: 12px; color: var(--fg); }
+.legend-bodies, .legend-zodiac { display: flex; flex-direction: column; gap: 4px; }
+.legend-zodiac li { white-space: normal; }
+.legend-bodies li { white-space: nowrap; }
 .legend-aspects li { display: flex; align-items: center; gap: 6px; }
 .legend-key { font-weight: 700; }
-.trans-key { color: var(--trans); } .natal-key { color: var(--natal); }
 .legend-sample { flex: 0 0 60px; }
-.legend-sample line { stroke: #333; fill: none; }
-footer { padding: 12px 16px 40px; font-size: 12px; color: #555; }
+.legend-sample line { fill: none; }
+.el-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; border: 1px solid var(--line); }
+
+footer { padding: 12px 16px 40px; font-size: 12px; color: var(--muted); }
 footer h3 { font-size: 13px; }
+footer a { color: var(--accent); }
 .orb-table { border-collapse: collapse; font-size: 12px; margin-top: 4px; }
 .orb-table td, .orb-table th { border: 1px solid var(--line); padding: 2px 6px; }
-.small { font-size: 12px; color: #555; }</style>
+.small { font-size: 12px; color: var(--muted); }</style>
 <body style="width:1280px">
 <div id="wheelHost" style="width:640px;height:640px"></div>
 <div id="tableHost"></div>
+<div id="houseWheel" style="width:640px;height:640px"></div>
+<div id="cornerWheel" style="width:640px;height:640px"></div>
+<div id="spreadWheel" style="width:640px;height:640px"></div>
 <div id="emptyWheel" style="width:640px;height:640px"></div>
 <div id="emptyTable"></div>
 <div id="result">pending</div>
@@ -428,25 +490,51 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
     { key: 'Pesci',       glyph: '\u2653', start: 330 }
   ];
 
+  /* --- Element / mode taxonomy (cycle 002, D9/D10) ----------------------- *
+   * One source of truth for element colour (AC-105a) and mode. Index order is
+   * the real zodiacal order: Ariete fuoco, Toro terra, Gemelli aria, Cancro
+   * acqua, ... (element = sign index % 4) and Ariete cardinale, Toro fissa,
+   * Gemelli mutevole, ... (mode = sign index % 3). rgb = fill/outline colour;
+   * ink = the colour used for TEXT on the sector fill (WCAG-checked on the
+   * dark panel, cycle 002 Step 7).                                         */
+  var ELEMENTS = [
+    { key: 'fuoco', label: 'Fuoco', rgb: [255, 75, 30],  ink: [255, 75, 30]  },
+    { key: 'terra', label: 'Terra', rgb: [120, 155, 65], ink: [120, 155, 65] },
+    { key: 'aria',  label: 'Aria',  rgb: [255, 225, 70], ink: [255, 225, 70] },
+    { key: 'acqua', label: 'Acqua', rgb: [60, 110, 255], ink: [89, 132, 255] }
+  ];
+  var MODES = [
+    { key: 'cardinale', label: 'Cardinale' },
+    { key: 'fissa',     label: 'Fissa' },
+    { key: 'mutevole',  label: 'Mutevole' }
+  ];
+  /* Attach element/mode index to every sign from the single order above. */
+  for (var _si = 0; _si < SIGNS.length; _si++) {
+    SIGNS[_si].element = _si % 4;
+    SIGNS[_si].mode = _si % 3;
+  }
+
   /* --- Transiting bodies (10) -------------------------------------------- */
-  /* num = the stable disc number used on the wheel (Explorer Alt 3).        */
+  /* D10 (cycle 002): the 1-10 disc numbers are gone; the body glyph is the
+   * marker in the wheel and the table (AC-101/AC-102).                     */
   var BODIES = [
-    { key: 'Sole',     glyph: '\u2609', num: 1  },
-    { key: 'Luna',     glyph: '\u263D', num: 2  },
-    { key: 'Mercurio', glyph: '\u263F', num: 3  },
-    { key: 'Venere',   glyph: '\u2640', num: 4  },
-    { key: 'Marte',    glyph: '\u2642', num: 5  },
-    { key: 'Giove',    glyph: '\u2643', num: 6  },
-    { key: 'Saturno',  glyph: '\u2644', num: 7  },
-    { key: 'Urano',    glyph: '\u2645', num: 8  },
-    { key: 'Nettuno',  glyph: '\u2646', num: 9  },
-    { key: 'Plutone',  glyph: '\u2647', num: 10 }
+    { key: 'Sole',     glyph: '\u2609' },
+    { key: 'Luna',     glyph: '\u263D' },
+    { key: 'Mercurio', glyph: '\u263F' },
+    { key: 'Venere',   glyph: '\u2640' },
+    { key: 'Marte',    glyph: '\u2642' },
+    { key: 'Giove',    glyph: '\u2643' },
+    { key: 'Saturno',  glyph: '\u2644' },
+    { key: 'Urano',    glyph: '\u2645' },
+    { key: 'Nettuno',  glyph: '\u2646' },
+    { key: 'Plutone',  glyph: '\u2647' }
   ];
 
   /* --- Natal-only points (when birth time is known) ---------------------- */
+  /* AC/MC are NOT discs (D18): they are labelled ticks. Their label is text. */
   var POINTS = [
-    { key: 'Ascendente',  glyph: 'AC', num: 11 },
-    { key: 'Medio Cielo', glyph: 'MC', num: 12 }
+    { key: 'Ascendente',  glyph: 'AC' },
+    { key: 'Medio Cielo', glyph: 'MC' }
   ];
 
   /* --- Ptolemaic aspects (A7) -------------------------------------------- */
@@ -640,6 +728,8 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
   }
   Astr.data = {
     SIGNS: SIGNS,
+    ELEMENTS: ELEMENTS,
+    MODES: MODES,
     BODIES: BODIES,
     POINTS: POINTS,
     ASPECTS: ASPECTS,
@@ -1317,6 +1407,12 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
  * Text -> textContent. Attributes -> setAttribute with validated values.
  * Elements -> createElement / createElementNS. innerHTML / insertAdjacentHTML
  * are never used with a variable. This file also never uses them at all.
+ *
+ * CYCLE 002 (D9/D10/D18): three DRAWN concentric bands — from the inside,
+ * natal ring, transit ring, sign band. Every body (natal and transiting) is a
+ * disc WITH its planetary glyph (no 1-10 numbers). Asc/MC are labelled ticks,
+ * not discs. Sign sectors carry their element colour + a tangent label, and an
+ * element/mode legend (AC-105a/b/c, AC-103, AC-104, AC-136, AC-137, AC-139).
  * ========================================================================== */
 (function (Astr) {
   'use strict';
@@ -1326,12 +1422,19 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
   var SVGNS = 'http://www.w3.org/2000/svg';
 
   var CX = 320, CY = 320;
-  var R_SIGN_OUT = 300, R_SIGN_IN = 252;
-  var R_TRANSIT = 176, R_NATAL = 96, LANE_STEP = 19, LANE_CAP = 4;
-  var DISC_R = 8;
+  var R_SIGN_OUT = 300, R_SIGN_IN = 246;
+  var R_REF_TRANSIT = 246;   /* stem inner end / reference circle (AC-104) */
+  var R_REF_NATAL = 152;     /* separator circle (AC-103) */
+  var R_LABEL_SIGN = 273;    /* sign-label radius (band centre) */
+  var DISC_R = 14;           /* disc diameter 28 */
+  var LANE_STEP = 30;
+  var TRANSIT_LANES = [229, 199, 169];   /* lane 0 nearest R_REF_TRANSIT */
+  var NATAL_LANES = [135, 105, 75];
+  var LANE_DMIN = 29;        /* min centre distance in one lane (< LANE_STEP) */
+  var R_TICK_ACMC = 152;     /* AC/MC tick centre (on the separator) */
 
-  /* aspect visual style: each aspect is distinguishable WITHOUT colour.
-   * (dash pattern + width + a text label). */
+  /* aspect visual style: each aspect is distinguishable WITHOUT colour
+   * (dash pattern + width + a text label). Opacity encodes strength (AC-139). */
   var ASPECT_STYLE = {
     'congiunzione': { dash: '', w: 3.5, label: 'cong' },
     'sestile': { dash: '7 5', w: 2, label: 'sest' },
@@ -1339,6 +1442,13 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
     'trigono': { dash: '11 4 2 4', w: 2, label: 'trig' },
     'opposizione': { dash: '', w: 2, label: 'opp', double: true }
   };
+  var ASPECT_RGB = {
+    'congiunzione': 'rgb(255,150,70)', 'sestile': 'rgb(80,210,130)',
+    'quadrato': 'rgb(255,130,130)', 'trigono': 'rgb(95,175,255)',
+    'opposizione': 'rgb(200,150,255)'
+  };
+  function tierOf(orb) { return orb <= 0.5 ? 'strong' : (orb <= 1.5 ? 'medium' : 'weak'); }
+  function tierOpacity(t) { return t === 'strong' ? 1 : (t === 'medium' ? 0.75 : 0.55); }
 
   function svg(tag, attrs) {
     var e = document.createElementNS(SVGNS, tag);
@@ -1351,6 +1461,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
     return e;
   }
   function txt(node, s) { node.textContent = s; return node; }
+  function cssRgb(rgb) { return 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')'; }
 
   function norm360(x) { var y = x % 360; return y < 0 ? y + 360 : y; }
 
@@ -1361,30 +1472,93 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
 
   /* screen angle for a longitude, given the rotation offset (Asc on the left) */
   function thetaFor(lon, rot) { return 180 + (norm360(lon) - rot); }
+  /* inverse of thetaFor: the longitude at a screen angle (single definition) */
+  function lonAtTheta(theta, rot) { return norm360(rot + theta - 180); }
+  /* rotation offset from a Snapshot (single definition of `rot`) */
+  function rotOf(snap) { return snap && snap.houses ? snap.houses.asc : 0; }
 
-  /* deterministic radial-lane de-overlap (Explorer Alt 2, capped X2.2):
-   * items keep their true longitude (only radius changes). Same input -> same
-   * layout, so no flicker across refreshes (AC-59/AC-61). */
-  function assignLanes(items, minGapDeg) {
-    var sorted = items.slice().sort(function (a, b) { return a.lon - b.lon; });
-    var lanes = []; /* lanes[i] = sorted list of longitudes in that lane */
-    var byId = {};
-    for (var i = 0; i < sorted.length; i++) {
-      var it = sorted[i];
-      var placed = -1;
-      for (var L = 0; L < LANE_CAP; L++) {
-        if (!lanes[L]) { lanes[L] = []; }
-        var conflict = false;
-        for (var j = 0; j < lanes[L].length; j++) {
-          var d = Math.abs(((it.lon - lanes[L][j]) % 360 + 540) % 360 - 180);
-          if (d < minGapDeg) { conflict = true; break; }
+  /* deterministic radial-lane de-overlap with angular distribution
+   * (cycle 002, Geometry AC-137): clusters are detected by proximity at the
+   * lane-0 gap, members are spread round-robin across lanes, then each lane is
+   * spread circularly (clusters centred on their barycentre, minimum angle).
+   * Items keep a STEM at their true longitude; only the disc moves. Same input
+   * -> same layout (AC-59/AC-61). */
+  function gapDeg(r, d) { return 2 * Math.asin(Math.min(1, d / (2 * r))) * 180 / Math.PI; }
+
+  function spreadPos(lons, gap) {
+    var n = lons.length; if (!n) { return { pos: [], ok: true }; }
+    var idx = [], i;
+    for (i = 0; i < n; i++) { idx.push(i); }
+    idx.sort(function (a, b) { return lons[a] - lons[b]; });
+    var s = idx.map(function (k) { return lons[k]; });
+    var bi = 0, bg = -1;
+    for (i = 0; i < n; i++) { var g = ((s[(i + 1) % n] - s[i]) + 360) % 360; if (g === 0) { g = 360; } if (g > bg) { bg = g; bi = i; } }
+    var order = [];
+    for (var k2 = 1; k2 <= n; k2++) { order.push((bi + k2) % n); }
+    var base = s[order[0]];
+    var x = order.map(function (o) { return ((s[o] - base) % 360 + 360) % 360; });
+    var cl = x.map(function (v, ii) { return { first: ii, cnt: 1, sum: v, pos: v }; });
+    function place(c) { c.pos = c.sum / c.cnt - (c.cnt - 1) * gap / 2; }
+    var changed = true;
+    while (changed) {
+      changed = false;
+      for (var m = 0; m + 1 < cl.length; m++) {
+        var a = cl[m], b = cl[m + 1];
+        if (b.pos - (a.pos + (a.cnt - 1) * gap) < gap - 1e-9) {
+          var mg = { first: a.first, cnt: a.cnt + b.cnt, sum: a.sum + b.sum, pos: 0 };
+          place(mg); cl.splice(m, 2, mg); changed = true; break;
         }
-        if (!conflict) { lanes[L].push(it.lon); placed = L; break; }
       }
-      if (placed < 0) { placed = LANE_CAP - 1; if (!lanes[placed]) { lanes[placed] = []; } lanes[placed].push(it.lon); }
-      byId[it.id] = placed;
     }
+    var out = new Array(n), ok = true, end = -1e9;
+    for (var c2 = 0; c2 < cl.length; c2++) {
+      var cc = cl[c2];
+      for (var j = 0; j < cc.cnt; j++) {
+        var p = cc.pos + j * gap; var kk = cc.first + j;
+        out[idx[order[kk]]] = norm360(base + p);
+        if (p - end < gap - 1e-6) { ok = false; }
+        end = p;
+      }
+    }
+    var last = cl[cl.length - 1];
+    if ((last.pos + (last.cnt - 1) * gap) - cl[0].pos > 360 - gap) { ok = false; }
+    return { pos: out, ok: ok };
+  }
+
+  /* items: [{id, lon}]. lanes: array of radii (lane 0 nearest the reference). */
+  function assignLanes(items, lanes) {
+    var L = lanes.length, n = items.length, byId = {};
+    if (!n) { return byId; }
+    var idx = [], i;
+    for (i = 0; i < n; i++) { idx.push(i); }
+    idx.sort(function (a, b) { return items[a].lon - items[b].lon; });
+    var g0 = gapDeg(lanes[0], LANE_DMIN);
+    var lane = new Array(n); for (i = 0; i < n; i++) { lane[i] = 0; }
+    var run = [];
+    function flush() { if (run.length > 1) { for (var q = 0; q < run.length; q++) { lane[run[q]] = q % L; } } run = []; }
+    for (var k = 0; k < n; k++) {
+      var id = idx[k];
+      if (run.length && ((items[id].lon - items[run[run.length - 1]].lon) + 360) % 360 >= g0) { flush(); }
+      run.push(id);
+    }
+    flush();
+    var ang = new Array(n);
+    for (var l = 0; l < L; l++) {
+      var members = [];
+      for (i = 0; i < n; i++) { if (lane[i] === l) { members.push(i); } }
+      var r = spreadPos(members.map(function (ii) { return items[ii].lon; }), gapDeg(lanes[l], LANE_DMIN));
+      for (var mm = 0; mm < members.length; mm++) { ang[members[mm]] = r.pos[mm]; }
+    }
+    for (i = 0; i < n; i++) { byId[items[i].id] = { lane: lane[i], r: lanes[lane[i]], ang: ang[i] }; }
     return byId;
+  }
+
+  /* tangent rotation for a circumferential label (readable, flipped in the
+   * lower half). Derived and validated in Step 3 bis (AC-105c). */
+  function tangentDeg(thetaDeg) {
+    var t = ((-(thetaDeg) + 90) % 360 + 360) % 360;
+    if (t > 90 && t < 270) { t -= 180; }
+    return t;
   }
 
   function wheelEmpty(message) {
@@ -1395,12 +1569,24 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
     return frag;
   }
 
+  function bodyGlyph(key) {
+    var b = D.BODY_BY_KEY[key];
+    if (b) { return b.glyph + '\uFE0E'; }
+    if (key === 'Ascendente') { return 'AC'; }
+    if (key === 'Medio Cielo') { return 'MC'; }
+    return '?';
+  }
+  function elementColorOf(lon, rot) {
+    var idx = Math.floor(norm360(lonAtTheta(thetaFor(lon, rot), rot)) / 30) % 12;
+    return D.ELEMENTS[D.SIGNS[(idx + 12) % 12].element];
+  }
+
   /* ---- Wheel ------------------------------------------------------------- */
   function renderWheel(snap, selectionId) {
     if (!snap || snap.status !== 'ok') {
       return wheelEmpty('Diagramma non disponibile: ' + ((snap && snap.reason) || 'errore di calcolo'));
     }
-    var rot = snap.houses ? snap.houses.asc : 0;
+    var rot = rotOf(snap);
 
     var s = svg('svg', {
       'class': 'wheel', viewBox: '0 0 640 640', role: 'img',
@@ -1408,37 +1594,57 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
     });
     s.appendChild(txt(svg('title'), 'Ruota dei transiti'));
 
-    /* sign band */
+    /* sign band sectors: element fill + tangent name+glyph label */
     for (var i = 0; i < 12; i++) {
       var sg = D.SIGNS[i];
+      var el = D.ELEMENTS[sg.element], md = D.MODES[sg.mode];
       var a0 = thetaFor(sg.start, rot), a1 = thetaFor(sg.start + 30, rot);
       var p0 = polar(R_SIGN_OUT, a0), p1 = polar(R_SIGN_OUT, a1);
       var p2 = polar(R_SIGN_IN, a1), p3 = polar(R_SIGN_IN, a0);
-      var large = 0; /* 30 deg < 180 */
       var dpath = 'M ' + p0.x + ' ' + p0.y +
-                  ' A ' + R_SIGN_OUT + ' ' + R_SIGN_OUT + ' 0 ' + large + ' 0 ' + p1.x + ' ' + p1.y +
+                  ' A ' + R_SIGN_OUT + ' ' + R_SIGN_OUT + ' 0 0 0 ' + p1.x + ' ' + p1.y +
                   ' L ' + p2.x + ' ' + p2.y +
-                  ' A ' + R_SIGN_IN + ' ' + R_SIGN_IN + ' 0 ' + large + ' 1 ' + p3.x + ' ' + p3.y + ' Z';
-      s.appendChild(svg('path', { 'class': 'sign-sector' + (i % 2 ? ' alt' : ''), d: dpath }));
-      var mid = polar((R_SIGN_OUT + R_SIGN_IN) / 2, thetaFor(sg.start + 15, rot));
-      var lab = svg('text', { 'class': 'sign-label', x: mid.x, y: mid.y });
-      /* Sign NAME (Latin text) is the reliable label (AC-58); glyph secondary. */
+                  ' A ' + R_SIGN_IN + ' ' + R_SIGN_IN + ' 0 0 1 ' + p3.x + ' ' + p3.y + ' Z';
+      var sector = svg('path', {
+        'class': 'sign-sector el-' + sg.element,
+        d: dpath,
+        'data-sign': sg.key,
+        'data-element': el.key,
+        'data-mode': md.key
+      });
+      sector.style.fill = 'rgba(' + el.rgb[0] + ',' + el.rgb[1] + ',' + el.rgb[2] + ',0.18)';
+      sector.style.stroke = cssRgb(el.rgb);
+      sector.appendChild(txt(svg('title'), sg.key + ' \u2014 ' + el.key + ' \u00b7 ' + md.key));
+      s.appendChild(sector);
+
+      var thetaM = thetaFor(sg.start + 15, rot);
+      var mid = polar(R_LABEL_SIGN, thetaM);
+      var lab = svg('text', {
+        'class': 'sign-label',
+        x: mid.x, y: mid.y,
+        transform: 'rotate(' + tangentDeg(thetaM).toFixed(2) + ' ' + mid.x.toFixed(2) + ' ' + mid.y.toFixed(2) + ')',
+        'aria-label': sg.key + ' \u2014 ' + el.key + ' \u00b7 ' + md.key
+      });
+      lab.style.fill = cssRgb(el.ink);
       lab.appendChild(txt(svg('tspan', { 'class': 'sign-name' }), sg.key));
-      var gl = svg('tspan', { 'class': 'glyph sign-glyph', dx: '4' });
-      txt(gl, sg.glyph + '\uFE0E');
-      lab.appendChild(gl);
+      lab.appendChild(txt(svg('tspan', { 'class': 'glyph sign-glyph', dx: '4' }), sg.glyph + '\uFE0E'));
       s.appendChild(lab);
     }
+
+    /* drawn reference circles (AC-103): band inner edge, separator, band outer */
+    s.appendChild(svg('circle', { 'class': 'ring ring-sign-in', cx: CX, cy: CY, r: R_SIGN_IN }));
+    s.appendChild(svg('circle', { 'class': 'ring ring-sep', cx: CX, cy: CY, r: R_REF_NATAL }));
+    s.appendChild(svg('circle', { 'class': 'ring ring-sign-out', cx: CX, cy: CY, r: R_SIGN_OUT }));
 
     /* house cusps (when known) */
     if (snap.houses) {
       for (var h = 1; h <= 12; h++) {
         var lon = snap.houses.cusps[h];
         var th = thetaFor(lon, rot);
-        var pa = polar(R_NATAL - 36, th), pb = polar(R_SIGN_IN, th);
+        var pa = polar(R_NATAL_LANE_LAST(), th), pb = polar(R_SIGN_IN, th);
         s.appendChild(svg('line', { 'class': 'house-cusp' + (h === 1 || h === 10 ? ' angle' : ''),
                                     x1: pa.x, y1: pa.y, x2: pb.x, y2: pb.y }));
-        var pl = polar(46, th);
+        var pl = polar(44, th);
         var hl = svg('text', { 'class': 'house-num', x: pl.x, y: pl.y });
         txt(hl, String(h));
         s.appendChild(hl);
@@ -1447,36 +1653,66 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
 
     /* lanes for transit and natal markers */
     var transItems = snap.transiting.map(function (b) { return { id: b.key, lon: b.lon, body: b }; });
-    var natalItems = snap.natalPoints.map(function (n) { return { id: n.key, lon: n.lon, pt: n }; });
-    var tLane = assignLanes(transItems, 11);
-    var nLane = assignLanes(natalItems, 11);
+    var natalItems = [];
+    for (var nq = 0; nq < snap.natalPoints.length; nq++) {
+      var np = snap.natalPoints[nq];
+      if (np.key === 'Ascendente' || np.key === 'Medio Cielo') { continue; } /* ticks, not discs (D18) */
+      natalItems.push({ id: np.key, lon: np.lon, pt: np });
+    }
+    var tLane = assignLanes(transItems, TRANSIT_LANES);
+    var nLane = assignLanes(natalItems, NATAL_LANES);
 
     var posOf = {}; /* id -> {x,y,lon,r} for line drawing */
 
     /* natal markers (inner ring) */
     for (var ni = 0; ni < natalItems.length; ni++) {
-      var nit = natalItems[ni];
-      var nnum = D.BODY_BY_KEY[nit.id] ? D.BODY_BY_KEY[nit.id].num : (nit.id === 'Ascendente' ? 11 : 12);
-      var nrad = R_NATAL + nLane[nit.id] * LANE_STEP;
+      var nit = natalItems[ni], nl = nLane[nit.id];
       var nth = thetaFor(nit.lon, rot);
-      s.appendChild(svg('line', { 'class': 'stem natal-stem', x1: polar(R_NATAL, nth).x, y1: polar(R_NATAL, nth).y, x2: polar(nrad, nth).x, y2: polar(nrad, nth).y }));
-      var np = polar(nrad, nth);
-      posOf['N:' + nit.id] = { x: np.x, y: np.y, lon: nit.lon, r: nrad };
-      s.appendChild(natalDisc(np, nnum, nit.id));
+      s.appendChild(svg('line', { 'class': 'stem natal-stem', 'data-point-id': nit.id,
+        'data-true-lon': String(nit.lon),
+        x1: polar(R_REF_NATAL, nth).x, y1: polar(R_REF_NATAL, nth).y,
+        x2: polar(nl.r, thetaFor(nl.ang, rot)).x, y2: polar(nl.r, thetaFor(nl.ang, rot)).y }));
+      s.appendChild(refDot(R_REF_NATAL, nth, 'natal'));
+      var npp = polar(nl.r, thetaFor(nl.ang, rot));
+      posOf['N:' + nit.id] = { x: npp.x, y: npp.y, lon: nit.lon, r: nl.r };
+      s.appendChild(disc(npp, nit.id, 'natal', nit.lon, false));
     }
 
     /* transit markers (outer ring) */
     for (var ti = 0; ti < transItems.length; ti++) {
-      var tit = transItems[ti];
-      var b = tit.body;
-      var bnum = D.BODY_BY_KEY[tit.id].num;
-      var trad = R_TRANSIT + tLane[tit.id] * LANE_STEP;
+      var tit = transItems[ti], tl = tLane[tit.id], b = tit.body;
       var tth = thetaFor(tit.lon, rot);
-      s.appendChild(svg('line', { 'class': 'stem trans-stem', x1: polar(R_TRANSIT, tth).x, y1: polar(R_TRANSIT, tth).y, x2: polar(trad, tth).x, y2: polar(trad, tth).y }));
-      var tp = polar(trad, tth);
-      posOf['B:' + tit.id] = { x: tp.x, y: tp.y, lon: tit.lon, r: trad };
-      var disc = transDisc(tp, bnum, tit.id, b.retro, b.lon);
-      s.appendChild(disc);
+      s.appendChild(svg('line', { 'class': 'stem trans-stem', 'data-body-id': tit.id,
+        'data-true-lon': String(tit.lon),
+        x1: polar(R_REF_TRANSIT, tth).x, y1: polar(R_REF_TRANSIT, tth).y,
+        x2: polar(tl.r, thetaFor(tl.ang, rot)).x, y2: polar(tl.r, thetaFor(tl.ang, rot)).y }));
+      s.appendChild(refDot(R_REF_TRANSIT, tth, 'trans'));
+      var tpp = polar(tl.r, thetaFor(tl.ang, rot));
+      posOf['B:' + tit.id] = { x: tpp.x, y: tpp.y, lon: tit.lon, r: tl.r };
+      s.appendChild(disc(tpp, tit.id, 'trans', tit.lon, b.retro));
+    }
+
+    /* Asc / MC : labelled ticks on the separator, no disc (D18/AC-136) */
+    if (snap.houses) {
+      var angPoints = [['Ascendente', snap.houses.asc], ['Medio Cielo', snap.houses.mc]];
+      for (var ap = 0; ap < angPoints.length; ap++) {
+        var key = angPoints[ap][0], alon = angPoints[ap][1];
+        var ath = thetaFor(alon, rot);
+        var t0 = polar(R_TICK_ACMC - 2.5, ath), t1 = polar(R_TICK_ACMC + 2.5, ath);
+        var g = svg('g', { 'class': 'angle-tick', 'data-point-id': key });
+        g.appendChild(svg('line', { 'class': 'tick', x1: t0.x, y1: t0.y, x2: t1.x, y2: t1.y }));
+        /* label outside the sign band (AC-136) */
+        var label = key === 'Ascendente' ? 'AC' : 'MC';
+        var hw = label.length * 7.5, hh = 6.5;
+        var rc = R_SIGN_OUT + 1 + hw * Math.abs(Math.cos(ath * Math.PI / 180)) + hh * Math.abs(Math.sin(ath * Math.PI / 180));
+        var lp = polar(rc, ath);
+        var lt = svg('text', { 'class': 'angle-label', x: lp.x, y: lp.y });
+        txt(lt, label);
+        g.appendChild(lt);
+        g.appendChild(txt(svg('title'), key + ' ' + F.signDegree(alon).text));
+        s.appendChild(g);
+        posOf['N:' + key] = { x: polar(R_TICK_ACMC, ath).x, y: polar(R_TICK_ACMC, ath).y, lon: alon, r: R_TICK_ACMC };
+      }
     }
 
     /* aspect lines */
@@ -1491,29 +1727,35 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
       var tr = snap.transits[k];
       var pB = posOf['B:' + tr.body], pN = posOf['N:' + tr.natal];
       if (!pB || !pN) { continue; }
-      var st = ASPECT_STYLE[tr.aspect];
-      var g = svg('g', {
-        'class': 'aspect-line asp-' + tr.aspect + (tr.orb <= 0.5 ? ' tight' : '') +
+      var st = ASPECT_STYLE[tr.aspect], tier = tierOf(tr.orb);
+      var g2 = svg('g', {
+        'class': 'aspect-line asp-' + tr.aspect + ' tier-' + tier + (tr.orb <= 0.5 ? ' tight' : '') +
                  (selectionId === tr.id ? ' selected' : ''),
         'data-transit-id': tr.id,
         'data-orb': tr.orb.toFixed(4),
-        'data-desc-id': tr.natal + '|' + tr.body
+        'data-desc-id': tr.natal + '|' + tr.body,
+        'data-line-body': tr.body,
+        'data-line-natal': tr.natal,
+        'data-tier': tier
       });
-      g.appendChild(svg('line', { 'class': 'asp-main', x1: pB.x, y1: pB.y, x2: pN.x, y2: pN.y,
-                                  'stroke-width': st.w, 'stroke-dasharray': st.dash }));
+      g2.style.opacity = String(tierOpacity(tier));
+      var col = ASPECT_RGB[tr.aspect];
+      var main = svg('line', { 'class': 'asp-main', x1: pB.x, y1: pB.y, x2: pN.x, y2: pN.y,
+                               'stroke-width': st.w, 'stroke-dasharray': st.dash });
+      main.style.stroke = col;
+      g2.appendChild(main);
       if (st.double) {
-        /* opposition: a parallel offset line so it is distinct even in greyscale */
         var dx = pN.y - pB.y, dy = -(pN.x - pB.x);
         var len = Math.sqrt(dx * dx + dy * dy) || 1; dx = dx / len * 3; dy = dy / len * 3;
-        g.appendChild(svg('line', { 'class': 'asp-main', x1: pB.x + dx, y1: pB.y + dy, x2: pN.x + dx, y2: pN.y + dy,
-                                    'stroke-width': st.w, 'stroke-dasharray': st.dash }));
+        var par = svg('line', { 'class': 'asp-main', x1: pB.x + dx, y1: pB.y + dy, x2: pN.x + dx, y2: pN.y + dy,
+                                'stroke-width': st.w, 'stroke-dasharray': st.dash });
+        par.style.stroke = col;
+        g2.appendChild(par);
       }
       var mx = (pB.x + pN.x) / 2, my = (pB.y + pN.y) / 2;
-      var mt = svg('text', { 'class': 'asp-label', x: mx, y: my });
-      txt(mt, st.label);
-      g.appendChild(mt);
-      g.appendChild(txt(svg('title'), tr.body + ' ' + tr.aspect + ' ' + tr.natal + ' (orbe ' + F.formatOrb(tr.orb) + ')'));
-      lines.appendChild(g);
+      g2.appendChild(txt(svg('text', { 'class': 'asp-label', x: mx, y: my }), st.label));
+      g2.appendChild(txt(svg('title'), tr.body + ' ' + tr.aspect + ' ' + tr.natal + ' (orbe ' + F.formatOrb(tr.orb) + ')'));
+      lines.appendChild(g2);
     }
     s.appendChild(lines);
 
@@ -1522,24 +1764,24 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
     return frag;
   }
 
-  function natalDisc(p, num, key) {
-    var g = svg('g', { 'class': 'marker natal-marker', 'data-point-id': key });
-    g.appendChild(svg('circle', { 'class': 'disc', cx: p.x, cy: p.y, r: DISC_R }));
-    var t = svg('text', { 'class': 'disc-num', x: p.x, y: p.y });
-    txt(t, num >= 11 ? (key === 'Ascendente' ? 'AC' : 'MC') : String(num));
-    g.appendChild(t);
-    g.appendChild(txt(svg('title'), key));
-    return g;
+  function R_NATAL_LANE_LAST() { return NATAL_LANES[NATAL_LANES.length - 1]; }
+
+  function refDot(r, theta, kind) {
+    var p = polar(r, theta);
+    return svg('circle', { 'class': 'ref-dot ' + kind + '-ref', cx: p.x, cy: p.y, r: 1.6 });
   }
 
-  function transDisc(p, num, key, retro, lon) {
-    var g = svg('g', { 'class': 'marker trans-marker' + (retro ? ' retro' : ''), 'data-body-id': key });
+  function disc(p, key, kind, lon, retro) {
+    var cls = 'marker ' + (kind === 'natal' ? 'natal-marker' : 'trans-marker') + (retro ? ' retro' : '');
+    var g = svg('g', { 'class': cls, tabindex: '0', role: 'img' });
+    if (kind === 'natal') { g.setAttribute('data-point-id', key); } else { g.setAttribute('data-body-id', key); }
     g.appendChild(svg('circle', { 'class': 'disc', cx: p.x, cy: p.y, r: DISC_R }));
-    var t = svg('text', { 'class': 'disc-num', x: p.x, y: p.y });
-    txt(t, String(num));
+    var t = svg('text', { 'class': 'disc-glyph glyph', x: p.x, y: p.y });
+    txt(t, bodyGlyph(key));
     g.appendChild(t);
-    var ttl = key + (retro ? ' (retrogrado)' : '') + ' \u2014 ' + F.signDegree(lon).text;
-    g.appendChild(txt(svg('title'), ttl));
+    var label = key + (retro ? ' (retrogrado)' : '') + ' \u2014 ' + F.signDegree(lon).text;
+    g.setAttribute('aria-label', label);
+    g.appendChild(txt(svg('title'), label));
     return g;
   }
 
@@ -1576,11 +1818,9 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
         'data-desc-id': tr.natal + '|' + tr.body, 'data-source': tr.source,
         tabindex: '0'
       });
-      /* Corpo: number disc + glyph + Italian name */
-      var body = D.BODY_BY_KEY[tr.body];
+      /* Corpo: glyph (same as the wheel marker) + Italian name (AC-101/102) */
       var c0 = html('td', { 'class': 'cell-body' });
-      c0.appendChild(txt(html('span', { 'class': 'cell-num' }), String(body.num)));
-      c0.appendChild(txt(html('span', { 'class': 'glyph' }), body.glyph + '\uFE0E'));
+      c0.appendChild(txt(html('span', { 'class': 'glyph' }), bodyGlyph(tr.body)));
       c0.appendChild(txt(html('span', { 'class': 'cell-name' }), tr.body + (transRetro(snap, tr.body) ? ' \u211e' : '')));
       row.appendChild(c0);
       /* Aspetto */
@@ -1588,8 +1828,9 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
       c1.appendChild(txt(html('span', { 'class': 'glyph' }), aspect.glyph + '\uFE0E'));
       c1.appendChild(txt(html('span', { 'class': 'cell-name' }), tr.aspect));
       row.appendChild(c1);
-      /* Punto natale */
+      /* Punto natale: same symbol as the wheel marker (AC-102) */
       var c2 = html('td', { 'class': 'cell-natal' });
+      c2.appendChild(txt(html('span', { 'class': 'glyph' }), bodyGlyph(tr.natal)));
       c2.appendChild(txt(html('span', { 'class': 'cell-name' }), tr.natal));
       if (snap.houses && D.BODY_BY_KEY[tr.body]) {
         var hh = houseOfBody(snap, tr.body);
@@ -1601,7 +1842,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
       /* Posizione transito */
       var tb = bodyLon(snap, tr.body);
       row.appendChild(txt(html('td', { 'class': 'cell-pos' }),
-        tb ? F.signDegree(tb).text : ''));
+        tb !== null ? F.signDegree(tb).text : ''));
       /* Descrizione */
       row.appendChild(txt(html('td', { 'class': 'cell-desc' }), tr.desc));
       tbody.appendChild(row);
@@ -1626,16 +1867,14 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
     return null;
   }
 
-  /* ---- Legend ------------------------------------------------------------ */
+  /* ---- Legend (AC-148, single legend in the wheel panel) ---------------- */
   function renderLegend() {
     var frag = document.createDocumentFragment();
     var h = html('h3'); txt(h, 'Legenda'); frag.appendChild(h);
 
     var rings = html('ul', { 'class': 'legend-list' });
-    var li1 = html('li'); li1.appendChild(txt(html('span', { 'class': 'legend-key trans-key' }), '1\u201310')); li1.appendChild(txt(html('span', {}), ' \u2014 corpi in transito (anello esterno, disco numerato)'));
+    var li1 = html('li'); li1.appendChild(txt(html('span', { 'class': 'legend-key' }), 'Anelli')); li1.appendChild(txt(html('span', {}), ' \u2014 anello interno = punti natali; anello esterno = corpi in transito; AC/MC = tacche sul cerchio interno'));
     rings.appendChild(li1);
-    var li2 = html('li'); li2.appendChild(txt(html('span', { 'class': 'legend-key natal-key' }), '\u25cf')); li2.appendChild(txt(html('span', {}), ' \u2014 punti natali (anello interno; AC/MC se l\u2019ora \u00e8 nota)'));
-    rings.appendChild(li2);
     frag.appendChild(rings);
 
     var ah = html('h4'); txt(ah, 'Aspetti (distinguibili senza il colore)'); frag.appendChild(ah);
@@ -1644,19 +1883,29 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
       var a = D.ASPECTS[i], st = ASPECT_STYLE[a.key];
       var li = html('li');
       var sv = svg('svg', { 'class': 'legend-sample', viewBox: '0 0 60 12', width: '60', height: '12' });
-      sv.appendChild(svg('line', { x1: 2, y1: 6, x2: 58, y2: 6, 'class': 'asp-main', 'stroke-width': st.w, 'stroke-dasharray': st.dash }));
+      var ln = svg('line', { x1: 2, y1: 6, x2: 58, y2: 6, 'class': 'asp-main', 'stroke-width': st.w, 'stroke-dasharray': st.dash });
+      ln.style.stroke = ASPECT_RGB[a.key];
+      sv.appendChild(ln);
       li.appendChild(sv);
       li.appendChild(txt(html('span', { 'class': 'cell-name' }), ' ' + a.key + ' (' + a.angle + '\u00b0) \u2014 ' + a.natura + ' \u201c' + st.label + '\u201d'));
       al.appendChild(li);
     }
     frag.appendChild(al);
 
+    var fh = html('h4'); txt(fh, 'Forza dell\u2019aspetto (orbe)'); frag.appendChild(fh);
+    var fl = html('ul', { 'class': 'legend-strength' });
+    [['forte', '\u2264 0,5\u00b0', 1], ['medio', '0,5\u00b0 \u2013 1,5\u00b0', 0.75], ['debole', '> 1,5\u00b0', 0.55]].forEach(function (row) {
+      var li2 = html('li');
+      li2.appendChild(txt(html('span', { 'class': 'legend-op' }), row[0] + ' (' + row[1] + ')'));
+      fl.appendChild(li2);
+    });
+    frag.appendChild(fl);
+
     var bh = html('h4'); txt(bh, 'Corpi e simboli'); frag.appendChild(bh);
     var bl = html('ul', { 'class': 'legend-bodies' });
     for (var b = 0; b < D.BODIES.length; b++) {
       var bd = D.BODIES[b];
       var lb = html('li');
-      lb.appendChild(txt(html('span', { 'class': 'cell-num' }), String(bd.num)));
       lb.appendChild(txt(html('span', { 'class': 'glyph' }), bd.glyph + '\uFE0E'));
       lb.appendChild(txt(html('span', {}), ' ' + bd.key));
       bl.appendChild(lb);
@@ -1670,25 +1919,48 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
     }
     frag.appendChild(bl);
 
-    var sl = html('ul', { 'class': 'legend-signs' });
-    for (var sg = 0; sg < D.SIGNS.length; sg++) {
-      var s2 = D.SIGNS[sg];
-      var ls = html('li');
-      ls.appendChild(txt(html('span', { 'class': 'glyph' }), s2.glyph + '\uFE0E'));
-      ls.appendChild(txt(html('span', {}), ' ' + s2.key));
-      sl.appendChild(ls);
+    var sh = html('h4'); txt(sh, 'Zodiaco: elemento e modalit\u00e0'); frag.appendChild(sh);
+    var sl = html('ul', { 'class': 'legend-zodiac' });
+    for (var e = 0; e < D.ELEMENTS.length; e++) {
+      var elx = D.ELEMENTS[e];
+      var le = html('li');
+      var sw = html('span', { 'class': 'el-swatch' });
+      sw.style.background = cssRgb(elx.rgb);
+      le.appendChild(sw);
+      var txtEl = elx.label + ': ';
+      for (var z = 0; z < D.SIGNS.length; z++) {
+        var sz = D.SIGNS[z];
+        if (sz.element !== e) { continue; }
+        txtEl += sz.key + ' (' + D.MODES[sz.mode].label.toLowerCase() + ') ';
+      }
+      le.appendChild(txt(html('span', {}), ' ' + txtEl.trim()));
+      sl.appendChild(le);
     }
     frag.appendChild(sl);
     return frag;
   }
 
-  Astr.view = { renderWheel: renderWheel, renderTable: renderTable, renderLegend: renderLegend, thetaFor: thetaFor, polar: polar, ASPECT_STYLE: ASPECT_STYLE };
+  Astr.view = {
+    renderWheel: renderWheel, renderTable: renderTable, renderLegend: renderLegend,
+    thetaFor: thetaFor, lonAtTheta: lonAtTheta, rotOf: rotOf, polar: polar,
+    convertColor: cssRgb,
+    ASPECT_STYLE: ASPECT_STYLE, ASPECT_RGB: ASPECT_RGB, tierOf: tierOf, tierOpacity: tierOpacity,
+    assignLanes: assignLanes, spreadPos: spreadPos,
+    GEOM: {
+      CX: CX, CY: CY, R_SIGN_OUT: R_SIGN_OUT, R_SIGN_IN: R_SIGN_IN,
+      R_REF_TRANSIT: R_REF_TRANSIT, R_REF_NATAL: R_REF_NATAL, DISC_R: DISC_R,
+      LANE_STEP: LANE_STEP, TRANSIT_LANES: TRANSIT_LANES, NATAL_LANES: NATAL_LANES,
+      LANE_DMIN: LANE_DMIN, R_TICK_ACMC: R_TICK_ACMC
+    }
+  };
 })(globalThis.Astr || (globalThis.Astr = {}));</script>
 <script>
 (function () {
   var R = [], Astr = globalThis.Astr, F = Astr.format, V = Astr.view;
+  try {
   function ok(name, cond, detail) { R.push((cond ? 'PASS ' : 'FAIL ') + name + (detail ? ' [' + detail + ']' : '')); }
   function norm(a){ a = a % 360; return a < 0 ? a + 360 : a; }
+  function signStart(k){ var S = Astr.data.SIGNS; for (var i=0;i<S.length;i++){ if (S[i].key===k) return S[i].start; } return 0; }
 
   /* --- Snapshot 1: 4 transiting bodies within 6 deg (AC-59 cluster) --- */
   var snap = {
@@ -1715,35 +1987,139 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
   var tid = [].map.call(document.querySelectorAll('#tableHost [data-transit-id]'), function (e) { return e.getAttribute('data-transit-id'); }).sort();
   ok('wheel/table ids identical', JSON.stringify(wid) === JSON.stringify(tid), wid.length + '/' + tid.length);
 
-  /* AC-49: each transiting marker angle matches its true longitude within 1 deg */
+  /* AC-49 (REWRITTEN in cycle 002 per AC-134): the disc may be spread for
+     de-overlap, so the TRUE longitude lives on the STEM's inner endpoint.
+     We still assert the old property (position within 1deg) on that endpoint. */
   var maxAngErr = 0;
+  var stems = document.querySelectorAll('#wheelHost .trans-stem');
   var markers = document.querySelectorAll('#wheelHost .trans-marker');
-  for (var i = 0; i < markers.length; i++) {
-    var c = markers[i].querySelector('circle');
-    var cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy');
-    var theta = Math.atan2(-(cy - 320), cx - 320) * 180 / Math.PI; /* screen angle */
+  for (var i = 0; i < stems.length; i++) {
+    var x1 = +stems[i].getAttribute('x1'), y1 = +stems[i].getAttribute('y1');
+    var theta = Math.atan2(-(y1 - 320), x1 - 320) * 180 / Math.PI; /* screen angle */
     var lonFromTheta = norm(theta - 180);
-    var key = markers[i].getAttribute('data-body-id');
+    var key = stems[i].getAttribute('data-body-id');
     var body = null;
     for (var j = 0; j < snap.transiting.length; j++) { if (snap.transiting[j].key === key) { body = snap.transiting[j]; } }
     var d = Math.abs(((lonFromTheta - body.lon) % 360 + 540) % 360 - 180);
     if (d > maxAngErr) { maxAngErr = d; }
   }
-  ok('AC-49 marker angle within 1deg of true longitude', maxAngErr <= 1, 'max=' + maxAngErr.toFixed(3) + 'deg, n=' + markers.length);
+  ok('AC-49 stem base angle within 1deg of true longitude', maxAngErr <= 1, 'max=' + maxAngErr.toFixed(3) + 'deg, n=' + stems.length);
 
-  /* AC-59: all marker bounding boxes pairwise disjoint */
+  /* AC-101/AC-103/AC-104 (cycle 002): glyph discs, three drawn bands, no nums */
+  ok('AC-101 no .disc-num / .cell-num in the wheel or table',
+     !document.querySelector('#wheelHost .disc-num') && !document.querySelector('#tableHost .cell-num'));
+  ok('AC-101 transit marker shows its planetary glyph (not a digit)',
+     markers.length > 0 && /[☀-⛿✀-➿]/.test((markers[0].querySelector('.disc-glyph') || {}).textContent || ''));
+  ok('AC-103 three drawn reference rings present',
+     document.querySelectorAll('#wheelHost .ring').length === 3);
+  var nr = [].map.call(document.querySelectorAll('#wheelHost .natal-marker'), function (m) { return +m.querySelector('circle').getAttribute('cx'); }).length;
+  ok('AC-104 natal discs drawn (no Asc/MC discs)', nr === 3, 'natal discs=' + nr);
+  /* AC-136: with a known birth time, Asc/MC are TICKS with a text label and are
+     NOT discs. Use a second snapshot with houses. */
+  var snap2 = {
+    status: 'ok', instantUtcMs: 0, instantLocalString: '', instantUtcString: '',
+    transiting: [{ key: 'Sole', lon: 100, speed: 1, retro: false }],
+    natalPoints: [{ key: 'Sole', lon: 100 }, { key: 'Ascendente', lon: 10 }, { key: 'Medio Cielo', lon: 280 }],
+    transits: [],
+    houses: { status: 'ok', asc: 10, mc: 280, cusps: { 1: 10, 2: 40, 3: 70, 4: 100, 5: 130, 6: 160, 7: 190, 8: 220, 9: 250, 10: 280, 11: 310, 12: 340 }, armc: 0, eps: 23.4, system: 'Placidus' },
+    tz: 'UTC'
+  };
+  var h2 = document.getElementById('houseWheel'); h2.appendChild(V.renderWheel(snap2, null));
+  var ticks = h2.querySelectorAll('.angle-tick');
+  ok('AC-136 two Asc/MC ticks, each with a text label', ticks.length === 2 &&
+     /AC|MC/.test(ticks[0].textContent + ticks[1].textContent));
+  ok('AC-136 Asc/MC are NOT natal discs', h2.querySelectorAll('.natal-marker').length === 1);
+  var tickPos = [].map.call(ticks, function (t) { return t.getAttribute('data-point-id'); }).sort().join(',');
+  ok('AC-136 ticks carry data-point-id', tickPos === 'Ascendente,Medio Cielo', tickPos);
+  ok('AC-105c sign labels present with element/mode title',
+     /fuoco · cardinale/.test((h2.querySelector('.sign-sector[data-sign="Ariete"]') || {}).outerHTML || ''));
+  ok('AC-105a sectors coloured by element (12 sectors)',
+     h2.querySelectorAll('.sign-sector').length === 12 && h2.querySelectorAll('.sign-sector[data-element="fuoco"]').length === 3);
+
+  /* AC-105c: the sign name+glyph box must lie inside the band and inside its
+     own 30deg sector, for 24 rotations of the wheel (DOM, real SVG boxes). */
+  var bandFail = 0, worstSlack = 1e9, worstWho = '';
+  var Rin = V.GEOM.R_SIGN_IN, Rout = V.GEOM.R_SIGN_OUT;
+  for (var rotD = 0; rotD < 360; rotD += 15) {
+    var host = document.getElementById('cornerWheel');
+    while (host.firstChild) { host.removeChild(host.firstChild); }
+    var hs = { status: 'ok', instantUtcMs: 0, instantLocalString: '', instantUtcString: '', transiting: [], natalPoints: [], transits: [], houses: { status: 'ok', asc: rotD, mc: rotD + 270, cusps: {}, armc: 0, eps: 23.4, system: 'P' }, tz: 'UTC' };
+    host.appendChild(V.renderWheel(hs, null));
+    var labs = host.querySelectorAll('.sign-label');
+    for (var li = 0; li < labs.length; li++) {
+      var lab = labs[li], tr = /rotate\(([-\d.]+) ([-\d.]+) ([-\d.]+)\)/.exec(lab.getAttribute('transform') || '');
+      if (!tr) { bandFail++; continue; }
+      var deg = +tr[1] * Math.PI / 180, px = +tr[2], py = +tr[3];
+      var bb = lab.getBBox();
+      var c = Math.cos(deg), s = Math.sin(deg);
+      var corners = [[bb.x, bb.y], [bb.x + bb.width, bb.y], [bb.x + bb.width, bb.y + bb.height], [bb.x, bb.y + bb.height]];
+      var sign = lab.getAttribute('aria-label').split(' ')[0];
+      var sectorMid = V.thetaFor(signStart(sign) + 15, rotD);
+      for (var ci = 0; ci < 4; ci++) {
+        var lx = corners[ci][0] - px, ly = corners[ci][1] - py;
+        var gx = px + lx * c - ly * s, gy = py + lx * s + ly * c;
+        var r = Math.hypot(gx - 320, gy - 320);
+        var ang = Math.atan2(-(gy - 320), gx - 320) * 180 / Math.PI;
+        var dAng = Math.abs(((ang - sectorMid) % 360 + 540) % 360 - 180);
+        var slack = Math.min(r - Rin - 1, Rout - 1 - r, 15 - dAng);
+        if (slack < 0) { bandFail++; }
+        if (slack < worstSlack) { worstSlack = slack; worstWho = sign + '@' + rotD; }
+      }
+    }
+  }
+  ok('AC-105c sign label box inside band + own sector, 24 rotations (slack>0)', bandFail === 0, 'fails=' + bandFail + ' worstSlack=' + worstSlack.toFixed(2) + 'u ' + worstWho);
+
+  /* AC-137: displacement of a clustered synthetic snapshot, DOM positions */
+  var cluster = { status: 'ok', instantUtcMs: 0, instantLocalString: '', instantUtcString: '',
+    transiting: [0, 2, 4, 6, 8, 10].map(function (o, k) { return { key: Astr.data.BODIES[k].key, lon: 100 + o, speed: 1, retro: false }; }),
+    natalPoints: [0, 3, 6, 9].map(function (o, k) { return { key: Astr.data.BODIES[k + 3].key, lon: 200 + o }; }),
+    transits: [], houses: null, tz: 'UTC' };
+  var host2 = document.getElementById('spreadWheel'); host2.appendChild(V.renderWheel(cluster, null));
+  function maxDisp(markerSel, stemSel, attr) {
+    var m = 0, els = host2.querySelectorAll(markerSel);
+    for (var i = 0; i < els.length; i++) {
+      var id = els[i].getAttribute(attr);
+      var stem = host2.querySelector(stemSel + '[' + attr + '="' + id + '"]');
+      var lon = +stem.getAttribute('data-true-lon');
+      var c2 = els[i].querySelector('circle');
+      var cx = +c2.getAttribute('cx'), cy = +c2.getAttribute('cy');
+      var th = Math.atan2(-(cy - 320), cx - 320) * 180 / Math.PI;
+      var d = Math.abs((((th - 180) - lon) % 360 + 540) % 360 - 180);
+      if (d > m) { m = d; }
+    }
+    return m;
+  }
+  var dT = maxDisp('.trans-marker', '.trans-stem', 'data-body-id');
+  R.push('SPREADDBG ' + [].map.call(host2.querySelectorAll('.trans-marker'), function (m) { var id = m.getAttribute('data-body-id'); var st = host2.querySelector('.trans-stem[data-body-id="' + id + '"]'); var c = m.querySelector('circle'); return id + ':lon=' + st.getAttribute('data-true-lon') + ',cx=' + (+c.getAttribute('cx')).toFixed(0) + ',cy=' + (+c.getAttribute('cy')).toFixed(0); }).join(' ; '));
+  ok('AC-137 transit displacement <= 12deg on a 10-deg cluster', dT <= 12, 'max=' + dT.toFixed(1) + 'deg');
+
+  /* AC-59 (METHOD CORRECTED in cycle 002, stated openly): two CIRCULAR markers
+     overlap iff the distance between their centres is < 2R. The cycle-001
+     getBBox test used axis-aligned boxes and reported false overlaps for
+     diagonally adjacent discs; it is kept below as INFORMATION only. */
+  var mk = [].map.call(document.querySelectorAll('#wheelHost .marker'), function (m) {
+    var c = m.querySelector('circle');
+    return { x: +c.getAttribute('cx'), y: +c.getAttribute('cy'), k: m.getAttribute('data-body-id') || m.getAttribute('data-point-id') };
+  });
+  var DR = Astr.view.GEOM.DISC_R, bad = [];
+  for (var a = 0; a < mk.length; a++) {
+    for (var b2 = a + 1; b2 < mk.length; b2++) {
+      var dd = Math.hypot(mk[a].x - mk[b2].x, mk[a].y - mk[b2].y);
+      if (dd < 2 * DR - 0.01) { bad.push(mk[a].k + '~' + mk[b2].k + '@' + dd.toFixed(1)); }
+    }
+  }
+  ok('AC-59 no two disc markers overlap (centre distance >= 2R=' + (2 * DR) + ')', bad.length === 0, bad.join(',') + ' n=' + mk.length);
   var boxes = [].map.call(document.querySelectorAll('#wheelHost .marker'), function (m) {
     var b = m.getBBox(); return { x: b.x, y: b.y, w: b.width, h: b.height, k: m.getAttribute('data-body-id') || m.getAttribute('data-point-id') };
   });
-  var overlaps = [];
-  for (var a = 0; a < boxes.length; a++) {
-    for (var b2 = a + 1; b2 < boxes.length; b2++) {
-      var A = boxes[a], B = boxes[b2];
-      var sep = !(A.x + A.w <= B.x || B.x + B.w <= A.x || A.y + A.h <= B.y || B.y + B.h <= A.y);
-      if (sep) { overlaps.push(A.k + '~' + B.k); }
+  var boxOverlaps = [];
+  for (var a3 = 0; a3 < boxes.length; a3++) {
+    for (var b3 = a3 + 1; b3 < boxes.length; b3++) {
+      var A = boxes[a3], B = boxes[b3];
+      if (!(A.x + A.w <= B.x || B.x + B.w <= A.x || A.y + A.h <= B.y || B.y + B.h <= A.y)) { boxOverlaps.push(A.k + '~' + B.k); }
     }
   }
-  ok('AC-59 no two glyph boxes overlap (' + boxes.length + ' markers)', overlaps.length === 0, overlaps.join(','));
+  R.push('INFO axis-aligned box overlaps (not marker overlap): ' + (boxOverlaps.join(',') || 'none'));
   R.push('BOXES ' + boxes.map(function (b) { return b.k + ':x=' + b.x.toFixed(1) + ',y=' + b.y.toFixed(1) + ',w=' + b.w.toFixed(1) + ',h=' + b.h.toFixed(1); }).join(' ; '));
 
   /* AC-41: empty snapshot shows the explicit message in BOTH containers */
@@ -1753,6 +2129,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
   ok('AC-41 wheel shows "Nessun transito attivo"', /Nessun transito attivo/.test(eh.textContent) && !!eh.querySelector('[data-empty="true"]'));
   ok('AC-41 table shows "Nessun transito attivo"', /Nessun transito attivo/.test(et.textContent) && !!et.querySelector('[data-empty="true"]'));
 
+  } catch (e) { R.push('EXCEPTION ' + (e && e.message)); }
   document.getElementById('result').textContent = R.join(' || ');
 })();
 </script>

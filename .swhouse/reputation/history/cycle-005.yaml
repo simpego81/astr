@@ -1,0 +1,11 @@
+version: 1
+last_updated: 2026-11-20
+note: >
+  No reputation votes were recorded in cycle 005 (Track M, natal-wheel visuals). Step 11
+  produced process observations, not operator nominations, so the per-operator scores are
+  unchanged (still empty). This file records the per-cycle reputation history for the close
+  procedure.
+cycle: 005
+decision: DEFERRED
+votes: []
+operators: []

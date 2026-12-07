@@ -1,0 +1,91 @@
+{
+ "tool": "bench.mjs",
+ "cycle": 12,
+ "date": "2026-11-30T15:34:16.814Z",
+ "node": "v26.13.1",
+ "cpus": 16,
+ "cpuModel": "12th Gen Intel(R) Core(TM) i5-1250P",
+ "dt": 0.004166666666666667,
+ "mode": "sustained",
+ "sustained": {
+  "workers": 8,
+  "n": 125,
+  "simSeconds": 6,
+  "durS": 120,
+  "total": 787,
+  "buckets": [
+   {
+    "fromS": 0,
+    "individuals": 100,
+    "perMin": 600,
+    "meanIndividualMs": 757
+   },
+   {
+    "fromS": 10,
+    "individuals": 48,
+    "perMin": 288,
+    "meanIndividualMs": 1631
+   },
+   {
+    "fromS": 20,
+    "individuals": 46,
+    "perMin": 276,
+    "meanIndividualMs": 1696
+   },
+   {
+    "fromS": 30,
+    "individuals": 61,
+    "perMin": 366,
+    "meanIndividualMs": 1353
+   },
+   {
+    "fromS": 40,
+    "individuals": 66,
+    "perMin": 396,
+    "meanIndividualMs": 1195
+   },
+   {
+    "fromS": 50,
+    "individuals": 69,
+    "perMin": 414,
+    "meanIndividualMs": 1161
+   },
+   {
+    "fromS": 60,
+    "individuals": 57,
+    "perMin": 342,
+    "meanIndividualMs": 1371
+   },
+   {
+    "fromS": 70,
+    "individuals": 64,
+    "perMin": 384,
+    "meanIndividualMs": 1280
+   },
+   {
+    "fromS": 80,
+    "individuals": 58,
+    "perMin": 348,
+    "meanIndividualMs": 1335
+   },
+   {
+    "fromS": 90,
+    "individuals": 66,
+    "perMin": 396,
+    "meanIndividualMs": 1212
+   },
+   {
+    "fromS": 100,
+    "individuals": 72,
+    "perMin": 432,
+    "meanIndividualMs": 1088
+   },
+   {
+    "fromS": 110,
+    "individuals": 72,
+    "perMin": 432,
+    "meanIndividualMs": 1112
+   }
+  ]
+ }
+}

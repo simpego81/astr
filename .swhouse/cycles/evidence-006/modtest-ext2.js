@@ -1,0 +1,1 @@
+put('external-module', 'RAN');

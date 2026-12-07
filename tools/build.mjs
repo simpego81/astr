@@ -17,7 +17,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 const JS_ORDER = [
   'src/data.js', 'src/ephemeris.js', 'src/houses.js', 'src/timeres.js',
-  'src/format.js', 'src/describe.js', 'src/engine.js', 'src/view.js', 'src/app.js'
+  'src/format.js', 'src/describe.js', 'src/engine.js', 'src/view.js', 'src/fx.js', 'src/app.js'
 ];
 
 /* --- C2 seam guard ------------------------------------------------------- */

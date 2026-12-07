@@ -1,0 +1,7 @@
+version: 1
+last_updated: 2026-12-07
+note: "Cycle 026 (Track M, plan revision). Corrected requirement: GitHub is deploy-only; the GA stays in PHP+MySQL + browsers, with an invited-contributor trust model and an Owner-local champion confirmation. Amends D-025-DIST. No code changed. No votes. Evidence unchanged (evidence-025)."
+cycle: 026
+decision: accepted-with-conditions
+votes: []
+operators: []

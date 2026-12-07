@@ -1,0 +1,166 @@
+{
+  "what": "M2 population experiments A/F (cycle 011): selective attraction and assortativity — HONEST NEGATIVE",
+  "date": "2026-12-01T17:55:01.151Z",
+  "regime": {
+    "kRep": 24,
+    "kAtt": 12,
+    "noise": 0.8,
+    "damping": 3,
+    "flow": 0,
+    "bondK": 120,
+    "bondForm": 3,
+    "bondBreak": 0.5,
+    "stressRate": 0,
+    "stressDecay": 0.5,
+    "actuator": 0,
+    "fatigue": 0,
+    "fatigueBreak": 4,
+    "activationBreak": 0.8
+  },
+  "n": 500,
+  "seed": 7,
+  "measurementTimes": {
+    "formation": 2,
+    "steady": 20
+  },
+  "results": [
+    {
+      "variant": "legacy",
+      "formation": {
+        "bonds": 1245,
+        "meanDegree": 4.98,
+        "assortAtt": 1,
+        "assortBP": 1,
+        "clustersGte3": 14,
+        "largestFraction": 0.132,
+        "meanNN": 0.168,
+        "overlapPct": 96.4,
+        "formed": 1596,
+        "broken": 351
+      },
+      "steady": {
+        "bonds": 1472,
+        "meanDegree": 5.89,
+        "assortAtt": 1,
+        "assortBP": 1,
+        "clustersGte3": 13,
+        "largestFraction": 0.132,
+        "meanNN": 0.153,
+        "overlapPct": 98.2,
+        "formed": 1887,
+        "broken": 415
+      },
+      "cv": {
+        "attM": 0,
+        "bondPM": 0,
+        "repM": 0,
+        "mass": 0
+      }
+    },
+    {
+      "variant": "uncorr",
+      "formation": {
+        "bonds": 1271,
+        "meanDegree": 5.08,
+        "assortAtt": 1.002,
+        "assortBP": 1.028,
+        "clustersGte3": 21,
+        "largestFraction": 0.128,
+        "meanNN": 0.259,
+        "overlapPct": 85.4,
+        "formed": 1484,
+        "broken": 213
+      },
+      "steady": {
+        "bonds": 1459,
+        "meanDegree": 5.84,
+        "assortAtt": 1,
+        "assortBP": 1.007,
+        "clustersGte3": 16,
+        "largestFraction": 0.128,
+        "meanNN": 0.231,
+        "overlapPct": 90.6,
+        "formed": 1796,
+        "broken": 337
+      },
+      "cv": {
+        "attM": 0.284,
+        "bondPM": 0.372,
+        "repM": 0.172,
+        "mass": 0.175
+      }
+    },
+    {
+      "variant": "correlated",
+      "formation": {
+        "bonds": 1259,
+        "meanDegree": 5.04,
+        "assortAtt": 1.004,
+        "assortBP": 1.024,
+        "clustersGte3": 20,
+        "largestFraction": 0.128,
+        "meanNN": 0.257,
+        "overlapPct": 87,
+        "formed": 1526,
+        "broken": 267
+      },
+      "steady": {
+        "bonds": 1455,
+        "meanDegree": 5.82,
+        "assortAtt": 1.001,
+        "assortBP": 1.005,
+        "clustersGte3": 17,
+        "largestFraction": 0.128,
+        "meanNN": 0.235,
+        "overlapPct": 91,
+        "formed": 1839,
+        "broken": 384
+      },
+      "cv": {
+        "attM": 0.284,
+        "bondPM": 0.368,
+        "repM": 0.172,
+        "mass": 0.175
+      }
+    },
+    {
+      "variant": "bimodal",
+      "formation": {
+        "bonds": 1250,
+        "meanDegree": 5,
+        "assortAtt": 1.033,
+        "assortBP": 1.031,
+        "clustersGte3": 21,
+        "largestFraction": 0.128,
+        "meanNN": 0.346,
+        "overlapPct": 73.2,
+        "formed": 1463,
+        "broken": 213
+      },
+      "steady": {
+        "bonds": 1448,
+        "meanDegree": 5.79,
+        "assortAtt": 1.01,
+        "assortBP": 1.008,
+        "clustersGte3": 18,
+        "largestFraction": 0.128,
+        "meanNN": 0.306,
+        "overlapPct": 79.6,
+        "formed": 1746,
+        "broken": 298
+      },
+      "cv": {
+        "attM": 0.797,
+        "bondPM": 0.372,
+        "repM": 0.172,
+        "mass": 0.175
+      }
+    }
+  ],
+  "gates": {
+    "heteroAssortAtt": false,
+    "legacyControl": true
+  },
+  "negativeFinding": "bonded pairs do not assort on attraction (Aatt 0.89-1.00; bimodal anti-assortative 0.89); the direct bondPM channel enriches only ~5% at formation and decays to 1.00 at saturation. Mechanisms: K<=0.6Q clamp, rel-speed<2 anti-selection of deep wells, degree-cap dominance. The integration 4.1/5.3 pathway needs an M3/M4 bonding-rule redesign; gate stays RED until then.",
+  "verdict": "RED"
+}

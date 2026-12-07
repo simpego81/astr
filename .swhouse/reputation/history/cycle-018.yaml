@@ -1,0 +1,20 @@
+version: 1
+last_updated: 2026-12-02
+note: >
+  No reputation votes in cycle 018 (single-model, single-session; ACCEPTED WITH CONDITIONS). C-1702 closed: the
+  cycle-017 GA candidate was FROZEN (sha256 23d09e9e6a7e) and measured on 10 seeds never used in the project
+  (10001..10010), same configuration for candidate and baseline, with the acceptance criterion (P1..P5) written
+  BEFORE measuring. Verdict CONFIRMED: mean score 0.9810 vs C15B 0.9703 (+0.0107), mean full cycles/60 s 3.90 vs
+  3.10 (+0.80), paired 8 wins / 0 ties / 2 losses, floors 10/10 for both, sign test p = 0.0547 (does NOT reach
+  0.05 - the confirmation rests on the paired dominance, not on the sign test). Sanity: C15B closes cycles on all
+  10 new seeds; cycles saturated for both, so the score gain is not the cycles term (seed 10008: fewer cycles,
+  higher score). Compared with the 3 seen seeds the score delta is nearly identical while the cycles delta is
+  smaller (+0.80 vs +1.33): the 3-seed sample had overstated the gain. Declared limits: one genome judged (not the
+  reliability of the search); 10 pairs cannot carry a sign test alone. New mode --confirm in run-ga.mjs (no new
+  module; A-026 covers it). Cost: 166.8 s and 175.2 s in two runs for 20 simulations (8.3-8.8 s per simulation at
+  N=200, t=60 s); the two runs produced identical tables, aggregates, p and verdict (determinism is in the physics,
+  not in the wall clock).
+cycle: 018
+decision: accepted-with-conditions
+votes: []
+operators: []

@@ -1,0 +1,13 @@
+version: 1
+last_updated: 2026-11-30
+note: >
+  No reputation votes were recorded in cycle 008 (Track F, Particle Elements convergence to the
+  emergent system; decision DEFERRED). Step 11 produced process observations (server-restart
+  duplicated Step 5, reconciled via the file-as-truth protocol; two NRC items A-017/A-018 not
+  re-run for environment/timeout reasons; Step 7 delivered a spec, not code) and no per-operator
+  nominations (single-model instance), so the per-operator scores are unchanged (still empty).
+  This file records the per-cycle reputation history for the close procedure.
+cycle: 008
+decision: DEFERRED
+votes: []
+operators: []

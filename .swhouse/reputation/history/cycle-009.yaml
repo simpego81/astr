@@ -1,0 +1,14 @@
+version: 1
+last_updated: 2026-11-30
+note: >
+  No reputation votes were recorded in cycle 009 (Track F, implementation of the M0 verification
+  foundations in the Particle Elements lab; decision ESCALATED). Step 11 produced process
+  observations (a genuine end-to-end code milestone delivered in one session; the energy ledger
+  required two missing accounts found via the dt-convergence test; V0.4 escalated to the Owner)
+  and no per-operator nominations (single-model instance), so the per-operator scores are
+  unchanged (still empty). This file records the per-cycle reputation history for the close
+  procedure.
+cycle: 009
+decision: ESCALATED
+votes: []
+operators: []

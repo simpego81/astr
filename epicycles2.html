@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epicicli di Marte</title>
+    <style>
+        canvas {
+            background-color: black;
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="epicyclesCanvas"></canvas>
+    <script>
+        const canvas = document.getElementById('epicyclesCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = 800;
+        canvas.height = 800;
+
+        const sampledPoints = [];
+        let lastSampleTime = 0;
+
+        function drawEpicycles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+			
+			const RADIUS_AU = 1.52;
+			const REVOLUTION_DAYS = 687;
+
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const R = 50;  // Raggio dell'orbita deferente
+            const r = R * RADIUS_AU;   // Raggio dell'epiciclo
+            const speed1 = 0.05;  // Velocità dell'orbita deferente
+            const speed2 = speed1*(365.25/REVOLUTION_DAYS);  // Velocità dell'epiciclo
+
+            let time = Date.now() * 0.1;
+
+            // Coordinate del centro dell'epiciclo
+            const x1 = centerX + R * Math.cos(time * speed1);
+            const y1 = centerY + R * Math.sin(time * speed1);
+
+            // Coordinate di Marte nell'epiciclo
+            const x2 = x1 + r * Math.cos(time * speed2);
+            const y2 = y1 + r * Math.sin(time * speed2);
+
+            // Disegna l'orbita deferente
+            ctx.strokeStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, R, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Disegna l'orbita epiciclica
+            ctx.strokeStyle = 'blue';
+            ctx.beginPath();
+            ctx.arc(x1, y1, r, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Disegna Marte
+            ctx.fillStyle = 'red';
+            ctx.beginPath();
+            ctx.arc(x2, y2, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Disegna Sole
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(x1, y1, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Disegna un vettore dal centro al pianeta Marte
+            ctx.strokeStyle = 'yellow';
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+
+            // Disegna un vettore di lunghezza 200 sovrapposto
+            const angle = Math.atan2(y2 - centerY, x2 - centerX);
+            const x3 = centerX + 200 * Math.cos(angle);
+            const y3 = centerY + 200 * Math.sin(angle);
+			
+            // anno solare
+            const angleSun = Math.atan2(y1 - centerY, x1 - centerX);
+			var yearDone = false;
+            if(angleSun <= 0.1 && angleSun >= -0.1)
+				yearDone = true;
+
+            ctx.strokeStyle = 'green';
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(x3, y3);
+            ctx.stroke();
+
+            // Campionamento del punto ogni secondo
+            if (Math.floor(time/2) > lastSampleTime) {
+                sampledPoints.push({ x: x3, y: y3, year:yearDone});
+                if (sampledPoints.length > 111) {
+                    sampledPoints.shift();
+                }
+				
+				lastSampleTime = Math.floor(time/2);
+            }
+
+            // Disegna i punti campionati
+				
+            sampledPoints.forEach(point => {
+				let w = 1;
+				if(point.year){
+					ctx.fillStyle = 'red';
+					w = 3;
+				}
+				else
+					ctx.fillStyle = 'white';
+			
+                ctx.beginPath();
+                ctx.arc(point.x, point.y, w, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            requestAnimationFrame(drawEpicycles);
+        }
+
+        drawEpicycles();
+    </script>
+</body>
+</html>

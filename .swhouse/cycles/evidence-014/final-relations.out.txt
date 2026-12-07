@@ -1,0 +1,23 @@
+=== R1..R7 relations, model C / rupture S1, seeds 1 ===
+KE      {"fire":57.566,"earth":0.124,"air":0.545,"water":1.383}
+speed   {"fire":9.524,"earth":0.421,"air":0.939,"water":0.86}
+bonds   {"fire":0,"earth":1380,"air":1404.3,"water":1281.7}
+align   {"fire":0,"earth":0.079,"air":0.578,"water":0.215}   (flow=0: {"fire":0,"earth":0.098,"air":0.068,"water":0.218})
+strainCV {"fire":0,"earth":0.677,"air":0.712,"water":0.7}   within10% {"fire":0,"earth":0.4,"air":0.29,"water":0.46}
+largest {"fire":0,"earth":0.61,"air":1,"water":0.88}   rgRatio {"fire":0.97,"earth":0.88,"air":0.84,"water":0.79}
+
+PASS  R1 Fuoco > Aria (KE)   [57.57 > 0.54]
+PASS  R1 Aria > Terra (KE)   [0.54 > 0.12]
+PASS  R1 Aria > Terra (velocità media)   [0.94 > 0.42]
+PASS  R1 Acqua non congelata (velocità > 0.05)   [0.86]
+FAIL  R1 Terra >= Acqua (velocità media; KE puo superare per micro-vibrazioni)   [0.42 vs 0.86]
+PASS  R2 Fuoco senza legami   [0.00]
+PASS  R2 Terra forma legami   [1380.00]
+PASS  R2 Acqua >= Terra (legami)   [1281.71 vs 1380.00]
+PASS  R3 Aria allineata tra legami >= 2x Terra   [0.58 vs 0.08]
+PASS  R3 ablazione flusso=0 riduce l allineamento in Aria   [0.07 < 0.58]
+FAIL  R4 Acqua strainCV <= 0.7 x Aria   [0.70 <= 0.7*0.71]
+FAIL  R4 Acqua >= 60% legami entro 10% del riposo   [0.46]
+PASS  R6 Aria: componente max >= 50% di N   [1.00]
+PASS  R6 Acqua: componente max >= 60% di N   [0.88]
+PASS  R7 nessun collasso (rgRatio >= 0.6 in tutte le fasi)   [0.79]

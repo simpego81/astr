@@ -1,0 +1,7 @@
+﻿<!doctype html><meta charset=utf-8><body><canvas id=c></canvas><script>
+var x=document.getElementById('c').getContext('2d');
+var N=['Ariete','Toro','Gemelli','Cancro','Leone','Vergine','Bilancia','Scorpione','Sagittario','Capricorno','Acquario','Pesci'];
+var out=[];
+[11,12,13].forEach(function(u){x.font=u+'px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';var mx=0,who='';N.forEach(function(n){var w=x.measureText(n).width;if(w>mx){mx=w;who=n}});out.push(u+'u max='+mx.toFixed(1)+' ('+who+') Ariete='+x.measureText('Ariete').width.toFixed(1));});
+console.log('NAMERESULT '+out.join(' || '));
+</script>

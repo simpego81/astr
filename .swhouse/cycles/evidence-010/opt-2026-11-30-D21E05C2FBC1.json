@@ -1,0 +1,750 @@
+{
+ "tool": "optimize.mjs",
+ "cycle": 10,
+ "date": "2026-11-30",
+ "level1": {
+  "population": 10,
+  "generations": 6,
+  "screeningSeeds": [
+   7,
+   42
+  ],
+  "evaluated": 58,
+  "seconds": 97.1,
+  "best": {
+   "total": 2.4051526387809683,
+   "phaseScores": {
+    "fire": 0.7,
+    "earth": 0.8094521408798097,
+    "air": 0.8052256641114272,
+    "water": 0.49572649572649574
+   },
+   "floorsOk": false,
+   "V": 0.7026010751794332,
+   "E": 0.6777793157532492,
+   "T": 0.712579502125718,
+   "R": 0.9545731846078828,
+   "D": 1,
+   "P": 0,
+   "valid": true,
+   "genome": {
+    "r0": 1.894,
+    "rForm": 1.345,
+    "wallK": 84.142,
+    "fire.kRep": 37.904,
+    "fire.kAtt": 0,
+    "fire.damping": 0.508,
+    "fire.noise": 8.505,
+    "fire.bondForm": 22.852,
+    "fire.bondK": 183.098,
+    "fire.bondBreak": 1,
+    "earth.kRep": 20.916,
+    "earth.kAtt": 9.462,
+    "earth.damping": 2.64,
+    "earth.noise": 3.146,
+    "earth.bondForm": 20.553,
+    "earth.bondK": 220.329,
+    "earth.bondBreak": 1.049,
+    "air.kRep": 25.418,
+    "air.kAtt": 0.625,
+    "air.damping": 2.814,
+    "air.noise": 0,
+    "air.bondForm": 0.727,
+    "air.bondK": 256.296,
+    "air.bondBreak": 0.05,
+    "water.kRep": 15.059,
+    "water.kAtt": 20.891,
+    "water.damping": 3.226,
+    "water.noise": 8.411,
+    "water.bondForm": 0.573,
+    "water.bondK": 124.325,
+    "water.bondBreak": 1.268
+   },
+   "rawGenome": [
+    1.8938651271698237,
+    1.3451020961166464,
+    84.14167579543799,
+    37.903727849945426,
+    0,
+    0.5082813113950402,
+    8.504780498405808,
+    22.8516375599429,
+    183.09782618003862,
+    1.0003482896161129,
+    20.91582906898111,
+    9.462372758009732,
+    2.640461952412176,
+    3.1463847894951775,
+    20.553353384602815,
+    220.32853796123538,
+    1.048830532233828,
+    25.418228596274293,
+    0.6250671101734042,
+    2.8138186195439476,
+    0,
+    0.7266134759177465,
+    256.2964768418824,
+    0.05,
+    15.059063451114993,
+    20.89126801019741,
+    3.22607690920122,
+    8.410753034986556,
+    0.5725233524108049,
+    124.32480440475047,
+    1.2679671721527739
+   ]
+  },
+  "history": [
+   {
+    "gen": 0,
+    "best": 1.762689386974464,
+    "mean": 1.2002566977244082,
+    "diversity": 0.33944321198549166,
+    "valid": 10
+   },
+   {
+    "gen": 1,
+    "best": 1.7640067012508436,
+    "mean": 1.3297686423814257,
+    "diversity": 0.31470155759646795,
+    "valid": 10
+   },
+   {
+    "gen": 2,
+    "best": 1.7640067012508436,
+    "mean": 1.3564458022263388,
+    "diversity": 0.302958029083342,
+    "valid": 10
+   },
+   {
+    "gen": 3,
+    "best": 1.9923697143766033,
+    "mean": 1.5105171016140302,
+    "diversity": 0.27331010453081184,
+    "valid": 10
+   },
+   {
+    "gen": 4,
+    "best": 2.1957381648941134,
+    "mean": 1.6441977182971166,
+    "diversity": 0.25338546675252166,
+    "valid": 10
+   },
+   {
+    "gen": 5,
+    "best": 2.1957381648941134,
+    "mean": 1.7689035418831982,
+    "diversity": 0.18791697874460084,
+    "valid": 10
+   }
+  ]
+ },
+ "level2": {
+  "validationSeeds": [
+   201,
+   202,
+   203,
+   204,
+   205
+  ],
+  "valcount": 250,
+  "best": {
+   "count": 250,
+   "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+   ],
+   "total": 1.1066030948218115,
+   "V": 0.35490715331720635,
+   "E": 0.6981094581563274,
+   "T": 0.7156930787347984,
+   "R": 0.9233347615182106,
+   "D": 1,
+   "P": 0,
+   "floorsOk": false,
+   "phaseScores": {
+    "fire": 0.6,
+    "earth": 0.428468803851319,
+    "air": 0.007853892079470792,
+    "water": 0.38330591733803565
+   },
+   "perSeed": [
+    {
+     "seed": 201,
+     "total": 0.5253631434243977,
+     "phases": {
+      "fire": 0.6,
+      "earth": 0.42526315789473684,
+      "air": 0,
+      "water": 0.37522720711589824
+     },
+     "transitions": [
+      0.725,
+      1,
+      0.5749736035464836,
+      0.5071428571428571
+     ]
+    },
+    {
+     "seed": 202,
+     "total": 0.5023939131241986,
+     "phases": {
+      "fire": 0.6,
+      "earth": 0.4216624334156891,
+      "air": 0,
+      "water": 0.3738884983395023
+     },
+     "transitions": [
+      0.7079069089222907,
+      1,
+      0.569942077100598,
+      0.5
+     ]
+    },
+    {
+     "seed": 203,
+     "total": 0.6275388414634765,
+     "phases": {
+      "fire": 0.6,
+      "earth": 0.42962895426195813,
+      "air": 0.03926946039735396,
+      "water": 0.36959084103971707
+     },
+     "transitions": [
+      0.7526620247237266,
+      1,
+      0.5728823256369489,
+      0.5
+     ]
+    },
+    {
+     "seed": 204,
+     "total": 0.5470518646142639,
+     "phases": {
+      "fire": 0.6,
+      "earth": 0.4324561403508772,
+      "air": 0,
+      "water": 0.3978230401950606
+     },
+     "transitions": [
+      0.75,
+      1,
+      0.6595894509254365,
+      0.5
+     ]
+    },
+    {
+     "seed": 205,
+     "total": 0.560663426928087,
+     "phases": {
+      "fire": 0.6,
+      "earth": 0.4333333333333334,
+      "air": 0,
+      "water": 0.4
+     },
+     "transitions": [
+      0.75,
+      1,
+      0.743762326697625,
+      0.5
+     ]
+    }
+   ]
+  },
+  "base": {
+   "count": 250,
+   "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+   ],
+   "total": 2.548067577629456,
+   "V": 0.6341172857726182,
+   "E": 1,
+   "T": 0.7732295621026541,
+   "R": 0.9947114708479023,
+   "D": 0.9963493991649326,
+   "P": 0,
+   "floorsOk": true,
+   "phaseScores": {
+    "fire": 0.6010783306958041,
+    "earth": 0.6295617985405132,
+    "air": 0.5546419293337379,
+    "water": 0.7511870845204178
+   },
+   "perSeed": [
+    {
+     "seed": 201,
+     "total": 1.9373172753229548,
+     "phases": {
+      "fire": 0.6,
+      "earth": 0.6212956031829566,
+      "air": 0.5051269235244862,
+      "water": 0.7732193732193732
+     },
+     "transitions": [
+      0.7553446046179568,
+      0.8208333333333333,
+      0.75,
+      0.75
+     ]
+    },
+    {
+     "seed": 202,
+     "total": 1.9681141165389733,
+     "phases": {
+      "fire": 0.6044178916363159,
+      "earth": 0.6414765695066489,
+      "air": 0.5410814671947294,
+      "water": 0.7975308641975308
+     },
+     "transitions": [
+      0.7554767231288864,
+      0.8583333333333334,
+      0.75,
+      0.75
+     ]
+    },
+    {
+     "seed": 203,
+     "total": 1.9452177909562944,
+     "phases": {
+      "fire": 0.6,
+      "earth": 0.6201955368304175,
+      "air": 0.5604776861857141,
+      "water": 0.7428300094966762
+     },
+     "transitions": [
+      0.7525365246415523,
+      0.8291666666666666,
+      0.75,
+      0.75
+     ]
+    },
+    {
+     "seed": 204,
+     "total": 1.9502415948863918,
+     "phases": {
+      "fire": 0.6,
+      "earth": 0.6357686619748714,
+      "air": 0.5792046246955505,
+      "water": 0.7056030389363722
+     },
+     "transitions": [
+      0.7548167312582948,
+      0.8541666666666667,
+      0.75,
+      0.75
+     ]
+    },
+    {
+     "seed": 205,
+     "total": 1.9553126978989592,
+     "phases": {
+      "fire": 0.6009737618427049,
+      "earth": 0.6290726212076715,
+      "air": 0.5873189450682088,
+      "water": 0.7367521367521368
+     },
+     "transitions": [
+      0.7547499917397262,
+      0.8291666666666666,
+      0.75,
+      0.75
+     ]
+    }
+   ]
+  },
+  "improvement": -1.4414644828076444,
+  "bestWins": false,
+  "bestGenome": {
+   "r0": 1.894,
+   "rForm": 1.345,
+   "wallK": 84.142,
+   "fire.kRep": 37.904,
+   "fire.kAtt": 0,
+   "fire.damping": 0.508,
+   "fire.noise": 8.505,
+   "fire.bondForm": 22.852,
+   "fire.bondK": 183.098,
+   "fire.bondBreak": 1,
+   "earth.kRep": 20.916,
+   "earth.kAtt": 9.462,
+   "earth.damping": 2.64,
+   "earth.noise": 3.146,
+   "earth.bondForm": 20.553,
+   "earth.bondK": 220.329,
+   "earth.bondBreak": 1.049,
+   "air.kRep": 25.418,
+   "air.kAtt": 0.625,
+   "air.damping": 2.814,
+   "air.noise": 0,
+   "air.bondForm": 0.727,
+   "air.bondK": 256.296,
+   "air.bondBreak": 0.05,
+   "water.kRep": 15.059,
+   "water.kAtt": 20.891,
+   "water.damping": 3.226,
+   "water.noise": 8.411,
+   "water.bondForm": 0.573,
+   "water.bondK": 124.325,
+   "water.bondBreak": 1.268
+  },
+  "bestConfig": {
+   "schema": "particle-elements/v1",
+   "engineVersion": "1.0.0",
+   "model": "C",
+   "rupture": "S1",
+   "schedule": {
+    "order": [
+     "fire",
+     "earth",
+     "air",
+     "water"
+    ],
+    "duration": {
+     "fire": 8,
+     "earth": 12,
+     "air": 12,
+     "water": 14
+    },
+    "transition": 4,
+    "mode": "timeline"
+   },
+   "phases": {
+    "fire": {
+     "kRep": 37.903727849945426,
+     "kAtt": 0,
+     "noise": 8.504780498405808,
+     "damping": 0.5082813113950402,
+     "flow": 0,
+     "bondK": 183.09782618003862,
+     "bondForm": 22.8516375599429,
+     "bondBreak": 1.0003482896161129,
+     "stressRate": 0,
+     "stressDecay": 0.5,
+     "actuator": 0,
+     "fatigue": 0,
+     "fatigueBreak": 4,
+     "activationBreak": 0.8
+    },
+    "earth": {
+     "kRep": 20.91582906898111,
+     "kAtt": 9.462372758009732,
+     "noise": 3.1463847894951775,
+     "damping": 2.640461952412176,
+     "flow": 0,
+     "bondK": 220.32853796123538,
+     "bondForm": 20.553353384602815,
+     "bondBreak": 1.048830532233828,
+     "stressRate": 0,
+     "stressDecay": 0.5,
+     "actuator": 0,
+     "fatigue": 0,
+     "fatigueBreak": 4,
+     "activationBreak": 0.8
+    },
+    "air": {
+     "kRep": 25.418228596274293,
+     "kAtt": 0.6250671101734042,
+     "noise": 0,
+     "damping": 2.8138186195439476,
+     "flow": 6,
+     "bondK": 256.2964768418824,
+     "bondForm": 0.7266134759177465,
+     "bondBreak": 0.05,
+     "stressRate": 0,
+     "stressDecay": 0.3,
+     "actuator": 0,
+     "fatigue": 0,
+     "fatigueBreak": 4,
+     "activationBreak": 0.8
+    },
+    "water": {
+     "kRep": 15.059063451114993,
+     "kAtt": 8.282484898113246,
+     "noise": 8.410753034986556,
+     "damping": 3.22607690920122,
+     "flow": 0.15,
+     "bondK": 124.32480440475047,
+     "bondForm": 0.5725233524108049,
+     "bondBreak": 1.2679671721527739,
+     "stressRate": 0.07,
+     "stressDecay": 0,
+     "actuator": 0,
+     "fatigue": 0,
+     "fatigueBreak": 4,
+     "activationBreak": 0.8
+    }
+   },
+   "view": {
+    "mode": "bonds",
+    "palette": "spec"
+   },
+   "count": 500,
+   "seed": 1,
+   "fieldW": 48,
+   "fieldH": 27,
+   "r0": 1.8938651271698237,
+   "rc": 3.5,
+   "maxBonds": 6,
+   "cooldown": 0.6,
+   "rForm": 1.8938651271698237,
+   "simSpeed": 1,
+   "wallK": 84.14167579543799,
+   "wallMargin": 3
+  }
+ },
+ "shortlist": [
+  {
+   "level": 1,
+   "gen": 5,
+   "id": 50,
+   "rank": 0,
+   "valid": true,
+   "total": 2.19574,
+   "phaseScores": {
+    "fire": 0.7,
+    "earth": 0.4049247202071615,
+    "air": 0.726500259663786,
+    "water": 0.5042735042735043
+   },
+   "floorsOk": false,
+   "minPhase": 0.4049,
+   "genome": {
+    "r0": 1.454,
+    "rForm": 1.352,
+    "wallK": 176.312,
+    "fire.kRep": 23.12,
+    "fire.kAtt": 20.655,
+    "fire.damping": 2.315,
+    "fire.noise": 6.326,
+    "fire.bondForm": 26.67,
+    "fire.bondK": 238.31,
+    "fire.bondBreak": 0.885,
+    "earth.kRep": 18.113,
+    "earth.kAtt": 15.558,
+    "earth.damping": 0.924,
+    "earth.noise": 8.142,
+    "earth.bondForm": 25.047,
+    "earth.bondK": 281.426,
+    "earth.bondBreak": 1.327,
+    "air.kRep": 24.797,
+    "air.kAtt": 0.625,
+    "air.damping": 1.864,
+    "air.noise": 1.091,
+    "air.bondForm": 0.43,
+    "air.bondK": 256.296,
+    "air.bondBreak": 0.119,
+    "water.kRep": 13.025,
+    "water.kAtt": 15.804,
+    "water.damping": 3.226,
+    "water.noise": 1.124,
+    "water.bondForm": 10.052,
+    "water.bondK": 124.325,
+    "water.bondBreak": 1.07
+   }
+  },
+  {
+   "level": 1,
+   "gen": 5,
+   "id": 56,
+   "rank": 1,
+   "valid": true,
+   "total": 2.13021,
+   "phaseScores": {
+    "fire": 0.7392093030348862,
+    "earth": 0.47666666666666674,
+    "air": 0.7571296013289402,
+    "water": 0.3356450935938279
+   },
+   "floorsOk": false,
+   "minPhase": 0.3356,
+   "genome": {
+    "r0": 1.454,
+    "rForm": 1.174,
+    "wallK": 176.312,
+    "fire.kRep": 21.948,
+    "fire.kAtt": 18.028,
+    "fire.damping": 2.315,
+    "fire.noise": 6.326,
+    "fire.bondForm": 26.67,
+    "fire.bondK": 238.31,
+    "fire.bondBreak": 0.109,
+    "earth.kRep": 18.113,
+    "earth.kAtt": 0,
+    "earth.damping": 0.924,
+    "earth.noise": 8.142,
+    "earth.bondForm": 25.047,
+    "earth.bondK": 281.426,
+    "earth.bondBreak": 1.5,
+    "air.kRep": 29.527,
+    "air.kAtt": 0,
+    "air.damping": 1.864,
+    "air.noise": 0,
+    "air.bondForm": 0.43,
+    "air.bondK": 256.296,
+    "air.bondBreak": 0.119,
+    "water.kRep": 15.059,
+    "water.kAtt": 17.044,
+    "water.damping": 3.226,
+    "water.noise": 0,
+    "water.bondForm": 12.81,
+    "water.bondK": 124.325,
+    "water.bondBreak": 0.815
+   }
+  },
+  {
+   "level": 1,
+   "gen": 5,
+   "id": 52,
+   "rank": 2,
+   "valid": true,
+   "total": 2.12578,
+   "phaseScores": {
+    "fire": 0.6,
+    "earth": 0.6020777095308685,
+    "air": 0.7198765418583575,
+    "water": 0.4
+   },
+   "floorsOk": false,
+   "minPhase": 0.4,
+   "genome": {
+    "r0": 1.866,
+    "rForm": 2.548,
+    "wallK": 80.083,
+    "fire.kRep": 37.904,
+    "fire.kAtt": 0,
+    "fire.damping": 2.489,
+    "fire.noise": 8.505,
+    "fire.bondForm": 22.852,
+    "fire.bondK": 192.545,
+    "fire.bondBreak": 0.885,
+    "earth.kRep": 20.916,
+    "earth.kAtt": 12.358,
+    "earth.damping": 4.573,
+    "earth.noise": 3.146,
+    "earth.bondForm": 20.553,
+    "earth.bondK": 280.138,
+    "earth.bondBreak": 1.061,
+    "air.kRep": 36.624,
+    "air.kAtt": 0.625,
+    "air.damping": 1.864,
+    "air.noise": 0,
+    "air.bondForm": 9.005,
+    "air.bondK": 256.296,
+    "air.bondBreak": 0.119,
+    "water.kRep": 15.059,
+    "water.kAtt": 17.044,
+    "water.damping": 0.319,
+    "water.noise": 1.124,
+    "water.bondForm": 10.052,
+    "water.bondK": 124.325,
+    "water.bondBreak": 0.85
+   }
+  },
+  {
+   "level": 1,
+   "gen": 5,
+   "id": 57,
+   "rank": 3,
+   "valid": true,
+   "total": 1.99748,
+   "phaseScores": {
+    "fire": 0.6,
+    "earth": 0.6559250943435344,
+    "air": 0.6038122233943297,
+    "water": 0.3722576541217143
+   },
+   "floorsOk": false,
+   "minPhase": 0.3723,
+   "genome": {
+    "r0": 2,
+    "rForm": 1.345,
+    "wallK": 84.142,
+    "fire.kRep": 37.904,
+    "fire.kAtt": 0,
+    "fire.damping": 2.489,
+    "fire.noise": 8.505,
+    "fire.bondForm": 22.852,
+    "fire.bondK": 183.098,
+    "fire.bondBreak": 0.885,
+    "earth.kRep": 20.916,
+    "earth.kAtt": 9.462,
+    "earth.damping": 2.64,
+    "earth.noise": 3.146,
+    "earth.bondForm": 20.553,
+    "earth.bondK": 280.138,
+    "earth.bondBreak": 1.049,
+    "air.kRep": 25.418,
+    "air.kAtt": 0.625,
+    "air.damping": 2.814,
+    "air.noise": 0.058,
+    "air.bondForm": 9.005,
+    "air.bondK": 256.296,
+    "air.bondBreak": 0.119,
+    "water.kRep": 15.059,
+    "water.kAtt": 13.981,
+    "water.damping": 3.226,
+    "water.noise": 8.411,
+    "water.bondForm": 19.775,
+    "water.bondK": 24.751,
+    "water.bondBreak": 0.513
+   }
+  },
+  {
+   "level": 1,
+   "gen": 5,
+   "id": 51,
+   "rank": 4,
+   "valid": true,
+   "total": 1.99237,
+   "phaseScores": {
+    "fire": 0.6,
+    "earth": 0.41799696823746163,
+    "air": 0.6083950271927827,
+    "water": 0.36989252108519605
+   },
+   "floorsOk": false,
+   "minPhase": 0.3699,
+   "genome": {
+    "r0": 0.892,
+    "rForm": 1.714,
+    "wallK": 200,
+    "fire.kRep": 23.12,
+    "fire.kAtt": 20.655,
+    "fire.damping": 2.315,
+    "fire.noise": 6.326,
+    "fire.bondForm": 22.852,
+    "fire.bondK": 238.31,
+    "fire.bondBreak": 0.885,
+    "earth.kRep": 22.15,
+    "earth.kAtt": 7.13,
+    "earth.damping": 0.924,
+    "earth.noise": 6.709,
+    "earth.bondForm": 25.047,
+    "earth.bondK": 281.426,
+    "earth.bondBreak": 1.327,
+    "air.kRep": 36.624,
+    "air.kAtt": 0.625,
+    "air.damping": 1.864,
+    "air.noise": 0.058,
+    "air.bondForm": 9.005,
+    "air.bondK": 256.296,
+    "air.bondBreak": 0.119,
+    "water.kRep": 13.025,
+    "water.kAtt": 17.044,
+    "water.damping": 3.226,
+    "water.noise": 1.124,
+    "water.bondForm": 12.81,
+    "water.bondK": 124.325,
+    "water.bondBreak": 1.07
+   }
+  }
+ ]
+}

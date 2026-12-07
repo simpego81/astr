@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><body><div id="result">PENDING</div>
+<script>
+var rm = false;
+try { rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+document.getElementById('result').textContent = 'REDUCED=' + rm + ' no-pref=' + window.matchMedia('(prefers-reduced-motion: no-preference)').matches + ' ua=' + navigator.userAgent;
+</script></body>

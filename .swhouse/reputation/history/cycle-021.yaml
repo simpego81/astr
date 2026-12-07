@@ -1,0 +1,13 @@
+﻿version: 1
+last_updated: 2026-12-03
+note: >
+  No reputation votes (single-model, single-session; ACCEPTED WITH CONDITIONS). Owner feedback on cycle 020 turned into: GA auto-starts
+  on page open, the scene replays every evaluated simulation one at a time (x8, queued, bounded by back-pressure). Additive onEval hook in
+  evolve.js and tag/individual in worker.js; run byte-identical with the hook. stream 34/0, --stream 10/10 (physical-state hash equals an
+  independent run; +1 step mutation -> 12/12 mismatches), --dom 8/8, --live 8/8, --ga 7/7, core 66/0, worker 9/0, live-view 19/0.
+  Not verifiable here: the real browser Worker in real time (DevTools port unavailable) -> NRC-H-012 rewritten, still PENDING_HUMAN.
+cycle: 021
+decision: accepted
+human_verification: "2026-12-04: Owner - ho fatto la validazione, è tutto perfetto (L3-7/NRC-H-012 VERIFIED)"
+votes: []
+operators: []

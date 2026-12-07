@@ -28,6 +28,8 @@
     mode: 'realtime',
     natal: null,
     snapshot: null,
+    applied: null,          /* {desc, natal, key} — the ONE record both #interpreted and the compact summary derive from (AC-111) */
+    formOpen: true,
     selection: null,
     selectionMsg: '',
     verifyMs: null,
@@ -174,6 +176,44 @@
   }
   function currentMode() { return $('mode-list').classList.contains('active') ? 'list' : 'manual'; }
 
+  /* ---- Read form (raw) + the effective-data key (AC-112/AC-145) ---------- *
+   * `dirty` is NOT a flag: it is the comparison of the CURRENT effective
+   * values with the APPLIED key, recomputed on every input/change. Only the
+   * fields of the active mode count, so editing the other mode never lights
+   * it (AC-145).                                                           */
+  function readFormRaw() {
+    var unknown = $('f-unknown').checked;
+    var raw = { date: $('f-date').value.trim(), unknown: unknown,
+                time: unknown ? '' : $('f-time').value.trim(), mode: currentMode() };
+    if (raw.mode === 'list') { raw.placeIndex = $('f-place').value; }
+    else { raw.lat = $('f-lat').value.trim(); raw.lon = $('f-lon').value.trim(); raw.tz = $('f-zone').value.trim(); }
+    return raw;
+  }
+  function resolveRaw(raw) {
+    if (raw.mode === 'list') {
+      var i = +raw.placeIndex;
+      if (!(i >= 0 && i < D.PLACES.length)) { return null; }
+      var p = D.PLACES[i]; return { lat: p[2], lon: p[3], tz: p[4] };
+    }
+    var la = parseFloat(raw.lat), lo = parseFloat(raw.lon);
+    if (!isFinite(la) || !isFinite(lo)) { return null; }
+    return { lat: la, lon: lo, tz: raw.tz };
+  }
+  function keyOf(date, unknown, time, lat, lon, tz) {
+    return JSON.stringify([date, !!unknown, time || '', lat, lon, tz]);
+  }
+  function effectiveKey() {
+    var raw = readFormRaw(); var res = resolveRaw(raw);
+    if (!res) { return 'invalid:' + JSON.stringify(raw); }
+    return keyOf(raw.date, raw.unknown, raw.time, res.lat, res.lon, res.tz);
+  }
+  function updateDirty() {
+    var ind = $('dirtyIndicator'); if (!ind) { return; }
+    if (!state.applied) { ind.textContent = 'Nessun dato applicato.'; ind.hidden = false; return; }
+    ind.textContent = 'Modifiche non applicate \u2014 premi \u201cCalcola i transiti\u201d.';
+    ind.hidden = effectiveKey() === state.applied.key;
+  }
+
   /* ---- Read + validate form --------------------------------------------- */
   function readForm() {
     var date = $('f-date').value.trim();
@@ -206,7 +246,8 @@
     return { birth: { y: y, m: mo, d: da, h: h, mi: mi, lat: lat, lon: lon, tz: tz },
              mode: mode, placeIndex: placeIndex,
              manual: mode === 'manual' ? { lat: lat, lon: lon, tz: tz } : null,
-             date: date, time: time, unknownTime: unknown };
+             date: date, time: time, unknownTime: unknown,
+             key: keyOf(date, unknown, time, lat, lon, tz) };
   }
 
   /* ---- Interpreted-data block (AC-11) ----------------------------------- */
@@ -218,7 +259,7 @@
     return (offsetSec > std) ? ' (ora legale)' : '';
   }
 
-  function renderInterpreted(desc, natal) {
+  function interpretedRows(desc, natal) {
     var birth = desc.birth;
     var rows = [];
     var tz = natal.tz;
@@ -229,7 +270,30 @@
     rows.push(['Istante UTC di nascita', natal.utcString]);
     rows.push(['Latitudine', birth.lat.toFixed(4) + '\u00b0']);
     rows.push(['Longitudine', birth.lon.toFixed(4) + '\u00b0']);
+    return rows;
+  }
 
+  /* compact summary (AC-111): SAME rows as the full block, same record */
+  function renderSummary() {
+    var host = $('formSummary');
+    if (!host) { return; }
+    while (host.firstChild) { host.removeChild(host.firstChild); }
+    if (!state.applied) { host.hidden = true; return; }
+    var h = document.createElement('strong'); h.textContent = 'Dati applicati'; host.appendChild(h);
+    var dl = document.createElement('dl');
+    var rows = interpretedRows(state.applied.desc, state.applied.natal);
+    for (var i = 0; i < rows.length; i++) {
+      var dt = document.createElement('dt'); dt.textContent = rows[i][0];
+      var dd = document.createElement('dd'); dd.textContent = rows[i][1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    }
+    host.appendChild(dl);
+    host.hidden = false;
+  }
+
+  function renderInterpreted(desc, natal) {
+    var birth = desc.birth;
+    var rows = interpretedRows(desc, natal);
     var box = $('interpreted');
     while (box.firstChild) { box.removeChild(box.firstChild); }
     var h = document.createElement('h3'); h.textContent = 'Dati interpretati \u2014 verificare'; box.appendChild(h);
@@ -277,8 +341,35 @@
   }
 
   /* ---- Snapshot render (atomic swap) ------------------------------------ */
+  function focusIdentity() {
+    var a = document.activeElement;
+    if (!a || !a.getAttribute) { return null; }
+    var id = a.getAttribute('data-body-id') || a.getAttribute('data-point-id') ||
+             a.getAttribute('data-transit-id');
+    if (!id) { return null; }
+    return { id: id, kind: a.classList && a.classList.contains('marker') ? 'marker' : (a.classList && a.classList.contains('transit-row') ? 'row' : 'line') };
+  }
+  function restoreFocus(fi) {
+    if (!fi) { return; }
+    var host = fi.kind === 'row' ? $('tableHost') : $('wheelHost');
+    if (!host) { return; }
+    var attr = fi.kind === 'line' ? 'data-transit-id' : 'data-body-id';
+    var list = host.querySelectorAll('[data-body-id],[data-point-id],[data-transit-id]');
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el.getAttribute('tabindex') === null) { continue; } /* only focusable targets (markers/rows) */
+      var v = fi.kind === 'line' ? el.getAttribute('data-transit-id')
+            : (fi.kind === 'marker' ? (el.getAttribute('data-body-id') || el.getAttribute('data-point-id'))
+                                    : el.getAttribute('data-transit-id'));
+      if (v === fi.id) { try { el.focus(); } catch (e) {} return; }
+    }
+    try { host.setAttribute('tabindex', '-1'); host.focus(); } catch (e) {}
+  }
+
   function renderSnapshot(snap) {
     var wheelHost = $('wheelHost'), tableHost = $('tableHost');
+    if (Astr.fx) { Astr.fx.setRot(V.rotOf(snap)); }
+    var fi = focusIdentity();
     /* Build BOTH new fragments first, then swap in one synchronous step. */
     var wheelFrag = V.renderWheel(snap, state.selection);
     var tableFrag = V.renderTable(snap, state.selection);
@@ -294,6 +385,7 @@
     wheelHost.replaceChildren(wheelFrag);
     tableHost.replaceChildren(tableFrag);
     try { document.body.classList.toggle('has-selection', !!state.selection); } catch (e) {}
+    restoreFocus(fi);
 
     var stamp = (snap && snap.status === 'ok') ? snap.instantUtcString : '\u2014';
     setText('lastUpdate', 'Ultimo aggiornamento: ' + new Date().toLocaleTimeString('it-IT') + ' \u2014 istante: ' + stamp);
@@ -361,6 +453,58 @@
     });
   }
 
+  /* ---- Hover / focus highlight of aspect lines (AC-141, no click) -------- */
+  function markerFrom(ev, host) {
+    var n = ev.target;
+    while (n && n !== host) { if (n.classList && n.classList.contains('marker')) { return n; } n = n.parentNode; }
+    return null;
+  }
+  function clearHover(host) {
+    var l = host.querySelectorAll('.aspect-line.hovered');
+    for (var i = 0; i < l.length; i++) { l[i].classList.remove('hovered'); }
+  }
+  function highlightLines(host, isBody, key) {
+    var l = host.querySelectorAll('.aspect-line');
+    for (var i = 0; i < l.length; i++) {
+      var v = isBody ? l[i].getAttribute('data-line-body') : l[i].getAttribute('data-line-natal');
+      if (v === key) { l[i].classList.add('hovered'); } else { l[i].classList.remove('hovered'); }
+    }
+  }
+  function wireHoverHighlight(host) {
+    function on(ev) {
+      var m = markerFrom(ev, host);
+      if (!m) { return; }
+      var b = m.getAttribute('data-body-id'), p = m.getAttribute('data-point-id');
+      if (b) { highlightLines(host, true, b); } else if (p) { highlightLines(host, false, p); }
+    }
+    host.addEventListener('mouseover', on);
+    host.addEventListener('focusin', on);
+    host.addEventListener('mouseout', function () { clearHover(host); });
+    host.addEventListener('focusout', function () { clearHover(host); });
+  }
+
+  /* ---- Coherent erase (AC-143) ------------------------------------------ */
+  function eraseAll() {
+    storageRemove();
+    state.natal = null; state.applied = null; state.snapshot = null;
+    state.selection = null; state.selectionMsg = ''; state.staleSince = null;
+    scheduleClear();
+    clearBanner();
+    var box = $('interpreted');
+    if (box) { while (box.firstChild) { box.removeChild(box.firstChild); } box.hidden = true; }
+    var sum = $('formSummary');
+    if (sum) { while (sum.firstChild) { sum.removeChild(sum.firstChild); } sum.hidden = true; }
+    setFormOpen(true);
+    var emptySnap = { status: 'error', reason: 'dati di nascita cancellati / mancanti' };
+    state.snapshot = emptySnap;
+    renderSnapshot(emptySnap);
+    updateStaleOverlay(null);
+    setText('lastUpdate', '');
+    setText('clockInfo', '');
+    setFormError('Dati di nascita cancellati: inserire i dati e premere \u201cCalcola i transiti\u201d.');
+    updateDirty();
+  }
+
   /* ---- Clock sanity + ticks --------------------------------------------- */
   function clockOk(ms) { return typeof ms === 'number' && isFinite(ms) && ms >= CLOCK_MIN && ms <= CLOCK_MAX; }
 
@@ -403,19 +547,54 @@
   function scheduleClear() { if (state.timer) { clearTimeout(state.timer); state.timer = null; } }
 
   /* ---- Full compute from a form birth ----------------------------------- */
+  function nowMs() { try { return Date.now(); } catch (e) { return NaN; } }
+
+  function setFormOpen(open) {
+    state.formOpen = !!open;
+    var col = $('col-input');
+    if (col) { col.classList.toggle('collapsed', !state.formOpen); }
+    var b = $('btn-form-toggle');
+    if (b) { b.textContent = state.formOpen ? 'Comprimi il modulo' : 'Espandi il modulo'; b.setAttribute('aria-expanded', String(state.formOpen)); }
+  }
+
+  /* Commit the APPLIED record — the single source of both #interpreted and the
+   * compact summary (AC-111). Called only after a snapshot succeeded (AC-144). */
+  function commitApplied(birthDesc, natal) {
+    state.applied = {
+      desc: birthDesc, natal: natal,
+      key: keyOf(birthDesc.date, birthDesc.unknownTime, birthDesc.time,
+                 birthDesc.birth.lat, birthDesc.birth.lon, birthDesc.birth.tz)
+    };
+    renderInterpreted(birthDesc, natal);
+    renderSummary();
+    persist(birthDesc);
+    setFormOpen(false);
+    updateDirty();
+  }
+
   function computeFromBirth(birthDesc) {
     var natal = Astr.engine.computeNatal(birthDesc.birth);
     if (natal.status === 'gap') { setFormError(natal.reason); return; }
     if (natal.status !== 'ok') { setFormError(natal.reason || 'calcolo non riuscito'); return; }
-    setFormError('');
-    state.natal = natal;
-    renderInterpreted(birthDesc, natal);
-    persist(birthDesc);
-    if (state.mode === 'verification' && state.verifyMs) {
-      renderAtInstant(state.verifyMs);
-    } else {
-      tick();
+
+    var ms = (state.mode === 'verification' && state.verifyMs) ? state.verifyMs : nowMs();
+    var snap;
+    try { snap = Astr.engine.computeSnapshot(natal, ms); }
+    catch (e) { snap = { status: 'error', reason: (e && e.message) || String(e) }; }
+    if (!snap || snap.status !== 'ok') {
+      /* AC-144: never show NEW interpreted data over an OLD chart. */
+      setBanner('Errore di calcolo: ' + ((snap && snap.reason) || 'sconosciuto') + '. I dati mostrati NON sono aggiornati.');
+      state.staleSince = state.staleSince || new Date().toLocaleTimeString('it-IT');
+      updateStaleOverlay(state.snapshot);
+      return;
     }
+    setFormError('');
+    clearBanner();
+    state.staleSince = null;
+    state.natal = natal;
+    commitApplied(birthDesc, natal);
+    if (state.mode === 'verification' && state.verifyMs) { renderAtInstant(state.verifyMs); }
+    else { tick(); }
   }
 
   function renderAtInstant(ms) {
@@ -518,9 +697,12 @@
 
     if (!preflight()) { return; }
 
-    $('mode-list').addEventListener('click', function () { setMode('list'); });
-    $('mode-manual').addEventListener('click', function () { setMode('manual'); });
-    $('f-unknown').addEventListener('change', function () { $('f-time').disabled = $('f-unknown').checked; });
+    $('mode-list').addEventListener('click', function () { setMode('list'); updateDirty(); });
+    $('mode-manual').addEventListener('click', function () { setMode('manual'); updateDirty(); });
+    $('f-unknown').addEventListener('change', function () { $('f-time').disabled = $('f-unknown').checked; updateDirty(); });
+
+    $('form').addEventListener('input', updateDirty);
+    $('form').addEventListener('change', updateDirty);
 
     $('form').addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -529,16 +711,21 @@
       computeFromBirth(r);
     });
     $('btn-verify-exit').addEventListener('click', exitVerification);
-    $('btn-erase').addEventListener('click', function () {
-      storageRemove();
-      while ($('interpreted').firstChild) { $('interpreted').removeChild($('interpreted').firstChild); }
-      $('interpreted').hidden = true;
-      state.natal = null;
-      setFormError('Dati salvati cancellati.');
-    });
+    $('btn-form-toggle').addEventListener('click', function () { setFormOpen(!state.formOpen); });
+    $('btn-erase').addEventListener('click', eraseAll);
+
+    /* particles toggle (AC-123) + decorative layer init */
+    if (Astr.fx && $('fx')) {
+      Astr.fx.start($('fx'));
+      var fb = $('btn-fx');
+      function syncFx() { if (fb) { fb.textContent = Astr.fx.isRunning() ? 'Pausa sfondo' : 'Avvia sfondo'; } }
+      fb.addEventListener('click', function () { Astr.fx.setRunning(!Astr.fx.isRunning()); syncFx(); });
+      syncFx();
+    }
 
     wireDelegation($('tableHost'), 'data-transit-id');
     wireDelegation($('wheelHost'), 'data-transit-id');
+    wireHoverHighlight($('wheelHost'));
 
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && state.selection) { state.selection = null; if (state.snapshot) { renderSnapshot(state.snapshot); } }
@@ -548,6 +735,9 @@
       if (document.visibilityState === 'visible') { tick(); }
     });
     window.addEventListener('focus', function () { tick(); });
+
+    setFormOpen(true);
+    updateDirty();
 
     var hashMs = parseHashInstant();
     if (hashMs !== null) { state.verifyMs = hashMs; enterVerification(hashMs); }

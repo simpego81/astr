@@ -1,0 +1,25 @@
+version: 1
+last_updated: 2026-12-03
+note: >
+  No reputation votes in cycle 020 (single-model, single-session; ACCEPTED WITH CONDITIONS). Implementation
+  of the cycle-019 plan (D-019-LIVE): the "Diretta" live view — at the end of every GA generation the 3D scene
+  automatically shows that generation's best individual. Track S (design settled by cycle 019); no structural
+  deviation (C-1901 kept). New pure module src/ui/live-view.js (policy: apply/defer/ignore, deep-copied genes,
+  level + belowBestEver), ga-panel checkbox "Diretta" + onGeneration emission ('started'/'progress' only; 'done'
+  handled locally as terminal ONLY on a real stop), app.js makeLive controller (off|armato|sospeso, dedup reset
+  on fresh incl. import-resume immediate apply, defer cleared on suspension, resume only if armed) and
+  reset(..., keepCamera) with pre-assignment n comparison. Measured matrix: live-view 19/0, verify-page --live
+  8/8 (#galive in a real headless browser: applied genes byte-identical to the generation best, camera kept,
+  honest label, terminal without applying), --dom 6/6, --ga 7/7, core 66/0, worker 9/0, scene checks all PASS
+  (1 full cycle at t=36 s) — non-regressions identical to baseline. Evidence shows the evolution visibly
+  happening: gens 1-2 display the seeded C15B elite, gen 3 a mutated individual (kBond 45.3, gamma 1.93 — the
+  same direction the GA found in cycle 017). One defect found and fixed during self-test (E-2001): the #galive
+  dump captured started.appliedGen at the END of the run instead of at the started event — the page was
+  correct, the test measured the wrong moment; lesson recorded. New NRC items A-027 (Type-A) and H-012
+  (Type-H, the Owner watching the evolution — the vehicle for L3-7/C-1701/C-1704, which stays PENDING_HUMAN
+  and gates full ACCEPTED). Process repair recorded: cycle 019's Step 10 had wrongly claimed docs/MAP.md does
+  not exist (a bad glob "no match" taken as proof of absence); MAP.md now updated with cycles 019-020 rows.
+cycle: 020
+decision: accepted-with-conditions
+votes: []
+operators: []

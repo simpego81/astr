@@ -1,0 +1,11 @@
+version: 1
+last_updated: 2026-11-19
+note: >
+  No reputation votes were recorded in cycle 004 (Full, website). Step 11 produced
+  observations about the process itself, not nominations of operators, so the
+  per-operator scores are unchanged (still empty). This file records the per-cycle
+  reputation history for the close procedure.
+cycle: 004
+decision: DEFERRED
+votes: []
+operators: []

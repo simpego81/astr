@@ -1,0 +1,28 @@
+[FAIL] timeline seed    1  relative=0.11556  delta=-53318.492  measured=-51162.904  meanE=-18653.71
+[FAIL] timeline seed    2  relative=0.10933  delta=-56473.632  measured=-54351.518  meanE=-19410.81
+[FAIL] timeline seed    3  relative=0.09909  delta=-65407.096  measured=-63192.444  meanE=-22349.32
+[FAIL] timeline seed    4  relative=0.10519  delta=-58267.492  measured=-56113.038  meanE=-20480.88
+[FAIL] timeline seed    5  relative=0.11335  delta=-51133.494  measured=-49120.948  meanE=-17755.34
+[FAIL] timeline seed  101  relative=0.09493  delta=-63884.808  measured=-61675.031  meanE=-23277.77
+[FAIL] timeline seed  102  relative=0.11489  delta=-52652.877  measured=-50614.572  meanE=-17740.75
+[FAIL] timeline seed  103  relative=0.09948  delta=-56026.162  measured=-54065.623  meanE=-19708.08
+[FAIL] timeline seed  104  relative=0.12281  delta=-44252.494  measured=-42431.142  meanE=-14830.33
+[FAIL] timeline seed  105  relative=0.10519  delta=-58924.008  measured=-56720.011  meanE=-20951.61
+[ok ] constant seed    1  relative=0.01135  delta=-37417.737  measured=-37067.042  meanE=-30891.85
+[ok ] constant seed    2  relative=0.01131  delta=-37264.234  measured=-36904.704  meanE=-31795.05
+[ok ] constant seed    3  relative=0.01187  delta=-43654.815  measured=-43241.142  meanE=-34849.71
+[ok ] constant seed    4  relative=0.01152  delta=-39460.282  measured=-39089.363  meanE=-32189.39
+[ok ] constant seed    5  relative=0.00997  delta=-40709.943  measured=-40360.694  meanE=-35031.92
+[ok ] constant seed  101  relative=0.01140  delta=-37774.066  measured=-37428.013  meanE=-30347.50
+[ok ] constant seed  102  relative=0.01065  delta=-37061.919  measured=-36739.357  meanE=-30296.05
+[ok ] constant seed  103  relative=0.01128  delta=-39585.111  measured=-39226.659  meanE=-31765.99
+[ok ] constant seed  104  relative=0.01160  delta=-36482.877  measured=-36135.184  meanE=-29983.88
+[ok ] constant seed  105  relative=0.01200  delta=-46563.098  measured=-46155.308  meanE=-33978.36
+
+convergence (default, dt vs dt/2 vs dt/4):
+  dt=1/240  residual=-2155.6  relative=-0.11556
+  dt=1/480  residual=-1051.8  relative=-0.05676
+  dt=1/960  residual=-630.1  relative=-0.02788
+
+report: C:\projects\astr\.swhouse\cycles\evidence-010\V0-2026-12-01-CF5D9CFDCCFC.json
+V0 result: RED (10 failures)

@@ -1,0 +1,136 @@
+{
+ "L1": {
+  "n": 120,
+  "t": 20,
+  "seeds": [
+   11
+  ],
+  "minCycle": 1
+ },
+ "L2": {
+  "n": 200,
+  "t": 40,
+  "seeds": [
+   11,
+   22
+  ],
+  "minCycle": 2
+ },
+ "rows": [
+  {
+   "name": "C15B",
+   "L1": {
+    "score": 0.8409387222946545,
+    "floors": true,
+    "cyc": 1,
+    "minPhase": 1
+   },
+   "L2": {
+    "score": 0.5637652161562556,
+    "floors": false,
+    "cyc": 1,
+    "minPhase": 1
+   }
+  },
+  {
+   "name": "random-0",
+   "L1": {
+    "score": 0.00011098354381936463,
+    "floors": false,
+    "cyc": 0,
+    "minPhase": 0
+   },
+   "L2": null
+  },
+  {
+   "name": "random-1",
+   "L1": {
+    "score": 0.05110218140068887,
+    "floors": false,
+    "cyc": 0,
+    "minPhase": 0.12437810945273631
+   },
+   "L2": null
+  },
+  {
+   "name": "random-2",
+   "L1": {
+    "score": 0.0012830599162495795,
+    "floors": false,
+    "cyc": 0,
+    "minPhase": 0
+   },
+   "L2": null
+  },
+  {
+   "name": "random-3",
+   "L1": {
+    "score": 0.0031727251202830504,
+    "floors": false,
+    "cyc": 0,
+    "minPhase": 0
+   },
+   "L2": null
+  },
+  {
+   "name": "random-4",
+   "L1": {
+    "score": 0.00276552932453119,
+    "floors": false,
+    "cyc": 0,
+    "minPhase": 0
+   },
+   "L2": null
+  },
+  {
+   "name": "random-5",
+   "L1": {
+    "score": 0.0012016838882510526,
+    "floors": false,
+    "cyc": 0,
+    "minPhase": 0
+   },
+   "L2": null
+  },
+  {
+   "name": "random-6",
+   "L1": {
+    "score": 0.06627391986174994,
+    "floors": false,
+    "cyc": 0,
+    "minPhase": 0.3731343283582089
+   },
+   "L2": null
+  },
+  {
+   "name": "random-7",
+   "L1": {
+    "score": 0.0016857922641041782,
+    "floors": false,
+    "cyc": 0,
+    "minPhase": 0
+   },
+   "L2": null
+  },
+  {
+   "name": "random-8",
+   "L1": {
+    "score": 0.003989667049368542,
+    "floors": false,
+    "cyc": 0,
+    "minPhase": 0
+   },
+   "L2": null
+  },
+  {
+   "name": "random-9",
+   "L1": {
+    "score": 0.005953698210033981,
+    "floors": false,
+    "cyc": 0,
+    "minPhase": 0.062189054726368154
+   },
+   "L2": null
+  }
+ ]
+}

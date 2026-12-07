@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><body><canvas id=c></canvas><script>
+var x = document.getElementById('c').getContext('2d');
+var STACK = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+var GLY = '"Segoe UI Symbol","Noto Sans Symbols2","Noto Sans Symbols","DejaVu Sans",sans-serif';
+var N = ['Ariete','Toro','Gemelli','Cancro','Leone','Vergine','Bilancia','Scorpione','Sagittario','Capricorno','Acquario','Pesci'];
+var G = ['\u2648','\u2649','\u264A','\u264B','\u264C','\u264D','\u264E','\u264F','\u2650','\u2651','\u2652','\u2653'];
+var o = [];
+x.font = '11px ' + STACK; N.forEach(function (n) { o.push(n + '=' + x.measureText(n).width.toFixed(1)); });
+console.log('RESULT names11 ' + o.join(' '));
+x.font = 'bold 11px ' + STACK; console.log('RESULT AC/MC bold11 AC=' + x.measureText('AC').width.toFixed(1) + ' MC=' + x.measureText('MC').width.toFixed(1));
+x.font = '600 12px ' + STACK; console.log('RESULT AC/MC 600/12 AC=' + x.measureText('AC').width.toFixed(1) + ' MC=' + x.measureText('MC').width.toFixed(1));
+x.font = '16px ' + GLY; var gw = [], gh = [];
+G.forEach(function (g) { var m = x.measureText(g + '\uFE0E'); gw.push(m.width.toFixed(1)); gh.push((m.actualBoundingBoxAscent + m.actualBoundingBoxDescent).toFixed(0)); });
+console.log('RESULT sign glyph16 width ' + gw.join(',') + ' ink-h ' + gh.join(','));
+</script>

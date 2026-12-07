@@ -1,0 +1,81 @@
+{
+ "gens": 2,
+ "popSize": 8,
+ "evaluations": 18,
+ "level": 1,
+ "reinjected": 0,
+ "firstGenBest": 0.842948717948718,
+ "best": {
+  "score": 0.842948717948718,
+  "vector": {
+   "cycles": 1,
+   "minPhase": 1,
+   "robustness": 1,
+   "cascade": 0.9583333333333334
+  },
+  "floorsPassed": true,
+  "genes": {
+   "sigma": 1,
+   "vS": 0.8,
+   "drain": 0,
+   "qTh": 4,
+   "qBond": 0.4,
+   "kRep": 200,
+   "eta": 3,
+   "kBond": 30,
+   "rForm": 1.5,
+   "vCap": 5,
+   "kAtt": 1,
+   "rAtt": 3,
+   "gamma": 0.5,
+   "mu": 0.8,
+   "cBond": 1,
+   "valence": 12,
+   "sBreak": 10,
+   "sunFree": 1
+  }
+ },
+ "history": [
+  {
+   "gen": 0,
+   "best": 0.842948717948718,
+   "mean": 0.34585434740454196,
+   "level": 1,
+   "floorsPassed": 3,
+   "bestVal": 0.9811974789915966,
+   "bestValFloors": true,
+   "stall": 0,
+   "evaluations": 12
+  },
+  {
+   "gen": 1,
+   "best": 0.842948717948718,
+   "mean": 0.35169710930064557,
+   "level": 1,
+   "floorsPassed": 3,
+   "bestVal": 0.9811974789915966,
+   "bestValFloors": true,
+   "stall": 1,
+   "evaluations": 18
+  }
+ ],
+ "archiveSize": 2,
+ "compare": {
+  "ga": 0.9675304994835771,
+  "base": 0.9675304994835771,
+  "improves": false,
+  "delta": 0,
+  "gaCycles": 3,
+  "baseCycles": 3,
+  "gaFloors": true,
+  "baseFloors": true
+ },
+ "ms": {
+  "evolve": 21595,
+  "compare": 36296
+ },
+ "observer": "704f3459",
+ "fitness": "dbafced1",
+ "engine": "lab3d-engine/1",
+ "litPixels": 6164
+}

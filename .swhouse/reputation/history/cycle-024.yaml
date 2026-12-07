@@ -1,0 +1,7 @@
+version: 1
+last_updated: 2026-12-07
+note: "Stage 2 of D-022-SCALE (Track M, inline). Parallel GA, byte-identical export. DEFERRED on NRC-H-013 (real-browser pool). No votes. Evidence in evidence-024-serial/parallel."
+cycle: 024
+decision: deferred
+votes: []
+operators: []

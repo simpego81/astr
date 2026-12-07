@@ -1,0 +1,20 @@
+version: 1
+last_updated: 2026-12-03
+note: >
+  No reputation votes in cycle 019 (single-model, single-session; ACCEPTED). Planning cycle: the Owner asked for
+  analysis and a plan of the "best live per generazione" feature (the 3D scene automatically shows each
+  generation's best individual while the GA runs in the browser). Deliverable = the plan (D-019-LIVE), no code.
+  Track M with Explorer included (5 alternatives, 3 challenging the Architect's recommendation) and Destroyer
+  excluded (no adversarial surface: local page, no network). Steps 3-5 run as fresh-context subagents
+  (single-session derogation D-012-EXEC rule 4); the cognitive-diversity note was answered with evidence.
+  The Critic produced 10 findings on the recommended approach (A-1..A-10, four High on normal-use edge cases),
+  all closed as decisions DEC-1..DEC-10 or explicitly deferred with justification (A-9). The Scientist verified
+  the plan by EXECUTION: baseline suites green (worker 9/0, core 66/0) and a 7/7 targeted probe on the novel
+  claims — notably import/resume yields summary.best != null (immediate apply on resume is feasible) and the
+  sync-path summary exposes LIVE gene references (the planned deep copy is necessary). Implementation is the
+  next cycle, gated on the Owner's go (C-1901: no structural deviation from the plan without a recorded reason).
+  L3-7/C-1704 remains PENDING_HUMAN (pre-existing from cycle 017); the live view is its natural resolution vehicle.
+cycle: 019
+decision: accepted
+votes: []
+operators: []

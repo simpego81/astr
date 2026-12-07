@@ -1,0 +1,11 @@
+version: 1
+last_updated: 2026-12-02
+note: >
+  No reputation votes in cycle 015 (single-model, single-session; ACCEPTED WITH CONDITIONS). Requirements v2 adopted;
+  new module lab3d/ with the solar-charge model S3. Existence of the F->T->A->W->F cycle POSITIVE on 9/9 seeds
+  (tuning, reserved and fresh), with Sun/Mercurio/drain/charge-gate ablations each removing the cycle. Observer frozen
+  (704f3459) before tuning.
+cycle: 015
+decision: accepted-with-conditions
+votes: []
+operators: []

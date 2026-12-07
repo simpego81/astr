@@ -1,0 +1,28 @@
+[FAIL] timeline seed    1  relative=0.12379  delta=-8613.288  measured=-7572.197  meanE=8410.36
+[FAIL] timeline seed    2  relative=0.12287  delta=-7845.395  measured=-6735.805  meanE=9030.33
+[FAIL] timeline seed    3  relative=0.11415  delta=-8463.176  measured=-7459.847  meanE=8789.67
+[FAIL] timeline seed    4  relative=0.11284  delta=-8398.825  measured=-7374.972  meanE=9073.28
+[FAIL] timeline seed    5  relative=0.10580  delta=-7152.485  measured=-6219.345  meanE=8820.21
+[FAIL] timeline seed  101  relative=0.13047  delta=-8125.673  measured=-7036.702  meanE=8346.42
+[FAIL] timeline seed  102  relative=0.10606  delta=-9047.275  measured=-8089.139  meanE=9033.91
+[FAIL] timeline seed  103  relative=0.11893  delta=-8260.536  measured=-7206.236  meanE=8864.90
+[FAIL] timeline seed  104  relative=0.12330  delta=-8176.740  measured=-7086.042  meanE=8846.09
+[FAIL] timeline seed  105  relative=0.11768  delta=-8461.778  measured=-7438.255  meanE=8697.70
+[FAIL] constant seed    1  relative=0.08041  delta=-7650.113  measured=-7446.143  meanE=2536.69
+[FAIL] constant seed    2  relative=0.05790  delta=-7012.672  measured=-6848.489  meanE=2835.71
+[FAIL] constant seed    3  relative=0.07204  delta=-7696.534  measured=-7503.082  meanE=2685.47
+[FAIL] constant seed    4  relative=0.06085  delta=-7332.431  measured=-7163.598  meanE=2774.54
+[FAIL] constant seed    5  relative=0.06847  delta=-6544.342  measured=-6355.562  meanE=2757.14
+[FAIL] constant seed  101  relative=0.07245  delta=-6969.963  measured=-6776.581  meanE=2669.16
+[FAIL] constant seed  102  relative=0.06073  delta=-7950.403  measured=-7778.999  meanE=2822.21
+[FAIL] constant seed  103  relative=0.05900  delta=-7452.355  measured=-7283.606  meanE=2860.14
+[FAIL] constant seed  104  relative=0.05259  delta=-6958.779  measured=-6803.981  meanE=2943.57
+[FAIL] constant seed  105  relative=0.07709  delta=-7311.744  measured=-7102.005  meanE=2720.61
+
+convergence (default, dt vs dt/2 vs dt/4):
+  dt=1/240  residual=-1041.1  relative=0.12379
+  dt=1/480  residual=-540.9  relative=0.06225
+  dt=1/960  residual=-293.1  relative=0.03383
+
+report: C:\projects\astr\.swhouse\cycles\evidence-010\V0-2026-12-01-58CFFBB962AA.json
+V0 result: RED (20 failures)

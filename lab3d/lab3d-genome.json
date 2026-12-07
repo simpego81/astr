@@ -1,0 +1,26 @@
+{
+  "format": "lab3d-genome/1",
+  "genes": {
+    "sigma": 1.25,
+    "vS": 1.41125,
+    "drain": 0.01,
+    "qTh": 7.086,
+    "qBond": 0.405,
+    "kRep": 193,
+    "eta": 4.85,
+    "kBond": 42,
+    "rForm": 1.41075,
+    "vCap": 4.8503,
+    "kAtt": 1.575,
+    "rAtt": 3.043,
+    "gamma": 2.25,
+    "mu": 0.825,
+    "cBond": 5.1,
+    "valence": 12,
+    "sBreak": 3.77,
+    "sunFree": 1
+  },
+  "meta": {
+    "seed": 1
+  }
+}

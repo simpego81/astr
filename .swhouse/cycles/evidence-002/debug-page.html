@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="result">PENDING</div>
+<iframe id="f" style="width:1280px;height:900px;border:0"></iframe>
+<script>
+var log = [];
+try { localStorage.setItem('astr.v1.natal', JSON.stringify({ date: '1990-06-15', time: '10:30', unknownTime: false, mode: 'list', placeIndex: 0 })); } catch (e) { log.push('seed:' + e.message); }
+var f = document.getElementById('f');
+f.addEventListener('load', function () { setTimeout(run, 1500); });
+f.src = 'file:///C:/projects/astr/transiti.html#asof=2026-11-15T09:30:00Z';
+function run() {
+  try {
+    var win = f.contentWindow, doc = f.contentDocument;
+    function ids(sel) { return [].map.call(doc.querySelectorAll(sel), function (e) { return e.getAttribute('data-point-id') || e.getAttribute('data-body-id') || '?'; }); }
+    log.push('natalMarkers=' + ids('#wheelHost .natal-marker').join(','));
+    log.push('transMarkers=' + ids('#wheelHost .trans-marker').join(','));
+    log.push('angleTicks=' + ids('#wheelHost .angle-tick').join(','));
+    log.push('discGlyphs=' + [].map.call(doc.querySelectorAll('#wheelHost .disc-glyph'), function (e) { return e.textContent; }).join(''));
+    log.push('rings=' + doc.querySelectorAll('#wheelHost .ring').length);
+    log.push('cellNum=' + doc.querySelectorAll('.cell-num,.disc-num').length);
+    log.push('signLabels=' + doc.querySelectorAll('#wheelHost .sign-label').length);
+    log.push('legendZodiac=' + doc.querySelectorAll('#legend .legend-zodiac li').length);
+    log.push('collapsed=' + doc.getElementById('col-input').classList.contains('collapsed'));
+    log.push('dirty=' + doc.getElementById('dirtyIndicator').hidden);
+    log.push('fxCanvas=' + !!doc.getElementById('fx'));
+    log.push('fxRunning=' + (win.Astr && win.Astr.fx ? win.Astr.fx.isRunning() : 'n/a'));
+    log.push('symbolPx=' + (function () { var t = doc.querySelector('#wheelHost .disc-glyph'); if (!t) { return 'n/a'; } var r = t.getBoundingClientRect(); return r.height.toFixed(1); })());
+    log.push('wheelRect=' + (function () { var b = doc.querySelector('svg.wheel').getBoundingClientRect(); return Math.round(b.top) + '..' + Math.round(b.bottom) + ' w' + Math.round(b.width); })());
+  } catch (e) { log.push('exc:' + e.message); }
+  document.getElementById('result').textContent = 'DBG ' + log.join(' | ');
+}
+</script>
+</body>

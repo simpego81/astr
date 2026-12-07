@@ -1,0 +1,1 @@
+SELFTEST {"phase":"water","bonds":1480,"degree":5.92,"overlap":0.94,"ke":0.095,"nan":false,"safety":{"vmax":0,"amax":0,"boundary":118,"escaped":0,"lostTime":0,"antiCollapse":1868556},"hash":"fd406198","canvasW":754,"canvasH":487,"phaseCount":26,"litPixels":25027,"meanBrightness":41.56}

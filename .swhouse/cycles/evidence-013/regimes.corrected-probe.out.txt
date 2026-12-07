@@ -1,0 +1,19 @@
+AC-1210 requiredL vs L=1: {"A":null,"H":null,"Bf":null,"Bs":0.8909729238898653,"E":null} => feasible for all components: false
+AC-1209 fire         pass(fire, >=80%, overlap<=0.45, no flags)=3/3 | fire 1 ov=0.07 spd=8.125 ; fire 1 ov=0.11 spd=8.698 ; fire 1 ov=0.12 spd=8.201
+AC-1209 earth        pass(earth, >=80%, overlap<=0.45, no flags)=0/3 | water 1 ov=0.84 spd=0.719 ; water 1 ov=0.86 spd=0.858 ; water 1 ov=0.85 spd=0.753
+AC-1209 air_flow     pass(air, >=80%, overlap<=0.45, no flags)=2/3 | air 1 ov=0.4 spd=1.005 ; air 1 ov=0.44 spd=0.997 ; air 1 ov=0.52 spd=0.968
+AC-1209 air_noflow   pass(air, >=80%, overlap<=0.45, no flags)=0/3 | earth 1 ov=0.48 spd=1.49 ; earth 1 ov=0.5 spd=1.475 ; earth 1 ov=0.51 spd=1.48
+AC-1209 water        pass(water, >=80%, overlap<=0.45, no flags)=0/3 | water 1 ov=0.64 spd=0.044 ; water 1 ov=0.61 spd=0.041 ; water 1 ov=0.64 spd=0.039
+AC-1209 interp_ea    pass(n/a: interpolation, observed only, >=80%, overlap<=0.45, no flags)=null/3 | water 1 ov=0.76 spd=0.58 ; water 1 ov=0.75 spd=0.69 ; water 1 ov=0.76 spd=0.61
+AC-1209 interp_aw    pass(n/a: interpolation, observed only, >=80%, overlap<=0.45, no flags)=null/3 | earth 0.53 ov=0.69 spd=1.765 ; null 0.94 ov=0.67 spd=1.718 ; null 1 ov=0.71 spd=1.729
+AC-1209 interp_wf    pass(n/a: interpolation, observed only, >=80%, overlap<=0.45, no flags)=null/3 | fire 1 ov=0.59 spd=3.877 ; fire 1 ov=0.6 spd=3.721 ; fire 1 ov=0.56 spd=3.752
+AC-1211 seed 1 sequence: water@2.5 fire@41.25 earth@46.25 water@49.5 | cyclic F→T→A→W: false
+AC-1211 seed 7 sequence: water@3 earth@14.25 fire@17 water@22.75 | cyclic F→T→A→W: false
+AC-1211 seed 42 sequence: water@3.25 fire@12.5 water@17.25 | cyclic F→T→A→W: false
+AC-1211 seed 3 sequence: water@2.5 fire@8.5 earth@10.25 water@13.25 fire@30.75 earth@34.75 water@37 | cyclic F→T→A→W: false
+AC-1211 seed 5 sequence: earth@4 water@6.75 fire@23.5 earth@28 water@30 | cyclic F→T→A→W: false
+AC-1211 seed 11 sequence: water@2.75 fire@17.25 earth@21.25 water@23.75 | cyclic F→T→A→W: false
+AC-1211 seed 13 sequence: water@2.25 fire@28.25 earth@32.25 water@35 earth@55 water@56.75 | cyclic F→T→A→W: false
+AC-1211 seed 17 sequence: water@2.25 fire@28.5 earth@31.25 water@34.25 | cyclic F→T→A→W: false
+AC-1211 order fraction: 0 (0/8)
+written: evidence-012/regimes-2026-12-01.json

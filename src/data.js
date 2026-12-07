@@ -27,25 +27,51 @@
     { key: 'Pesci',       glyph: '\u2653', start: 330 }
   ];
 
+  /* --- Element / mode taxonomy (cycle 002, D9/D10) ----------------------- *
+   * One source of truth for element colour (AC-105a) and mode. Index order is
+   * the real zodiacal order: Ariete fuoco, Toro terra, Gemelli aria, Cancro
+   * acqua, ... (element = sign index % 4) and Ariete cardinale, Toro fissa,
+   * Gemelli mutevole, ... (mode = sign index % 3). rgb = fill/outline colour;
+   * ink = the colour used for TEXT on the sector fill (WCAG-checked on the
+   * dark panel, cycle 002 Step 7).                                         */
+  var ELEMENTS = [
+    { key: 'fuoco', label: 'Fuoco', rgb: [255, 75, 30],  ink: [255, 75, 30]  },
+    { key: 'terra', label: 'Terra', rgb: [120, 155, 65], ink: [120, 155, 65] },
+    { key: 'aria',  label: 'Aria',  rgb: [255, 225, 70], ink: [255, 225, 70] },
+    { key: 'acqua', label: 'Acqua', rgb: [60, 110, 255], ink: [89, 132, 255] }
+  ];
+  var MODES = [
+    { key: 'cardinale', label: 'Cardinale' },
+    { key: 'fissa',     label: 'Fissa' },
+    { key: 'mutevole',  label: 'Mutevole' }
+  ];
+  /* Attach element/mode index to every sign from the single order above. */
+  for (var _si = 0; _si < SIGNS.length; _si++) {
+    SIGNS[_si].element = _si % 4;
+    SIGNS[_si].mode = _si % 3;
+  }
+
   /* --- Transiting bodies (10) -------------------------------------------- */
-  /* num = the stable disc number used on the wheel (Explorer Alt 3).        */
+  /* D10 (cycle 002): the 1-10 disc numbers are gone; the body glyph is the
+   * marker in the wheel and the table (AC-101/AC-102).                     */
   var BODIES = [
-    { key: 'Sole',     glyph: '\u2609', num: 1  },
-    { key: 'Luna',     glyph: '\u263D', num: 2  },
-    { key: 'Mercurio', glyph: '\u263F', num: 3  },
-    { key: 'Venere',   glyph: '\u2640', num: 4  },
-    { key: 'Marte',    glyph: '\u2642', num: 5  },
-    { key: 'Giove',    glyph: '\u2643', num: 6  },
-    { key: 'Saturno',  glyph: '\u2644', num: 7  },
-    { key: 'Urano',    glyph: '\u2645', num: 8  },
-    { key: 'Nettuno',  glyph: '\u2646', num: 9  },
-    { key: 'Plutone',  glyph: '\u2647', num: 10 }
+    { key: 'Sole',     glyph: '\u2609' },
+    { key: 'Luna',     glyph: '\u263D' },
+    { key: 'Mercurio', glyph: '\u263F' },
+    { key: 'Venere',   glyph: '\u2640' },
+    { key: 'Marte',    glyph: '\u2642' },
+    { key: 'Giove',    glyph: '\u2643' },
+    { key: 'Saturno',  glyph: '\u2644' },
+    { key: 'Urano',    glyph: '\u2645' },
+    { key: 'Nettuno',  glyph: '\u2646' },
+    { key: 'Plutone',  glyph: '\u2647' }
   ];
 
   /* --- Natal-only points (when birth time is known) ---------------------- */
+  /* AC/MC are NOT discs (D18): they are labelled ticks. Their label is text. */
   var POINTS = [
-    { key: 'Ascendente',  glyph: 'AC', num: 11 },
-    { key: 'Medio Cielo', glyph: 'MC', num: 12 }
+    { key: 'Ascendente',  glyph: 'AC' },
+    { key: 'Medio Cielo', glyph: 'MC' }
   ];
 
   /* --- Ptolemaic aspects (A7) -------------------------------------------- */
@@ -239,6 +265,8 @@
   }
   Astr.data = {
     SIGNS: SIGNS,
+    ELEMENTS: ELEMENTS,
+    MODES: MODES,
     BODIES: BODIES,
     POINTS: POINTS,
     ASPECTS: ASPECTS,

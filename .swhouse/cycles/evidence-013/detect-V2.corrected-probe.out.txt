@@ -1,0 +1,11 @@
+=== V2.2 positive control (Regista 5s/phase, dist population, seeds 1,7,42, N=500) ===
+  per-phase accuracy (aggregate): fire=100.0%  earth=100.0%  air=100.0%  water=100.0%
+  per seed:
+         1: fire=100% earth=100% air=100% water=100%
+         7: fire=100% earth=100% air=100% water=100%
+         42: fire=100% earth=100% air=100% water=100%
+  Fuoco<->Aria confusion: 0.00% (0/48)
+  V1.5 realized CV gate: GREEN
+  V2.2 GATE: accuracy>=85% per phase GREEN · Fuoco/Aria<5% GREEN
+report: C:\Users\U422756\AppData\Local\Temp\opencode\lab-probe\.swhouse\cycles\evidence-011\V2-2026-12-01-C5FAEC3F.json
+V2 verdict: GREEN  (use --freeze to record the freeze after all gates are green)

@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>modtest</title></head>
+<body>
+<pre id="r">
+module-external: NOT RUN
+module-inline-import: NOT RUN
+classic-script: NOT RUN
+blob-worker: NOT RUN
+fsaccess-api: unknown
+</pre>
+<script>window.__res = {};
+function put(k, v) { window.__res[k] = v; document.getElementById('r').textContent = Object.entries(window.__res).map(function (e) { return e[0] + ': ' + e[1]; }).join('\n'); }
+put('classic-script', 'RAN');
+put('module-external', 'NOT RUN'); put('module-inline-import', 'NOT RUN'); put('blob-worker', 'NOT RUN (no message yet)');
+put('fsaccess-api', typeof window.showDirectoryPicker === 'function' ? 'showDirectoryPicker present' : 'ABSENT');
+put('webcodecs', typeof window.VideoEncoder === 'function' ? 'VideoEncoder present' : 'ABSENT');
+put('mediarecorder-webm', (window.MediaRecorder && MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) ? 'vp9 supported' : 'vp9 NOT supported');
+try {
+  var w = new Worker(URL.createObjectURL(new Blob(['postMessage(1+1)'], { type: 'text/javascript' })));
+  w.onmessage = function (e) { put('blob-worker', 'RAN (got ' + e.data + ')'); };
+  w.onerror = function (e) { put('blob-worker', 'ERROR ' + (e.message || 'blocked')); };
+} catch (err) { put('blob-worker', 'THROWN ' + err.message); }
+</script>
+<script type="module" src="./modtest-ext.js"></script>
+<script type="module">
+  import { hello } from './modtest-lib.js';
+  window.__okInline = hello();
+  document.getElementById('r').textContent += '\nmodule-inline-import: RAN (' + hello() + ')';
+</script>
+</body></html>

@@ -1,0 +1,7 @@
+version: 1
+last_updated: 2026-12-07
+note: "Cycle 025 (Track F, plan only). Architecture for the distributed GA (PHP/MySQL + browsers + git registry + GitHub automations). Cross-engine math measured; exact-v1 verified (0 diff Node-Edge). No code changed. No votes. Evidence in evidence-025."
+cycle: 025
+decision: accepted-with-conditions
+votes: []
+operators: []

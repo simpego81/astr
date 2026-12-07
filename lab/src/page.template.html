@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- No network: the page is a single self-contained file (section 12.2). The CSP is defence
+     in depth only; the real anti-injection rule is textContent/createElement in app.js. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Particle Elements — laboratorio dei quattro elementi</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="view"></canvas>
+
+  <div id="topbar">
+    <button id="btn-play" type="button">Pausa</button>
+    <button id="btn-step" type="button">Passo</button>
+    <button id="btn-restart" type="button">Riavvia</button>
+    <button id="btn-reset" type="button">Reset</button>
+    <span id="phasebadge">—</span>
+    <button id="btn-cycle" type="button">Ciclo completo</button>
+    <button id="btn-loop" type="button">Loop fase</button>
+    <label class="small">Vista
+      <select id="viewmode">
+        <option value="bonds">Particelle e legami</option>
+        <option value="particles">Solo particelle</option>
+        <option value="forces">Forze</option>
+        <option value="velocity">Velocità</option>
+        <option value="clusters">Cluster</option>
+        <option value="energy">Energia / Stress</option>
+        <option value="fasi">Fasi (rilevatore emergente)</option>
+        <option value="diagnostics">Diagnostica</option>
+      </select>
+    </label>
+    <button id="btn-hide" type="button">Nascondi UI</button>
+    <span id="perf" class="small"></span>
+    <span id="restartbadge" class="badge-warn" hidden>da riavviare</span>
+  </div>
+
+  <aside id="panel">
+    <h3>Simulazione</h3>
+    <div id="simControls"></div>
+    <h3>Modello e regia</h3>
+    <div class="row"><label>Modello</label>
+      <select id="model"><option value="A">A — forze globali</option><option value="B">B — proprietà locali</option><option value="C">C — ibrido</option></select></div>
+    <div class="row"><label>Regime di rottura</label>
+      <select id="rupture"><option value="S1">S1 — energia interna</option><option value="S2">S2 — elastica (controllo)</option><option value="S3">S3 — attuatore</option><option value="S4">S4 — fatica</option></select></div>
+    <div class="row"><label>Modalità fasi</label>
+      <select id="phaseMode"><option value="timeline">Timeline</option></select></div>
+    <h3>Fasi (durata e keyframe)</h3>
+    <div id="phaseControls"></div>
+    <h3>Popolazione — distribuzioni (M2)</h3>
+    <div id="popControls"></div>
+    <h3>Parametri della fase selezionata</h3>
+    <div class="row"><label>Fase da modificare</label>
+      <select id="editPhase"><option value="fire">Fuoco</option><option value="earth">Terra</option><option value="air">Aria</option><option value="water">Acqua</option></select></div>
+    <div id="phaseParams"></div>
+    <h3>Preset</h3>
+    <div class="row">
+      <button id="btn-save" type="button">Salva JSON</button>
+      <button id="btn-load" type="button">Carica JSON</button>
+      <button id="btn-default" type="button">Valori iniziali</button>
+    </div>
+    <input id="file" type="file" accept="application/json" hidden>
+    <p class="small" id="about"></p>
+  </aside>
+
+  <div id="diag">
+    <div class="row" style="margin:0"><strong id="diagPhase">—</strong><span class="small" id="diagTime"></span></div>
+    <canvas class="spark" id="spark-ke" width="340" height="26"></canvas>
+    <canvas class="spark" id="spark-bonds" width="340" height="26"></canvas>
+    <canvas class="spark" id="spark-deg" width="340" height="26"></canvas>
+    <table>
+      <tr><td class="k">Energia cinetica media</td><td id="m-ke">—</td><td class="k">Velocità media</td><td id="m-speed">—</td></tr>
+      <tr><td class="k">Densità</td><td id="m-density">—</td><td class="k">Distanza media vicini</td><td id="m-nn">—</td></tr>
+      <tr><td class="k">Legami</td><td id="m-bonds">—</td><td class="k">Grado medio</td><td id="m-degree">—</td></tr>
+      <tr><td class="k">Cluster (—0—3)</td><td id="m-clusters">—</td><td class="k">Componente max</td><td id="m-largest">—</td></tr>
+      <tr><td class="k">Stress legami</td><td id="m-strain">—</td><td class="k">Energia interna</td><td id="m-stress">—</td></tr>
+      <tr><td class="k">Frazione ferme</td><td id="m-slow">—</td><td class="k">Sovrapposizione</td><td id="m-collapse">—</td></tr>
+    </table>
+    <div id="diagFlags" class="small"></div>
+    <div id="fasiReadout" class="small"></div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+  <div id="fallback"><div class="box">
+    <h2>Canvas non disponibile</h2>
+    <p id="fallbackMsg">Il contesto 2D non è stato creato. Prova con un browser diverso o con l'accelerazione abilitata.</p>
+  </div></div>
+</div>
+<script>/*__APP__*/</script>
+</body>
+</html>

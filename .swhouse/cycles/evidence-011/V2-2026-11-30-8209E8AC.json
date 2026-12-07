@@ -1,0 +1,364 @@
+{
+  "seeds": [
+    1,
+    7,
+    42
+  ],
+  "seconds": 41,
+  "date": "2026-11-30T12:38:58.725Z",
+  "positive": {
+    "perSeed": [
+      {
+        "seed": 1,
+        "conf": {
+          "C": {
+            "fire": {
+              "fire": 8,
+              "earth": 0,
+              "air": 0,
+              "water": 0,
+              "null": 0
+            },
+            "earth": {
+              "fire": 0,
+              "earth": 8,
+              "air": 0,
+              "water": 0,
+              "null": 0
+            },
+            "air": {
+              "fire": 0,
+              "earth": 0,
+              "air": 7,
+              "water": 0,
+              "null": 0
+            },
+            "water": {
+              "fire": 0,
+              "earth": 4,
+              "air": 0,
+              "water": 0,
+              "null": 4
+            }
+          },
+          "tot": {
+            "fire": 8,
+            "earth": 8,
+            "air": 7,
+            "water": 8
+          },
+          "acc": {
+            "fire": 1,
+            "earth": 1,
+            "air": 1,
+            "water": 0
+          },
+          "fireAirConfusion": 0
+        },
+        "v15": {
+          "cv": {
+            "mass": 0.18147994271040477,
+            "attM": 0.2808485697933064,
+            "repM": 0.171367529136241,
+            "rhoM": 0.13840666951733316,
+            "bondPM": 0.3477644888912806,
+            "breakTM": 0.25244776625338994
+          },
+          "active": {
+            "fire": {
+              "repM": true,
+              "attM": false,
+              "bondPM": false,
+              "mass": true,
+              "rhoM": true,
+              "breakTM": true
+            },
+            "earth": {
+              "repM": true,
+              "attM": true,
+              "bondPM": true,
+              "mass": true,
+              "rhoM": true,
+              "breakTM": true
+            },
+            "air": {
+              "repM": true,
+              "attM": true,
+              "bondPM": true,
+              "mass": true,
+              "rhoM": true,
+              "breakTM": true
+            },
+            "water": {
+              "repM": true,
+              "attM": true,
+              "bondPM": true,
+              "mass": true,
+              "rhoM": true,
+              "breakTM": true
+            }
+          },
+          "ok": true,
+          "skipped": [
+            "fire:attM",
+            "fire:bondPM"
+          ]
+        }
+      },
+      {
+        "seed": 7,
+        "conf": {
+          "C": {
+            "fire": {
+              "fire": 8,
+              "earth": 0,
+              "air": 0,
+              "water": 0,
+              "null": 0
+            },
+            "earth": {
+              "fire": 0,
+              "earth": 8,
+              "air": 0,
+              "water": 0,
+              "null": 0
+            },
+            "air": {
+              "fire": 0,
+              "earth": 0,
+              "air": 7,
+              "water": 0,
+              "null": 0
+            },
+            "water": {
+              "fire": 0,
+              "earth": 6,
+              "air": 0,
+              "water": 0,
+              "null": 2
+            }
+          },
+          "tot": {
+            "fire": 8,
+            "earth": 8,
+            "air": 7,
+            "water": 8
+          },
+          "acc": {
+            "fire": 1,
+            "earth": 1,
+            "air": 1,
+            "water": 0
+          },
+          "fireAirConfusion": 0
+        },
+        "v15": {
+          "cv": {
+            "mass": 0.17475045983288434,
+            "attM": 0.2839004202614655,
+            "repM": 0.17246544499053876,
+            "rhoM": 0.1367002644688804,
+            "bondPM": 0.3678913729299033,
+            "breakTM": 0.2611005652223331
+          },
+          "active": {
+            "fire": {
+              "repM": true,
+              "attM": false,
+              "bondPM": false,
+              "mass": true,
+              "rhoM": true,
+              "breakTM": true
+            },
+            "earth": {
+              "repM": true,
+              "attM": true,
+              "bondPM": true,
+              "mass": true,
+              "rhoM": true,
+              "breakTM": true
+            },
+            "air": {
+              "repM": true,
+              "attM": true,
+              "bondPM": true,
+              "mass": true,
+              "rhoM": true,
+              "breakTM": true
+            },
+            "water": {
+              "repM": true,
+              "attM": true,
+              "bondPM": true,
+              "mass": true,
+              "rhoM": true,
+              "breakTM": true
+            }
+          },
+          "ok": true,
+          "skipped": [
+            "fire:attM",
+            "fire:bondPM"
+          ]
+        }
+      },
+      {
+        "seed": 42,
+        "conf": {
+          "C": {
+            "fire": {
+              "fire": 8,
+              "earth": 0,
+              "air": 0,
+              "water": 0,
+              "null": 0
+            },
+            "earth": {
+              "fire": 0,
+              "earth": 8,
+              "air": 0,
+              "water": 0,
+              "null": 0
+            },
+            "air": {
+              "fire": 0,
+              "earth": 0,
+              "air": 7,
+              "water": 0,
+              "null": 0
+            },
+            "water": {
+              "fire": 0,
+              "earth": 7,
+              "air": 0,
+              "water": 0,
+              "null": 1
+            }
+          },
+          "tot": {
+            "fire": 8,
+            "earth": 8,
+            "air": 7,
+            "water": 8
+          },
+          "acc": {
+            "fire": 1,
+            "earth": 1,
+            "air": 1,
+            "water": 0
+          },
+          "fireAirConfusion": 0
+        },
+        "v15": {
+          "cv": {
+            "mass": 0.18269987186564454,
+            "attM": 0.28288156169234663,
+            "repM": 0.1737271329076132,
+            "rhoM": 0.14238304974593236,
+            "bondPM": 0.34357874009934253,
+            "breakTM": 0.2527936947438292
+          },
+          "active": {
+            "fire": {
+              "repM": true,
+              "attM": false,
+              "bondPM": false,
+              "mass": true,
+              "rhoM": true,
+              "breakTM": true
+            },
+            "earth": {
+              "repM": true,
+              "attM": true,
+              "bondPM": true,
+              "mass": true,
+              "rhoM": true,
+              "breakTM": true
+            },
+            "air": {
+              "repM": true,
+              "attM": true,
+              "bondPM": true,
+              "mass": true,
+              "rhoM": true,
+              "breakTM": true
+            },
+            "water": {
+              "repM": true,
+              "attM": true,
+              "bondPM": true,
+              "mass": true,
+              "rhoM": true,
+              "breakTM": true
+            }
+          },
+          "ok": true,
+          "skipped": [
+            "fire:attM",
+            "fire:bondPM"
+          ]
+        }
+      }
+    ],
+    "aggAcc": {
+      "fire": 1,
+      "earth": 1,
+      "air": 1,
+      "water": 0
+    },
+    "fa": 0,
+    "gateAcc": false,
+    "gateFa": true,
+    "v15ok": true,
+    "v15": {
+      "cv": {
+        "mass": 0.18147994271040477,
+        "attM": 0.2808485697933064,
+        "repM": 0.171367529136241,
+        "rhoM": 0.13840666951733316,
+        "bondPM": 0.3477644888912806,
+        "breakTM": 0.25244776625338994
+      },
+      "active": {
+        "fire": {
+          "repM": true,
+          "attM": false,
+          "bondPM": false,
+          "mass": true,
+          "rhoM": true,
+          "breakTM": true
+        },
+        "earth": {
+          "repM": true,
+          "attM": true,
+          "bondPM": true,
+          "mass": true,
+          "rhoM": true,
+          "breakTM": true
+        },
+        "air": {
+          "repM": true,
+          "attM": true,
+          "bondPM": true,
+          "mass": true,
+          "rhoM": true,
+          "breakTM": true
+        },
+        "water": {
+          "repM": true,
+          "attM": true,
+          "bondPM": true,
+          "mass": true,
+          "rhoM": true,
+          "breakTM": true
+        }
+      },
+      "ok": true,
+      "skipped": [
+        "fire:attM",
+        "fire:bondPM"
+      ]
+    }
+  },
+  "verdict": "RED"
+}

@@ -1,0 +1,19 @@
+{
+ "tool": "bench.mjs",
+ "cycle": 12,
+ "date": "2026-11-30T15:18:10.967Z",
+ "node": "v26.13.1",
+ "cpus": 16,
+ "cpuModel": "12th Gen Intel(R) Core(TM) i5-1250P",
+ "dt": 0.004166666666666667,
+ "mode": "detector",
+ "detector": {
+  "n": 250,
+  "simSeconds": 12,
+  "wallNoObserver": 629.5,
+  "wallMetricsOnly": 14.7,
+  "wallWithDetector": 599.5,
+  "detectorMs": 25.4,
+  "detectorShare": 0.042
+ }
+}

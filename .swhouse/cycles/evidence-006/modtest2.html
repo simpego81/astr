@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>modtest2</title></head>
+<body><pre id="r">inline-module-no-import: NOT RUN
+external-module: NOT RUN
+module-with-import: NOT RUN
+classic-external: NOT RUN</pre>
+<script>window.R = {}; window.put = function (k, v) { R[k] = v; document.getElementById('r').textContent = ['inline-module-no-import', 'external-module', 'module-with-import', 'classic-external'].map(function (n) { return n + ': ' + (R[n] || 'NOT RUN'); }).join('\n'); };</script>
+<script type="module">put('inline-module-no-import', 'RAN');</script>
+<script type="module" src="./modtest-ext2.js"></script>
+<script type="module" src="./modtest-imp.js"></script>
+<script src="./modtest-classic.js"></script>
+</body></html>

@@ -1,2 +1,17 @@
 # The framework is a nested git clone — reference it, don't track it
 software-house-ai/
+
+# Site runtime data (SQLite, sessions) — never commit user data (cycle 004)
+site/data/
+
+
+# Requirements file that holds a plaintext hosting credential (cycle 025): never commit it; the sanitized copy is a cycle 026 task
+req_integrazione_sito.md
+
+# Deploy secrets and runtime config (cycle 025)
+config.php
+.env
+*.secret
+
+# build output of the deploy pipeline (cycle 027)
+dist/

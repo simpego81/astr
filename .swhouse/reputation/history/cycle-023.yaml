@@ -1,0 +1,8 @@
+﻿version: 1
+last_updated: 2026-12-04
+note: "Stage 0-1 of D-022-SCALE (Track M, inline). Engine ~2x faster, state bit-identical. No votes. Evidence in evidence-023."
+cycle: 023
+decision: accepted-with-conditions
+votes: []
+operators: []
+

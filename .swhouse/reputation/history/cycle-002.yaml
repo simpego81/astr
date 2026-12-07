@@ -1,0 +1,12 @@
+version: 1
+last_updated: 2026-11-19
+note: >
+  No reputation votes were recorded in cycle 002. Step 11 (Evolution Master)
+  scored the process 4/5 but produced no per-operator nominations or votes, so
+  the per-operator scores are unchanged (still empty). This file exists so the
+  per-cycle reputation history is created at close, as the close-cycle
+  procedure requires.
+cycle: 002
+decision: ACCEPTED
+votes: []
+operators: []

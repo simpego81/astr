@@ -1,0 +1,8 @@
+version: 1
+last_updated: 2026-12-01
+note: >
+  No reputation votes in cycle 013 (single-model; ACCEPTED WITH CONDITIONS). Pair-force sign fixed and verified on the real engine; network collapses with the correct sign (3 sim tests expected-red, Owner decision B).
+cycle: 013
+decision: accepted-with-conditions
+votes: []
+operators: []

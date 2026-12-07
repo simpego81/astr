@@ -1,0 +1,47 @@
+﻿### x1_hash
+legacy hash without new registered array: f7465d38  with an all-zero registered array (mode OFF): 3ab69ee7  identical? false
+### x2_const
+fire seed 1 {"fire":1} keN 1.86 degN 0 per 0 coh -0.01 mob 0 | overlap 0.14 meanNN 0.85 esc 0 speed 8.251 strainCV 0.000
+fire seed 7 {"fire":1} keN 1.92 degN 0 per 0 coh -0.01 mob 0 | overlap 0.19 meanNN 0.85 esc 0 speed 8.028 strainCV 0.000
+fire seed 42 {"fire":1} keN 1.93 degN 0 per 0 coh 0 mob 0 | overlap 0.13 meanNN 0.88 esc 0 speed 8.399 strainCV 0.000
+earth seed 1 {"water":1} keN 3.28 degN 0.66 per 0.99 coh 0.02 mob 0.09 | overlap 0.10 meanNN 1.13 esc 0 speed 0.781 strainCV 0.501
+earth seed 7 {"null":0.33,"water":0.67} keN 3.71 degN 0.67 per 0.99 coh 0.02 mob 0.11 | overlap 0.10 meanNN 1.11 esc 0 speed 0.863 strainCV 0.611
+earth seed 42 {"null":0.02,"water":0.98} keN 3.43 degN 0.69 per 0.99 coh 0.02 mob 0.09 | overlap 0.12 meanNN 1.09 esc 0 speed 0.908 strainCV 0.557
+air seed 1 {"air":1} keN 2.72 degN 0.13 per 0.48 coh 0.6 mob 2.35 | overlap 0.94 meanNN 0.11 esc 0 speed 0.988 strainCV 0.855
+air seed 7 {"air":1} keN 2.74 degN 0.13 per 0.48 coh 0.59 mob 2.27 | overlap 0.94 meanNN 0.12 esc 0 speed 0.985 strainCV 0.956
+air seed 42 {"air":1} keN 2.79 degN 0.11 per 0.42 coh 0.59 mob 2.33 | overlap 0.95 meanNN 0.09 esc 0 speed 0.995 strainCV 0.759
+water seed 1 {"null":0.02,"fire":0.98} keN 38.05 degN 0.1 per 0 coh -0.08 mob 0.29 | overlap 0.38 meanNN 0.67 esc 0 speed 2.618 strainCV 0.909
+water seed 7 {"null":0.02,"fire":0.98} keN 37.52 degN 0.1 per 0.01 coh -0.09 mob 0.28 | overlap 0.36 meanNN 0.63 esc 0 speed 2.458 strainCV 0.763
+water seed 42 {"null":0.02,"fire":0.98} keN 36.99 degN 0.1 per 0 coh -0.08 mob 0.28 | overlap 0.30 meanNN 0.67 esc 0 speed 2.382 strainCV 0.853
+### x3_sigreach
+trends free argmax share fire/earth/air/water 0.056 0.077 0.856 0.011 | mu>=enter share 0.0263 0.0322 0.7195 0.0025
+STEADY (all trends=0) argmax share fire/earth/air/water 0.039 0.042 0.910 0.008 | mu>=enter share 0.0128 0.0090 0.7687 0.0011
+max mu_earth with trends=0 (random search 3e5): 0.792
+max mu_earth with trends free: 0.920
+### x4_fire
+--- Fire tolerance: Fire keyframe with kAtt, bondForm replaced (seed 7, N=300, 8-16 s)
+kAtt=0     bF=0:fire1.00/deg0.00   bF=0.05:fire1.00/deg0.00   bF=0.5:fire1.00/deg0.00   bF=2:fire1.00/deg0.00   bF=5:fire1.00/deg0.01  
+kAtt=0.12  bF=0:fire1.00/deg0.00   bF=0.05:fire1.00/deg0.00   bF=0.5:fire0.84/deg0.00   bF=2:fire1.00/deg0.01   bF=5:fire1.00/deg0.01  
+kAtt=1.2   bF=0:fire1.00/deg0.00   bF=0.05:fire1.00/deg0.00   bF=0.5:fire0.88/deg0.00   bF=2:fire1.00/deg0.00   bF=5:fire1.00/deg0.01  
+kAtt=3     bF=0:fire1.00/deg0.00   bF=0.05:fire1.00/deg0.00   bF=0.5:fire0.84/deg0.00   bF=2:fire1.00/deg0.00   bF=5:fire1.00/deg0.01  
+kAtt=6     bF=0:fire1.00/deg0.00   bF=0.05:fire0.78/deg0.00   bF=0.5:fire0.84/deg0.00   bF=2:fire0.88/deg0.00   bF=5:fire1.00/deg0.01  
+kAtt=12    bF=0:fire1.00/deg0.00   bF=0.05:fire1.00/deg0.00   bF=0.5:fire1.00/deg0.00   bF=2:fire1.00/deg0.00   bF=5:fire1.00/deg0.01  
+### x5_regimes
+EARTH(V) const seed 1 [0-3:-45,e55] [3-6:e100] [6-9:e100] [9-12:e42,-33,w25] [12-15:w100] [15-18:w100] [18-21:w100] [21-24:w100]  | overlap 0.10 meanNN 1.13
+EARTH(V) const seed 7 [0-3:-45,e55] [3-6:e100] [6-9:e100] [9-12:e58,-42] [12-15:-100] [15-18:-33,w67] [18-21:w100] [21-24:w100]  | overlap 0.10 meanNN 1.11
+EARTH(V) const seed 42 [0-3:-45,e55] [3-6:e100] [6-9:e83,-17] [9-12:-100] [12-15:-8,w92] [15-18:w100] [18-21:w100] [21-24:w100]  | overlap 0.12 meanNN 1.09
+WATER V2.3 const seed 1 [0-3:-82,w18] [3-6:w100] [6-9:w100] [9-12:w100] [12-15:w100] [15-18:w100] [18-21:w100] [21-24:w100]  | overlap 0.08 meanNN 0.97
+WATER V2.3 const seed 7 [0-3:-73,w27] [3-6:w100] [6-9:w100] [9-12:w100] [12-15:w100] [15-18:w100] [18-21:w100] [21-24:w100]  | overlap 0.09 meanNN 0.96
+WATER V2.3 const seed 42 [0-3:-82,w18] [3-6:w100] [6-9:w100] [9-12:w100] [12-15:w100] [15-18:w100] [18-21:w100] [21-24:w100]  | overlap 0.07 meanNN 0.94
+WATER keyframe bondBreak .5 seed 1 [0-3:-91,w9] [3-6:w100] [6-9:w100] [9-12:w75,-25] [12-15:-8,f92] [15-18:f100] [18-21:f100] [21-24:f100]  | overlap 0.38 meanNN 0.67
+WATER keyframe bondBreak .5 seed 7 [0-3:-91,w9] [3-6:w100] [6-9:w100] [9-12:w75,-25] [12-15:-8,f92] [15-18:f100] [18-21:f100] [21-24:f100]  | overlap 0.36 meanNN 0.63
+AIR(V) flow=0 seed 1 [0-3:-36,f64] [3-6:f100] [6-9:f100] [9-12:f100] [12-15:f100] [15-18:f100] [18-21:f100] [21-24:f100]  | overlap 0.96 meanNN 0.12
+AIR(V) flow=0 seed 7 [0-3:-36,f64] [3-6:f100] [6-9:f100] [9-12:f100] [12-15:f100] [15-18:f100] [18-21:f100] [21-24:f100]  | overlap 0.97 meanNN 0.10
+AIR(V) flow=10 seed 1 [0-3:-45,a55] [3-6:a100] [6-9:a100] [9-12:a100] [12-15:a100] [15-18:a100] [18-21:a100] [21-24:a100]  | overlap 0.94 meanNN 0.11
+AIR(V) flow=10 seed 7 [0-3:-45,a55] [3-6:a100] [6-9:a100] [9-12:a100] [12-15:a100] [15-18:a100] [18-21:a100] [21-24:a100]  | overlap 0.94 meanNN 0.12
+--- Water noise tolerance (V2.3 point)
+noise 0 {"water":1} keN 0 degN 0.74
+noise 0.05 {"water":1} keN 0.01 degN 0.75
+noise 0.2 {"water":1} keN 0.04 degN 0.75
+noise 0.6 {"water":1} keN 0.25 degN 0.75
+noise 1.5 {"water":1} keN 1.47 degN 0.78

@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><body>
+<div id="result">PENDING</div>
+<iframe id="f" style="border:0;width:1280px;height:900px"></iframe>
+<script>
+var errs = [];
+try { localStorage.setItem('astr.v1.natal', JSON.stringify({ date: '1990-06-15', time: '10:30', unknownTime: false, mode: 'list', placeIndex: 0 })); } catch (e) {}
+var f = document.getElementById('f');
+f.addEventListener('load', function () {
+  try {
+    var win = f.contentWindow;
+    win.addEventListener('error', function (e) { errs.push('onerror:' + (e.message || e)); });
+    win.addEventListener('unhandledrejection', function (e) { errs.push('reject:' + e.reason); });
+    var ce = win.console.error, cw = win.console.warn;
+    var origErr = ce; win.console.error = function () { errs.push('console.error:' + [].join.call(arguments, ' ')); origErr.apply(win.console, arguments); };
+  } catch (e) { errs.push('install:' + e.message); }
+  // observe for ~10s with the #asof instant (verification mode)
+  setTimeout(function () { document.getElementById('result').textContent = 'CONSOLE errors=' + errs.length + ' ' + errs.slice(0, 20).join(' | '); }, 6000);
+});
+f.src = 'file:///C:/projects/astr/transiti.html#asof=2026-11-15T09:30:00Z';
+</script>
+</body>

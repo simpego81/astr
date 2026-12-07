@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0">
+<div id="result">PENDING</div>
+<div id="stage"></div>
+<script>
+var log = [];
+try { localStorage.setItem('astr.v1.natal', JSON.stringify({ date: '1990-06-15', time: '10:30', unknownTime: false, mode: 'list', placeIndex: 0 })); } catch (e) {}
+var CASES = [[1280, 720], [1366, 630], [1920, 1080], [360, 640]];
+function measure(w, h, cb) {
+  var f = document.createElement('iframe'); f.style.cssText = 'border:0;width:' + w + 'px;height:' + h + 'px'; document.getElementById('stage').appendChild(f);
+  f.addEventListener('load', function () { setTimeout(function () {
+    try {
+      var win = f.contentWindow, doc = f.contentDocument, D = win.Astr.data;
+      var svg = doc.querySelector('svg.wheel'), b = svg.getBoundingClientRect();
+      var m = svg.getScreenCTM();
+      var fully = b.top >= 0 && b.left >= 0 && b.bottom <= win.innerHeight + 0.5 && b.right <= win.innerWidth + 0.5;
+      var t = doc.querySelector('#wheelHost .disc-glyph');
+      var fs = parseFloat(win.getComputedStyle(t).fontSize);
+      var fontReso = fs * m.a;
+      var cx = doc.createElement('canvas').getContext('2d');
+      cx.font = win.getComputedStyle(t).fontSize + ' ' + win.getComputedStyle(t).fontFamily;
+      var inkMin = 9e9;
+      for (var i = 0; i < D.BODIES.length; i++) { var mm = cx.measureText(D.BODIES[i].glyph + '\uFE0E'); var ih = mm.actualBoundingBoxAscent + mm.actualBoundingBoxDescent; if (ih < inkMin) { inkMin = ih; } }
+      var sw = doc.documentElement.scrollWidth, cw = doc.documentElement.clientWidth;
+      /* particles alpha cap */
+      var alphaMax = -1;
+      var cv = doc.getElementById('fx');
+      if (cv && cv.width > 0) { var g = cv.getContext('2d'); var px = g.getImageData(0, 0, cv.width, cv.height).data; for (var p = 3; p < px.length; p += 4) { if (px[p] > alphaMax) alphaMax = px[p]; } if (alphaMax < 0) { alphaMax = 0; } }
+      log.push('[' + w + 'x' + h + '] wheelTop=' + Math.round(b.top) + ' bottom=' + Math.round(b.bottom) + ' side=' + Math.round(b.width) + ' fullyInViewport=' + fully + ' scale=' + m.a.toFixed(3) + ' fontReso=' + fontReso.toFixed(1) + 'px inkMin=' + inkMin.toFixed(1) + 'px scrollW=' + sw + ' clientW=' + cw + ' canvasAlphaMax=' + alphaMax + '/255');
+    } catch (e) { log.push('[' + w + 'x' + h + '] EXC ' + e.message); }
+    f.remove(); cb();
+  }, 1500); });
+  f.src = 'file:///C:/projects/astr/transiti.html#asof=2026-11-15T09:30:00Z';
+}
+(function next(i) { if (i >= CASES.length) { document.getElementById('result').textContent = 'MEASURE ' + log.join(' | '); return; } measure(CASES[i][0], CASES[i][1], function () { next(i + 1); }); })(0);
+</script>
+</body>

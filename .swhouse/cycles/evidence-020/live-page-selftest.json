@@ -1,0 +1,41 @@
+{
+ "gens": 3,
+ "popSize": 6,
+ "evaluations": 14,
+ "level": 1,
+ "started": {
+  "label": "Diretta armata: in attesa della prima generazione…\nvista N=200, seed 7 (riproduzione indicativa, non la simulazione punteggiata) · punteggio fedeltà della corsa (sconosciuta)",
+  "appliedGen": null
+ },
+ "applied": [
+  {
+   "gen": 1,
+   "appliedJson": "{\"sigma\":1,\"vS\":0.8,\"drain\":0,\"qTh\":4,\"qBond\":0.4,\"kRep\":200,\"eta\":3,\"kBond\":30,\"rForm\":1.5,\"vCap\":5,\"kAtt\":1,\"rAtt\":3,\"gamma\":0.5,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}",
+   "bestJson": "{\"sigma\":1,\"vS\":0.8,\"drain\":0,\"qTh\":4,\"qBond\":0.4,\"kRep\":200,\"eta\":3,\"kBond\":30,\"rForm\":1.5,\"vCap\":5,\"kAtt\":1,\"rAtt\":3,\"gamma\":0.5,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}",
+   "mode": "armato",
+   "lastGen": 1
+  },
+  {
+   "gen": 2,
+   "appliedJson": "{\"sigma\":1,\"vS\":0.8,\"drain\":0,\"qTh\":4,\"qBond\":0.4,\"kRep\":200,\"eta\":3,\"kBond\":30,\"rForm\":1.5,\"vCap\":5,\"kAtt\":1,\"rAtt\":3,\"gamma\":0.5,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}",
+   "bestJson": "{\"sigma\":1,\"vS\":0.8,\"drain\":0,\"qTh\":4,\"qBond\":0.4,\"kRep\":200,\"eta\":3,\"kBond\":30,\"rForm\":1.5,\"vCap\":5,\"kAtt\":1,\"rAtt\":3,\"gamma\":0.5,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}",
+   "mode": "armato",
+   "lastGen": 2
+  },
+  {
+   "gen": 3,
+   "appliedJson": "{\"sigma\":2.291731211972572,\"vS\":0.835034277573909,\"drain\":0.03472078520763265,\"qTh\":8.847193409259148,\"qBond\":0.4340561138082788,\"kRep\":198.6917186129511,\"eta\":4.333010713275671,\"kBond\":45.293311779684906,\"rForm\":1.295737148025767,\"vCap\":4.0484061114912855,\"kAtt\":2.143021349846673,\"rAtt\":3.189847083196941,\"gamma\":1.9339318411548472,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}",
+   "bestJson": "{\"sigma\":2.291731211972572,\"vS\":0.835034277573909,\"drain\":0.03472078520763265,\"qTh\":8.847193409259148,\"qBond\":0.4340561138082788,\"kRep\":198.6917186129511,\"eta\":4.333010713275671,\"kBond\":45.293311779684906,\"rForm\":1.295737148025767,\"vCap\":4.0484061114912855,\"kAtt\":2.143021349846673,\"rAtt\":3.189847083196941,\"gamma\":1.9339318411548472,\"mu\":0.8,\"cBond\":1,\"valence\":12,\"sBreak\":10,\"sunFree\":1}",
+   "mode": "armato",
+   "lastGen": 3
+  }
+ ],
+ "camKept": true,
+ "lastLabel": "Diretta: generazione 3 · punteggio 0.844 · livello L1\nvista N=200, seed 7 (riproduzione indicativa, non la simulazione punteggiata) · punteggio fedeltà della corsa (sconosciuta)",
+ "terminalLabel": "Diretta: corsa ferma (test) · ultima vista generazione 3",
+ "appliedAfterTerminal": true,
+ "litPixels": 2355,
+ "ms": 5684,
+ "observer": "704f3459",
+ "engine": "lab3d-engine/1"
+}

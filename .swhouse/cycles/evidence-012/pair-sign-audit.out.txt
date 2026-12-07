@@ -1,0 +1,22 @@
+﻿=== engine variant: AS IS ===
+force vs ledger -dU/dr (positive = pushes the pair apart):
+  d=0.4 engine= -16.000 ledger=  16.000  INCONSISTENT
+  d=0.8 engine=  -8.000 ledger=   8.000  INCONSISTENT
+  d=1.0 engine=  -4.000 ledger=   4.000  INCONSISTENT
+  d=1.4 engine=   5.478 ledger=   5.478  consistent
+  d=1.8 engine=   4.435 ledger=   4.435  consistent
+  d=2.4 engine=   2.870 ledger=   2.870  consistent
+  kAtt=0, start d=0.8<r0: 0.74 0.55 0.17 -0.34 -0.64 -0.79
+  kAtt=6 kRep=24, start d=2.0 (r*=0.9): 2.03 2.11 2.24 2.42 2.64 2.88
+  isolated pair 2 s: max |E-E0| = 2.1274  E0=232.935  rel=0.913%
+=== engine variant: SIGN FLIPPED (scratch copy, lab/ untouched) ===
+force vs ledger -dU/dr (positive = pushes the pair apart):
+  d=0.4 engine=  16.000 ledger=  16.000  consistent
+  d=0.8 engine=   8.000 ledger=   8.000  consistent
+  d=1.0 engine=   4.000 ledger=   4.000  consistent
+  d=1.4 engine=  -5.478 ledger=   5.478  INCONSISTENT
+  d=1.8 engine=  -4.435 ledger=   4.435  INCONSISTENT
+  d=2.4 engine=  -2.870 ledger=   2.870  INCONSISTENT
+  kAtt=0, start d=0.8<r0: 0.86 1.01 1.21 1.42 1.63 1.84
+  kAtt=6 kRep=24, start d=2.0 (r*=0.9): 1.97 1.89 1.74 1.54 1.26 0.94
+  isolated pair 2 s: max |E-E0| = 356.0609  E0=232.935  rel=152.859%

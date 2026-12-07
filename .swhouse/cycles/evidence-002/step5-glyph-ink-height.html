@@ -1,0 +1,14 @@
+﻿<!doctype html><meta charset=utf-8><body><pre id=o>pending</pre><canvas id=c width=200 height=200></canvas><script>
+var x=document.getElementById('c').getContext('2d');
+var G=['\u2609','\u263D','\u263F','\u2640','\u2642','\u2643','\u2644','\u2645','\u2646','\u2647'];
+var stack='"Segoe UI Symbol","Noto Sans Symbols2","Noto Sans Symbols","DejaVu Sans",sans-serif';
+var out=[];
+[['1280x720 ruota 560px',20*0.875],['360px ruota 333px',20*0.52]].forEach(function(c){
+  var fs=c[1],mins=1e9,maxs=0,minw=1e9;
+  G.forEach(function(g){x.font=fs+'px '+stack;var m=x.measureText(g+'\uFE0E');var h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;var w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight;if(h<mins)mins=h;if(h>maxs)maxs=h;if(w<minw)minw=w;});
+  out.push(c[0]+' font-size='+fs.toFixed(1)+'px  altezza inchiostro min='+mins.toFixed(1)+' max='+maxs.toFixed(1)+'px  larghezza min='+minw.toFixed(1)+'px');
+});
+x.font='17.5px '+stack; out.push('per glifo @17.5px: '+G.map(function(g){var m=x.measureText(g+'\uFE0E');return (m.actualBoundingBoxAscent+m.actualBoundingBoxDescent).toFixed(1)}).join(' '));
+document.getElementById('o').textContent='INK '+out.join(' || '); console.log('INKRESULT '+out.join(' || '));
+</script>
+

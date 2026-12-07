@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>astr — provider demo (SOLO SVILUPPO)</title>
+<link rel="stylesheet" href="/css/site.css">
+<meta name="robots" content="noindex">
+</head>
+<body class="landing">
+<main>
+  <header>
+    <h1>Provider demo</h1>
+    <p class="tagline">Autorizzazione locale di sviluppo — non usare in produzione.</p>
+  </header>
+  <section class="hero">
+    <form id="consent" method="post" action="/demo/consent">
+      <input type="hidden" id="c-client" name="client_id">
+      <input type="hidden" id="c-redirect" name="redirect_uri">
+      <input type="hidden" id="c-state" name="state">
+      <input type="hidden" id="c-nonce" name="nonce">
+      <input type="hidden" id="c-challenge" name="code_challenge">
+      <input type="hidden" id="c-method" name="code_challenge_method">
+      <label for="c-email">Email dell&rsquo;utente demo</label>
+      <input id="c-email" name="email" type="email" value="demo@astr.local">
+      <button type="submit" class="primary">Autorizza</button>
+    </form>
+  </section>
+</main>
+<script src="/js/demo-consent.js"></script>
+</body>
+</html>

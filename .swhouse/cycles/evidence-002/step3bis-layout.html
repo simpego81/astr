@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf-8><body style="margin:0"><script>
+/* Step 3 bis: misura il layout REALE di transiti.html (baseline) e di un layout PROPOSTO emulato con CSS iniettato
+   nell'iframe (nessun file di src/ modificato). Il riepilogo compresso e' emulato nascondendo il <form>. */
+localStorage.setItem('astr.v1.natal', JSON.stringify({date:'1990-06-15',time:'10:30',unknownTime:false,mode:'list',placeIndex:0}));
+var VP = [[1280,720],[1366,630],[360,640]];
+var PROPOSED = [
+ '@media(min-width:1000px){',
+ 'main{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,1fr);gap:12px;align-items:start}',
+ '#col-wheel{grid-column:1;grid-row:1 / span 2}',
+ '#col-input{grid-column:2;grid-row:1;grid-column-end:3}',
+ '#col-table{grid-column:2;grid-row:2}',
+ '#col-input form,#col-input .small,#col-input h2{display:none}',
+ '#col-wheel h2{display:none}',
+ '.wheel-wrap{width:min(100%,calc(100vh - var(--top) - 24px));aspect-ratio:1;margin:0 auto}',
+ '}'
+].join('');
+function R(d,sel){var e=d.querySelector(sel); if(!e) return sel+'=none'; var b=e.getBoundingClientRect(); return sel+'[top='+Math.round(b.top)+' bottom='+Math.round(b.bottom)+' w='+Math.round(b.width)+' h='+Math.round(b.height)+']';}
+function run(i, phase, cb){
+  if(i>=VP.length){cb();return;}
+  var w=VP[i][0],h=VP[i][1];
+  var f=document.createElement('iframe'); f.style.cssText='border:0;width:'+w+'px;height:'+h+'px'; document.body.appendChild(f);
+  f.onload=function(){ setTimeout(function(){
+    var d=f.contentDocument, win=f.contentWindow;
+    if(phase==='proposed'){
+      var vb=d.getElementById('verifyBanner'), vx=d.getElementById('btn-verify-exit'), ct=d.getElementById('col-table');
+      ct.insertBefore(vx,ct.firstChild); ct.insertBefore(vb,ct.firstChild);
+      var hd=d.querySelector('header').getBoundingClientRect().bottom;
+      var st=d.createElement('style'); st.textContent=':root{--top:'+Math.round(hd+8)+'px}'+PROPOSED; d.head.appendChild(st);
+    }
+    setTimeout(function(){
+      var o=[R(d,'header'),R(d,'.notice-disclaimer'),R(d,'#verifyBanner'),R(d,'#col-input'),R(d,'#interpreted'),R(d,'#col-wheel'),R(d,'.wheel-wrap'),R(d,'svg.wheel'),R(d,'#col-table')];
+      var s=d.querySelector('svg.wheel'); var b=s.getBoundingClientRect(); var inside=(b.top>=0&&b.left>=0&&b.bottom<=win.innerHeight&&b.right<=win.innerWidth);
+      console.log('LAYOUT '+phase+' '+w+'x'+h+' inner='+win.innerWidth+'x'+win.innerHeight+' wheelFullyInViewport='+inside+' scale='+(Math.min(b.width,b.height)/640).toFixed(3)+' scrollW='+d.documentElement.scrollWidth+' :: '+o.join(' '));
+      f.remove(); run(i+1,phase,cb);
+    },300);
+  },1500); };
+  f.src='file:///C:/projects/astr/transiti.html#asof=2026-11-15T09:30:00Z';
+}
+run(0,'baseline',function(){ run(0,'proposed',function(){ console.log('LAYOUT done'); }); });
+</script>

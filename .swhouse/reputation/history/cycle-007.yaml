@@ -1,0 +1,10 @@
+version: 1
+last_updated: 2026-11-29
+note: >
+  Cycle 007 was stopped by the Owner after Step 6 and archived as SUPERSEDED by the
+  requirements integration `integrazione_requisiti_sistema_emergente.md`. Steps 7-12
+  (including Step 11 nominations) were not executed, so no reputation votes exist.
+cycle: 007
+decision: SUPERSEDED
+votes: []
+operators: []

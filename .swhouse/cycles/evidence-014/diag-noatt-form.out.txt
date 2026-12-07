@@ -1,0 +1,13 @@
+noatt-form seed 1 bondK x1 form x1 kAtt x0 noise x1
+  t= 0 fire  nn=0.83 ov=15% bonds=   0 spd=1.54
+  t= 4 fire  nn=0.81 ov=14% bonds=   3 spd=6.20
+  t= 8 earth nn=0.81 ov=13% bonds=   0 spd=8.70
+  t=12 earth nn=0.73 ov=21% bonds=1279 spd=1.50
+  t=16 earth nn=0.70 ov=22% bonds=1380 spd=0.42
+  t=20 air   nn=0.69 ov=23% bonds=1383 spd=0.37
+  t=24 air   nn=0.74 ov= 7% bonds=1395 spd=0.97
+  t=28 air   nn=0.72 ov= 6% bonds=1416 spd=0.95
+  t=32 water nn=0.71 ov=10% bonds=1423 spd=1.07
+  t=36 water nn=0.59 ov=30% bonds=1431 spd=0.23
+  t=40 water nn=0.57 ov=37% bonds=1427 spd=0.16
+  t=44 water nn=0.54 ov=45% bonds=1430 spd=0.18

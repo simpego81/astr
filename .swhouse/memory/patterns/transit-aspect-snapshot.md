@@ -99,3 +99,31 @@ the diagram↔table correspondence check. Keep the identity key separate from th
 - Decision: [decision: why one immutable snapshot → `.swhouse/memory/decisions/2026-11-15-cycle-001-transit-page-architecture.md`] (D-003)
 - Errors that motivated the invariant: [errors: NaN → empty plausible chart → `.swhouse/memory/errors/2026-11-15-cycle-001-builder-defects.md`]
 - Automated checks: [validation: NRC → `.swhouse/memory/validation/non_regression_checklist.md`]
+
+## Extension from cycle 002 — the radial-lane layout (longitude vs screen angle)
+
+When several markers share (nearly) the same longitude, placing each exactly at its true
+angle makes them overlap. Cycle 002 separates the two roles:
+
+- **The truth stays on the stem.** A stem is drawn from the reference radius to the disc,
+  with its **inner endpoint at the TRUE longitude** (`thetaFor(lon, rot)`). The machine
+  check (AC-49) reads the stem's inner endpoint, not the disc centre. Only the **disc** is
+  allowed to move.
+- **Lanes are 1-D and longitude-based.** `assignLanes` detects clusters by proximity at the
+  lane-0 angular gap, assigns lanes round-robin, then spreads each lane **circularly** around
+  its barycentre with a minimum angular gap (`2·asin(d/(2r))`). Bounded by construction
+  (≤ 25° natal, ≤ 12° transit in the accepted design).
+- **TRAP — units must be converted exactly once.** `assignLanes`/`spreadPos` work in
+  **longitudes**; `polar(r, a)` wants the **screen angle**. The disc must be placed at
+  `polar(r, thetaFor(spreadLon, rot))`, i.e. `thetaFor` is applied **once, at draw time**,
+  never inside the lane math. Cycle 002 shipped a first build that applied `polar(r, lon)`
+  directly and painted every disc **180° off**; the AC-137 assertion caught it.
+  See [errors: lane-angle unit mismatch → `.swhouse/memory/errors/2026-11-19-cycle-002-lane-angle-unit-mismatch.md`].
+
+## Extension from cycle 002 — decorative layer must not read the snapshot
+
+A decorative animation (particle field) is **not** a third view of the data. It must read
+**nothing** from the Snapshot (no transit, no orb) and must stop on `visibilitychange` and
+on `prefers-reduced-motion`; its colours may be derived from the **same element table** as
+the signs (one source of truth) via the inverse angle function (`lonAtTheta`), but it never
+becomes a data channel. This keeps the two-view agreement invariant intact.

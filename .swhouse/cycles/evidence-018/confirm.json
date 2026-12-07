@@ -1,0 +1,264 @@
+{
+ "source": ".swhouse/cycles/evidence-017/run-g6-s7-p16-sel11-22.json",
+ "candidate": {
+  "sha256": "23d09e9e6a7e",
+  "genes": {
+   "sigma": 0.9833485643491513,
+   "vS": 0.6153379931857115,
+   "drain": 0,
+   "qTh": 4.188865681471242,
+   "qBond": 0.3832355296933682,
+   "kRep": 200,
+   "eta": 3.0397714513259095,
+   "kBond": 11.98906310193464,
+   "rForm": 1.5770543712766756,
+   "vCap": 5,
+   "kAtt": 1.7019873818675966,
+   "rAtt": 3.0819949698141667,
+   "gamma": 1.6924980981493147,
+   "mu": 0.8,
+   "cBond": 1,
+   "valence": 12,
+   "sBreak": 10,
+   "sunFree": 1
+  }
+ },
+ "baseline": {
+  "sha256": "d658fdb45871",
+  "genes": {
+   "sigma": 1,
+   "vS": 0.8,
+   "drain": 0,
+   "qTh": 4,
+   "qBond": 0.4,
+   "kRep": 200,
+   "eta": 3,
+   "kBond": 30,
+   "rForm": 1.5,
+   "vCap": 5,
+   "kAtt": 1,
+   "rAtt": 3,
+   "gamma": 0.5,
+   "mu": 0.8,
+   "cBond": 1,
+   "valence": 12,
+   "sBreak": 10,
+   "sunFree": 1
+  }
+ },
+ "config": {
+  "n": 200,
+  "t": 60,
+  "seeds": [
+   10001,
+   10002,
+   10003,
+   10004,
+   10005,
+   10006,
+   10007,
+   10008,
+   10009,
+   10010
+  ],
+  "minCycle": 2
+ },
+ "rows": [
+  {
+   "seed": 10001,
+   "ga": {
+    "score": 0.9894737930016242,
+    "cycles": 5,
+    "minPhase": 1,
+    "passes": true
+   },
+   "base": {
+    "score": 0.9618392803828694,
+    "cycles": 2,
+    "minPhase": 1,
+    "passes": true
+   },
+   "dScore": 0.027634512618754825,
+   "dCycles": 3
+  },
+  {
+   "seed": 10002,
+   "ga": {
+    "score": 0.9854599297804634,
+    "cycles": 4,
+    "minPhase": 1,
+    "passes": true
+   },
+   "base": {
+    "score": 0.9854289169958158,
+    "cycles": 4,
+    "minPhase": 1,
+    "passes": true
+   },
+   "dScore": 0.00003101278464756607,
+   "dCycles": 0
+  },
+  {
+   "seed": 10003,
+   "ga": {
+    "score": 0.9803125981168339,
+    "cycles": 5,
+    "minPhase": 1,
+    "passes": true
+   },
+   "base": {
+    "score": 0.978941224705544,
+    "cycles": 4,
+    "minPhase": 1,
+    "passes": true
+   },
+   "dScore": 0.0013713734112899,
+   "dCycles": 1
+  },
+  {
+   "seed": 10004,
+   "ga": {
+    "score": 0.98286887740017,
+    "cycles": 4,
+    "minPhase": 1,
+    "passes": true
+   },
+   "base": {
+    "score": 0.9738215178050672,
+    "cycles": 3,
+    "minPhase": 1,
+    "passes": true
+   },
+   "dScore": 0.009047359595102833,
+   "dCycles": 1
+  },
+  {
+   "seed": 10005,
+   "ga": {
+    "score": 0.9817839204752421,
+    "cycles": 4,
+    "minPhase": 1,
+    "passes": true
+   },
+   "base": {
+    "score": 0.9570688494806082,
+    "cycles": 2,
+    "minPhase": 1,
+    "passes": true
+   },
+   "dScore": 0.02471507099463388,
+   "dCycles": 2
+  },
+  {
+   "seed": 10006,
+   "ga": {
+    "score": 0.9805039356241915,
+    "cycles": 4,
+    "minPhase": 1,
+    "passes": true
+   },
+   "base": {
+    "score": 0.9815208939834912,
+    "cycles": 4,
+    "minPhase": 1,
+    "passes": true
+   },
+   "dScore": -0.0010169583592997133,
+   "dCycles": 0
+  },
+  {
+   "seed": 10007,
+   "ga": {
+    "score": 0.963221544731964,
+    "cycles": 2,
+    "minPhase": 1,
+    "passes": true
+   },
+   "base": {
+    "score": 0.9677592954944456,
+    "cycles": 4,
+    "minPhase": 1,
+    "passes": true
+   },
+   "dScore": -0.0045377507624816404,
+   "dCycles": -2
+  },
+  {
+   "seed": 10008,
+   "ga": {
+    "score": 0.9728750442832954,
+    "cycles": 2,
+    "minPhase": 1,
+    "passes": true
+   },
+   "base": {
+    "score": 0.9619275274799309,
+    "cycles": 3,
+    "minPhase": 1,
+    "passes": true
+   },
+   "dScore": 0.010947516803364477,
+   "dCycles": -1
+  },
+  {
+   "seed": 10009,
+   "ga": {
+    "score": 0.983246716899466,
+    "cycles": 4,
+    "minPhase": 1,
+    "passes": true
+   },
+   "base": {
+    "score": 0.9703392230278539,
+    "cycles": 3,
+    "minPhase": 1,
+    "passes": true
+   },
+   "dScore": 0.012907493871612052,
+   "dCycles": 1
+  },
+  {
+   "seed": 10010,
+   "ga": {
+    "score": 0.9901496752115582,
+    "cycles": 5,
+    "minPhase": 1,
+    "passes": true
+   },
+   "base": {
+    "score": 0.9641285724023654,
+    "cycles": 2,
+    "minPhase": 1,
+    "passes": true
+   },
+   "dScore": 0.026021102809192787,
+   "dCycles": 3
+  }
+ ],
+ "aggregates": {
+  "meanScoreGA": 0.9809896035524808,
+  "meanScoreBase": 0.9702775301757992,
+  "deltaScore": 0.010712073376681563,
+  "meanCyclesGA": 3.9,
+  "meanCyclesBase": 3.1,
+  "deltaCycles": 0.7999999999999998,
+  "wins": 8,
+  "ties": 0,
+  "losses": 2,
+  "signTestP": 0.0546875
+ },
+ "criteria": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": false
+ },
+ "sanity": true,
+ "cyclesSaturated": true,
+ "verdict": "CONFERMATO",
+ "costMs": 175214,
+ "engine": "lab3d-engine/1",
+ "observer": "704f3459",
+ "fitness": "dbafced1"
+}
