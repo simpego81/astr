@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Lab3D — ciclo elementale (P2/P3)</title>
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- No network: single self-contained file (requirements v2, "Rendering live").
-     worker-src blob: is needed for the genetic algorithm to run off the scene thread. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<!-- Single self-contained file, no external resources (requirements v2, "Rendering live").
+     worker-src blob: is needed for the genetic algorithm to run off the scene thread.
+     connect-src 'self' (cycle 031): the page stays offline when opened by double click, but the
+     OPT-IN contributor mode (#contribuisci) may talk to the shared server on its OWN origin only. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <style>/*__CSS__*/</style>
 </head>
 <body>

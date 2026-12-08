@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Lab3D — ciclo elementale (P2/P3)</title>
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- No network: single self-contained file (requirements v2, "Rendering live").
-     worker-src blob: is needed for the genetic algorithm to run off the scene thread. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<!-- Single self-contained file, no external resources (requirements v2, "Rendering live").
+     worker-src blob: is needed for the genetic algorithm to run off the scene thread.
+     connect-src 'self' (cycle 031): the page stays offline when opened by double click, but the
+     OPT-IN contributor mode (#contribuisci) may talk to the shared server on its OWN origin only. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <style>:root { color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #07070c; color: #cfd4e6;
@@ -58,6 +61,12 @@ canvas.spark { width: 100%; height: 60px; border: 1px solid #1c2030; border-radi
   color: #98a1bd; font-size: 12px; border-bottom: 1px dotted #1c2030; }
 .arow button { padding: 1px 6px; font-size: 12px; }
 input[type=number] { width: 62px; }
+/* shared-run contributor (cycle 031): its own card, deliberately distinct from the personal simulation */
+details.contrib { margin-top: 10px; border-top: 1px solid #1c2030; padding-top: 8px; }
+details.contrib summary { cursor: pointer; color: #c3cae4; margin-bottom: 6px; }
+.contrib-status { color: #9aa3c0; margin: 4px 0; min-height: 1.2em; }
+.contrib-stats { color: #8fd4a0; font-variant-numeric: tabular-nums; font-size: 12px; margin: 4px 0; }
+.contrib-note { color: #767e97; font-size: 11px; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -210,7 +219,7 @@ input[type=number] { width: 62px; }
   'use strict';
   var L3 = (globalThis.L3 = globalThis.L3 || {});
 
-  var DEFAULTS = { n: 200, box: 12, dt: 1 / 240, vmax: 50, v0: 3.0, seed: 1 };
+  var DEFAULTS = { n: 1000, box: 12, dt: 1 / 240, vmax: 50, v0: 3.0, seed: 1 };
   var MAX_EVENTS = 4000; /* bounded discharge-event buffer (C-1504a) */
 
   /* === exact-v1 math profile (cycle 029, D-029-EXACTV1) ============================================
@@ -243,6 +252,8 @@ input[type=number] { width: 62px; }
   L3.MathExact = { PROFILE: EXACT_PROFILE, exp: expExact, cbrt: cbrtExact, EXP_DOMAIN: [EXP_LO, EXP_HI] };
   /* single source of truth for the simulation box (cbrt of n/200), used by the GA and the page (F-2903) */
   L3.boxFor = function (n) { return 12 * cbrtExact(n / 200); };
+  /* the default box is the one that matches the default n (cycle 031: the default simulation is N=1000) */
+  DEFAULTS.box = L3.boxFor(DEFAULTS.n);
 
   function Engine(genes, opts) {
     var o = {};
@@ -2113,6 +2124,138 @@ input[type=number] { width: 62px; }
 })();
 
 
+/* ==== lab3d/src/ui/contributor.js ==== */
+/* Lab3D — shared-run contributor (DOM + fetch, cycle 031).
+ *
+ * OPT-IN: it only runs when the page is opened with `#contribuisci`. It asks the shared server (same
+ * origin) for the next needed simulation, runs it on the SAME worker pool the GA uses (the physics is
+ * `L3.Fitness.runSeed`, exact-v1), combines the per-seed results and delivers them. The page stays
+ * offline otherwise; `connect-src 'self'` allows only this one call.
+ *
+ * Deliberate constraints (kept honest from the cycle-001 rules): no HTML-string injection (textContent
+ * only), no timer functions (the waiting uses requestAnimationFrame), no personal data (the server
+ * issues a random cookie id; a result belongs to the run, not to a person).
+ */
+(function () {
+  'use strict';
+  var L3 = (globalThis.L3 = globalThis.L3 || {});
+
+  function el(doc, tag, cls, text) {
+    var e = doc.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text !== undefined) { e.textContent = text; }
+    return e;
+  }
+  function delay(ms) {
+    return new Promise(function (resolve) {
+      var t0 = null;
+      function tick(now) { if (t0 === null) { t0 = now; } if (now - t0 >= ms) { resolve(); } else { requestAnimationFrame(tick); } }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function build(doc, host, opts) {
+    opts = opts || {};
+    var api = opts.apiBase || 'api/api.php';
+    var want = Math.max(1, Math.min(8, opts.workers || 1));
+
+    var box = el(doc, 'details', 'contrib');
+    box.appendChild(el(doc, 'summary', '', 'Contribuisci alla corsa condivisa'));
+    var status = el(doc, 'div', 'contrib-status', 'Pronto: premi Avvia.');
+    var stats = el(doc, 'div', 'contrib-stats', '');
+    var btn = el(doc, 'button', '', 'Avvia');
+    var note = el(doc, 'div', 'contrib-note', 'Usa la CPU di questo dispositivo. Nessun dato personale: i risultati appartengono alla corsa, non a te.');
+    box.appendChild(status); box.appendChild(stats); box.appendChild(btn); box.appendChild(note);
+    host.appendChild(box);
+
+    /* the same compute worker the GA uses (embedded by build.mjs), one endpoint per worker */
+    var srcEl = doc.getElementById('ga-src'), pool = null, poolError = null;
+    if (srcEl && globalThis.Worker && globalThis.Blob && globalThis.URL && globalThis.MessageChannel) {
+      try {
+        var blobUrl = URL.createObjectURL(new Blob([srcEl.textContent], { type: 'application/javascript' }));
+        var ports = [];
+        for (var i = 0; i < want; i++) {
+          var ch = new MessageChannel(), cw = new Worker(blobUrl);
+          cw.postMessage({ cmd: 'serve', port: ch.port1 }, [ch.port1]);
+          ports.push(ch.port2);
+        }
+        pool = L3.Pool.create(ports);
+      } catch (e) { poolError = String(e && e.message); }
+    }
+
+    var running = false, done = 0, rejected = 0, lastState = null;
+
+    function render(msg) {
+      var s = lastState || {};
+      stats.textContent = 'Consegnate ' + done + ' · rifiutate ' + rejected
+        + ' · generazione ' + (s.gen != null ? s.gen : '—')
+        + ' · valutazioni ' + (s.evaluations != null ? s.evaluations : '—') + '/' + (s.budget != null ? s.budget : '—')
+        + (s.best && s.best.score != null ? ' · migliore ' + Number(s.best.score).toFixed(3) : '')
+        + (s.contributors != null ? ' · contributori ' + s.contributors : '')
+        + (poolError ? ' (nessun worker: ' + poolError + ')' : '');
+      if (msg) { status.textContent = msg; }
+    }
+    function get(op) {
+      return fetch(api + '?op=' + op, { credentials: 'same-origin' }).then(function (r) { return r.json(); });
+    }
+    function submit(payload) {
+      return fetch(api + '?op=submit', { method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json(); });
+    }
+    function compute(job) {
+      var seeds = job.cfg.seeds;
+      if (pool) {
+        return pool.run(seeds.map(function (s) { return { genes: job.genes, cfg: job.cfg, seed: s }; }))
+          .then(function (per) { return L3.Fitness.combine(per, job.cfg); });
+      }
+      return Promise.resolve(L3.Fitness.evaluate(job.genes, job.cfg)); /* serial fallback */
+    }
+
+    function loop() {
+      if (!running) { return Promise.resolve(); }
+      return get('job').then(function (r) {
+        if (!r || !r.ok) { running = false; btn.textContent = 'Avvia'; render('Server non raggiungibile (' + ((r && r.error) || 'errore') + ').'); return; }
+        if (r.state) { lastState = r.state; }
+        var job = r.job;
+        if (!job) {
+          if (r.stopped) { running = false; btn.textContent = 'Avvia'; render('La corsa condivisa è conclusa (' + r.stopped + ').'); return; }
+          render('In attesa di lavoro dal server…');
+          return delay(2500).then(loop);
+        }
+        status.textContent = 'Simulo ' + job.phase + ' — N=' + job.cfg.n + ', t=' + job.cfg.t + ' s, seed ' + job.cfg.seeds.join('/') + '…';
+        return compute(job).then(function (result) {
+          return submit({ jobId: job.jobId, result: result });
+        }).then(function (sr) {
+          if (sr && sr.ok && sr.accepted) { done++; if (sr.state) { lastState = sr.state; } }
+          else if (sr && sr.ok) { if (sr.state) { lastState = sr.state; } } /* already-done: not a rejection */
+          else { rejected++; }
+          render();
+          return loop();
+        });
+      }).catch(function (e) {
+        running = false; btn.textContent = 'Avvia';
+        render('Errore: ' + ((e && e.message) || e));
+      });
+    }
+
+    btn.addEventListener('click', function () {
+      running = !running;
+      btn.textContent = running ? 'Ferma' : 'Avvia';
+      if (running) { render('In avvio…'); loop(); } else { render('Fermato.'); }
+    });
+
+    return {
+      start: function () { if (!running) { btn.click(); } },
+      stop: function () { if (running) { btn.click(); } },
+      info: function () { return { done: done, rejected: rejected, state: lastState, workers: want }; }
+    };
+  }
+
+  L3.Contributor = { build: build };
+})();
+
+
 /* ==== lab3d/src/app.js ==== */
 /* Lab3D — page glue. One individual, accelerated time (D-015-VIEW).
  * The physics clock is the engine's fixed-step accumulator; performance.now() is used ONLY to size
@@ -2133,7 +2276,7 @@ input[type=number] { width: 62px; }
     var renderer;
     try { renderer = new L3.Renderer(canvas); } catch (e) { err.textContent = 'WebGL non disponibile: ' + e.message; return; }
 
-    var state = { genes: L3.Genome.PRESETS.C15B, seed: 1, n: 200, speed: 1, paused: false, maxSub: 0, limit: 0 };
+    var state = { genes: L3.Genome.PRESETS.C15B, seed: 1, n: 1000, speed: 1, paused: false, maxSub: 0, limit: 0 };
     var eng = null, obs = null, acc = 0, last = 0, fps = 0, frames = 0, lastLit = 0, litAt = 0;
 
     function reset(genes, seed, n, keepCamera) {
@@ -2337,6 +2480,25 @@ input[type=number] { width: 62px; }
       if (mw) { return Math.min(32, Number(mw[1])); }
       var hc = Number(globalThis.navigator && navigator.hardwareConcurrency) || 0;
       return Math.max(0, Math.min(8, hc - 2));
+    }
+
+    /* ---- shared-run contributor mode (cycle 031): lab3d.html#contribuisci ----
+     * Opt-in. The browser asks the shared server for the next needed simulation, runs it on its own
+     * worker pool and delivers the result. The scene stays available. Absent the hash nothing changes. */
+    if (!headless && hash.indexOf('contribuisci') >= 0) {
+      var mApi = /[#&]api=([^&]+)/.exec(hash);
+      var contrib = L3.Contributor.build(doc, host, {
+        apiBase: mApi ? decodeURIComponent(mApi[1]) : 'api/api.php',
+        workers: poolWorkers()
+      });
+      reset(state.genes, state.seed, state.n);
+      panel.setSpeedLabel(state.speed); panel.setView(true, true);
+      panel.message('Modalità contributore: questo browser calcola le prove della corsa condivisa e le consegna. La scena resta la stessa.', false);
+      renderer.resize();
+      requestAnimationFrame(function (n2) { last = n2; frame(n2); });
+      contrib.start();
+      globalThis.__contrib = contrib;
+      return;
     }
     var ga = headless ? { showSummary: function () {}, setRunning: function () {}, setLive: function () {}, pump: function () {}, autostart: function () { return false; } } : L3.GaPanel.build(doc, host, {
       onApplyGenes: function (genes) {
@@ -2767,7 +2929,7 @@ input[type=number] { width: 62px; }
   'use strict';
   var L3 = (globalThis.L3 = globalThis.L3 || {});
 
-  var DEFAULTS = { n: 200, box: 12, dt: 1 / 240, vmax: 50, v0: 3.0, seed: 1 };
+  var DEFAULTS = { n: 1000, box: 12, dt: 1 / 240, vmax: 50, v0: 3.0, seed: 1 };
   var MAX_EVENTS = 4000; /* bounded discharge-event buffer (C-1504a) */
 
   /* === exact-v1 math profile (cycle 029, D-029-EXACTV1) ============================================
@@ -2800,6 +2962,8 @@ input[type=number] { width: 62px; }
   L3.MathExact = { PROFILE: EXACT_PROFILE, exp: expExact, cbrt: cbrtExact, EXP_DOMAIN: [EXP_LO, EXP_HI] };
   /* single source of truth for the simulation box (cbrt of n/200), used by the GA and the page (F-2903) */
   L3.boxFor = function (n) { return 12 * cbrtExact(n / 200); };
+  /* the default box is the one that matches the default n (cycle 031: the default simulation is N=1000) */
+  DEFAULTS.box = L3.boxFor(DEFAULTS.n);
 
   function Engine(genes, opts) {
     var o = {};

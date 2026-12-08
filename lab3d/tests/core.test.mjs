@@ -44,6 +44,7 @@ function snapshot(e) { return Array.from(e.x).concat(Array.from(e.vx), Array.fro
   s1.run(8); s2.run(8);
   ok('engine AC-1501: trajectory invariant under a shift of the clock/step counter', snapshot(s1) === snapshot(s2));
   ok('engine: no NaN, particles inside the box', s1.counters.nan === 0 && Array.from(s1.x).every((v) => v >= 0.5 && v <= 9.5));
+  ok('engine: default particle count is 1000 and its box matches', L3.ENGINE_DEFAULTS.n === 1000 && Math.abs(L3.ENGINE_DEFAULTS.box - L3.boxFor(1000)) < 1e-12, 'n=' + L3.ENGINE_DEFAULTS.n + ' box=' + L3.ENGINE_DEFAULTS.box);
 
   /* contact repulsion is pairwise: total momentum conserved with no walls hit, no bonds, no discharges */
   const g0 = { ...C15A, sigma: 0, gamma: 0, kAtt: 0 };
@@ -97,7 +98,9 @@ function snapshot(e) { return Array.from(e.x).concat(Array.from(e.vx), Array.fro
   const O = L3.Observer;
   const C15B = L3.Genome.PRESETS.C15B;
   ok('preset C15B validates and equals C15A except kRep=200', JSON.stringify(L3.Genome.validate({ ...C15A, kRep: 200 })) === JSON.stringify(L3.Genome.validate(C15B)));
-  const e = new L3.Engine(C15B, { seed: 404 });
+  /* pinned to N=200/box=12: this is the documented existence baseline (cycle 015/031); the engine default
+   * is N=1000, asserted separately below. */
+  const e = new L3.Engine(C15B, { seed: 404, n: 200, box: 12 });
   let maxOverlap = 0;
   const r = (() => {
     const labels = [], frames = [];
@@ -125,9 +128,9 @@ function snapshot(e) { return Array.from(e.x).concat(Array.from(e.vx), Array.fro
   }
   ok('existence D1: shuffled dwell order gives far fewer cycles (mean < 1/3 of real)', tot / 20 < r.cycles.full / 3, 'shuffled mean=' + (tot / 20) + ' real=' + r.cycles.full);
 
-  const off = O.observe(new L3.Engine({ ...C15B, sigma: 0 }, { seed: 404 }), 40);
+  const off = O.observe(new L3.Engine({ ...C15B, sigma: 0 }, { seed: 404, n: 200, box: 12 }), 40);
   ok('existence AC-1504: Sun off (sigma=0) -> 0 cycles', off.cycles.full === 0, off.cycles.seq);
-  const noMerc = O.observe(new L3.Engine({ ...C15B, mu: 0 }, { seed: 404 }), 40);
+  const noMerc = O.observe(new L3.Engine({ ...C15B, mu: 0 }, { seed: 404, n: 200, box: 12 }), 40);
   ok('existence: Mercurio off (mu=0) -> 0 cycles (the cascade is necessary)', noMerc.cycles.full === 0, noMerc.cycles.seq);
   ok('existence: cascade fraction > 0.5 with Mercurio on', r.cascade.frac > 0.5, r.cascade.frac.toFixed(2));
 }

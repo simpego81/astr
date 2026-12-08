@@ -14,7 +14,7 @@ export const JS_ORDER = [
   'lab3d/src/sim/rng.js', 'lab3d/src/sim/genome.js', 'lab3d/src/sim/engine.js', 'lab3d/src/sim/observer.js',
   'lab3d/src/ga/fitness.js', 'lab3d/src/ga/evolve.js', 'lab3d/src/ga/pool.js',
   'lab3d/src/render/palette.js', 'lab3d/src/render/webgl.js', 'lab3d/src/ui/panel.js', 'lab3d/src/ui/ga-panel.js',
-  'lab3d/src/ui/live-view.js', 'lab3d/src/app.js'
+  'lab3d/src/ui/live-view.js', 'lab3d/src/ui/contributor.js', 'lab3d/src/app.js'
 ];
 
 /* The worker bundle carries the pure core + the GA (it must not need the renderer or the DOM). */

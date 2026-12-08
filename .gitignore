@@ -18,3 +18,6 @@ dist/
 
 # generated PHP conformance fixture (cycle 028): regenerate with `node lab3d/server/tests/run.mjs`
 lab3d/server/tests/golden.json
+
+# shared-run runtime state (cycle 031): the data directory lives on the host, never in the repo
+lab3d/server/api/data/

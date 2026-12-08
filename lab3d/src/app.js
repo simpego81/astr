@@ -17,7 +17,7 @@
     var renderer;
     try { renderer = new L3.Renderer(canvas); } catch (e) { err.textContent = 'WebGL non disponibile: ' + e.message; return; }
 
-    var state = { genes: L3.Genome.PRESETS.C15B, seed: 1, n: 200, speed: 1, paused: false, maxSub: 0, limit: 0 };
+    var state = { genes: L3.Genome.PRESETS.C15B, seed: 1, n: 1000, speed: 1, paused: false, maxSub: 0, limit: 0 };
     var eng = null, obs = null, acc = 0, last = 0, fps = 0, frames = 0, lastLit = 0, litAt = 0;
 
     function reset(genes, seed, n, keepCamera) {
@@ -221,6 +221,25 @@
       if (mw) { return Math.min(32, Number(mw[1])); }
       var hc = Number(globalThis.navigator && navigator.hardwareConcurrency) || 0;
       return Math.max(0, Math.min(8, hc - 2));
+    }
+
+    /* ---- shared-run contributor mode (cycle 031): lab3d.html#contribuisci ----
+     * Opt-in. The browser asks the shared server for the next needed simulation, runs it on its own
+     * worker pool and delivers the result. The scene stays available. Absent the hash nothing changes. */
+    if (!headless && hash.indexOf('contribuisci') >= 0) {
+      var mApi = /[#&]api=([^&]+)/.exec(hash);
+      var contrib = L3.Contributor.build(doc, host, {
+        apiBase: mApi ? decodeURIComponent(mApi[1]) : 'api/api.php',
+        workers: poolWorkers()
+      });
+      reset(state.genes, state.seed, state.n);
+      panel.setSpeedLabel(state.speed); panel.setView(true, true);
+      panel.message('Modalità contributore: questo browser calcola le prove della corsa condivisa e le consegna. La scena resta la stessa.', false);
+      renderer.resize();
+      requestAnimationFrame(function (n2) { last = n2; frame(n2); });
+      contrib.start();
+      globalThis.__contrib = contrib;
+      return;
     }
     var ga = headless ? { showSummary: function () {}, setRunning: function () {}, setLive: function () {}, pump: function () {}, autostart: function () { return false; } } : L3.GaPanel.build(doc, host, {
       onApplyGenes: function (genes) {

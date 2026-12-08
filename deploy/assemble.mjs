@@ -12,6 +12,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'deploy', 'htdocs');
 const CLIENT = path.join(ROOT, 'lab3d', 'lab3d.html');   /* the self-contained simulation client */
 const CLIENT_DEST = 'lab3d.html';                         /* public URL: https://<site>/lab3d.html */
+const API_SRC = path.join(ROOT, 'lab3d', 'server', 'api'); /* PHP endpoint of the shared run (cycle 031) */
+const LIB_SRC = path.join(ROOT, 'lab3d', 'server', 'src'); /* pure GA core + store/coordinator (required by api/) */
 const OUT = path.join(ROOT, 'dist');
 
 function walk(dir, base = '') {
@@ -36,6 +38,21 @@ fs.mkdirSync(OUT, { recursive: true });
 /* One source of truth for what gets published: the landing page(s) + the built client. */
 const entries = walk(SRC).map((rel) => ({ rel, src: path.join(SRC, rel) }));
 entries.push({ rel: CLIENT_DEST, src: CLIENT });
+
+/* The shared-run server (PHP) is published under api/. Runtime data and the host config are NEVER
+ * published: the deploy must not touch data/ or config.php (docs/lab3d/architettura-server.md, F6). */
+if (fs.existsSync(API_SRC)) {
+  const skip = (rel) => rel === 'config.php' || rel.startsWith('data/') || rel.endsWith('.md');
+  for (const rel of walk(API_SRC)) {
+    if (skip(rel)) { continue; }
+    entries.push({ rel: 'api/' + rel, src: path.join(API_SRC, rel) });
+  }
+}
+if (fs.existsSync(LIB_SRC)) {
+  for (const rel of walk(LIB_SRC)) {
+    entries.push({ rel: 'src/' + rel, src: path.join(LIB_SRC, rel) });
+  }
+}
 
 const manifest = { generated: new Date().toISOString(), files: [] };
 for (const { rel, src } of entries) {

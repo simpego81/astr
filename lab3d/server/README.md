@@ -68,5 +68,54 @@ this is ever changed to a copy.
 
 ## Status
 
-Cycle 028. The GA logic is ported and conformant. Not yet present: the HTTP endpoints, the MySQL
-storage, authentication of contributed results and the client that submits them (cycles 029+).
+Cycle 028 ported the GA and proved it conformant. **Cycle 031 added the service** (D-031-SHAREDRUN).
+
+## The shared-run service (cycle 031)
+
+```
+server/
+  api/bootstrap.php        requires rng/genome/fitness/ga + store/coordinator
+  api/api.php              front controller (op=health|state|job|submit|export|reset)
+  api/config.example.php   copy to config.php ON THE HOST (never committed)
+  src/store.php            FileStore: one JSON, transact() under LOCK_EX   (Store interface)
+  src/coordinator.php      SCREEN->VALIDATE->BREED, lease, validation, advance
+  tests/protocol.php       23 protocol checks (no HTTP)
+  tests/e2e.mjs            a real engine result -> the real PHP validator
+```
+
+### The state machine (architecture §4)
+
+`GET api.php?op=job` leases the next needed simulation (a `{genes, cfg, phase}` for one genome at one
+fidelity). `POST api.php?op=submit {jobId,result}` records it after validation; the delivery that closes a
+phase runs `advance()` (SCREEN -> VALIDATE -> BREED) inside the same transaction. A lease expires after
+120 s. Results are keyed by `genome#fidelity`, so the order of arrival never changes the run.
+
+### The oracle is the only persisted truth
+
+The GA run is **not** stored. Every request rebuilds it from the delivered results by replaying the
+genetic decisions (`Coordinator::replay`). This is why the JS reference's aliasing never has to survive a
+JSON round-trip, and why a run can pause for hours and resume exactly.
+
+### Trust boundary
+
+The server cannot recompute the physics. It validates **coherence**: `Fitness::combine` is recomputed from
+the per-seed results and compared with the submitted aggregate; seeds are checked in order; all values must
+be finite and in range. A non-finite or forged aggregate is rejected (422). **Declared limit:** coherent but
+false per-seed results can still shift *selection*; the final champion is reconfirmed locally on held-out
+seeds (cycle 018). Invited tokens and canary jobs are the next cycle (C-3101).
+
+### Run it locally
+
+```
+php -S 127.0.0.1:8791 -t lab3d/server/api       # then open  http://127.0.0.1:8791/api.php?op=state
+php lab3d/server/tests/protocol.php             # 23/0
+node lab3d/server/tests/e2e.mjs                 # 7/0 (real engine -> real validator)
+```
+
+### Deploy
+
+`deploy/assemble.mjs` publishes `lab3d/server/api/*` as `/api/*` and `lab3d/server/src/*` as `/src/*`; it
+**never** publishes `config.php` or `data/` (the gate `deploy/check.mjs` fails if they appear). On the host,
+copy `api/config.example.php` to `api/config.php` only if you need a token or a custom run; the data
+directory is created by PHP at runtime and must be writable. **MySQL** is the documented next step, behind
+the same `Store` interface (the local machine has no PDO driver, so it could not be verified here).

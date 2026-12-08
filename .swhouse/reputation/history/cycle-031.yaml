@@ -1,0 +1,7 @@
+version: 1
+last_updated: 2026-12-08
+note: "Track F (single-session, deroga D-012-EXEC). Owner order: implement the shared server; default simulation N=1000. Built lab3d/server/api/ (job/lease/submit/advance, op=health|state|job|submit|export|reset) over a file store with LOCK_EX and a coordinator that rebuilds the GA run from the oracle (no GA state persisted, so no aliasing loss and order-independent results). Opt-in contributor client #contribuisci reuses the cycle-024 pool; CSP relaxed by one term (connect-src 'self'); default N 200->1000. Local verification: protocol 23/0, e2e real-engine-vs-PHP 7/0, real-browser contributor 9/0, deploy/check 29/0, 6 code suites green, verify-page --dom 8/0. Declared gaps: file store (MySQL deferred), no invited tokens/canary jobs, host data-dir writability PENDING_HUMAN. No human gate; ACCEPTED. No votes. Evidence in evidence-031."
+cycle: 031
+decision: accepted
+votes: []
+operators: []

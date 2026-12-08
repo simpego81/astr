@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corsa condivisa — astr</title>
+<meta name="description" content="Stato della ricerca evolutiva calcolata dai browser che partecipano alla corsa condivisa.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0d1117; color: #e6edf3; font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+  h1 { font-size: 1.8rem; margin: 0 0 .25rem; }
+  .sub { color: #9da7b3; margin: 0 0 2rem; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 1rem 1.25rem; margin: 1rem 0; }
+  .kv { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: .3rem 0; }
+  .kv b { font-variant-numeric: tabular-nums; }
+  .bar { height: 8px; background: #0b0f14; border: 1px solid #30363d; border-radius: 6px; overflow: hidden; margin: .5rem 0 1rem; }
+  .bar i { display: block; height: 100%; width: 0; background: #2ea043; transition: width .4s; }
+  .muted { color: #8b949e; font-size: .9rem; }
+  a { color: #58a6ff; }
+  a.cta { display: inline-block; margin: .25rem 0 1rem; background: #238636; color: #fff; text-decoration: none;
+          font-weight: 600; padding: .65rem 1.1rem; border-radius: 8px; }
+  a.cta:hover { background: #2ea043; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Corsa condivisa</h1>
+  <p class="sub">Lo stato unico della ricerca evolutiva, calcolata da tutti i browser che partecipano.</p>
+  <p id="status" class="muted">Carico…</p>
+
+  <div class="card">
+    <div class="kv"><span>Generazione</span><b id="gen">—</b></div>
+    <div class="kv"><span>Valutazioni (su budget)</span><b id="ev">—</b></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="kv"><span>Miglior punteggio</span><b id="best">—</b></div>
+    <div class="kv"><span>Prove in attesa</span><b id="pending">—</b></div>
+    <div class="kv"><span>Contributori</span><b id="peers">—</b></div>
+    <div class="kv"><span>Prove consegnate / rifiutate</span><b id="jobs">—</b></div>
+  </div>
+
+  <p><a class="cta" href="lab3d.html#contribuisci">Partecipa con il tuo browser &rarr;</a></p>
+  <p><a href="lab3d.html">Apri il laboratorio</a> &middot; <a href="index.html">Home</a> &middot; <button id="refresh">Aggiorna</button></p>
+  <p class="muted" id="note"></p>
+</main>
+<script src="corsa.js"></script>
+</body>
+</html>

@@ -538,3 +538,27 @@ an *algorithm* (D-028-SERVERGA), not as a service. New NRC item **A-033**; decis
 Declared follow-ups: a WebGL2-unsupported notice (C-3001); H-013 (real-browser pool) stays WAIVED (C-3002).
 
 `last_updated` 2026-12-08 · updated_by LIBRARIAN (Step 10, cycle 030).
+
+## Cycle 031 outcome — the shared-run server exists, with the contributor mode (D-031-SHAREDRUN)
+
+**ACCEPTED.** The server existed only as an *algorithm* (D-028-SERVERGA). Cycle 031 builds the service:
+`lab3d/server/api/api.php` with `op=job|submit|state|export|reset`, over `src/store.php` (a single JSON with
+`LOCK_EX`) and `src/coordinator.php` (SCREEN->VALIDATE->BREED; lease with TTL; the request closing a phase
+runs `advance()`). The **oracle** (the delivered results) is the only persisted truth: the GA run is rebuilt
+from it, so the JS aliasing never has to survive a JSON round-trip and the delivery order cannot change the
+run. A result is accepted only if its recomputed `combine` matches. The client gains an **opt-in**
+`#contribuisci` mode (reuses the cycle-024 pool); the CSP is relaxed by one term (`connect-src 'self'`).
+Default N is now **1000**.
+
+| Target | Cycle-031 evidence | Status |
+|---|---|---|
+| **L3-13** (new: shared server + contributor) | `php lab3d/server/tests/protocol.php` **23/0**; `node lab3d/server/tests/e2e.mjs` **7/0** (real engine -> real PHP validator); `node .swhouse/cycles/evidence-031/browser-contrib.mjs` **9/0** (Firefox on `dist/`) | ✅ VERIFIED (logic + integration) |
+| L3-9 / L3-12 (deploy) | `deploy/check.mjs` **29/0**: publishes `api/`+`src/`, never `config.php`/`data/`; client carries `#contribuisci` | ✅ extended |
+| L3-1..L3-8, L3-10, L3-11 (non-regression) | core 67/0, exact 37/0, worker 9/0, pool 40/0, stream 34/0, live-view 19/0; `verify-page --dom` 8/0; `--times` green at the new default N=1000; server conformance unchanged | ✅ no regression |
+
+**What the visitor can do today:** open `/lab3d.html` to watch the search locally (unchanged), or
+`/lab3d.html#contribuisci` to contribute proofs, and follow `/corsa.html` for the shared state.
+**Declared gaps (not hidden):** the storage is file-based (MySQL deferred — no local PDO driver); invited
+tokens and **canary jobs** are not built; the host data-dir writability is **PENDING_HUMAN**.
+
+`last_updated` 2026-12-08 · updated_by LIBRARIAN (Step 10, cycle 031).

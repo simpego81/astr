@@ -135,6 +135,17 @@ migrazioni a runtime (F6); FTPS; azioni pinnate a SHA; `permissions: {}`; nessun
 | **029 - Server e client contributore** | migrazioni, lease/submit/advance, registro, governo del budget, validazione di coerenza, canarini nel DB, modalita' `#contribuisci` sul pool del ciclo 024 | PHP+MySQL in locale/CI di deploy, test di sicurezza |
 | **030 - Prima corsa distribuita** | inviti, export periodico, conferma locale del campione, prima corsa reale su piu' browser | PENDING_HUMAN (Owner) |
 
+> **Aggiornamento (cicli 029-031).** L'ordine reale ha seguito il valore, non la tabella: **029** =
+> `exact-v1` nel motore (D-029-EXACTV1); **030** = pubblicazione del client sul sito (D-030-PUBLISHCLIENT);
+> **031** = **Tappa 1 del server realizzata** (D-031-SHAREDRUN): `api/api.php` con
+> `op=health|state|job|submit|export|reset`, **job/lease/submit/advance** (§4) su uno **store a file con
+> lock** (MySQL rimandato: nessun driver PDO locale → non verificabile), **l'oracolo come unica verita'
+> persistita** (la corsa si ricostruisce da esso), validazione per **`combine` ricalcolato**, e la modalita'
+> **`#contribuisci`** sul pool del ciclo 024; dashboard `/corsa.html`. **Non ancora fatto** (prossima
+> tappa, condizioni C-3101..C-3104): token su invito, **job canarino** nel DB, backend MySQL, export/import
+> simmetrico con `importRun` JS. Verifica locale: protocollo 23/0, end-to-end motore-reale↔PHP 7/0, browser
+> reale 9/0 (`evidence-031/`); target **L3-13**.
+
 Successivamente, **fuori da questo piano**: il video Fuoco-Terra-Aria-Acqua e poi quello dello Zodiaco, generati dal
 registro (per ogni risultato si conservano genoma, seme, configurazione e hash dei moduli, quindi il rendering e'
 riproducibile).

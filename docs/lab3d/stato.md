@@ -312,3 +312,31 @@ Da te (quando vuoi):
 3. Promemoria: la parte "server" (raccogliere i risultati di più persone, dashboard) **non è ancora costruita**: oggi si
    calcola ciascuno nel proprio browser.
 
+## Ciclo 031 (8 dicembre 2026): il server condiviso esiste davvero, e la simulazione parte da 1000
+
+Fatto:
+- Prima "server condiviso" era un proposito: c'era solo il "cervello" dell'algoritmo in PHP, senza un indirizzo a
+  cui i browser potessero parlare. **Ora c'è**: apri `https://astropeg.page.gd/lab3d.html#contribuisci`, premi
+  **Avvia** e il tuo browser calcola le prove della **stessa** ricerca comune, consegnandole al server.
+- Una nuova pagina, `https://astropeg.page.gd/corsa.html`, mostra **lo stato della corsa comune**: generazione,
+  prove fatte sul budget, miglior punteggio, quante prove in attesa e quante persone stanno contribuendo.
+- Il server **controlla** ogni risultato prima di accettarlo: rifiuta punteggi inventati o incoerenti. Non è ancora
+  a prova di sabotatore determinato - chi partecipa è di fatto "di fiducia", e il campione finale viene comunque
+  riconfermato su semi mai visti prima di essere dichiarato.
+- La simulazione di default ora usa **1000 particelle** (prima 200), come richiesto: scena più ricca, un po' più
+  pesante (circa 4-5 volte per secondo di simulazione), con l'emergenza del ciclo intatta.
+
+Perché conta:
+- La ricerca adesso è **cumulativa**: non è più il lavoro isolato di ciascuno nel proprio browser, ma un'unica
+  corsa alimentata da tutti quelli che aprono il laboratorio. È il passo che rende il progetto una ricerca
+  "condivisa".
+
+Da te (quando vuoi):
+1. Facoltativo: apri `https://astropeg.page.gd/lab3d.html#contribuisci` e premi **Avvia** nel riquadro
+   "Contribuisci alla corsa condivisa". Lascia la scheda aperta qualche minuto: stai regalando un po' di calcolo
+   alla ricerca. Poi guarda `https://astropeg.page.gd/corsa.html` per vedere i contatori salire.
+2. **Prossimi cicli** (già previsti): una prova "sentinella" di risposta nota, per smascherare un browser
+   difettoso; la partecipazione a invito; e la conferma finale del campione su semi nuovi.
+3. Promemoria: tutto è ancora "di fiducia" tra pochi partecipanti noti. Aprire al pubblico richiederebbe un
+   arbitro indipendente: resta scritto qui per non dimenticarlo.
+

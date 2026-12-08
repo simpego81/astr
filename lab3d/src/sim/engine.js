@@ -18,7 +18,7 @@
   'use strict';
   var L3 = (globalThis.L3 = globalThis.L3 || {});
 
-  var DEFAULTS = { n: 200, box: 12, dt: 1 / 240, vmax: 50, v0: 3.0, seed: 1 };
+  var DEFAULTS = { n: 1000, box: 12, dt: 1 / 240, vmax: 50, v0: 3.0, seed: 1 };
   var MAX_EVENTS = 4000; /* bounded discharge-event buffer (C-1504a) */
 
   /* === exact-v1 math profile (cycle 029, D-029-EXACTV1) ============================================
@@ -51,6 +51,8 @@
   L3.MathExact = { PROFILE: EXACT_PROFILE, exp: expExact, cbrt: cbrtExact, EXP_DOMAIN: [EXP_LO, EXP_HI] };
   /* single source of truth for the simulation box (cbrt of n/200), used by the GA and the page (F-2903) */
   L3.boxFor = function (n) { return 12 * cbrtExact(n / 200); };
+  /* the default box is the one that matches the default n (cycle 031: the default simulation is N=1000) */
+  DEFAULTS.box = L3.boxFor(DEFAULTS.n);
 
   function Engine(genes, opts) {
     var o = {};
