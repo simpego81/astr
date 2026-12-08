@@ -1,9 +1,9 @@
 ---
 cycle: 032
-status: open
-decision: null
+status: closed
+decision: accepted
 opened: 2026-12-08
-closed: null
+closed: 2026-12-08
 problem: >
   L'Owner ha chiesto cinque cose sul sito pubblicato `astropeg.page.gd`: (1) la pagina iniziale deve essere
   la pagina di calcolo del GA (oggi `lab3d.html`); (2) deve esistere anche una pagina che visualizzi la
@@ -781,6 +781,7 @@ come osservazione di processo.
    pulsante «Riprova». Il pool di calcolo del contributore e' creato **un worker alla volta** (il primo
    subito, gli altri tra una consegna e l'altra): costruirli tutti prima bloccava il thread principale e la
    sonda ha misurato **7,9 s** prima della prima richiesta di lavoro, contro **2,8 s** dopo (AC-01).
+   *(Cifre provvisorie di questa fase: la misura finale, ripetuta, e' **4,06 s** — vedi Step 9, §9.3 punto 2.)*
 2. **Pagina popolazione.** Nuova `op=population` (sola lettura, `Coordinator::population()`) con
    `geneSpec` derivato da `Genome::GENES` e per individuo `i`, `status` (`scored`/`leased`/`pending`),
    `genes`, `score`, `vector`, `floorsPassed`, `val`: **niente storia, niente oracolo, niente `perSeed`**.
@@ -1156,6 +1157,118 @@ Ciclo 031: 23 prove di protocollo, **nessun** test di quanto viaggia sulla rete 
 registro non fosse scaricabile. Ciclo 032: le prove di protocollo salgono a 45, si aggiunge la misura del
 **carico** (byte) e la prova di **esposizione**. La tendenza e' quella giusta: da «la funzione fa la cosa» a
 «la cosa non costa e non espone».
+
+---
+
+## Step 12 - Arbiter
+
+[ARBITER]: **Esecuzione: inline, modello unico** (`agw/DeepSeek-V4.1-Flash`, D-032-MODEL). Decido sul
+**prodotto** e sulle **prove**, non sul processo (quello e' dello Step 11).
+
+### Su cosa decido
+
+Prove: `protocol.php` 45/0, `e2e.mjs` 15/0, conformita' PHP 12/0, `deploy/check.mjs` 54/0, suite del motore
+67/37/9/40/34/19, `verify-page` `--dom/--ga/--live/--times/--stream` 8/7/8/3/10, `browser-home` **30/0** e
+`population-empty` **11/0** su Firefox reale a 360×640, `data-exposure` 4/0 in locale, prova A/B controllata
+(`ab-cost-before/after.json`), `payload-variance.php`, `browser-attrib` prima/dopo, e **la verifica sul sito
+reale dopo il deploy** (`live-verify.mjs`, `live-paths.mjs`, `live-data-exposure.mjs`).
+
+### Cosa e' stato raggiunto
+
+1. **La home e' la corsa condivisa e parte da sola** (AC-01, AC-19): verificato **sul sito reale**, 0 clic,
+   nessun hash; `/index.html` e `/lab3d.html` sono la **stessa pagina** (229.428 B identici, letti come byte
+   grezzi); la presentazione e' `/come-funziona.html`.
+2. **La popolazione si vede** (AC-02, AC-03, AC-04, AC-05): nuova `op=population` (senza storia) e pagina con
+   **punteggi e vettori confrontati valore per valore** (15 punteggi, 60 numeri, 0 differenze) e stato vuoto
+   onesto; sul sito reale mostra i punteggi veri del server.
+3. **Sta in tasca** (AC-13, AC-14, AC-15): a 360 px nessuno scorrimento orizzontale (locale **e** live), scena
+   al 55% dell'altezza, bersagli 44 px, testo 16 px, un dito ruota e due pizzicano.
+4. **Sulla rete passa solo il necessario** (AC-07, AC-08, AC-09): risposte a 5 campi, consegna con
+   `{jobId, perSeed}`, storia solo su richiesta esplicita; il carico **non cresce piu'** con le generazioni
+   (rapporto **1,1×** contro 11,2×).
+5. **Un difetto reale di sicurezza corretto** (AC-3207): il registro era **scaricabile dal sito** (200,
+   525.817 B); ora non lo e'. Verificato live.
+6. **Il vincolo dell'Owner rispettato**: la corsa sul host e' **migrata, non azzerata** (gen 23, 353/20.000).
+
+### Cosa NON e' stato raggiunto, e perche' decido di accettarlo
+
+| Punto | Stato | Perche' accetto |
+|---|---|---|
+| **AC-11 / AC-3205** (costo per richiesta) | **NON raggiunto**: 8,9× (`job`) e 8,6× (`submit`) a gen 20/gen 0 contro ≤1,5× | Il criterio stesso (Q-B) prevedeva la **dichiarazione del residuo**; la causa e' **misurata** (~2,9 ms per generazione, replay deterministico) e il rimedio e' **proposto e non fatto**. Il costo assoluto e' sceso (-51% sulla consegna) e il carico di rete e' piatto. **Condizione 1** sotto |
+| **AC-04** (lettera: «nessuna popolazione disponibile») | **Parziale**: la pagina mostra i 16 genomi di gen 0 senza punteggi | A gen 0 la popolazione **esiste**: dire «nessuna popolazione» sarebbe **falso**. La sostanza (nessun numero inventato, condizione dichiarata) e' verificata. La lettera va corretta, non il comportamento |
+| **AC-07** (lettera: «±5%») | **Parziale**: differenza massima 135 B fra gen 0 e gen 20 | Lo scostamento **dentro una stessa generazione** e' 418 B: la differenza misurata e' **rumore della codifica dei geni**, non crescita. La sostanza (nessun campo che cresce con le generazioni) e' dimostrata. La lettera e' irraggiungibile per costruzione |
+| **AC-17** (thread principale) | **Parziale e non attribuito**: 963 → 574 ms/s ma anche 6,827 → 2,395 ms per passo, a fisica **non toccata** | I numeri grezzi sono registrati e il costo dominante (97%) e' dichiarato. **Rivendicare un guadagno senza attribuirlo sarebbe disonesto**: lo tratto come residuo misurabile. **Condizione 2** sotto |
+| **AC-3207 sul host** | **Soddisfatto live**, ma per **guardia di diniego**, non per spostamento (dedotto da `publish.sh`, che non cancella) | La proprieta' che conta («il registro non e' leggibile») e' **verificata**. Il *meccanismo* e' dedotto: **Condizione 3** sotto |
+
+### Decisione
+
+**ACCEPTED — con riserve dichiarate e con condizioni.**
+
+Il ciclo raggiunge le cinque richieste dell'Owner, verificate in locale **e sul sito reale**, e lascia un
+**residuo di prestazione misurato** invece di una promessa. Un ciclo che dichiara un criterio non raggiunto,
+con la sua causa e il suo rimedio mancante, e' piu' utile di un ciclo che lo nasconde: accetto il prodotto,
+non ratifico il residuo.
+
+### Condizioni (vincolanti per il ciclo successivo)
+
+1. **Il costo del server (AC-11)**: il **checkpoint derivato** (chiave = prefisso dell'oracolo, rigioco di
+   controllo periodico) si introduce **solo** con una **prova di equivalenza bit per bit** sul profilo
+   `exact-v1`. Senza quella prova non si introduce.
+2. **Il thread principale (AC-17)**: prima di qualunque rivendicazione di guadagno, rimisura **back-to-back**
+   nella stessa sessione (stessa macchina, stesso momento) prima e dopo il cambiamento.
+3. **La protezione della cartella dati sul host**: rendere **misurabile** dove scrive il negozio (un campo di
+   `op=health`), perche' oggi la difesa del sito e' dedotta e la guardia e' portante.
+4. **NRC-H-015 (telefono reale)**: prima di dichiarare l'interfaccia «pronta per gli smartphone», la sequenza
+   di sei passi va eseguita su un dispositivo vero.
+5. **Il buco dell'inventario** (proposta dello Step 11): il controllo di chiusura verifica che `docs/MAP.md`
+   contenga una riga per **ogni file nuovo** del ciclo.
+6. **D-032-MODEL non e' ratificata da questo ciclo** (la mappatura e' cambiata a meta'): il criterio di revoca
+   proposto (due cicli in cui la critica aggiunge solo conferme) resta **aperto** e va applicato dal prossimo
+   ciclo, che sara' il primo misurabile con il modello unico.
+
+**Cosa NON decido io** (sono decisioni dell'Owner, non dell'agente): la **fedelta' della vista** a N=1000, e
+l'introduzione di **rate limit / quote / verifica indipendente** (toccano il modello di fiducia del §6).
+
+---
+
+## Chiusura — push, deploy e verifica del sito reale
+
+Come richiesto dall'Owner («Push + verifica live»).
+
+1. **Commit**: `262e0a9` «cycle 032: home is the shared run (auto-start) + population page + slim wire + state
+   out of the served tree», **push** su `main` (`996eb6d..262e0a9`).
+2. **Deploy**: workflow `.github/workflows/deploy.yml`, run **48054320042** — **tutti i passi verdi**, compreso
+   «Upload over FTPS and verify by read-back» e il cancello `deploy/check.mjs` (54/0) sul runner.
+3. **Verifica live** (browser Firefox vero, 360×640, `evidence-032/live-verify-after.*`):
+   - **AC-01**: la home pubblicata **parte da sola**, 0 clic, nessun hash. Il primo `op=job` parte **1.222 ms
+     dopo l'avvio di navigazione della pagina** (misurato *dalla pagina stessa*, con `performance`); la sonda
+     lo vede sul filo dopo **7,0 s**, che comprendono la **sfida anti-bot** del host. Due numeri diversi
+     perche' misurano due cose diverse: il criterio e' quello della pagina.
+   - **Le consegne si completano davvero**: **2 risultati** consegnati in 65 s, **0 rifiuti**; `evaluations`
+     **369 → 383** letti **dall'endpoint**, non dalla pagina. La verifica stessa ha quindi contribuito come un
+     visitatore.
+   - **AC-13/AC-14**: nessuno scorrimento orizzontale, colonne impilate, scena 352/640 px.
+   - **AC-02/AC-03**: `op=population` pubblicata (16 individui, `popSize` 16) e la pagina mostra i punteggi
+     **veri** (`0.9975`), la stessa generazione dell'endpoint.
+   - **AC-09**: `/corsa.html` legge la storia e mostra `gen 25`, `383 / 20000`.
+   - **Home**: `/index.html` e `/lab3d.html` **identiche** (229.428 B ciascuna, hash `b2b8e6`).
+   - **Vincolo Owner**: la corsa sul host e' **la stessa** (`gen 25`, `383/20.000` alla fine della verifica,
+     contro `gen 22 / 337` del primo rilevamento del ciclo): **migrata, non azzerata**.
+   - **AC-3207**: `GET /api/data/state.json` **non risponde piu'**; il percorso che prima dava `200` con
+     525.817 B ora da' la **stessa risposta di un percorso inesistente** (`/nope.html`). Poiche' su questo
+     host «negato» e «inesistente» sono indistinguibili, la prova e' **per equivalenza** e il meccanismo e'
+     **dedotto** (condizione 3).
+   - **Nessun errore di pagina** su home, popolazione e dashboard.
+4. **Due difetti della MIA sonda trovati e corretti durante la verifica live** (dichiarati):
+   (a) confrontavo il **DOM serializzato** con i **byte grezzi** per l'identita' di `/` e `/lab3d.html`
+   (corretto: confronto fra i due file scaricati); (b) contavo la **sfida anti-bot** dentro il tempo di avvio
+   del client (corretto: misura dal punto di vista della pagina, con `performance`). Nessuno dei due era un
+   difetto del sito.
+5. **Esito live**: nella versione finale `live-verify` **28 PASS / 0 FAIL** (`live-data-exposure` **3/0**);
+   la prima esecuzione dava 26/1 per il difetto 4b della sonda, poi corretto.
+
+**AC-19 e AC-3207: VERIFICATI sul sito reale.** Il ciclo si chiude con un solo criterio non raggiunto
+(AC-11) dichiarato, tre divergenze di lettera argomentate (AC-04, AC-07, AC-17) e sei condizioni scritte.
 
 ---
 

@@ -1,0 +1,152 @@
+{
+ "tag": "after",
+ "base": "https://astropeg.page.gd",
+ "firstJobMs": 7033,
+ "jobs": 28,
+ "contrib": {
+  "done": 2,
+  "reconciled": 0,
+  "rejected": 0,
+  "state": {
+   "gen": 25,
+   "evaluations": 383,
+   "budget": 20000,
+   "best": 0.9975099010514773,
+   "contributors": 5
+  },
+  "workers": 3,
+  "wanted": 8,
+  "running": true,
+  "inflight": false,
+  "message": "Simulo screen — N=120, t=20 s, seed 11…",
+  "error": null,
+  "lastJobMs": 2243,
+  "attempts": 1796731520784
+ },
+ "layout": {
+  "sw": 360,
+  "iw": 360,
+  "stage": 352,
+  "ih": 640,
+  "dir": "column"
+ },
+ "state": {
+  "version": 2,
+  "ga": "lab3d-ga/1",
+  "gen": 25,
+  "evaluations": 383,
+  "budget": 20000,
+  "level": 2,
+  "stopped": null,
+  "popSize": 16,
+  "fidelity": {
+   "n": 120,
+   "t": 20,
+   "seeds": [
+    11
+   ]
+  },
+  "validation": {
+   "n": 200,
+   "t": 40,
+   "seeds": [
+    11,
+    22
+   ]
+  },
+  "best": {
+   "score": 0.9975099010514773,
+   "vector": {
+    "cycles": 2,
+    "minPhase": 0.9950248756218905,
+    "robustness": 1,
+    "cascade": 0.9835390946502057
+   },
+   "floorsPassed": true,
+   "val": {
+    "score": 0.9652405257552809,
+    "vector": {
+     "cycles": 3,
+     "minPhase": 0.997506234413965,
+     "robustness": 1,
+     "cascade": 0.9452872762051482
+    },
+    "floorsPassed": true,
+    "fidelity": "200|40|11,22|1"
+   }
+  },
+  "bestEver": {
+   "score": 0.9975099010514773,
+   "gen": 20
+  },
+  "archiveSize": 11,
+  "pending": 10,
+  "jobs": {
+   "served": 376,
+   "submitted": 372,
+   "rejected": 0
+  },
+  "contributors": 5,
+  "oracleSize": 372,
+  "changed": 1796731518,
+  "servedAt": 1796731521
+ },
+ "population": {
+  "gen": 25,
+  "individuals": 16
+ },
+ "rendered": {
+  "cards": 16,
+  "scored": 7,
+  "gen": "25",
+  "firstScore": "0.9975",
+  "err": "",
+  "sw": 360,
+  "iw": 360
+ },
+ "dashboard": {
+  "gen": "25",
+  "ev": "383 / 20000",
+  "status": "In corso · dati aggiornati alle 1:05:38 PM"
+ },
+ "dataExposure": {},
+ "lines": [
+  "PASS  the home is served to a real browser (234619 bytes of HTML)",
+  "PASS  the home carries the simulation client (canvas/engine)",
+  "INFO  first op=job: 7033 ms from the probe start (includes the anti-bot challenge) · from the page itself (navigation start): 1222 ms, DOM ready at 1231 ms",
+  "PASS  AC-01 the published home starts the shared run BY ITSELF: first op=job 1222 ms after the navigation, 0 clicks, no hash",
+  "PASS  the request is really on the wire (probe clock: 7033 ms)",
+  "PASS  the contributor chain is running on the live home",
+  "INFO  contrib on the live home after 65 s: {\"running\":true,\"done\":2,\"rejected\":0,\"workers\":3,\"message\":\"Simulo screen — N=120, t=20 s, seed 11…\"}",
+  "INFO  live evaluations: 369 -> 383 (read from the endpoint, not from the page)",
+  "PASS  a delivery really completed on the live site (2 results, no user action needed)",
+  "PASS  no rejection from the live endpoint (rejected=0)",
+  "INFO  live layout at 360x640: {\"sw\":360,\"iw\":360,\"stage\":352,\"ih\":640,\"dir\":\"column\"}",
+  "PASS  AC-13 the live home has NO horizontal scrolling at 360 px (360 <= 360)",
+  "PASS  AC-13 the live home stacks the columns on a phone",
+  "PASS  AC-13 the live scene keeps at least 45% of the viewport (352/640)",
+  "PASS  op=state answers on the live site",
+  "INFO  live run: gen=25 evaluations=383 / 20000 best=0.9975099010514773",
+  "PASS  the run on the host is the SAME one (migrated, not reset): gen 25, 383 evaluations",
+  "PASS  op=state without full=1 carries no history (slim wire)",
+  "PASS  AC-02 op=population is published and answers with 16 individuals",
+  "PASS  AC-02 op=population carries no history",
+  "PASS  /lab3d.html and /index.html are both published",
+  "PASS  the home (/index.html, 229428 B) and /lab3d.html (229428 B) are the SAME page, byte for byte (hash b2b8e6)",
+  "INFO  /api/data/state.json -> status=undefined bytes=undefined head=\"\"",
+  "PASS  AC-3207 the run registry is NOT downloadable from the live site",
+  "INFO  /api/data/ -> status=undefined bytes=undefined",
+  "PASS  AC-3207 the data directory is not listable",
+  "INFO  live /popolazione.html: {\"cards\":16,\"scored\":7,\"gen\":\"25\",\"firstScore\":\"0.9975\",\"err\":\"\",\"sw\":360,\"iw\":360}",
+  "PASS  AC-03 the live population page shows exactly the individuals of op=population (16)",
+  "PASS  AC-03 the live page shows the generation the endpoint reports",
+  "PASS  AC-03 the live page shows real scores, not placeholders",
+  "PASS  AC-13 the live population page has no horizontal scrolling at 360 px",
+  "INFO  live /corsa.html: {\"gen\":\"25\",\"ev\":\"383 / 20000\",\"status\":\"In corso · dati aggiornati alle 1:05:38 PM\"}",
+  "PASS  AC-09 the live dashboard reads the history and shows a generation (25)",
+  "PASS  AC-09 the live dashboard does not report an unreachable server",
+  "PASS  the presentation page /come-funziona.html is published and links the run",
+  "PASS  no page error on the live home (none)",
+  "PASS  no page error on the live population/dashboard pages"
+ ]
+}

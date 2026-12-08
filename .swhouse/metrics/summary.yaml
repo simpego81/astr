@@ -1,8 +1,8 @@
 version: 1
 last_updated: 2026-12-08
-total_cycles: 31
+total_cycles: 32
 cycles_by_status:
-  decided: 28
+  decided: 29
   deferred: 0
   escalated: 0
   superseded: 3
@@ -11,11 +11,20 @@ backlog_closure_2026-12-07: >
   waiver (declared PENDING_HUMAN items accepted as risk, not verified); cycle 003 regularized
   (header was `open` although Step 12 had issued ACCEPTED); cycles 009/010 (V0.4 / Aria) closed
   SUPERSEDED (lab/ replaced by lab3d). No cycle left non-terminal.
+cycle_032_note: >
+  Track F, single session (D-012-EXEC). Owner's five requests on the published site, accepted with a
+  DECLARED RESIDUAL: AC-11/AC-3205 (per-request server cost) is NOT met (8,9x job / 8,6x submit at
+  gen 20 vs the 1,5x target; cause measured: the deterministic replay, ~2,9 ms per generation) and the
+  remedy (a derived checkpoint) is proposed but NOT implemented. Three criteria diverge from the LETTER
+  of the text with the reason written (AC-04, AC-07, AC-17). A REAL security defect was found and fixed
+  during the cycle: the run's registry was downloadable from the live site (200, 525.817 B). Six binding
+  conditions for the next cycle are recorded in Step 12. Owner order D-032-MODEL (all roles on one model)
+  arrived mid-cycle and is therefore not measured by this cycle.
 average_cycle_duration_days: null
 memory_entries:
-  decisions: 32
-  patterns: 21
-  errors: 27
+  decisions: 34
+  patterns: 23
+  errors: 29
   knowledge: 5
 knowledge_reuse_rate: null
 evidence_rate: null

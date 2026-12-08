@@ -357,29 +357,57 @@ Fatto (le cinque cose che avevi chiesto, in un solo ciclo):
    sono grandi abbastanza per un dito e i campi non fanno zoomare iOS; la scena si ruota con **un dito** e si
    zooma **pizzicando**. Prima i gesti c'erano solo col mouse (e nella pagina contributore non c'erano affatto).
 4. **Sulla rete passa solo il necessario**: le risposte del server portavano l'intera storia della corsa a ogni
-   richiesta (5.485 byte a generazione 20, e cresceva); ora portano i **cinque** valori che la pagina usa
-   (1.162 byte, e **non cresce piu'**), la consegna manda **solo i risultati per seme** (130 byte di risposta,
-   non piu' 4.454), e la storia completa si chiede solo quando serve davvero (dashboard `/corsa.html`).
+   richiesta (**5.449 byte** a generazione 20, e cresceva); ora portano i **cinque** valori che la pagina usa
+   (**1.126 byte**, e **non cresce piu'**: la piccola differenza fra una generazione e l'altra e' la lunghezza
+   dei geni, non la storia), la consegna manda **solo i risultati per seme** (**119 byte** di risposta, non
+   piu' **4.578**), e la storia completa si chiede solo quando serve davvero (dashboard `/corsa.html`).
 5. **Prestazioni**: il server non rigioca piu' la corsa due volte per ogni consegna, non riscrive il file quando
-   non cambia nulla (e quando scrive lo fa sostituendo il documento in modo atomico); il costo per richiesta a
-   generazione 20 e' sceso da **269 a 98 ms** (richiesta di lavoro) e da **466 a 97 ms** (consegna) — misurato.
+   non cambia nulla (e quando scrive lo fa sostituendo il documento in modo atomico); misurato con una prova
+   **A/B controllata** (stessa sonda, stessa macchina, cartella dati pulita): la consegna a generazione 20 e'
+   scesa da **128,76 a 62,98 ms** (-51%) e la richiesta di lavoro da **68,78 a 62,63 ms**; sulla rete il
+   rapporto fra generazione 20 e generazione 0 e' passato da **11,2x a 1,1x**. Il costo **cresce ancora** con le
+   generazioni (**8,6x** contro l'obiettivo di 1,5x): la causa e' misurata e dichiarata qui sotto.
    Sul browser: dopo tre clic di stop/avvio non si accumulano piu' catene di lavoro (**0 lavori duplicati**,
    contro 42 su 58 prima), la lettura dei pixel e' passata da ogni 2 s a ogni 10 s e il pool di calcolo si
    costruisce una unita' alla volta (prima la prima richiesta partiva dopo quasi 8 secondi).
 
 Trovato e corretto **durante** il ciclo (difetto reale, non teorico): il file di stato della corsa era
-**scaricabile da chiunque** — misurato sul sito vero, `https://astropeg.page.gd/api/data/state.json` rispondeva
-`200` con **525.817 byte** (genomi e punteggi di tutti). Ora la cartella dei dati sta **fuori dall'albero
-servito** e, come rete di sicurezza, contiene una regola di diniego.
+**scaricabile da chiunque** - misurato sul sito vero, `https://astropeg.page.gd/api/data/state.json` rispondeva
+`200` con **525.817 byte** (genomi e punteggi di tutti). Ora quel percorso **non risponde piu'** (verificato di
+nuovo sul sito vero l'8 dicembre, dopo la pubblicazione: errore di rete, mentre `op=state`, `op=population` e
+le pagine rispondono normalmente). La cartella dei dati viene scelta **fuori dall'albero servito** quando
+l'host lo permette, e come rete di sicurezza contiene una regola di diniego.
+
+**Un dettaglio che vale la pena dire, perche' e' una deduzione e non una misura:** su questo host la protezione
+che regge e' la **regola di diniego**, non lo spostamento. Il motivo: `deploy/publish.sh` **non cancella**
+niente sul remoto, quindi il file da 525.817 byte e' ancora *dentro* `htdocs/`; se la cartella dati fosse stata
+spostata, quel file sarebbe ancora scaricabile. Non lo e', dunque il negozio e' ricaduto su `api/data` (la
+cartella sopra `htdocs` non e' scrivibile dal PHP su InfinityFree) e la regola di diniego e' cio' che protegge.
+Inoltre su questo host **"negato" e "inesistente" sono indistinguibili dall'esterno** (entrambi danno un errore
+di rete): la prova e' fatta per **equivalenza con un percorso mancante**, non con un codice 404.
+
+**Verificato sul sito vero dopo la pubblicazione** (browser vero, 360x640, 8 dicembre): la pagina iniziale
+chiede davvero una prova **da sola**, **1,2 secondi** dopo l'avvio (nessun clic; la sonda che misurava 7 s
+includeva la sfida anti-bot del host), le consegne **si completano** e le valutazioni del server salgono (lette
+dall'endpoint, non dalla pagina: 369 -> 383), `/` e `/lab3d.html` sono **identiche byte per byte** (229.428 B),
+la pagina popolazione mostra i **punteggi veri** che arrivano dal server, la dashboard legge la storia, e la
+corsa sul host e' **sempre la stessa** (gen 25, 383 valutazioni su 20.000; al primo rilevamento del ciclo
+era gen 22, 337): **migrata, non azzerata**, come chiesto.
 
 Cosa resta aperto, dichiarato:
-- Il costo per richiesta **cresce ancora** con le generazioni (la corsa va ricostruita dall'oracolo: ~2,5-3 ms
-  per generazione). L'ottimizzazione proposta — un punto di ripresa derivato e usa-e-getta, con rigioco
-  completo di controllo periodico — **non** e' stata implementata in questo ciclo: la misura e il criterio sono
-  scritti qui e nel documento di architettura, non aggirati.
-- La scena a **N=1000 resta pesante** sul thread principale (misurato: 942 ms su 1000 ms a 1x): e' la vista, non
-  il calcolo, e la pagina contributore non ne dipende — ma la scena non tiene il tempo reale. Ridurre la
-  fedelta' **della vista** (non del calcolo) e' una decisione dell'Owner.
+- La scena a **N=1000 resta pesante** sul thread principale: **97% del tempo attribuito** (555 ms su 574 nella
+  misura fatta dopo il ciclo). **Attenzione, dichiarato:** nella misura iniziale erano 963 ms su 1000, ma il
+  costo *per singolo passo* e' cambiato fra le due misure (6,827 -> 2,395 ms) e il ciclo **non tocca la fisica**:
+  il guadagno **non e' attribuito** al cambiamento e va rimisurato back-to-back. Resta il fatto che e' la vista
+  (non il calcolo) a pesare, e che la pagina contributore non ne dipende. Ridurre la fedelta' **della vista**
+  (non del calcolo) e' una decisione dell'Owner.
+- Il **costo per richiesta del server cresce con le generazioni** (misurato ~2,9 ms per generazione): oggi
+  l'obiettivo di 1,5x **non e' raggiunto** (8,6x). Il rimedio proposto e' un punto di ripresa derivato e
+  usa-e-getta, con rigioco di controllo periodico: **non** e' stato implementato, e non si inventa una cache
+  senza la prova di equivalenza.
+- Sulla pagina popolazione e sulla dashboard il `fetch` ora ha un **limite di tempo** e non usa la cache del
+  browser: prima, con il server irraggiungibile, la pagina poteva continuare a mostrare i **numeri precedenti
+  come se fossero attuali** (difetto trovato dalla verifica dello Step 9 e corretto).
 - Il contributo **parte da solo** (come richiesto): avviso e pulsante di arresto sono sempre visibili, e se il
   browser dichiara il risparmio dati la corsa **non** parte senza un clic.
 - Restano fuori: partecipazione a invito, prova sentinella, verifica indipendente prima della selezione.

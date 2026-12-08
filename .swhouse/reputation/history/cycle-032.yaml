@@ -20,8 +20,13 @@ note: >-
   360x640), population-empty 11/0, data-exposure 4/0, controlled A/B ab-cost before/after. DECLARED
   RESIDUAL: AC-11/AC-3205 NOT met (time ratio gen20/gen0 8,9x job / 8,6x submit against the 1,5x target;
   cause measured: the deterministic replay, ~2,9 ms per generation); AC-04 and AC-07 diverge from the
-  LETTER of the criterion with the reason written; AC-17 partial and not attributed; the live check
-  (AC-19) and the live data-exposure check are closure items. Evidence in evidence-032.
+  LETTER of the criterion with the reason written; AC-17 partial and not attributed. CLOSURE (same day):
+  commit 262e0a9 pushed to main, deploy run 48054320042 all green (upload + read-back), and the site was
+  then verified with a real browser: live-verify 28/0 (start-up 1.222 ms from the page, deliveries that
+  really complete — evaluations 369 -> 383 read from the endpoint), live-data-exposure 3/0 (the registry
+  path that answered 200 with 525.817 B now answers like a missing path). AC-19 and AC-3207 are therefore
+  VERIFIED on the real site. The run on the host is the migrated one (gen 25 / 383 against gen 22 / 337 at
+  the cycle's first reading). Evidence in evidence-032.
 cycle: 032
 decision: accepted
 votes: []
