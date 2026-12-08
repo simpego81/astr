@@ -1,8 +1,8 @@
 version: 1
 last_updated: 2026-12-08
-total_cycles: 29
+total_cycles: 30
 cycles_by_status:
-  decided: 26
+  decided: 27
   deferred: 0
   escalated: 0
   superseded: 3
@@ -13,7 +13,7 @@ backlog_closure_2026-12-07: >
   SUPERSEDED (lab/ replaced by lab3d). No cycle left non-terminal.
 average_cycle_duration_days: null
 memory_entries:
-  decisions: 30
+  decisions: 31
   patterns: 21
   errors: 27
   knowledge: 5

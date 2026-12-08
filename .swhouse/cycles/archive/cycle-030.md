@@ -1,7 +1,9 @@
 ---
 cycle: 030
-status: open
+status: closed
+decision: accepted
 opened: 2026-12-08
+closed: 2026-12-08
 problem: >
   Il sito astropeg.page.gd pubblica SOLO la landing segnaposto: il client Lab3D (lab3d/lab3d.html)
   non viene mai copiato in dist/ (deploy/assemble.mjs legge solo deploy/htdocs/). Di conseguenza il
@@ -384,4 +386,63 @@ chiude un **buco di valore** (il lavoro dei cicli 015-029 non era usufruibile da
 codice, e trasforma il rischio "segnaposto ripubblicato" in un deploy rosso invece che silenzioso.
 
 **Next step:** Step 12 — ARBITER (dopo l'esito live).
+
+## Esito live (AC-3004)
+
+`node .swhouse/cycles/evidence-030/livecheck.mjs` (Playwright + Firefox, per superare la challenge anti-bot
+dell'host) → **7 PASS / 0 FAIL**:
+
+```
+PASS  landing links lab3d.html ("Apri il laboratorio")
+PASS  landing no longer says the client will come from later cycles
+PASS  landing states the truth (simulations in the browser; server not online)
+PASS  /lab3d.html serves the published client (engine marker lab3d-engine/2 present)
+PASS  client page is not the anti-bot challenge (title: "Lab3D — ciclo elementale (P2/P3)")
+PASS  client scripts executed (window.L3 defined)
+PASS  client built a <canvas> (2)
+INFO  final url=https://astropeg.page.gd/lab3d.html?i=1  title="Lab3D — ciclo elementale (P2/P3)"
+      L3.engine=lab3d-engine/2  math=exact-v1  canvas=2  panelGA=true
+INFO  console: 1 sola voce, del BROWSER non del client: CSP dell'host blocca /favicon.ico (img-src data: blob:)
+```
+
+Deploy: run **`47951847616`** → `success` (1m18s), con il nuovo passo *Check the published artifact* verde.
+Il client live e' **lo stesso file** del repository (sha256 `752415f5…`, confrontato dal gate e dal read-back).
+
+**Residuo non bloccante:** l'host invia una CSP `img-src data: blob:` che fa fallire il caricamento del
+`favicon.ico` (errore del browser, non del client). Follow-up **C-3003** (favicon inline o assente).
+
+## Step 12 - Arbiter
+
+[ARBITER]: **Decisione: ACCEPTED.**
+
+**Rationale.** Il problema era concreto e verificato: il sito pubblicava **solo la landing segnaposto**; il
+client non era mai copiato in `dist/`. Le condizioni sono soddisfatte con evidenza **misurata**:
+
+1. **AC-3001** — `assemble` mette in `dist/` landing **+** client + manifest (2 file); i due file hanno
+   hash/size coerenti col manifest (gate 8/0).
+2. **AC-3002** — la landing **linka** `lab3d.html` ("Apri il laboratorio") e **non** afferma piu' cio' che
+   non e'; la verifica live conferma, con un motore reale, che la pagina non mente (Q3/Q5 chiusi).
+3. **AC-3003** — `deploy/check.mjs` verifica presenza, link, **marcatore `lab3d-engine/2`** e hash; il
+   workflow lo esegue **prima** dell'upload. Un client mancante/vecchio = deploy **rosso**. Il gate e'
+   **load-bearing**: fallirebbe sui mutanti ovvi (client assente, marcatore vecchio, landing senza link).
+4. **AC-3004** — `https://astropeg.page.gd/lab3d.html` **servito e avviato** con un motore browser reale:
+   `window.L3` definito, `math=exact-v1`, canvas presente, pannello GA presente (7/0). Deploy run
+   `47951847616` verde.
+5. **AC-3005** — nessun file `lab3d/src/**` toccato; i 6 banchi del gate restano verdi; A-031 non toccato.
+
+**Onesta' del deliverable.** Cio' che il sito fa **oggi** e' dichiarato con precisione: le simulazioni girano
+**nel browser del visitatore**; il **server**, la **dashboard** e l'**aggregazione dei risultati** **non**
+esistono ancora (il server e' un *algoritmo* PHP, non un servizio). Nessuna promessa falsa: il testo del sito
+e' stato allineato a cio' che il visitatore vede davvero.
+
+**Questioni di protocollo.** Age-trigger H-001..H-005: esonero dell'Owner del 2026-12-07 (`D-BACKLOG-2026-12-07`)
+= soddisfatto, coerente col ciclo 029. H-013 (pool nel browser reale) resta **esonerato**; la verifica live
+mostra il pannello GA attivo ma **non** riapro H-013 (nessuna modifica al client, nessuna nuova prova
+conclusiva sul worker in tempo reale). Nessun `PENDING_HUMAN` introdotto: l'intera proprieta' e' automatica.
+
+**Condizioni (follow-up, non bloccanti).** **C-3001** avviso per dispositivi senza WebGL2; **C-3002** H-013
+resta esonerato; **C-3003** favicon/CSP dell'host; **C-3004** la vera ricerca distribuita (endpoint + DB +
+dashboard) e' il lavoro dei cicli successivi, non un difetto di questo.
+
+Il ciclo e' **chiuso ACCEPTED**. `total_cycles` → 30.
 
