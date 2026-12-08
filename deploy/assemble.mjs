@@ -1,5 +1,7 @@
 /* deploy/assemble.mjs — builds the directory to publish and a manifest of SHA-256 hashes.
- * No network, no secrets: it only reads deploy/htdocs/ and writes dist/.
+ * It reads deploy/htdocs/ (the landing page and any static asset) AND the BUILT simulation client
+ * lab3d/lab3d.html (produced by lab3d/tools/build.mjs, which the workflow runs first), copies them into
+ * dist/ and writes dist/manifest.json. No network, no secrets.
  * Used by .github/workflows/deploy.yml (GitHub is the deploy pipeline only; it never runs the GA). */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,6 +10,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'deploy', 'htdocs');
+const CLIENT = path.join(ROOT, 'lab3d', 'lab3d.html');   /* the self-contained simulation client */
+const CLIENT_DEST = 'lab3d.html';                         /* public URL: https://<site>/lab3d.html */
 const OUT = path.join(ROOT, 'dist');
 
 function walk(dir, base = '') {
@@ -21,13 +25,21 @@ function walk(dir, base = '') {
 }
 
 if (!fs.existsSync(SRC)) { console.error('assemble: missing ' + SRC); process.exit(1); }
+if (!fs.existsSync(CLIENT)) {
+  console.error('assemble: missing ' + CLIENT + ' — build it first with: node lab3d/tools/build.mjs');
+  process.exit(1);
+}
+
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
-const files = walk(SRC);
+/* One source of truth for what gets published: the landing page(s) + the built client. */
+const entries = walk(SRC).map((rel) => ({ rel, src: path.join(SRC, rel) }));
+entries.push({ rel: CLIENT_DEST, src: CLIENT });
+
 const manifest = { generated: new Date().toISOString(), files: [] };
-for (const rel of files) {
-  const buf = fs.readFileSync(path.join(SRC, rel));
+for (const { rel, src } of entries) {
+  const buf = fs.readFileSync(src);
   const sha = crypto.createHash('sha256').update(buf).digest('hex');
   const dest = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(dest), { recursive: true });

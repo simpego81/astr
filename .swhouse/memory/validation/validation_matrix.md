@@ -3,7 +3,7 @@ artifact: validation_matrix
 instance: astr
 created: 2026-11-15
 last_updated: 2026-12-08
-updated_by: LIBRARIAN (cycle 029 exact-v1, 2026-12-08 / D-029-EXACTV1)
+updated_by: LIBRARIAN (cycle 030 client on the site, 2026-12-08 / D-030-PUBLISHCLIENT)
 owner: VALIDATOR (Agent 13)
 status: provisional
 provisional_reason: >
@@ -247,6 +247,7 @@ cycle 008 remain open; V0.4 now joins them.
 | L3-8 | Lab3D parallel GA pool in the **real browser** (compute Workers from Blob + MessageChannel; honest note) | NO (headless virtual time) | human session: NRC-H-013 (`lab3d.html`, then `#workers=0`) | WAIVED by the Owner 2026-12-07 (closed without the interactive check; content VERIFIED: `pool.test.mjs` 40/0, JSON serial == parallel) |
 | L3-9 | Site deploy `astropeg.page.gd`: the deploy pipeline publishes and the landing page is browsable | YES, via a **real browser engine** (Playwright + Firefox); `curl`/plain HTTP clients are blocked | deploy run 47891181705 (success, FTPS + read-back hash OK) then `node checksite.mjs https://astropeg.page.gd/` (evidence-027) | VERIFIED (cycle 027, 2026-12-07: title "astr", h1 "astr", HTTP 200 after the challenge) |
 | L3-11 | Lab3D **exact-v1**: the engine math is bit-identical across JS engines (same job → same bytes on V8 / SpiderMonkey / JavaScriptCore) | YES via a **real browser engine** (Playwright + Firefox 1572 + WebKit 2388; V8 via Node); the profile itself also guarded browser-free by pinned bit patterns | `node .swhouse/cycles/evidence-029/crossengine.mjs` -> 19/0 (N=200/9600 & N=1000/2400 identical on three engines; **positive control** = native math diverges on WebKit) + `node lab3d/tests/exact.test.mjs` -> 37/0 (NRC-A-029/A-032) | VERIFIED (cycle 029, 2026-12-08) |
+| L3-12 | The **simulation client is served by the site** and runs the simulations (`astropeg.page.gd/lab3d.html`) | YES: the artifact is checked by `deploy/check.mjs`; the live page is checked with a **real browser engine** (the host has an anti-bot challenge) | `node deploy/assemble.mjs` + `node deploy/check.mjs` -> 8/0 (client in `dist`, landing links it, `lab3d-engine/2` marker); live open of `/lab3d.html` (Playwright + Firefox) (NRC-A-033) | VERIFIED (cycle 030, 2026-12-08) |
 
 ## Verifier identity (Constitution Art. 20)
 
@@ -515,3 +516,25 @@ native math); knowledge **K-2501** updated. Declared gaps: Playwright prerequisi
 and three engines (Safari proper unavailable); timing machine-noisy.
 
 `last_updated` 2026-12-08 · updated_by LIBRARIAN (Step 10, cycle 029).
+
+## Cycle 030 outcome — the simulation client is published on the site (D-030-PUBLISHCLIENT)
+
+**ACCEPTED.** The site `astropeg.page.gd` published only the placeholder landing; the deploy never copied the
+Lab3D client. Now `deploy/assemble.mjs` publishes the built `lab3d/lab3d.html` as `/lab3d.html` (single
+self-contained file: no external refs, no network, Blob workers, WebGL2) and `deploy/check.mjs` (new gate,
+run in CI before upload) fails if the client is missing, stale (engine marker `lab3d-engine/2` absent) or the
+landing does not link it. The landing was rewritten to link the client with **honest** wording.
+
+| Target | Cycle-030 evidence | Status |
+|---|---|---|
+| **L3-12** (new) | `node deploy/assemble.mjs` + `node deploy/check.mjs` -> **8/0** (client in `dist`, size+hash match the manifest, landing links `lab3d.html`, engine marker present); live open of `https://astropeg.page.gd/lab3d.html` with a real browser engine | ✅ VERIFIED |
+| L3-9 (deploy pipeline) | deploy run succeeds; the new gate runs **before** upload; `publish.sh` read-back still verifies every file | ✅ extended, not weakened |
+| L3-1…L3-8, L3-10, L3-11 (non-regression) | no `lab3d/src` file touched; the 6 deploy-gate suites stay green; `verify-page --dom` **8/0** | ✅ no regression |
+
+**What the visitor can do today:** open `/lab3d.html` and watch the genetic algorithm run simulations in their
+own browser (one at a time, live view), with no install and no data sent. **What is NOT included** (declared):
+HTTP/MySQL endpoints, contributor authentication, the dashboard and result aggregation — the server exists as
+an *algorithm* (D-028-SERVERGA), not as a service. New NRC item **A-033**; decision **D-030-PUBLISHCLIENT**.
+Declared follow-ups: a WebGL2-unsupported notice (C-3001); H-013 (real-browser pool) stays WAIVED (C-3002).
+
+`last_updated` 2026-12-08 · updated_by LIBRARIAN (Step 10, cycle 030).

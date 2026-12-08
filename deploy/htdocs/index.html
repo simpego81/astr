@@ -18,6 +18,9 @@
   .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 1rem 1.25rem; margin: 1rem 0; }
   .muted { color: #8b949e; font-size: .9rem; }
   a { color: #58a6ff; }
+  a.cta { display: inline-block; margin: .25rem 0 1rem; background: #238636; color: #fff; text-decoration: none;
+          font-weight: 600; padding: .65rem 1.1rem; border-radius: 8px; }
+  a.cta:hover { background: #2ea043; }
 </style>
 </head>
 <body>
@@ -25,24 +28,26 @@
   <h1>astr</h1>
   <p class="sub">Ricerca evolutiva: da un sistema di particelle emerge da solo il ciclo <strong>Fuoco &rarr; Terra &rarr; Aria &rarr; Acqua</strong>.</p>
 
+  <p><a class="cta" href="lab3d.html">Apri il laboratorio &rarr;</a></p>
+
   <div class="card">
     <p><strong>Come funziona.</strong> Un algoritmo genetico cerca i parametri delle forze fra le particelle. La bonta' di un
     individuo viene misurata da un riconoscitore <em>congelato</em> (mai dai geni): premia avere tutte e quattro le fasi,
     chiudere giri completi nell'ordine giusto, con regolarita'.</p>
     <ul>
-      <li><strong>La fisica gira nel browser</strong> (nessuna installazione, nessun dato personale).</li>
-      <li><strong>La ricerca e' gestita dal server</strong>: sopravvive alla chiusura del browser e prosegue su piu' macchine.</li>
-      <li>Il risultato migliore viene <strong>riconfermato</strong> su semi mai visti prima di essere dichiarato.</li>
+      <li><strong>La fisica e la ricerca girano nel tuo browser</strong> (nessuna installazione, nessun dato personale,
+      nessuna richiesta di rete dopo il caricamento): apri il laboratorio e le simulazioni partono da sole, una alla volta.</li>
+      <li><strong>Il risultato migliore viene riconfermato</strong> su semi mai visti prima di essere dichiarato.</li>
+      <li><strong>La condivisione dei risultati su un server condiviso e la dashboard</strong> non sono ancora online:
+      arrivano con i cicli successivi. Oggi si calcola in locale, nel proprio browser.</li>
     </ul>
   </div>
 
-  <h2>Stato</h2>
-  <p class="muted">Questa e' la pagina di atterraggio. Il client per contribuire al calcolo e la dashboard della ricerca
-  vengono pubblicati dai cicli successivi. Il client attuale, in locale, e' la pagina <code>lab3d.html</code> del progetto.</p>
-
-  <h2>Per chi vuole estendere la ricerca</h2>
-  <p class="muted">Nel repository del progetto trovi il codice, la documentazione e le decisioni. Lo stato di una corsa si
-  esporta dal server in un file che si puo' rigiocare in locale con gli strumenti del progetto.</p>
+  <h2>Cosa puoi fare ora</h2>
+  <p><a href="lab3d.html">Apri il laboratorio (lab3d)</a>: nel tuo browser parte un algoritmo genetico che cerca i
+  parametri delle forze fra le particelle, e vedi le simulazioni una alla volta, in diretta. Non serve installare
+  nulla e non viene inviato alcun dato.</p>
+  <p class="muted">Il codice, la documentazione e le decisioni sono nel repository del progetto.</p>
 
   <p class="muted">&copy; 2026 &middot; progetto <code>astr</code></p>
 </main>

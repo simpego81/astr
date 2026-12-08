@@ -1,0 +1,7 @@
+version: 1
+last_updated: 2026-12-08
+note: "Track F (single-session, deroga D-012-EXEC). The site published only a placeholder landing; the Lab3D client was never copied into dist/. Now deploy/assemble.mjs publishes the built lab3d/lab3d.html as /lab3d.html and deploy/check.mjs (new gate, run in CI before upload) fails on a missing/stale client or a landing that does not link it. Landing rewritten to link the client with honest wording (simulations run in the visitor's browser; server/dashboard not online yet). No lab3d/src file touched; the 6 deploy-gate suites stay green; verify-page --dom 8/0; live check of astropeg.page.gd/lab3d.html with a real browser engine. No human gate; ACCEPTED. No votes. Evidence in evidence-030."
+cycle: 030
+decision: accepted
+votes: []
+operators: []

@@ -286,3 +286,29 @@ Da te (quando vuoi):
    copre.
 3. Promemoria: i temi "fiducia nei risultati" (risultati sentinella, campione riconfermato) restano i prossimi cicli.
 
+## Ciclo 030 (8 dicembre 2026): il sito adesso fa girare le simulazioni
+
+Fatto:
+- Prima **non era vero**: il sito pubblicava solo la pagina di presentazione (il "segnaposto"), e il client di
+  simulazione non veniva mai caricato. L'ho verificato e corretto.
+- Ora `https://astropeg.page.gd/lab3d.html` **apre il laboratorio**: nel tuo browser parte l'algoritmo genetico e vedi
+  le simulazioni una alla volta, in diretta. Nessuna installazione, nessun dato inviato, nessuna richiesta di rete.
+- La pagina iniziale (`https://astropeg.page.gd/`) ora ha un pulsante **"Apri il laboratorio"** ben visibile e dice le
+  cose come stanno: le simulazioni girano **nel tuo browser**; la condivisione su un server e la dashboard **non sono
+  ancora online** (arrivano dopo).
+- Ho aggiunto un **controllo automatico nel rilascio**: se il deploy dimenticasse il client, o pubblicasse un client
+  vecchio, o la pagina iniziale non lo collegasse, il rilascio **fallisce** invece di andare online in silenzio con
+  qualcosa di sbagliato.
+
+Perché conta:
+- Tutto il lavoro dei cicli precedenti (il motore fisico esatto, l'algoritmo genetico che gira nel browser) **adesso si
+  può usare davvero da un indirizzo web**, senza avere il progetto sul computer.
+
+Da te (quando vuoi):
+1. **Niente di obbligatorio**: il rilascio è automatico. Apri `https://astropeg.page.gd/lab3d.html` e dovresti vedere le
+   simulazioni partire.
+2. Facoltativo: un browser molto vecchio senza **WebGL2** non potrà mostrare la scena 3D (non c'è ancora un avviso
+   dedicato: è un miglioramento rimandato).
+3. Promemoria: la parte "server" (raccogliere i risultati di più persone, dashboard) **non è ancora costruita**: oggi si
+   calcola ciascuno nel proprio browser.
+

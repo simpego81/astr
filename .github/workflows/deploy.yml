@@ -44,6 +44,9 @@ jobs:
       - name: Assemble the publish directory + hash manifest
         run: node deploy/assemble.mjs
 
+      - name: Check the published artifact (client present, landing links it, engine marker)
+        run: node deploy/check.mjs
+
       - name: Upload over FTPS and verify by read-back
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
