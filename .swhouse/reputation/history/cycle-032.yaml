@@ -1,0 +1,28 @@
+version: 1
+last_updated: 2026-12-08
+note: >-
+  Track F (single session, derogation D-012-EXEC). Owner's five requests in one cycle: (1) the home of the
+  site IS the shared run and starts by itself (the client is published twice, identical, as / and
+  /lab3d.html; the presentation page became /come-funziona.html; #locale and file:// remain the local
+  laboratory; never both modes together); (2) a new read-only op=population and the /popolazione.html page
+  with an honest empty state, an honest error state and P-019-VIEW labels; (3) responsive + touch (760 px
+  media query, #stage at a DEFINED height, 44 px targets, 16 px text, Pointer Events: one finger rotates,
+  two pinch); (4) a slim protocol (job/submit answer with the 5 fields the client reads, the delivery
+  carries only jobId+perSeed, the history is asked for with op=state&full=1); (5) server performance (one
+  replay per submit instead of two, reads that do not write, atomic document replacement, data directory
+  outside the served tree). A REAL defect was found during the cycle and fixed: the run's state file was
+  downloadable from the live site (measured 200, 525.817 B). A second defect was found by the Scientist
+  step and fixed: the pages had no fetch timeout and no cache:no-store, so an unreachable server kept
+  showing the previous numbers as current (AC-06). Mid-cycle Owner order D-032-MODEL: all roles on one
+  model (agw/DeepSeek-V4.1-Flash), superseding the per-role mapping; declared loss of family independence.
+  Local verification: protocol 45/0, e2e 15/0, PHP conformance 12/0, deploy/check 54/0, code suites
+  67/37/9/40/34/19, verify-page --dom/--ga/--live/--times/--stream 8/7/8/3/10, browser-home 30/0 (Firefox,
+  360x640), population-empty 11/0, data-exposure 4/0, controlled A/B ab-cost before/after. DECLARED
+  RESIDUAL: AC-11/AC-3205 NOT met (time ratio gen20/gen0 8,9x job / 8,6x submit against the 1,5x target;
+  cause measured: the deterministic replay, ~2,9 ms per generation); AC-04 and AC-07 diverge from the
+  LETTER of the criterion with the reason written; AC-17 partial and not attributed; the live check
+  (AC-19) and the live data-exposure check are closure items. Evidence in evidence-032.
+cycle: 032
+decision: accepted
+votes: []
+operators: []

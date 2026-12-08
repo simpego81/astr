@@ -1,16 +1,27 @@
 <?php
-/* Lab3D server — public endpoint (cycle 031).
+/* Lab3D server — public endpoint (cycle 031, reshaped in cycle 032).
  *
  *   GET  api.php?op=health                 liveness + versions
- *   GET  api.php?op=state                  progress of the shared run (dashboard)
+ *   GET  api.php?op=state[&full=1]         progress of the shared run (dashboard; full adds the history)
+ *   GET  api.php?op=population             the population of the current generation (the population page)
  *   GET  api.php?op=job                    lease the next needed simulation
- *   POST api.php?op=submit  {jobId,result} deliver a result (validated before it enters the run)
+ *   POST api.php?op=submit  {jobId,perSeed} deliver a result (validated before it enters the run)
  *   GET  api.php?op=export                 the reproducible registro (config + oracle)
  *   POST api.php?op=reset                  start a fresh run (requires the token when configured)
  *
  * Same origin as lab3d.html, so no CORS is needed. Every answer is JSON {ok,...}.
  * A random per-browser id (cookie, no personal data) groups the contributions; a result is attributed
  * to the run, never to a named person.
+ *
+ * Cycle 032 (this file):
+ *   - `op=population` added (the population page);
+ *   - `op=submit` accepts the per-seed projection only ({jobId, perSeed}); the cycle-031 shape
+ *     ({jobId, result:{...}}) is still accepted so a page loaded before the deploy keeps working;
+ *   - the answer of `job`/`submit` is the FIVE-field work state, so the traffic does not grow with the
+ *     generations (measured before: job response 1268 -> 5485 B from gen 0 to gen 20);
+ *   - the data directory is chosen OUTSIDE the served tree when the host allows it, with a deny guard
+ *     inside as a safety net: an anonymous GET of /api/data/state.json returned the whole run
+ *     (measured on the live site: 525.817 B).
  */
 declare(strict_types=1);
 
@@ -34,6 +45,7 @@ function request_body(): array
 {
     $raw = file_get_contents('php://input');
     if ($raw === false || $raw === '') { return []; }
+    if (strlen($raw) > 262144) { out(['ok' => false, 'error' => 'body-too-large'], 413); }
     $j = json_decode($raw, true);
     return is_array($j) ? $j : [];
 }
@@ -53,6 +65,28 @@ function contributor(): string
     return $id;
 }
 
+/** Can this directory hold the state (created if needed, and writable)? */
+function usable_dir(string $dir): bool
+{
+    if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) { return false; }
+    if (!is_writable($dir)) { return false; }
+    $probe = rtrim($dir, '/\\') . DIRECTORY_SEPARATOR . '.write-probe';
+    if (@file_put_contents($probe, 'ok') === false) { return false; }
+    @unlink($probe);
+    return true;
+}
+
+/** The data directory, preferring one that the web server does NOT serve (cycle 032, AC-3207).
+ *  ONE level above the API directory is the site root; two levels up is outside it on shared hosting
+ *  (upload path "htdocs" -> the account home). If the host forbids that, the API directory is used and
+ *  FileStore writes a deny guard inside it. */
+function data_dir(string $apiDir): string
+{
+    $outside = dirname($apiDir, 2) . DIRECTORY_SEPARATOR . '.lab3d-data';
+    if (usable_dir($outside)) { return $outside; }
+    return $apiDir . DIRECTORY_SEPARATOR . 'data';
+}
+
 try {
     $config = [];
     $cfgFile = __DIR__ . '/config.php';
@@ -60,7 +94,8 @@ try {
 
     /* Env overrides are for LOCAL testing (php -S) only; shared hosting uses config.php. */
     $dataDir = getenv('LAB3D_DATA_DIR');
-    if ($dataDir === false || $dataDir === '') { $dataDir = (string)($config['data_dir'] ?? __DIR__ . '/data'); }
+    if ($dataDir === false || $dataDir === '') { $dataDir = (string)($config['data_dir'] ?? ''); }
+    if ($dataDir === '') { $dataDir = data_dir(__DIR__); }
     $runCfg = (array)($config['run'] ?? []);
     $envRun = getenv('LAB3D_RUN');
     if ($envRun !== false && $envRun !== '') {
@@ -80,7 +115,7 @@ try {
     if ($op === 'reset') {
         if (!$co->requiresToken() || !$co->checkToken(bearer())) { out(['ok' => false, 'error' => 'unauthorized'], 401); }
         $co->reset();
-        out(['ok' => true, 'data' => $co->status()]);
+        out(['ok' => true, 'data' => $co->status(true)]);
     }
 
     switch ($op) {
@@ -88,7 +123,10 @@ try {
             out(['ok' => true, 'data' => ['version' => Coordinator::VERSION, 'php' => PHP_VERSION]]);
             // no break (out exits)
         case 'state':
-            out(['ok' => true, 'data' => $co->status()]);
+            $full = (string)($_GET['full'] ?? '') === '1';
+            out(['ok' => true, 'data' => $co->status($full)]);
+        case 'population':
+            out(['ok' => true, 'data' => $co->population()]);
         case 'export':
             out(['ok' => true, 'data' => $co->export()]);
         case 'job':
@@ -99,9 +137,14 @@ try {
         case 'submit':
             $b = request_body();
             $jobId = isset($b['jobId']) ? (string)$b['jobId'] : '';
-            $result = isset($b['result']) && is_array($b['result']) ? $b['result'] : null;
-            if ($jobId === '' || $result === null) { out(['ok' => false, 'error' => 'bad-request'], 400); }
-            $r = $co->submit(contributor(), $jobId, $result);
+            /* Cycle 032 wire format: {jobId, perSeed}. The cycle-031 format {jobId, result:{...}} is still
+             * accepted, so a page loaded before the deploy keeps working. Either way the Coordinator sees a
+             * payload whose perSeedOf() can find the per-seed projection; nothing else is read. */
+            $payload = null;
+            if (isset($b['result']) && is_array($b['result'])) { $payload = $b['result']; }
+            elseif (isset($b['perSeed']) && is_array($b['perSeed'])) { $payload = ['perSeed' => $b['perSeed']]; }
+            if ($jobId === '' || $payload === null) { out(['ok' => false, 'error' => 'bad-request'], 400); }
+            $r = $co->submit(contributor(), $jobId, $payload);
             if (!isset($r['accepted'])) { out(['ok' => false, 'error' => $r['error'] ?? 'error'], (int)($r['status'] ?? 400)); }
             out(['ok' => true, 'accepted' => (bool)$r['accepted'], 'reason' => $r['reason'] ?? null, 'state' => $r['state'] ?? null]);
             // no break

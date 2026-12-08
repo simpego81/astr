@@ -1,0 +1,31 @@
+{
+    "php": "8.3.37",
+    "tag": "after",
+    "note": "median of 5 calls per figure, in process",
+    "rows": [
+        {
+            "gen": 0,
+            "oracle": 0,
+            "stateBytes": 803,
+            "readPlain": 1.1726,
+            "status": 3.4443,
+            "statusFull": 3.343,
+            "population": 3.6472,
+            "job": 36.7942,
+            "submit": 40.9226,
+            "replayMs": 2.2717
+        },
+        {
+            "gen": 30,
+            "oracle": 1,
+            "stateBytes": 1247,
+            "readPlain": 1.1213,
+            "status": 2.1266,
+            "statusFull": 2.4406,
+            "population": 2.55,
+            "job": 34.6364,
+            "submit": 27.0844,
+            "replayMs": 1.0052999999999999
+        }
+    ]
+}

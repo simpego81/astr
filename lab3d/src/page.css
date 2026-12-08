@@ -53,5 +53,31 @@ input[type=number] { width: 62px; }
 details.contrib { margin-top: 10px; border-top: 1px solid #1c2030; padding-top: 8px; }
 details.contrib summary { cursor: pointer; color: #c3cae4; margin-bottom: 6px; }
 .contrib-status { color: #9aa3c0; margin: 4px 0; min-height: 1.2em; }
+.contrib-status.bad { color: #ff8f8f; }
 .contrib-stats { color: #8fd4a0; font-variant-numeric: tabular-nums; font-size: 12px; margin: 4px 0; }
+.contrib-mode { color: #c3cae4; font-size: 12px; margin: 4px 0; }
 .contrib-note { color: #767e97; font-size: 11px; margin-top: 6px; }
+.contrib-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.contrib-links a { color: #7cc7ff; }
+
+/* ---- responsiveness (cycle 032, AC-13/AC-14/AC-16) --------------------------------------------------
+ * The old page had a FIXED 340 px panel and no media query at all: on a 360 px phone the scene was left
+ * with a 20 px strip, the panel could not be scrolled into view, and touch gestures did not exist. Below
+ * 760 px the two columns become one (scene on top, panel below) and the scene keeps a DEFINED height —
+ * which is also a correctness requirement: the renderer resizes the canvas to its box on every frame, so
+ * an auto height would feed the canvas attribute back into the layout and grow the page every frame. */
+#view { touch-action: none; }               /* the scene owns its gestures (rotate/pinch); no timer involved */
+@media (max-width: 1023px) and (min-width: 761px) {
+  #panel { flex: 0 0 300px; }               /* the old 340 px panel squeezed the scene on small laptops too */
+}
+@media (max-width: 760px) {
+  html, body { height: auto; }
+  main { flex-direction: column; height: auto; }
+  #stage { flex: none; height: 55vh; height: 55dvh; min-height: 45vh; }
+  #panel { flex: none; width: 100%; border-left: 0; border-top: 1px solid #1c2030; }
+  button, summary, select, input[type=number] { min-height: 44px; }   /* touch targets (AC-14) */
+  button { padding: 8px 12px; }
+  input, select, button { font-size: 16px; }                          /* iOS must not zoom on focus (AC-14) */
+  input[type=number] { width: 6em; }
+  .gname { flex: 0 0 110px; }
+}

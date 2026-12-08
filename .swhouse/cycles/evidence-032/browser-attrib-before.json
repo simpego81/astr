@@ -1,0 +1,107 @@
+{
+ "page": "lab3d.html#contribuisci",
+ "seconds": 60,
+ "restarts": 3,
+ "phases": [
+  {
+   "name": "A baseline",
+   "seconds": 60.3,
+   "attribution": {
+    "physics (scene, main thread)": {
+     "msPerSecond": 942.5,
+     "calls": 8323,
+     "msPerCall": 6.827
+    },
+    "draw": {
+     "msPerSecond": 8.6,
+     "calls": 704,
+     "msPerCall": 0.738
+    },
+    "pixel read-back (countLit)": {
+     "msPerSecond": 10.9,
+     "calls": 29,
+     "msPerCall": 22.58
+    },
+    "observer sample": {
+     "msPerSecond": 0.6,
+     "calls": 347,
+     "msPerCall": 0.098
+    },
+    "observer dwells (whole history)": {
+     "msPerSecond": 0,
+     "calls": 235,
+     "msPerCall": 0.011
+    },
+    "observer cycles (whole history)": {
+     "msPerSecond": 0.1,
+     "calls": 235,
+     "msPerCall": 0.033
+    }
+   },
+   "frameMs": 85.47085227272727,
+   "frameP95": 299.52000000000044,
+   "fps": 11.677487694681467,
+   "jobRequests": 17,
+   "jobsReceived": 17,
+   "distinctJobs": 17,
+   "duplicateJobs": 0,
+   "submits": 17,
+   "accepted": 17,
+   "alreadyDone": 0,
+   "jobRespBytes": 1366.8235294117646,
+   "submitReqBytes": 899.3529411764706,
+   "submitRespBytes": 521.6470588235294,
+   "mainThreadAccountedMsPerSecond": 962.7
+  },
+  {
+   "name": "B after 3 stop/start",
+   "seconds": 60,
+   "attribution": {
+    "physics (scene, main thread)": {
+     "msPerSecond": 937.9,
+     "calls": 7349,
+     "msPerCall": 7.661
+    },
+    "draw": {
+     "msPerSecond": 7.4,
+     "calls": 517,
+     "msPerCall": 0.861
+    },
+    "pixel read-back (countLit)": {
+     "msPerSecond": 11.5,
+     "calls": 28,
+     "msPerCall": 24.659
+    },
+    "observer sample": {
+     "msPerSecond": 0.5,
+     "calls": 307,
+     "msPerCall": 0.105
+    },
+    "observer dwells (whole history)": {
+     "msPerSecond": 0.1,
+     "calls": 173,
+     "msPerCall": 0.023
+    },
+    "observer cycles (whole history)": {
+     "msPerSecond": 0.1,
+     "calls": 173,
+     "msPerCall": 0.029
+    }
+   },
+   "frameMs": 116.1792649903288,
+   "frameP95": 382.72000000000116,
+   "fps": 8.61314102094209,
+   "jobRequests": 58,
+   "jobsReceived": 58,
+   "distinctJobs": 16,
+   "duplicateJobs": 42,
+   "submits": 58,
+   "accepted": 15,
+   "alreadyDone": 43,
+   "jobRespBytes": 2129.689655172414,
+   "submitReqBytes": 913.0344827586207,
+   "submitRespBytes": 1288.9137931034484,
+   "mainThreadAccountedMsPerSecond": 957.5
+  }
+ ]
+}

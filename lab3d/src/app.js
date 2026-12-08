@@ -18,7 +18,7 @@
     try { renderer = new L3.Renderer(canvas); } catch (e) { err.textContent = 'WebGL non disponibile: ' + e.message; return; }
 
     var state = { genes: L3.Genome.PRESETS.C15B, seed: 1, n: 1000, speed: 1, paused: false, maxSub: 0, limit: 0 };
-    var eng = null, obs = null, acc = 0, last = 0, fps = 0, frames = 0, lastLit = 0, litAt = 0;
+    var eng = null, obs = null, acc = 0, last = 0, fps = 0, frames = 0, lastLit = 0, litAt = 0, statsAt = 0;
 
     function reset(genes, seed, n, keepCamera) {
       /* keepCamera (D-019-LIVE, DEC-5): the live view applies a generation best without fighting the
@@ -67,6 +67,10 @@
       if (state.limit && eng.step >= state.limit) { acc = 0; }
     }
 
+    /* Cycle 032 — the per-frame extras are throttled by REAL TIME, not by frame count. With the frame count
+     * ("every 3 frames") a slow machine walked the label history MORE often the slower it rendered, and the
+     * pixel readback (22,6 ms per call measured) ran every 2 s at any frame rate. Neither of them is the
+     * dominant cost (the scene physics is, see Step 9), but both were pure waste on top of it. */
     function frame(now) {
       var real = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
       if (real > 0) { fps = fps ? 0.9 * fps + 0.1 / real : 1 / real; }
@@ -74,8 +78,8 @@
       if (liveCtl) { liveCtl.tick(real); }
       renderer.draw(eng);
       frames++;
-      if (now - litAt > 2000) { lastLit = renderer.countLit().lit; litAt = now; }
-      if (frames % 3 === 0) { panel.status(stats()); }
+      if (now - litAt > 10000) { lastLit = renderer.countLit().lit; litAt = now; }
+      if (now - statsAt > 240) { statsAt = now; panel.status(stats()); }
       requestAnimationFrame(frame);
     }
 
@@ -115,10 +119,66 @@
       }
     });
 
+    /* ---- camera gestures: mouse, touch and pen (cycle 032). One pointer rotates, two pinch-zoom.
+     * Pointer Events cover mouse and touch in ONE path (the old code listened only for the mouse, so the
+     * contributor page could not be rotated or zoomed at all on a phone). No timers: events only. ---- */
+    (function camera() {
+      var pointers = new Map(), pinchDist = 0;
+      function spread() {
+        var it = pointers.values(), a = it.next().value, b = it.next().value;
+        if (!a || !b) { return 0; }
+        var dx = a.x - b.x, dy = a.y - b.y;
+        return Math.sqrt(dx * dx + dy * dy);
+      }
+      canvas.style.touchAction = 'none';   /* the scene handles its own gestures; the page still scrolls elsewhere (AC-15) */
+      canvas.addEventListener('pointerdown', function (e) {
+        if (e.button !== undefined && e.button > 0) { return; }
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* not fatal */ } }
+        pinchDist = pointers.size >= 2 ? spread() : 0;
+      });
+      canvas.addEventListener('pointermove', function (e) {
+        var p = pointers.get(e.pointerId);
+        if (!p) { return; }
+        var dx = e.clientX - p.x, dy = e.clientY - p.y;
+        p.x = e.clientX; p.y = e.clientY;
+        if (pointers.size >= 2) {
+          var d = spread();
+          if (pinchDist > 1 && d > 1) {   /* finite and non-degenerate: never divide by zero */
+            renderer.cam.dist = Math.max(eng.opts.box * 0.6, Math.min(eng.opts.box * 6, renderer.cam.dist * (pinchDist / d)));
+          }
+          pinchDist = d;
+          return;
+        }
+        renderer.cam.yaw += dx * 0.01;
+        renderer.cam.pitch = Math.max(-1.45, Math.min(1.45, renderer.cam.pitch + dy * 0.01));
+      });
+      function release(e) {
+        pointers.delete(e.pointerId);
+        pinchDist = pointers.size >= 2 ? spread() : 0;   /* re-baseline: two fingers -> one must not jump */
+      }
+      canvas.addEventListener('pointerup', release);
+      canvas.addEventListener('pointercancel', release);
+      canvas.addEventListener('lostpointercapture', release);
+      canvas.addEventListener('wheel', function (e) { e.preventDefault(); renderer.cam.dist = Math.max(eng.opts.box * 0.6, Math.min(eng.opts.box * 6, renderer.cam.dist * (1 + Math.sign(e.deltaY) * 0.1))); }, { passive: false });
+    })();
+
     /* ---- genetic algorithm panel (P3). Not built in the verification modes (no rAF, no worker). ---- */
     var hash = location.hash || '';
     var headless = hash.indexOf('selftest') >= 0 || hash.indexOf('gatest') >= 0 || hash.indexOf('gaworker') >= 0 || hash.indexOf('galive') >= 0 ||
       hash.indexOf('gastream') >= 0;
+
+    /* ---- which page is this? (cycle 032) ----
+     * The HOME of the site IS this page, and it contributes to the shared run by itself: no hash, no click.
+     * The rules, in order: the diagnostic modes win (they are how the page is tested and they must keep
+     * working if someone links them); then an explicit hash (#locale / #manuale = laboratory, #contribuisci
+     * = the historical alias); then the protocol — a page opened from the file system has no server, so it
+     * is the local laboratory; a page served over http(s) contributes. There is never a silent switch: the
+     * mode is written in the panel and the stop button is always there. */
+    var wantsLocal = hash.indexOf('locale') >= 0 || hash.indexOf('manuale') >= 0;
+    var served = location.protocol === 'http:' || location.protocol === 'https:';
+    var mode = headless ? 'local' : (hash.indexOf('contribuisci') >= 0 ? 'contrib' : (wantsLocal ? 'local' : (served ? 'contrib' : 'local')));
+
 
     /* ---- live view controller (D-019-LIVE): the policy lives in L3.LiveView (pure); this owns the
      * scene side — the state machine (off|armato|sospeso), the dedup across run boundaries, the
@@ -223,21 +283,31 @@
       return Math.max(0, Math.min(8, hc - 2));
     }
 
-    /* ---- shared-run contributor mode (cycle 031): lab3d.html#contribuisci ----
-     * Opt-in. The browser asks the shared server for the next needed simulation, runs it on its own
-     * worker pool and delivers the result. The scene stays available. Absent the hash nothing changes. */
-    if (!headless && hash.indexOf('contribuisci') >= 0) {
+    /* ---- shared-run contributor mode (cycle 031; the DEFAULT of the served page since cycle 032) ----
+     * The browser asks the shared server for the next needed simulation, runs it on its own worker pool
+     * and delivers the per-seed results. The scene stays available. Opened from the file system nothing
+     * changes: the local laboratory runs as before. */
+    if (mode === 'contrib') {
       var mApi = /[#&]api=([^&]+)/.exec(hash);
+      /* The Owner asked for a page that starts by itself. The one honest limit: if the browser itself
+       * declares data saving, the work is NOT started without an explicit click (CPU, battery, traffic). */
+      var saveData = !!(navigator.connection && navigator.connection.saveData);
       var contrib = L3.Contributor.build(doc, host, {
         apiBase: mApi ? decodeURIComponent(mApi[1]) : 'api/api.php',
-        workers: poolWorkers()
+        workers: poolWorkers(),
+        served: served
       });
       reset(state.genes, state.seed, state.n);
       panel.setSpeedLabel(state.speed); panel.setView(true, true);
-      panel.message('Modalità contributore: questo browser calcola le prove della corsa condivisa e le consegna. La scena resta la stessa.', false);
+      panel.message('Corsa condivisa: questo browser calcola le prove della ricerca comune e le consegna. La scena resta la stessa.', false);
+      contrib.setMode('Modalità: corsa condivisa (contribuisci con la CPU di questo dispositivo)');
+      if (saveData) {
+        contrib.setMode('Modalità: corsa condivisa — in pausa (il browser dichiara il risparmio dati)');
+        contrib.note('Il browser dichiara il risparmio dati attivo: non parto da solo. Premi «Avvia» se vuoi contribuire lo stesso.');
+      }
       renderer.resize();
       requestAnimationFrame(function (n2) { last = n2; frame(n2); });
-      contrib.start();
+      if (!saveData) { contrib.start(); }
       globalThis.__contrib = contrib;
       return;
     }
@@ -264,19 +334,6 @@
       workers: poolWorkers()
     });
     if (!headless) { liveCtl = makeLive(ga); liveCtl.setStream(!!ga.callback); }
-
-    /* camera gestures */
-    (function camera() {
-      var drag = false, px = 0, py = 0;
-      canvas.addEventListener('mousedown', function (e) { drag = true; px = e.clientX; py = e.clientY; });
-      globalThis.addEventListener('mouseup', function () { drag = false; });
-      globalThis.addEventListener('mousemove', function (e) {
-        if (!drag) { return; }
-        renderer.cam.yaw += (e.clientX - px) * 0.01; renderer.cam.pitch = Math.max(-1.45, Math.min(1.45, renderer.cam.pitch + (e.clientY - py) * 0.01));
-        px = e.clientX; py = e.clientY;
-      });
-      canvas.addEventListener('wheel', function (e) { e.preventDefault(); renderer.cam.dist = Math.max(eng.opts.box * 0.6, Math.min(eng.opts.box * 6, renderer.cam.dist * (1 + Math.sign(e.deltaY) * 0.1))); }, { passive: false });
-    })();
 
     /* A genome can be carried in the URL (#...&g=<encodeURIComponent(JSON)>): it makes an individual
      * shareable and reproducible, and it is how the frames of a chosen individual are captured. */
@@ -512,7 +569,7 @@
     if (gh) { state.genes = gh; panel.setGenes(gh); panel.message('Genoma caricato dall\u2019indirizzo.', false); }
     reset(state.genes, state.seed, state.n);
     panel.setSpeedLabel(state.speed); panel.setView(true, true);
-    panel.message('Pronto. Trascina per ruotare, rotella per lo zoom.', false);
+    panel.message('Pronto. Trascina (un dito) per ruotare, pizzica (o usa la rotella) per lo zoom.', false);
     renderer.resize();
     requestAnimationFrame(function (n2) { last = n2; frame(n2); });
     /* Cycle 021: on open the search starts by itself and the view follows every simulation. Only with a

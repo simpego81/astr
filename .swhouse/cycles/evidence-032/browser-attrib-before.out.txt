@@ -1,0 +1,22 @@
+page=lab3d.html#contribuisci  viewport=1280x720  hardwareConcurrency=16  timers on: 6
+--- A baseline (60.3 s) ---
+  physics (scene, main thread)          942.5 ms/s      8323 calls   6.827 ms/call
+  draw                                    8.6 ms/s       704 calls   0.738 ms/call
+  pixel read-back (countLit)             10.9 ms/s        29 calls   22.58 ms/call
+  observer sample                         0.6 ms/s       347 calls   0.098 ms/call
+  observer dwells (whole history)         0.0 ms/s       235 calls   0.011 ms/call
+  observer cycles (whole history)         0.1 ms/s       235 calls   0.033 ms/call
+  main thread accounted: 963 ms per second   frames: 11.7 fps, mean 85.5 ms, p95 299.5 ms
+  jobs: 17 requests, 17 received, 17 distinct, 0 DUPLICATES   submits: 17 (accepted 17, already-done 0)   per minute accepted: 16.9
+  bytes: job response 1367, submit request 899, submit response 522
+--- B after 3 stop/start (60 s) ---
+  physics (scene, main thread)          937.9 ms/s      7349 calls   7.661 ms/call
+  draw                                    7.4 ms/s       517 calls   0.861 ms/call
+  pixel read-back (countLit)             11.5 ms/s        28 calls   24.659 ms/call
+  observer sample                         0.5 ms/s       307 calls   0.105 ms/call
+  observer dwells (whole history)         0.1 ms/s       173 calls   0.023 ms/call
+  observer cycles (whole history)         0.1 ms/s       173 calls   0.029 ms/call
+  main thread accounted: 958 ms per second   frames: 8.6 fps, mean 116.2 ms, p95 382.7 ms
+  jobs: 58 requests, 58 received, 16 distinct, 42 DUPLICATES   submits: 58 (accepted 15, already-done 43)   per minute accepted: 15.0
+  bytes: job response 2130, submit request 913, submit response 1289
+page errors: none

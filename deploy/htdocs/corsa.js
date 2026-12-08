@@ -17,13 +17,16 @@
     el('jobs').textContent = num(s.jobs.submitted) + ' / ' + num(s.jobs.rejected);
     el('status').textContent = s.stopped
       ? 'La corsa è conclusa (' + s.stopped + '): il campione va riconfermato su semi mai visti.'
-      : 'In corso · aggiornato alle ' + new Date((s.updated || 0) * 1000).toLocaleTimeString();
+      : 'In corso · dati aggiornati alle ' + new Date((s.changed || s.servedAt || 0) * 1000).toLocaleTimeString();
     el('note').textContent = 'Screening ' + s.fidelity.n + ' particelle / ' + s.fidelity.t + ' s; validazione '
       + s.validation.n + ' / ' + s.validation.t + ' s. Le prove in attesa sono simulazioni che un browser può calcolare.';
   }
 
   function load() {
-    fetch(API + '?op=state', { credentials: 'same-origin' })
+    /* Cycle 032: no cached reading and no unbounded wait. A browser may reuse a persistent connection
+     * whose peer died silently: without a timeout the promise never settles and the page keeps showing the
+     * PREVIOUS numbers as if they were current (found by the AC-06 check in a real browser). */
+    fetch(API + '?op=state', { credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout(8000) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (j && j.ok && j.data) { render(j.data); } else { el('status').textContent = 'Server non raggiungibile.'; }

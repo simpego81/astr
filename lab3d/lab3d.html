@@ -65,8 +65,34 @@ input[type=number] { width: 62px; }
 details.contrib { margin-top: 10px; border-top: 1px solid #1c2030; padding-top: 8px; }
 details.contrib summary { cursor: pointer; color: #c3cae4; margin-bottom: 6px; }
 .contrib-status { color: #9aa3c0; margin: 4px 0; min-height: 1.2em; }
+.contrib-status.bad { color: #ff8f8f; }
 .contrib-stats { color: #8fd4a0; font-variant-numeric: tabular-nums; font-size: 12px; margin: 4px 0; }
+.contrib-mode { color: #c3cae4; font-size: 12px; margin: 4px 0; }
 .contrib-note { color: #767e97; font-size: 11px; margin-top: 6px; }
+.contrib-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.contrib-links a { color: #7cc7ff; }
+
+/* ---- responsiveness (cycle 032, AC-13/AC-14/AC-16) --------------------------------------------------
+ * The old page had a FIXED 340 px panel and no media query at all: on a 360 px phone the scene was left
+ * with a 20 px strip, the panel could not be scrolled into view, and touch gestures did not exist. Below
+ * 760 px the two columns become one (scene on top, panel below) and the scene keeps a DEFINED height —
+ * which is also a correctness requirement: the renderer resizes the canvas to its box on every frame, so
+ * an auto height would feed the canvas attribute back into the layout and grow the page every frame. */
+#view { touch-action: none; }               /* the scene owns its gestures (rotate/pinch); no timer involved */
+@media (max-width: 1023px) and (min-width: 761px) {
+  #panel { flex: 0 0 300px; }               /* the old 340 px panel squeezed the scene on small laptops too */
+}
+@media (max-width: 760px) {
+  html, body { height: auto; }
+  main { flex-direction: column; height: auto; }
+  #stage { flex: none; height: 55vh; height: 55dvh; min-height: 45vh; }
+  #panel { flex: none; width: 100%; border-left: 0; border-top: 1px solid #1c2030; }
+  button, summary, select, input[type=number] { min-height: 44px; }   /* touch targets (AC-14) */
+  button { padding: 8px 12px; }
+  input, select, button { font-size: 16px; }                          /* iOS must not zoom on focus (AC-14) */
+  input[type=number] { width: 6em; }
+  .gname { flex: 0 0 110px; }
+}
 </style>
 </head>
 <body>
@@ -2125,16 +2151,23 @@ details.contrib summary { cursor: pointer; color: #c3cae4; margin-bottom: 6px; }
 
 
 /* ==== lab3d/src/ui/contributor.js ==== */
-/* Lab3D — shared-run contributor (DOM + fetch, cycle 031).
+/* Lab3D — shared-run contributor (DOM + fetch, cycle 031; single chain, slim payload: cycle 032).
  *
- * OPT-IN: it only runs when the page is opened with `#contribuisci`. It asks the shared server (same
- * origin) for the next needed simulation, runs it on the SAME worker pool the GA uses (the physics is
- * `L3.Fitness.runSeed`, exact-v1), combines the per-seed results and delivers them. The page stays
- * offline otherwise; `connect-src 'self'` allows only this one call.
+ * The page's DEFAULT mode when it is served over http/https (no hash needed): the browser asks the shared
+ * server for the next needed simulation, runs it on the SAME worker pool the GA uses (the physics is
+ * `L3.Fitness.runSeed`, exact-v1) and delivers ONLY the per-seed projection the server actually consumes —
+ * the aggregate is recomputed there. `file://` (double click) never reaches this file: the local
+ * laboratory keeps working exactly as before.
  *
  * Deliberate constraints (kept honest from the cycle-001 rules): no HTML-string injection (textContent
- * only), no timer functions (the waiting uses requestAnimationFrame), no personal data (the server
- * issues a random cookie id; a result belongs to the run, not to a person).
+ * only), no timer functions (waiting uses requestAnimationFrame), no personal data (the server issues a
+ * random cookie id; a result belongs to the run, not to a person).
+ *
+ * Cycle 032 — ONE chain only. Before, each click of the button started a new `loop()` while `running` was
+ * a shared flag, so the old chain never died: measured, three stop/start clicks produced 42 duplicated
+ * jobs out of 58 requests (each duplicate = a full simulation burned for nothing) and the duplicate chains
+ * kept asking for jobs forever. Now every chain is tagged with an increasing `epoch`: a stale chain stops
+ * at its next check, and the job already in flight is delivered once (it is valid, already-leased work).
  */
 (function () {
   'use strict';
@@ -2153,6 +2186,8 @@ details.contrib summary { cursor: pointer; color: #c3cae4; margin-bottom: 6px; }
       requestAnimationFrame(tick);
     });
   }
+  function hhmm() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function secs(n) { return n < 1000 ? n + ' ms' : (n / 1000).toFixed(1) + ' s'; }
 
   function build(doc, host, opts) {
     opts = opts || {};
@@ -2160,95 +2195,190 @@ details.contrib summary { cursor: pointer; color: #c3cae4; margin-bottom: 6px; }
     var want = Math.max(1, Math.min(8, opts.workers || 1));
 
     var box = el(doc, 'details', 'contrib');
-    box.appendChild(el(doc, 'summary', '', 'Contribuisci alla corsa condivisa'));
-    var status = el(doc, 'div', 'contrib-status', 'Pronto: premi Avvia.');
+    box.appendChild(el(doc, 'summary', '', 'Corsa condivisa: questo browser contribuisce'));
+    var mode = el(doc, 'div', 'contrib-mode', 'Modalità: corsa condivisa');
+    var status = el(doc, 'div', 'contrib-status', 'Pronto.');
     var stats = el(doc, 'div', 'contrib-stats', '');
     var btn = el(doc, 'button', '', 'Avvia');
-    var note = el(doc, 'div', 'contrib-note', 'Usa la CPU di questo dispositivo. Nessun dato personale: i risultati appartengono alla corsa, non a te.');
-    box.appendChild(status); box.appendChild(stats); box.appendChild(btn); box.appendChild(note);
+    var note = el(doc, 'div', 'contrib-note', 'Il calcolo usa la CPU di questo dispositivo. Nessun dato personale: i risultati appartengono alla corsa, non a te. Puoi fermarti quando vuoi.');
+    var links = el(doc, 'div', 'contrib-links', '');
+    box.appendChild(mode); box.appendChild(status); box.appendChild(stats); box.appendChild(btn); box.appendChild(note); box.appendChild(links);
     host.appendChild(box);
 
     /* the same compute worker the GA uses (embedded by build.mjs), one endpoint per worker */
+    /* The compute workers are created ONE AT A TIME: the first before the first job request (so the work
+     * starts immediately and the server sees the request at once), the others as the deliveries complete.
+     * Building all of them up front blocked the main thread for seconds while the scene was drawing —
+     * measured on an 8-worker pool: first op=job after 7,9 s instead of under 1 s (cycle 032, AC-01). */
     var srcEl = doc.getElementById('ga-src'), pool = null, poolError = null;
-    if (srcEl && globalThis.Worker && globalThis.Blob && globalThis.URL && globalThis.MessageChannel) {
-      try {
-        var blobUrl = URL.createObjectURL(new Blob([srcEl.textContent], { type: 'application/javascript' }));
-        var ports = [];
-        for (var i = 0; i < want; i++) {
-          var ch = new MessageChannel(), cw = new Worker(blobUrl);
-          cw.postMessage({ cmd: 'serve', port: ch.port1 }, [ch.port1]);
-          ports.push(ch.port2);
-        }
-        pool = L3.Pool.create(ports);
-      } catch (e) { poolError = String(e && e.message); }
+    var blobUrl = null, ports = [];
+    function canWorker() {
+      return !!(srcEl && globalThis.Worker && globalThis.Blob && globalThis.URL && globalThis.MessageChannel);
     }
+    function addWorker() {
+      if (!canWorker() || ports.length >= want) { return false; }
+      try {
+        blobUrl = blobUrl || URL.createObjectURL(new Blob([srcEl.textContent], { type: 'application/javascript' }));
+        var ch = new MessageChannel(), cw = new Worker(blobUrl);
+        cw.postMessage({ cmd: 'serve', port: ch.port1 }, [ch.port1]);
+        ports.push(ch.port2);
+        pool = L3.Pool.create(ports);
+        return true;
+      } catch (e) { poolError = String(e && e.message); return false; }
+    }
+    if (canWorker()) { addWorker(); } else { poolError = 'worker non disponibili in questa pagina'; }
 
-    var running = false, done = 0, rejected = 0, lastState = null;
+    var running = false, epoch = 0, inflight = false;
+    var done = 0, reconciled = 0, rejected = 0, lastState = null, lastMsg = 'Pronto.', lastError = null;
+    var lastJobMs = 0, lastAttempt = 0;
 
-    function render(msg) {
+    function render() {
       var s = lastState || {};
-      stats.textContent = 'Consegnate ' + done + ' · rifiutate ' + rejected
+      stats.textContent = 'Consegnate ' + done
+        + (reconciled ? ' · già fatte ' + reconciled : '')
+        + ' · rifiutate ' + rejected
         + ' · generazione ' + (s.gen != null ? s.gen : '—')
         + ' · valutazioni ' + (s.evaluations != null ? s.evaluations : '—') + '/' + (s.budget != null ? s.budget : '—')
-        + (s.best && s.best.score != null ? ' · migliore ' + Number(s.best.score).toFixed(3) : '')
+        + (s.best != null ? ' · migliore ' + Number(s.best).toFixed(3) : '')
         + (s.contributors != null ? ' · contributori ' + s.contributors : '')
+        + (lastJobMs ? ' · ultima prova ' + secs(lastJobMs) : '')
         + (poolError ? ' (nessun worker: ' + poolError + ')' : '');
-      if (msg) { status.textContent = msg; }
+      status.textContent = lastMsg;
+      status.className = 'contrib-status' + (lastError ? ' bad' : '');
     }
+    /* Cycle 032: every call is bounded in time and never cached. Without a timeout a silently dead
+     * connection leaves the promise unsettled for ever: the panel would say "running" while asking
+     * nothing. The abort turns it into a normal error, which the loop already reports and survives. */
+    var TIMEOUT_MS = 15000;
     function get(op) {
-      return fetch(api + '?op=' + op, { credentials: 'same-origin' }).then(function (r) { return r.json(); });
+      return fetch(api + '?op=' + op, { credentials: 'same-origin', cache: 'no-store',
+        signal: AbortSignal.timeout(TIMEOUT_MS) }).then(function (r) { return r.json(); });
     }
     function submit(payload) {
       return fetch(api + '?op=submit', { method: 'POST', credentials: 'same-origin',
+        cache: 'no-store', signal: AbortSignal.timeout(TIMEOUT_MS),
         headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json(); });
     }
+    /* The payload the server consumes: the per-seed results, in seed order. The aggregate is NOT sent:
+     * the server recomputes it (cycle 031 trust boundary) — so sending it was pure noise on the wire. */
     function compute(job) {
       var seeds = job.cfg.seeds;
+      var t0 = (globalThis.performance && performance.now) ? performance.now() : 0;
+      var p;
       if (pool) {
-        return pool.run(seeds.map(function (s) { return { genes: job.genes, cfg: job.cfg, seed: s }; }))
-          .then(function (per) { return L3.Fitness.combine(per, job.cfg); });
+        p = pool.run(seeds.map(function (s) { return { genes: job.genes, cfg: job.cfg, seed: s }; }))
+          .then(function (per) { return L3.Fitness.combine(per, job.cfg).perSeed; });
+      } else {
+        p = Promise.resolve(L3.Fitness.evaluate(job.genes, job.cfg).perSeed); /* serial fallback */
       }
-      return Promise.resolve(L3.Fitness.evaluate(job.genes, job.cfg)); /* serial fallback */
+      return p.then(function (perSeed) {
+        if (t0 && globalThis.performance && performance.now) { lastJobMs = Math.round(performance.now() - t0); }
+        return { jobId: job.jobId, perSeed: perSeed };
+      });
     }
 
-    function loop() {
-      if (!running) { return Promise.resolve(); }
+    /* One chain, cancellable: `myEpoch` is compared after every await, so a stopped chain dies. */
+    function loop(myEpoch) {
+      if (!running || myEpoch !== epoch) { return Promise.resolve(); }
+      if (inflight) { return Promise.resolve(); }   /* never two jobs at once in the same tab */
+      lastAttempt = Date.now();
       return get('job').then(function (r) {
-        if (!r || !r.ok) { running = false; btn.textContent = 'Avvia'; render('Server non raggiungibile (' + ((r && r.error) || 'errore') + ').'); return; }
+        if (myEpoch !== epoch) { return; }
+        if (!r || !r.ok) {
+          lastError = (r && r.error) || 'errore';
+          lastMsg = 'Server non raggiungibile (' + lastError + ') — nessun contributo in corso. Ultimo tentativo ' + hhmm() + '.';
+          render();
+          running = false; btn.textContent = 'Riprova';
+          return;   /* NO silent fallback to the local laboratory: that would look like contributing */
+        }
+        lastError = null;
         if (r.state) { lastState = r.state; }
         var job = r.job;
         if (!job) {
-          if (r.stopped) { running = false; btn.textContent = 'Avvia'; render('La corsa condivisa è conclusa (' + r.stopped + ').'); return; }
-          render('In attesa di lavoro dal server…');
-          return delay(2500).then(loop);
-        }
-        status.textContent = 'Simulo ' + job.phase + ' — N=' + job.cfg.n + ', t=' + job.cfg.t + ' s, seed ' + job.cfg.seeds.join('/') + '…';
-        return compute(job).then(function (result) {
-          return submit({ jobId: job.jobId, result: result });
-        }).then(function (sr) {
-          if (sr && sr.ok && sr.accepted) { done++; if (sr.state) { lastState = sr.state; } }
-          else if (sr && sr.ok) { if (sr.state) { lastState = sr.state; } } /* already-done: not a rejection */
-          else { rejected++; }
+          if (r.stopped) {
+            running = false; btn.textContent = 'Riprova';
+            lastMsg = 'La corsa condivisa è conclusa (' + r.stopped + '): il campione va riconfermato su semi mai visti.';
+            render();
+            return;
+          }
+          lastMsg = 'In attesa di lavoro dal server…' + (r.reason === 'busy' ? ' (altre simulazioni sono già state affidate)' : '');
           render();
-          return loop();
+          return delay(2500).then(function () { return loop(myEpoch); });
+        }
+        lastMsg = 'Simulo ' + job.phase + ' — N=' + job.cfg.n + ', t=' + job.cfg.t + ' s, seed ' + job.cfg.seeds.join('/') + '…';
+        render();
+        inflight = true;
+        return compute(job).then(function (payload) {
+          /* The job is already leased to us: delivering it is valid work even if the user just pressed
+           * stop (dropping it would hide the job from other contributors for the whole lease TTL). */
+          return submit(payload);
+        }).then(function (sr) {
+          inflight = false;
+          if (sr && sr.ok && sr.accepted) {
+            done++;
+          } else if (sr && sr.ok) {
+            reconciled++;   /* already-done: the same job was delivered elsewhere. Not a rejection. */
+            lastMsg = 'Una prova era già stata consegnata da un\'altra scheda: continuo.';
+          } else {
+            rejected++;
+            lastError = (sr && sr.error) || 'errore';
+            lastMsg = 'Il server ha rifiutato una consegna (' + lastError + '): continuo con la prossima.';
+          }
+          if (sr && sr.state) { lastState = sr.state; }
+          if (ports.length < want) { addWorker(); }   /* grow the pool between two jobs, never during one */
+          render();
+          /* Continue on the CURRENT chain, not on the one that started this job: if the user pressed stop
+           * and start again while the delivery was in flight, the new intent must not be lost (the new
+           * chain could not start because this one held `inflight`). Measured by the Optimizer, cycle 032:
+           * with `loop(myEpoch)` the page kept saying "running" while asking the server for nothing more. */
+          return loop(epoch);
         });
       }).catch(function (e) {
-        running = false; btn.textContent = 'Avvia';
-        render('Errore: ' + ((e && e.message) || e));
+        inflight = false;
+        if (myEpoch !== epoch) { return; }
+        lastError = (e && e.message) || String(e);
+        lastMsg = 'Errore di rete (' + lastError + ') — ultimo tentativo ' + hhmm() + '.';
+        running = false; btn.textContent = 'Riprova';
+        render();
       });
     }
 
     btn.addEventListener('click', function () {
-      running = !running;
-      btn.textContent = running ? 'Ferma' : 'Avvia';
-      if (running) { render('In avvio…'); loop(); } else { render('Fermato.'); }
+      if (running) {
+        /* Stop acts at once on the CHAIN; the job already in flight finishes (it is valid work) and is
+         * delivered, but nothing new is asked. No chain survives. */
+        running = false; epoch++; btn.textContent = 'Riprova';
+        lastMsg = inflight ? 'Fermo: consegno l\'ultima prova già calcolata, poi mi fermo.' : 'Fermato.';
+        render();
+        return;
+      }
+      running = true; epoch++; btn.textContent = 'Ferma';
+      lastMsg = 'In avvio…'; lastError = null;
+      render();
+      loop(epoch);
     });
+
+    /* Links to the other pages: only when the page is really served (they are meaningless on file://). */
+    if (opts.served) {
+      [['popolazione.html', 'Popolazione'], ['corsa.html', 'Stato della corsa'], ['come-funziona.html', 'Come funziona'],
+        ['lab3d.html#locale', 'Laboratorio locale (non contribuisce)']]
+        .forEach(function (p) {
+          var a = doc.createElement('a');
+          a.href = p[0]; a.textContent = p[1];
+          links.appendChild(a);
+        });
+    }
 
     return {
       start: function () { if (!running) { btn.click(); } },
       stop: function () { if (running) { btn.click(); } },
-      info: function () { return { done: done, rejected: rejected, state: lastState, workers: want }; }
+      setMode: function (t) { mode.textContent = t; },
+      note: function (t) { note.textContent = t; },
+      info: function () {
+        return { done: done, reconciled: reconciled, rejected: rejected, state: lastState, workers: ports.length, wanted: want,
+          running: running, inflight: inflight, message: lastMsg, error: lastError, lastJobMs: lastJobMs, attempts: lastAttempt };
+      }
     };
   }
 
@@ -2277,7 +2407,7 @@ details.contrib summary { cursor: pointer; color: #c3cae4; margin-bottom: 6px; }
     try { renderer = new L3.Renderer(canvas); } catch (e) { err.textContent = 'WebGL non disponibile: ' + e.message; return; }
 
     var state = { genes: L3.Genome.PRESETS.C15B, seed: 1, n: 1000, speed: 1, paused: false, maxSub: 0, limit: 0 };
-    var eng = null, obs = null, acc = 0, last = 0, fps = 0, frames = 0, lastLit = 0, litAt = 0;
+    var eng = null, obs = null, acc = 0, last = 0, fps = 0, frames = 0, lastLit = 0, litAt = 0, statsAt = 0;
 
     function reset(genes, seed, n, keepCamera) {
       /* keepCamera (D-019-LIVE, DEC-5): the live view applies a generation best without fighting the
@@ -2326,6 +2456,10 @@ details.contrib summary { cursor: pointer; color: #c3cae4; margin-bottom: 6px; }
       if (state.limit && eng.step >= state.limit) { acc = 0; }
     }
 
+    /* Cycle 032 — the per-frame extras are throttled by REAL TIME, not by frame count. With the frame count
+     * ("every 3 frames") a slow machine walked the label history MORE often the slower it rendered, and the
+     * pixel readback (22,6 ms per call measured) ran every 2 s at any frame rate. Neither of them is the
+     * dominant cost (the scene physics is, see Step 9), but both were pure waste on top of it. */
     function frame(now) {
       var real = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
       if (real > 0) { fps = fps ? 0.9 * fps + 0.1 / real : 1 / real; }
@@ -2333,8 +2467,8 @@ details.contrib summary { cursor: pointer; color: #c3cae4; margin-bottom: 6px; }
       if (liveCtl) { liveCtl.tick(real); }
       renderer.draw(eng);
       frames++;
-      if (now - litAt > 2000) { lastLit = renderer.countLit().lit; litAt = now; }
-      if (frames % 3 === 0) { panel.status(stats()); }
+      if (now - litAt > 10000) { lastLit = renderer.countLit().lit; litAt = now; }
+      if (now - statsAt > 240) { statsAt = now; panel.status(stats()); }
       requestAnimationFrame(frame);
     }
 
@@ -2374,10 +2508,66 @@ details.contrib summary { cursor: pointer; color: #c3cae4; margin-bottom: 6px; }
       }
     });
 
+    /* ---- camera gestures: mouse, touch and pen (cycle 032). One pointer rotates, two pinch-zoom.
+     * Pointer Events cover mouse and touch in ONE path (the old code listened only for the mouse, so the
+     * contributor page could not be rotated or zoomed at all on a phone). No timers: events only. ---- */
+    (function camera() {
+      var pointers = new Map(), pinchDist = 0;
+      function spread() {
+        var it = pointers.values(), a = it.next().value, b = it.next().value;
+        if (!a || !b) { return 0; }
+        var dx = a.x - b.x, dy = a.y - b.y;
+        return Math.sqrt(dx * dx + dy * dy);
+      }
+      canvas.style.touchAction = 'none';   /* the scene handles its own gestures; the page still scrolls elsewhere (AC-15) */
+      canvas.addEventListener('pointerdown', function (e) {
+        if (e.button !== undefined && e.button > 0) { return; }
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* not fatal */ } }
+        pinchDist = pointers.size >= 2 ? spread() : 0;
+      });
+      canvas.addEventListener('pointermove', function (e) {
+        var p = pointers.get(e.pointerId);
+        if (!p) { return; }
+        var dx = e.clientX - p.x, dy = e.clientY - p.y;
+        p.x = e.clientX; p.y = e.clientY;
+        if (pointers.size >= 2) {
+          var d = spread();
+          if (pinchDist > 1 && d > 1) {   /* finite and non-degenerate: never divide by zero */
+            renderer.cam.dist = Math.max(eng.opts.box * 0.6, Math.min(eng.opts.box * 6, renderer.cam.dist * (pinchDist / d)));
+          }
+          pinchDist = d;
+          return;
+        }
+        renderer.cam.yaw += dx * 0.01;
+        renderer.cam.pitch = Math.max(-1.45, Math.min(1.45, renderer.cam.pitch + dy * 0.01));
+      });
+      function release(e) {
+        pointers.delete(e.pointerId);
+        pinchDist = pointers.size >= 2 ? spread() : 0;   /* re-baseline: two fingers -> one must not jump */
+      }
+      canvas.addEventListener('pointerup', release);
+      canvas.addEventListener('pointercancel', release);
+      canvas.addEventListener('lostpointercapture', release);
+      canvas.addEventListener('wheel', function (e) { e.preventDefault(); renderer.cam.dist = Math.max(eng.opts.box * 0.6, Math.min(eng.opts.box * 6, renderer.cam.dist * (1 + Math.sign(e.deltaY) * 0.1))); }, { passive: false });
+    })();
+
     /* ---- genetic algorithm panel (P3). Not built in the verification modes (no rAF, no worker). ---- */
     var hash = location.hash || '';
     var headless = hash.indexOf('selftest') >= 0 || hash.indexOf('gatest') >= 0 || hash.indexOf('gaworker') >= 0 || hash.indexOf('galive') >= 0 ||
       hash.indexOf('gastream') >= 0;
+
+    /* ---- which page is this? (cycle 032) ----
+     * The HOME of the site IS this page, and it contributes to the shared run by itself: no hash, no click.
+     * The rules, in order: the diagnostic modes win (they are how the page is tested and they must keep
+     * working if someone links them); then an explicit hash (#locale / #manuale = laboratory, #contribuisci
+     * = the historical alias); then the protocol — a page opened from the file system has no server, so it
+     * is the local laboratory; a page served over http(s) contributes. There is never a silent switch: the
+     * mode is written in the panel and the stop button is always there. */
+    var wantsLocal = hash.indexOf('locale') >= 0 || hash.indexOf('manuale') >= 0;
+    var served = location.protocol === 'http:' || location.protocol === 'https:';
+    var mode = headless ? 'local' : (hash.indexOf('contribuisci') >= 0 ? 'contrib' : (wantsLocal ? 'local' : (served ? 'contrib' : 'local')));
+
 
     /* ---- live view controller (D-019-LIVE): the policy lives in L3.LiveView (pure); this owns the
      * scene side — the state machine (off|armato|sospeso), the dedup across run boundaries, the
@@ -2482,21 +2672,31 @@ details.contrib summary { cursor: pointer; color: #c3cae4; margin-bottom: 6px; }
       return Math.max(0, Math.min(8, hc - 2));
     }
 
-    /* ---- shared-run contributor mode (cycle 031): lab3d.html#contribuisci ----
-     * Opt-in. The browser asks the shared server for the next needed simulation, runs it on its own
-     * worker pool and delivers the result. The scene stays available. Absent the hash nothing changes. */
-    if (!headless && hash.indexOf('contribuisci') >= 0) {
+    /* ---- shared-run contributor mode (cycle 031; the DEFAULT of the served page since cycle 032) ----
+     * The browser asks the shared server for the next needed simulation, runs it on its own worker pool
+     * and delivers the per-seed results. The scene stays available. Opened from the file system nothing
+     * changes: the local laboratory runs as before. */
+    if (mode === 'contrib') {
       var mApi = /[#&]api=([^&]+)/.exec(hash);
+      /* The Owner asked for a page that starts by itself. The one honest limit: if the browser itself
+       * declares data saving, the work is NOT started without an explicit click (CPU, battery, traffic). */
+      var saveData = !!(navigator.connection && navigator.connection.saveData);
       var contrib = L3.Contributor.build(doc, host, {
         apiBase: mApi ? decodeURIComponent(mApi[1]) : 'api/api.php',
-        workers: poolWorkers()
+        workers: poolWorkers(),
+        served: served
       });
       reset(state.genes, state.seed, state.n);
       panel.setSpeedLabel(state.speed); panel.setView(true, true);
-      panel.message('Modalità contributore: questo browser calcola le prove della corsa condivisa e le consegna. La scena resta la stessa.', false);
+      panel.message('Corsa condivisa: questo browser calcola le prove della ricerca comune e le consegna. La scena resta la stessa.', false);
+      contrib.setMode('Modalità: corsa condivisa (contribuisci con la CPU di questo dispositivo)');
+      if (saveData) {
+        contrib.setMode('Modalità: corsa condivisa — in pausa (il browser dichiara il risparmio dati)');
+        contrib.note('Il browser dichiara il risparmio dati attivo: non parto da solo. Premi «Avvia» se vuoi contribuire lo stesso.');
+      }
       renderer.resize();
       requestAnimationFrame(function (n2) { last = n2; frame(n2); });
-      contrib.start();
+      if (!saveData) { contrib.start(); }
       globalThis.__contrib = contrib;
       return;
     }
@@ -2523,19 +2723,6 @@ details.contrib summary { cursor: pointer; color: #c3cae4; margin-bottom: 6px; }
       workers: poolWorkers()
     });
     if (!headless) { liveCtl = makeLive(ga); liveCtl.setStream(!!ga.callback); }
-
-    /* camera gestures */
-    (function camera() {
-      var drag = false, px = 0, py = 0;
-      canvas.addEventListener('mousedown', function (e) { drag = true; px = e.clientX; py = e.clientY; });
-      globalThis.addEventListener('mouseup', function () { drag = false; });
-      globalThis.addEventListener('mousemove', function (e) {
-        if (!drag) { return; }
-        renderer.cam.yaw += (e.clientX - px) * 0.01; renderer.cam.pitch = Math.max(-1.45, Math.min(1.45, renderer.cam.pitch + (e.clientY - py) * 0.01));
-        px = e.clientX; py = e.clientY;
-      });
-      canvas.addEventListener('wheel', function (e) { e.preventDefault(); renderer.cam.dist = Math.max(eng.opts.box * 0.6, Math.min(eng.opts.box * 6, renderer.cam.dist * (1 + Math.sign(e.deltaY) * 0.1))); }, { passive: false });
-    })();
 
     /* A genome can be carried in the URL (#...&g=<encodeURIComponent(JSON)>): it makes an individual
      * shareable and reproducible, and it is how the frames of a chosen individual are captured. */
@@ -2771,7 +2958,7 @@ details.contrib summary { cursor: pointer; color: #c3cae4; margin-bottom: 6px; }
     if (gh) { state.genes = gh; panel.setGenes(gh); panel.message('Genoma caricato dall\u2019indirizzo.', false); }
     reset(state.genes, state.seed, state.n);
     panel.setSpeedLabel(state.speed); panel.setView(true, true);
-    panel.message('Pronto. Trascina per ruotare, rotella per lo zoom.', false);
+    panel.message('Pronto. Trascina (un dito) per ruotare, pizzica (o usa la rotella) per lo zoom.', false);
     renderer.resize();
     requestAnimationFrame(function (n2) { last = n2; frame(n2); });
     /* Cycle 021: on open the search starts by itself and the view follows every simulation. Only with a

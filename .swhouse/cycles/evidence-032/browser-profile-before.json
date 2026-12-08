@@ -1,0 +1,258 @@
+{
+ "page": "lab3d.html#contribuisci",
+ "minutes": 6,
+ "rows": [
+  {
+   "window": 0,
+   "t": 31,
+   "delivered": 5,
+   "jobMs": 854.1666666666666,
+   "submitMs": 2370,
+   "computeMs": 2216.2,
+   "jobRespBytes": 1232,
+   "submitReqBytes": 842,
+   "submitRespBytes": 415,
+   "frameMs": 98.46869841269842,
+   "frameP95": 382.72000000000116,
+   "frameMax": 865.3000000000011,
+   "frames": 315,
+   "simRate": null,
+   "memMB": 693,
+   "info": {
+    "done": 5,
+    "rejected": 0
+   }
+  },
+  {
+   "window": 1,
+   "t": 63,
+   "delivered": 11,
+   "jobMs": 235,
+   "submitMs": 237.54545454545453,
+   "computeMs": 1547.4,
+   "jobRespBytes": 1254.2727272727273,
+   "submitReqBytes": 869.1818181818181,
+   "submitRespBytes": 428.27272727272725,
+   "frameMs": 46.36921052631579,
+   "frameP95": 199.70000000000437,
+   "frameMax": 332.7999999999993,
+   "frames": 684,
+   "simRate": 0.7555639858371269,
+   "memMB": 704,
+   "info": {
+    "done": 16,
+    "rejected": 0
+   }
+  },
+  {
+   "window": 2,
+   "t": 94,
+   "delivered": 8,
+   "jobMs": 277.57142857142856,
+   "submitMs": 301.25,
+   "computeMs": 3251,
+   "jobRespBytes": 1955.7142857142858,
+   "submitReqBytes": 960.5,
+   "submitRespBytes": 1101.25,
+   "frameMs": 67.10164502164503,
+   "frameP95": 266.2600000000093,
+   "frameMax": 316.22000000000116,
+   "frames": 462,
+   "simRate": 0.5826867977980235,
+   "memMB": 699,
+   "info": {
+    "done": 23,
+    "rejected": 0
+   }
+  },
+  {
+   "window": 3,
+   "t": 125,
+   "delivered": 8,
+   "jobMs": 321.77777777777777,
+   "submitMs": 362.75,
+   "computeMs": 1942.625,
+   "jobRespBytes": 2060.6666666666665,
+   "submitReqBytes": 922.625,
+   "submitRespBytes": 1159.75,
+   "frameMs": 70.835,
+   "frameP95": 366.1399999999994,
+   "frameMax": 482.6000000000058,
+   "frames": 440,
+   "simRate": 0.507255682547836,
+   "memMB": 742,
+   "info": {
+    "done": 32,
+    "rejected": 0
+   }
+  },
+  {
+   "window": 4,
+   "t": 156,
+   "delivered": 10,
+   "jobMs": 329.4,
+   "submitMs": 323.8,
+   "computeMs": 1988.3333333333333,
+   "jobRespBytes": 2383.1,
+   "submitReqBytes": 912.7,
+   "submitRespBytes": 1521.5,
+   "frameMs": 82.00675531914892,
+   "frameP95": 366.0799999999872,
+   "frameMax": 465.9199999999837,
+   "frames": 376,
+   "simRate": 0.5431268589163325,
+   "memMB": 730,
+   "info": {
+    "done": 42,
+    "rejected": 0
+   }
+  },
+  {
+   "window": 5,
+   "t": 187,
+   "delivered": 6,
+   "jobMs": 264.8333333333333,
+   "submitMs": 317,
+   "computeMs": 4790,
+   "jobRespBytes": 2360.6666666666665,
+   "submitReqBytes": 945,
+   "submitRespBytes": 1518,
+   "frameMs": 54.304644714038126,
+   "frameP95": 232.95999999999185,
+   "frameMax": 416,
+   "frames": 577,
+   "simRate": 0.658022063092704,
+   "memMB": 781,
+   "info": {
+    "done": 48,
+    "rejected": 0
+   }
+  },
+  {
+   "window": 6,
+   "t": 219,
+   "delivered": 7,
+   "jobMs": 458.85714285714283,
+   "submitMs": 639.1428571428571,
+   "computeMs": 2928.1666666666665,
+   "jobRespBytes": 2564.285714285714,
+   "submitReqBytes": 906.5714285714286,
+   "submitRespBytes": 1655.5714285714287,
+   "frameMs": 155.02079601990062,
+   "frameP95": 665.6599999999744,
+   "frameMax": 937.5599999999977,
+   "frames": 201,
+   "simRate": 0.42951226496134387,
+   "memMB": 731,
+   "info": {
+    "done": 55,
+    "rejected": 0
+   }
+  },
+  {
+   "window": 7,
+   "t": 250,
+   "delivered": 7,
+   "jobMs": 402.14285714285717,
+   "submitMs": 479.57142857142856,
+   "computeMs": 3385.6666666666665,
+   "jobRespBytes": 2566,
+   "submitReqBytes": 922,
+   "submitRespBytes": 1655,
+   "frameMs": 189.47029940119748,
+   "frameP95": 316.1600000000035,
+   "frameMax": 401.03999999997905,
+   "frames": 167,
+   "simRate": 0.509635292243988,
+   "memMB": 724,
+   "info": {
+    "done": 62,
+    "rejected": 0
+   }
+  },
+  {
+   "window": 8,
+   "t": 281,
+   "delivered": 7,
+   "jobMs": 375.2857142857143,
+   "submitMs": 373.2857142857143,
+   "computeMs": 2737.8333333333335,
+   "jobRespBytes": 2742.5714285714284,
+   "submitReqBytes": 961.5714285714286,
+   "submitRespBytes": 1822.7142857142858,
+   "frameMs": 99.52250000000006,
+   "frameP95": 299.5199999999604,
+   "frameMax": 333.2600000000093,
+   "frames": 312,
+   "simRate": 0.6141676581240553,
+   "memMB": 761,
+   "info": {
+    "done": 69,
+    "rejected": 0
+   }
+  },
+  {
+   "window": 9,
+   "t": 312,
+   "delivered": 9,
+   "jobMs": 348.8888888888889,
+   "submitMs": 365.6666666666667,
+   "computeMs": 2321.5,
+   "jobRespBytes": 2770.3333333333335,
+   "submitReqBytes": 914.4444444444445,
+   "submitRespBytes": 1859.111111111111,
+   "frameMs": 93.33727272727269,
+   "frameP95": 266.2399999999907,
+   "frameMax": 366.1800000000512,
+   "frames": 330,
+   "simRate": 0.5975645208178558,
+   "memMB": 714,
+   "info": {
+    "done": 78,
+    "rejected": 0
+   }
+  },
+  {
+   "window": 10,
+   "t": 343,
+   "delivered": 9,
+   "jobMs": 411,
+   "submitMs": 414.77777777777777,
+   "computeMs": 2441.25,
+   "jobRespBytes": 2909.777777777778,
+   "submitReqBytes": 925.6666666666666,
+   "submitRespBytes": 1988.3333333333333,
+   "frameMs": 117.87422053231933,
+   "frameP95": 316.1599999999744,
+   "frameMax": 349.4400000000023,
+   "frames": 263,
+   "simRate": 0.535224891181686,
+   "memMB": 699,
+   "info": {
+    "done": 87,
+    "rejected": 0
+   }
+  },
+  {
+   "window": 11,
+   "t": 374,
+   "delivered": 5,
+   "jobMs": 272.6,
+   "submitMs": 324.6,
+   "computeMs": 3948.25,
+   "jobRespBytes": 2843.8,
+   "submitReqBytes": 970.2,
+   "submitRespBytes": 1932.4,
+   "frameMs": 69.44573333333337,
+   "frameP95": 249.60000000003492,
+   "frameMax": 316.1599999999744,
+   "frames": 450,
+   "simRate": 0.6903448498338658,
+   "memMB": 736,
+   "info": {
+    "done": 92,
+    "rejected": 0
+   }
+  }
+ ]
+}

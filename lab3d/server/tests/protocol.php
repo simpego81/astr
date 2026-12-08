@@ -144,5 +144,130 @@ ok('delivery order does not change the evaluations', $s1['evaluations'] === $s2[
 $exp = $a1->export();
 ok('export carries the config and the oracle', isset($exp['config']) && isset($exp['oracle']) && count(get_object_vars($exp['oracle'])) > 0);
 
+/* ============================================================================================
+ * Cycle 032 — the five things the Owner asked for, each with its own test:
+ *   (2) a population endpoint with minimal fields; (4) the slim wire; (5) reads that do not write
+ *   and a run that is NOT restarted from zero silently; and the equivalence of "continue after one
+ *   submission" with "replay from generation 0" (the change that made submit cheaper).
+ * ============================================================================================ */
+
+/* ---- 9. the work answer carries the five fields the client uses, and not the history ---- */
+$coW = new Coordinator(new FileStore(tmpdir()), testCfg(1000));
+$wj = $coW->nextJob('w', 10);
+ok('a work answer state has exactly the 5 used fields', array_keys($wj['state']) === ['gen', 'evaluations', 'budget', 'best', 'contributors'],
+    implode(',', array_keys($wj['state'])));
+ok('a work answer carries no history and no bestEver genes', !isset($wj['state']['history']) && !isset($wj['state']['bestEver']));
+$wsub = $coW->submit('w', $wj['job']['jobId'], ['perSeed' => synthResult($wj['job'])['perSeed']], 11);
+ok('a submit that sends ONLY perSeed is accepted (aggregate recomputed by the server)',
+    ($wsub['accepted'] ?? false) === true, json_encode($wsub));
+ok('the submit answer is slim too', array_keys($wsub['state']) === ['gen', 'evaluations', 'budget', 'best', 'contributors']);
+
+/* ---- 10. the old client shape still works (a page loaded before the deploy) ---- */
+$jobOld = $coW->nextJob('old', 12)['job'];
+$rOld = $coW->submit('old', $jobOld['jobId'], synthResult($jobOld), 13);
+ok('a submit with the cycle-031 result shape is still accepted', ($rOld['accepted'] ?? false) === true, json_encode($rOld));
+
+/* ---- 11. reads do not write the state file (before: every request rewrote it) ---- */
+$dirR = tmpdir();
+$stR = new FileStore($dirR);
+$coR = new Coordinator($stR, testCfg(1000), null);
+$coR->reset(20);
+$w0 = $stR->writes();
+$before = file_get_contents($stR->path());
+$coR->status();
+$coR->status(true);
+$coR->population();
+$coR->export();
+ok('status/population/export never write the state file', $stR->writes() === $w0, 'writes ' . $w0 . ' -> ' . $stR->writes());
+ok('the state file is byte-identical after the reads', file_get_contents($stR->path()) === $before);
+
+/* ---- 12. a damaged state file is never silently replaced by an empty run ---- */
+$dirC = tmpdir();
+$stC = new FileStore($dirC);
+$coC = new Coordinator($stC, testCfg(1000));
+$cj = $coC->nextJob('c', 100)['job'];
+$coC->submit('c', $cj['jobId'], synthResult($cj), 101);      /* one accepted delivery -> a .bak exists */
+$coC->submit('c', 'x', [], 102);                              /* a rejected one: a second write, so .bak is fresh */
+$good = json_decode(file_get_contents($stC->path()), true);
+file_put_contents($stC->path(), '{"version":2,"cfg":');       /* truncated write */
+$stC2 = new FileStore($dirC);
+$coC2 = new Coordinator($stC2, testCfg(1000));
+$recovered = $coC2->status();
+ok('a damaged file falls back on the previous good copy', $stC2->recovered() === true);
+ok('the recovered run is the real one, not an empty run', $recovered['oracleSize'] === count($good['oracle']),
+    'oracle ' . $recovered['oracleSize'] . ' vs ' . count($good['oracle']));
+@unlink($dirC . '/state.json.bak');
+$threw = false;
+try { $coC2->status(); } catch (\Throwable $e) { $threw = true; }
+ok('with no good copy either, the store refuses instead of restarting from zero', $threw);
+
+/* ---- 13. "continue after one submission" == "replay from generation 0" (AC-12) ---- */
+$coI = new Coordinator(new FileStore(tmpdir()), testCfg(24));
+$mismatch = 0; $checked = 0; $steps = 0;
+while ($steps < 16) {
+    $jr = $coI->nextJob('inc', 500 + $steps);
+    if ($jr['job'] === null) { break; }
+    $sr = $coI->submit('inc', $jr['job']['jobId'], ['perSeed' => synthResult($jr['job'])['perSeed']], 500 + $steps);
+    $steps++;
+    if (!($sr['accepted'] ?? false)) { continue; }
+    /* the same oracle, read by a FRESH store + coordinator: it replays from generation 0 */
+    $d2 = tmpdir();
+    $st2 = new FileStore($d2);
+    file_put_contents($st2->path(), json_encode(['version' => Coordinator::VERSION, 'cfg' => $coI->export()['config'],
+        'oracle' => $coI->export()['oracle'], 'leases' => [], 'stats' => []], JSON_UNESCAPED_SLASHES));
+    $co2 = new Coordinator(new FileStore($d2), testCfg(24));
+    $fromScratch = $co2->status(true);
+    $incremental = $coI->status(true);
+    $checked++;
+    if ($fromScratch['gen'] !== $incremental['gen']
+        || $fromScratch['evaluations'] !== $incremental['evaluations']
+        || json_encode($fromScratch['bestEver']) !== json_encode($incremental['bestEver'])
+        || json_encode($fromScratch['best']) !== json_encode($incremental['best'])) {
+        $mismatch++;
+    }
+    if ($steps >= 16) { break; }
+}
+ok('continuing a run after a delivery equals replaying it from zero', $checked >= 8 && $mismatch === 0,
+    'checked ' . $checked . ', mismatches ' . $mismatch);
+
+/* ---- 14. the population endpoint (point 2 of the request) ---- */
+$coP = new Coordinator(new FileStore(tmpdir()), testCfg(1000));
+$pop0 = $coP->population();
+ok('population: one row per individual', count($pop0['individuals']) === 4, 'rows=' . count($pop0['individuals']));
+ok('population: the gene intervals come from the validator schema', count($pop0['geneSpec']) === count(\Lab3d\Genome::GENES)
+    && isset($pop0['geneSpec'][0]['key'], $pop0['geneSpec'][0]['min'], $pop0['geneSpec'][0]['max']));
+ok('population: on a fresh run every individual is pending, with no invented score',
+    array_sum(array_map(fn($r) => $r['status'] === 'pending' ? 1 : 0, $pop0['individuals'])) === 4
+    && $pop0['individuals'][0]['score'] === null && $pop0['individuals'][0]['vector'] === null);
+ok('population: nothing but the needed fields per individual',
+    array_keys($pop0['individuals'][0]) === ['i', 'status', 'genes', 'score', 'vector', 'floorsPassed', 'val']);
+ok('population: no history, no archive, no perSeed', !isset($pop0['history']) && !isset($pop0['archive']) && !isset($pop0['individuals'][0]['perSeed']));
+$pj = $coP->nextJob('p', 60)['job'];
+$coP->submit('p', $pj['jobId'], ['perSeed' => synthResult($pj)['perSeed']], 61);
+$pop1 = $coP->population(62);
+$scored = array_values(array_filter($pop1['individuals'], fn($r) => $r['status'] === 'scored'));
+ok('population: a delivered individual shows the score the run holds',
+    count($scored) === 1 && is_float($scored[0]['score']) && $scored[0]['score'] >= 0 && $scored[0]['score'] <= 1);
+ok('population: the boni vector is the one the validator computed',
+    isset($scored[0]['vector']['cycles'], $scored[0]['vector']['minPhase'], $scored[0]['vector']['robustness'], $scored[0]['vector']['cascade']));
+ok('population: an individual being computed is marked leased, not pending', (function () use ($coP) {
+    $coP->nextJob('q', 70);
+    $p = $coP->population(71);
+    return array_sum(array_map(fn($r) => $r['status'] === 'leased' ? 1 : 0, $p['individuals'])) >= 1;
+})());
+$stP = $coP->status();
+ok('status: changed is when the DATA changed, servedAt is when the request was served',
+    isset($stP['changed'], $stP['servedAt']) && $stP['changed'] <= $stP['servedAt'] && $stP['changed'] >= 1);
+ok('status: the history is only sent on request (full=1)', !isset($stP['history']) && isset($coP->status(true)['history']));
+$coF = new Coordinator(new FileStore(tmpdir()), testCfg());
+for ($i = 0; $i < 50; $i++) {                                   /* drive one whole generation (budget 8) */
+    $fj = $coF->nextJob('f', 900 + $i);
+    if ($fj['job'] === null) { break; }
+    if (!($coF->submit('f', $fj['job']['jobId'], ['perSeed' => synthResult($fj['job'])['perSeed']], 900 + $i)['accepted'] ?? false)) { break; }
+}
+$stF = $coF->status(); $stFF = $coF->status(true);
+ok('status: the bestEver genes are only sent on request',
+    $stF['bestEver'] !== null && !isset($stF['bestEver']['genes']) && isset($stFF['bestEver']['genes']));
+
 echo "\n--- lab3d server protocol: $pass PASS / $fail FAIL ---\n";
 exit($fail === 0 ? 0 : 1);

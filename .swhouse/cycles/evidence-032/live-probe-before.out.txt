@@ -1,0 +1,6 @@
+origin: https://astropeg.page.gd   page title: "Corsa condivisa — astr"
+op=health: status 200, median 204 ms, min 105 ms, 47 B
+  health: {"version":1,"php":"8.4.28"}
+op=state: status 200, median 191 ms, min 167 ms, 8361 B
+  state: gen=22 evaluations=337/20000 stopped=null oracle=337 contributors=1 history=22 best=0.9975099010514773
+op=population: status 404, median 78 ms, min 68 ms, 33 B

@@ -21,6 +21,8 @@
   a.cta { display: inline-block; margin: .25rem 0 1rem; background: #238636; color: #fff; text-decoration: none;
           font-weight: 600; padding: .65rem 1.1rem; border-radius: 8px; }
   a.cta:hover { background: #2ea043; }
+  a.cta2 { background: #21262d; }
+  a.cta2:hover { background: #30363d; }
 </style>
 </head>
 <body>
@@ -28,27 +30,31 @@
   <h1>astr</h1>
   <p class="sub">Ricerca evolutiva: da un sistema di particelle emerge da solo il ciclo <strong>Fuoco &rarr; Terra &rarr; Aria &rarr; Acqua</strong>.</p>
 
-  <p><a class="cta" href="lab3d.html">Apri il laboratorio &rarr;</a>
-     <a class="cta" href="lab3d.html#contribuisci">Partecipa alla corsa condivisa &rarr;</a></p>
+  <p><a class="cta" href="./">Apri la corsa condivisa &rarr;</a>
+     <a class="cta cta2" href="lab3d.html#locale">Laboratorio locale (non contribuisce) &rarr;</a></p>
 
   <div class="card">
     <p><strong>Come funziona.</strong> Un algoritmo genetico cerca i parametri delle forze fra le particelle. La bonta' di un
     individuo viene misurata da un riconoscitore <em>congelato</em> (mai dai geni): premia avere tutte e quattro le fasi,
     chiudere giri completi nell'ordine giusto, con regolarita'.</p>
     <ul>
-      <li><strong>La fisica gira sempre nel tuo browser</strong> (nessuna installazione, nessun dato personale):
-      apri il laboratorio e le simulazioni partono da sole, una alla volta.</li>
-      <li><strong>Server condiviso attivo:</strong> chi apre il laboratorio in modalita' contributore calcola le prove
-      della ricerca comune e le consegna; i risultati di tutti i browser si accumulano in un'unica corsa
-      (<a href="corsa.html">stato della corsa</a>).</li>
+      <li><strong>La fisica gira sempre nel tuo browser</strong> (nessuna installazione, nessun dato personale).</li>
+      <li><strong>La pagina iniziale della corsa condivisa parte da sola:</strong> appena la apri, il tuo browser chiede al
+      server una prova da calcolare e la consegna; i risultati di tutti i browser si accumulano in un'unica corsa
+      (<a href="corsa.html">stato della corsa</a>, <a href="popolazione.html">popolazione</a>).</li>
+      <li><strong>Il calcolo usa la CPU e la batteria del tuo dispositivo.</strong> Puoi fermarlo con un clic: il pulsante
+      «Ferma» e' sempre visibile. Se il browser dichiara il risparmio dati, la corsa <em>non</em> parte da sola.</li>
       <li><strong>Il risultato migliore viene riconfermato</strong> su semi mai visti prima di essere dichiarato.</li>
+      <li><strong>Chi non vuole contribuire</strong> apra il <a href="lab3d.html#locale">laboratorio locale</a>: identico,
+      ma lavora solo per te.</li>
     </ul>
   </div>
 
   <h2>Cosa puoi fare ora</h2>
-  <p><a href="lab3d.html">Apri il laboratorio (lab3d)</a>: nel tuo browser parte un algoritmo genetico che cerca i
-  parametri delle forze fra le particelle, e vedi le simulazioni una alla volta, in diretta. Non serve installare
-  nulla e non viene inviato alcun dato.</p>
+  <p><a href="./">Corsa condivisa</a>: il tuo browser calcola una prova della ricerca comune e la consegna. Lo stato
+  aggiornato e' in <a href="corsa.html">corsa</a>, la popolazione del GA in <a href="popolazione.html">popolazione</a>.</p>
+  <p><a href="lab3d.html#locale">Laboratorio locale</a>: come sopra, ma la ricerca resta nel tuo browser e non viene
+  inviato nulla. Non serve installare nulla.</p>
   <p class="muted">Il codice, la documentazione e le decisioni sono nel repository del progetto.</p>
 
   <p class="muted">&copy; 2026 &middot; progetto <code>astr</code></p>

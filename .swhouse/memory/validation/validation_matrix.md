@@ -562,3 +562,40 @@ Default N is now **1000**.
 tokens and **canary jobs** are not built; the host data-dir writability is **PENDING_HUMAN**.
 
 `last_updated` 2026-12-08 · updated_by LIBRARIAN (Step 10, cycle 031).
+
+## Cycle 032 outcome — the home IS the shared run, the population is visible, and the page fits a phone (D-032-HOME)
+
+**ACCEPTED WITH DECLARED RESIDUAL.** On the Owner's five requests, in one cycle: the **home of the site is
+the shared run and starts by itself** (the client is published **twice, identical**, as `/` and
+`/lab3d.html`; the presentation page became `/come-funziona.html`; `#locale` and `file://` remain the local
+laboratory, never both modes together); a new read-only **`op=population`** and the **`/popolazione.html`**
+page (honest empty state, honest error state, labels P-019-VIEW, values compared **value by value**);
+**responsive + touch** (760 px media query, `#stage` at a **defined** height, 44 px targets, 16 px text,
+Pointer Events: one finger rotates, two pinch); a **slim protocol** (`job`/`submit` answer with the **5
+fields** the client reads; the delivery carries **only `jobId` + `perSeed`**; the history is asked for
+explicitly with `op=state&full=1`); and **server performance** (one replay per submit instead of two, reads
+that do not write, atomic document replacement, a **data directory outside the served tree**).
+A **real defect** was found during the cycle: the run's state file was **downloadable from the live site**
+(measured: `200`, **525.817 B**).
+
+| Target | Cycle-032 evidence | Status |
+|---|---|---|
+| **L3-14** (new: home = shared run, population page, phone, slim wire) | `deploy/check.mjs` **54/0**; `protocol.php` **45/0**; `e2e.mjs` **15/0**; `browser-home.mjs` **30/0** (Firefox on `dist/` at **360x640**: first `op=job` **4,06 s** with 0 clicks, **0 duplicate jobs** and deliveries that **continue** after 3 stop/start, no horizontal scroll, scene 352/640, 44 px, 16 px, rotate + pinch, AC-03 compared value by value); `population-empty.mjs` **11/0** (empty **and** error state: 2 requests, 0 responses, grid emptied) | VERIFIED (logic + integration + real browser) |
+| **L3-13** (shared server, extended) | `ab-cost-before/after.json` (**controlled A/B**, same probe/machine, data dir outside the AV-scanned temp): `submit` at gen 20 **128,76 -> 62,98 ms**, answers **4.578 -> 119 B**, network ratio **11,2x -> 1,1x**; `payload-variance.php`: the answer does not grow with the generations (max difference 135 B < 418 B spread inside one generation) | **AC-11 NOT MET**: time ratio gen20/gen0 **8,9x** (`job`) / **8,6x** (`submit`) against the <=1,5x target. **Cause measured**: the deterministic replay, **~2,9 ms per generation** (about 3 s per request at the run's budget). **Proposed, not done**: a derived checkpoint invalidated by the oracle prefix |
+| L3-9 / L3-12 (deploy) | `check.mjs` **54/0**: identical home copies, new pages in the manifest, `op=population` present, deny guard + stable lock + atomic replace, no data file published | extended |
+| L3-1..L3-8, L3-10, L3-11 (non-regression) | core 67/0, exact 37/0, worker 9/0, pool 40/0, stream 34/0, live-view 19/0; `verify-page` `--dom` 8/0, `--ga` 7/0, `--live` 8/0, `--times` 3/0, `--stream` 10/0; server conformance 12/0 | no regression |
+| **AC-3207** (the run's registry is not readable over HTTP) | local: `data-exposure.mjs` **4/0** (`GET /api/data/state.json` -> **404**, data dir outside the served tree) | **live check pending** (closure) |
+| AC-17 (main thread) | before 963 ms/s accounted / 11,7 fps / `countLit` 10,9 ms/s; after **574 ms/s / 48,4 fps / 1,4 ms/s** | **PARTIAL, NOT ATTRIBUTED**: the per-substep cost also changed (6,827 -> 2,395 ms/call) while the physics was not touched; needs a back-to-back re-measure |
+
+**What the visitor can do today:** open `https://astropeg.page.gd/` and the shared run **starts by itself**
+(the panel shows a **Fermi** button; if the browser reports save-data it does **not** start); watch the
+population at `/popolazione.html`, the run's state at `/corsa.html`, the explanation at `/come-funziona.html`,
+or work privately at `/lab3d.html#locale`.
+**Declared gaps (not hidden):** the per-request server cost still grows with the generations (AC-11, cause
+measured); the N=1000 scene still saturates the main thread (97% of the accounted time in phase A);
+in-process contributors are still "trusted" (invited tokens, canary jobs and independent verification before
+selection are **not** built); the auto-start **without an explicit consent** is an Owner-accepted grey zone
+(mitigated by the notice, the stop button, the save-data pause and `#locale`); NRC-H-015 (a real phone) is
+**OPEN**.
+
+`last_updated` 2026-12-08 · updated_by LIBRARIAN (Step 10, cycle 032).

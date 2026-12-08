@@ -1,0 +1,8 @@
+PASS  op=job answers (the store created its data directory)
+INFO  state.json created inside the served tree: true  (dist\api\data)
+INFO  GET /api/data/state.json -> 200 application/json 800 B
+FAIL  the shared-run state is NOT readable by an anonymous HTTP GET (status=200, bytes=800)
+INFO  GET /api/data/run.cache -> 404 551 B
+PASS  no exposure through /api/data/run.cache
+INFO  GET /api/data/ -> 404 542 B
+PASS  no exposure through /api/data/

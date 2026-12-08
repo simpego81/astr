@@ -56,13 +56,18 @@ try {
   if (!up) { throw new Error('server did not start'); }
 
   let accepted = 0; let rejected = 0; let real = 0;
+  let jobStateKeys = null; let subStateKeys = null; let jobRespBytes = 0;
   for (let i = 0; i < 16; i++) {
     const r = await get('job');
     if (!r.job) { if (r.stopped) { break; } await wait(30); continue; }
     const job = r.job;
+    if (!jobStateKeys) { jobStateKeys = Object.keys(r.state).sort(); jobRespBytes = JSON.stringify(r).length; }
     const result = L3.Fitness.evaluate(job.genes, job.cfg);   /* REAL physics, the same engine as the page */
     real++;
-    const sr = await post('submit', { jobId: job.jobId, result });
+    /* Cycle 032: exactly the shape the page sends — the per-seed projection only. The aggregate is
+     * recomputed by the server, so sending it (cycle 031) was wasted traffic. */
+    const sr = await post('submit', { jobId: job.jobId, perSeed: result.perSeed });
+    if (!subStateKeys && sr.json.state) { subStateKeys = Object.keys(sr.json.state).sort(); }
     if (sr.json.ok && sr.json.accepted) { accepted++; }
     else { rejected++; console.log('  rejected: ' + JSON.stringify(sr.json).slice(0, 200)); }
     if (sr.json.state && sr.json.state.stopped) { break; }
@@ -73,6 +78,25 @@ try {
   ok('the delivered results advanced the shared run', st.evaluations > 0, 'ev=' + st.evaluations + ' gen=' + st.gen);
   ok('the run is coherent (best score in [0,1])', st.gen >= 0 && (st.best === null || (st.best.score >= 0 && st.best.score <= 1)));
   ok('the run reaches its budget stop', st.stopped === 'budget', 'stopped=' + st.stopped);
+  ok('a job answer carries the 5-field state, not the history',
+    jobStateKeys !== null && JSON.stringify(jobStateKeys) === JSON.stringify(['best', 'budget', 'contributors', 'evaluations', 'gen']),
+    JSON.stringify(jobStateKeys));
+  ok('a submit answer carries the 5-field state too', subStateKeys !== null &&
+    JSON.stringify(subStateKeys) === JSON.stringify(['best', 'budget', 'contributors', 'evaluations', 'gen']), JSON.stringify(subStateKeys));
+  ok('the whole job answer stays small (no history: < 900 B)', jobRespBytes > 0 && jobRespBytes < 900, jobRespBytes + ' B');
+  const full = (await get('state&full=1')).data;
+  ok('the dashboard can still ask for the history explicitly', Array.isArray(full.history) && !Array.isArray(st.history));
+  const pop = (await get('population')).data;
+  ok('op=population answers with the individuals of the current generation',
+    pop && Array.isArray(pop.individuals) && pop.individuals.length === pop.popSize && pop.individuals.length > 0,
+    pop ? 'rows=' + pop.individuals.length + ' popSize=' + pop.popSize : 'missing');
+  ok('op=population carries the gene intervals (the page scales its bars from them)',
+    pop && Array.isArray(pop.geneSpec) && pop.geneSpec.length > 0 && 'min' in pop.geneSpec[0]);
+  ok('op=population never carries the history',
+    pop && pop.history === undefined && pop.individuals.every((r) => r.perSeed === undefined));
+  ok('the population is marked by the real state of each individual',
+    pop && pop.individuals.every((r) => ['scored', 'leased', 'pending'].includes(r.status)) &&
+      pop.individuals.some((r) => r.status === 'scored'));
   const exp = (await get('export')).data;
   const oracleN = exp && exp.oracle ? Object.keys(exp.oracle).length : 0;
   ok('the registro exports a non-empty oracle', oracleN > 0, 'oracle=' + oracleN);

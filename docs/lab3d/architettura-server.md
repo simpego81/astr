@@ -65,6 +65,20 @@ di una fase esegue `advance()` nella stessa transazione**. I risultati si riordi
 di arrivo (P-024-TRANSPORT): l'ordine di completamento non cambia il risultato. I lease scaduti sono rimessi in coda alla
 `lease` successiva. La corsa puo' fermarsi giorni e riprendere: lo stato e' nel database.
 
+> **Aggiornamento ciclo 032 (implementato).** La macchina a stati non cambia; cambia **quanto costa** usarla:
+> 1. `advance()` e' una funzione a se': `submit()` fa **un solo** `replay()` e poi **continua** da dove si era fermato,
+>    invece di rigiocare la corsa da generazione 0 **due volte** come nel ciclo 031. L'equivalenza e' verificata da un
+>    test (`protocol.php` §13): a ogni consegna, "continuare" e "rigiocare da zero" danno lo stesso `gen`, `evaluations`,
+>    `best` e `bestEver`.
+> 2. Lo store **legge con lock condiviso e non scrive**: `status()`, `population()` ed `export()` non riscrivono piu' il
+>    documento (prima lo riscrivevano a ogni richiesta); `transact()` scrive **solo se lo stato e' cambiato**.
+> 3. Un documento **danneggiato non diventa una corsa vuota**: prima si usa la copia buona precedente (`.bak`), e se
+>    anche quella manca lo store **rifiuta** (`500` + `error_log`) invece di ripartire silenziosamente da zero.
+> 4. Resta **O(generazioni)** il solo `replay()`: e' deterministico e necessario (e' l'oracolo l'unica verita'), ma e'
+>    il costo che cresce. Misurato: ~2,5-3 ms per generazione. **Ottimizzazione proposta e non ancora fatta:** un
+>    *checkpoint derivato* (usa-e-getta, invalidato dal prefisso dell'oracolo, con rigioco completo di confronto
+>    periodico). Nessuna cache e' stata introdotta senza la prova di equivalenza.
+
 ## 5. Riproducibilita' e profilo matematico
 
 1. **Riproducibilita' del registro:** dal registro (database, o un suo export) si rigioca l'intera storia del GA. Le
@@ -98,6 +112,7 @@ Il server **non puo' ricalcolare** un job; l'Owner ha escluso un arbitro esterno
 | **Job canarino** (risposta nota, calcolata dall'Owner, **nel database e NON nel repository**) | un client difettoso o un bug del porting | non ferma un avversario determinato con un token valido |
 | **Conferma locale del campione** su semi tenuti da parte (ciclo 018) | il risultato finale: nessun individuo e' dichiarato migliore senza questa | richiede l'Owner |
 | Nessun incentivo a barare (niente classifica, niente premio), nessun dato personale | - | - |
+| **Il registro non e' leggibile via HTTP** (ciclo 032, AC-3207): la cartella dati sta **fuori dall'albero servito** quando l'host lo permette, con una **guardia di diniego** dentro come rete di sicurezza | chiunque poteva scaricare l'intero oracolo: **misurato sul sito reale**, `GET /api/data/state.json` rispondeva `200` con **525.817 byte** (genomi e punteggi di tutti i contributori) | la guardia dipende dall'host: se Apache non la rispetta *e* la cartella dati resta sotto la radice, il file e' di nuovo leggibile — la prova live in chiusura e' parte del criterio |
 
 **Limite dichiarato, importante:** con questo modello un membro del gruppo con token valido *potrebbe* inquinare la
 **selezione** (elite, archivio) prima che il campione sia confermato. E' accettato consapevolmente perche' i contributori
@@ -145,6 +160,33 @@ migrazioni a runtime (F6); FTPS; azioni pinnate a SHA; `permissions: {}`; nessun
 > tappa, condizioni C-3101..C-3104): token su invito, **job canarino** nel DB, backend MySQL, export/import
 > simmetrico con `importRun` JS. Verifica locale: protocollo 23/0, end-to-end motore-reale↔PHP 7/0, browser
 > reale 9/0 (`evidence-031/`); target **L3-13**.
+>
+> **Aggiornamento (ciclo 032) - interfaccia e protocollo.** Su richiesta dell'Owner, in un ciclo unico:
+> la **pagina iniziale del sito e' la corsa condivisa** che **parte da sola** (il client e' pubblicato
+> identico come `/` e `/lab3d.html`; la presentazione e' diventata `come-funziona.html`; `#locale` e
+> `file://` restano il laboratorio locale, e **mai** le due modalita' insieme); nuova operazione
+> **`op=population`** di sola lettura con i soli campi che una visualizzazione usa (`geneSpec` derivato da
+> `Genome::GENES` + per individuo genes/score/vector/status, **niente storia**) e nuova pagina
+> **`/popolazione.html`** (responsive, stato vuoto e stato di errore dichiarati); **interfaccia responsive**
+> (media query a 760 px con pannello impilato, `dvh`, aree toccabili da 44 px, testo 16 px) e **gesti
+> touch** con Pointer Events (un dito ruota, due pizzicano); **protocollo magro**: `job`/`submit`
+> rispondono con i **5 campi** che il client legge e la richiesta di consegna contiene **solo `jobId` +
+> `perSeed`** (la vecchia forma e' ancora accettata per le schede aperte prima del deploy), mentre la
+> **storia** si chiede esplicitamente con `op=state&full=1` per la dashboard. Effetto **misurato** con una
+> prova A/B controllata (`evidence-032/ab-cost-before.json` / `ab-cost-after.json`: stessa sonda, stessa
+> macchina, stesso `popSize`, cartella dati fuori dalla directory temporanea — che su questa macchina e'
+> scandita dall'antivirus e sporcava le misure): a gen 20 la risposta di `job` scende da **5449 a 1126 B** e
+> quella di `submit` da **4578 a 119 B**; il costo per richiesta di `submit` a gen 20 passa da **128,76 a
+> 62,98 ms** (−51%) e non e' piu' il **doppio** di `job` (era 1,87×, ora 1,01×); il rapporto gen 20/gen 0
+> scende da **27,3× a 8,6×** (`submit`) e da **20,8× a 8,9×** (`job`), mentre il **carico sulla rete** e'
+> piatto (rapporto **1,1×** contro 4,1×/11,2×). **Resta O(generazioni)** il solo replay deterministico
+> (~2,9 ms per generazione, misurato): l'obiettivo 1,5× **non e' raggiunto** ed e' dichiarato come residuo,
+> con l'ottimizzazione proposta (checkpoint derivato) e non ancora fatta. Difetto trovato **durante** il
+> ciclo e corretto: l'oracolo era **scaricabile** dal sito (vedi §6). Verifica: protocollo **45/0**,
+> end-to-end **15/0**, conformita' PHP **12/0**, cancello di deploy **54/0**, browser reale **29/0** (home che
+> parte da sola, 0 job duplicati, consegne che continuano dopo i riavvii, gesti touch, 360×640, stato vuoto
+> della popolazione 7/0) in `evidence-032/browser-home-after.*` e `population-empty-after.*`; target
+> **L3-14** (nuovo), **L3-13** esteso.
 
 Successivamente, **fuori da questo piano**: il video Fuoco-Terra-Aria-Acqua e poi quello dello Zodiaco, generati dal
 registro (per ogni risultato si conservano genoma, seme, configurazione e hash dei moduli, quindi il rendering e'
@@ -152,6 +194,16 @@ riproducibile).
 
 ## 10. Zone grigie e rischi aperti (dichiarati)
 
+- **Avvio automatico senza consenso esplicito (ciclo 032, richiesta dell'Owner "parte da sola").** La pagina
+  iniziale fa lavorare la CPU del visitatore senza che questi abbia cliccato. Mitigato: avviso visibile e pulsante di
+  arresto sempre presente, il contributo **non** parte se il browser dichiara il risparmio dati
+  (`navigator.connection.saveData`), il lavoro si sospende quando la scheda non e' visibile (rAF fermo), e chi non
+  vuole contribuire ha `#locale`. Resta una zona grigia **accettata dall'Owner**, non una svista.
+- **Amplificazione pubblica:** `op=export` e `op=state&full=1` sono leggermente piu' costosi con il passare delle
+  generazioni e sono raggiungibili da chiunque. Il tetto di richieste dell'host e' la sola difesa oggi presente; una
+  quota o un rate limit e' una condizione dichiarata per la prossima apertura al pubblico.
+- **Costo per richiesta ancora O(generazioni)** (replay deterministico): vedi §4, con l'ottimizzazione proposta
+  (checkpoint derivato) e la misura che la sostiene.
 - **Termini di servizio:** InfinityFree vieta "API hosting" e l'uso come "application server" **[fonti]**. Qui il sito
   serve la propria pagina e fa solo coordinamento leggero (millisecondi) e non aggira il controllo di sicurezza. Resta
   una zona grigia: da accettare consapevolmente; l'app portabile e l'export la rendono non distruttiva.

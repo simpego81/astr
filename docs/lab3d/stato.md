@@ -340,3 +340,47 @@ Da te (quando vuoi):
 3. Promemoria: tutto è ancora "di fiducia" tra pochi partecipanti noti. Aprire al pubblico richiederebbe un
    arbitro indipendente: resta scritto qui per non dimenticarlo.
 
+## Ciclo 032 (8 dicembre 2026): la pagina iniziale e' la corsa, la popolazione si vede, e sta in tasca
+
+Fatto (le cinque cose che avevi chiesto, in un solo ciclo):
+1. **La pagina iniziale del sito e' la corsa condivisa**, e **parte da sola**: apri `https://astropeg.page.gd/` e
+   il tuo browser chiede subito al server una prova da calcolare, senza hash e senza clic. Le due pagine sono la
+   stessa cosa: `/` e `/lab3d.html` sono **lo stesso file**, pubblicato identico (il cancello di deploy lo
+   verifica byte per byte). La vecchia pagina di presentazione non e' sparita: e' diventata
+   `/come-funziona.html`. Chi **non** vuole contribuire apra `/lab3d.html#locale`: identico, ma lavora solo per
+   lui (e con il doppio clic sul file, senza server, resta il laboratorio locale di sempre).
+2. **La popolazione si vede**: nuova pagina `/popolazione.html` (alimentata da una nuova operazione del server,
+   `op=population`) con, per ogni individuo, punteggio, componenti del vettore e geni; dice a che generazione
+   siamo e **quando i dati sono cambiati** davvero. Se non c'e' ancora nulla di valutato **lo dice**, e se il
+   server non risponde **svuota la tabella** invece di mostrare numeri vecchi come se fossero attuali.
+3. **Sta in tasca**: a 360 px la scena e il pannello si impilano, non c'e' scorrimento orizzontale, i pulsanti
+   sono grandi abbastanza per un dito e i campi non fanno zoomare iOS; la scena si ruota con **un dito** e si
+   zooma **pizzicando**. Prima i gesti c'erano solo col mouse (e nella pagina contributore non c'erano affatto).
+4. **Sulla rete passa solo il necessario**: le risposte del server portavano l'intera storia della corsa a ogni
+   richiesta (5.485 byte a generazione 20, e cresceva); ora portano i **cinque** valori che la pagina usa
+   (1.162 byte, e **non cresce piu'**), la consegna manda **solo i risultati per seme** (130 byte di risposta,
+   non piu' 4.454), e la storia completa si chiede solo quando serve davvero (dashboard `/corsa.html`).
+5. **Prestazioni**: il server non rigioca piu' la corsa due volte per ogni consegna, non riscrive il file quando
+   non cambia nulla (e quando scrive lo fa sostituendo il documento in modo atomico); il costo per richiesta a
+   generazione 20 e' sceso da **269 a 98 ms** (richiesta di lavoro) e da **466 a 97 ms** (consegna) — misurato.
+   Sul browser: dopo tre clic di stop/avvio non si accumulano piu' catene di lavoro (**0 lavori duplicati**,
+   contro 42 su 58 prima), la lettura dei pixel e' passata da ogni 2 s a ogni 10 s e il pool di calcolo si
+   costruisce una unita' alla volta (prima la prima richiesta partiva dopo quasi 8 secondi).
+
+Trovato e corretto **durante** il ciclo (difetto reale, non teorico): il file di stato della corsa era
+**scaricabile da chiunque** — misurato sul sito vero, `https://astropeg.page.gd/api/data/state.json` rispondeva
+`200` con **525.817 byte** (genomi e punteggi di tutti). Ora la cartella dei dati sta **fuori dall'albero
+servito** e, come rete di sicurezza, contiene una regola di diniego.
+
+Cosa resta aperto, dichiarato:
+- Il costo per richiesta **cresce ancora** con le generazioni (la corsa va ricostruita dall'oracolo: ~2,5-3 ms
+  per generazione). L'ottimizzazione proposta — un punto di ripresa derivato e usa-e-getta, con rigioco
+  completo di controllo periodico — **non** e' stata implementata in questo ciclo: la misura e il criterio sono
+  scritti qui e nel documento di architettura, non aggirati.
+- La scena a **N=1000 resta pesante** sul thread principale (misurato: 942 ms su 1000 ms a 1x): e' la vista, non
+  il calcolo, e la pagina contributore non ne dipende — ma la scena non tiene il tempo reale. Ridurre la
+  fedelta' **della vista** (non del calcolo) e' una decisione dell'Owner.
+- Il contributo **parte da solo** (come richiesto): avviso e pulsante di arresto sono sempre visibili, e se il
+  browser dichiara il risparmio dati la corsa **non** parte senza un clic.
+- Restano fuori: partecipazione a invito, prova sentinella, verifica indipendente prima della selezione.
+

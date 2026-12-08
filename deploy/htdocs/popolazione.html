@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popolazione — astr</title>
+<meta name="description" content="La popolazione del GA della corsa condivisa: individui, punteggio misurato, componenti del vettore di bontà.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0d1117; color: #e6edf3; font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+  h1 { font-size: 1.8rem; margin: 0 0 .25rem; }
+  .sub { color: #9da7b3; margin: 0 0 1rem; }
+  .muted { color: #8b949e; font-size: .9rem; }
+  a { color: #58a6ff; }
+  a.cta { display: inline-block; margin: .25rem 0 1rem; background: #238636; color: #fff; text-decoration: none;
+          font-weight: 600; padding: .65rem 1.1rem; border-radius: 8px; }
+  a.cta:hover { background: #2ea043; }
+  button { background: #21262d; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px;
+           padding: .5rem .9rem; font: inherit; cursor: pointer; }
+  button:hover { background: #30363d; }
+  .head { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; align-items: baseline; margin: .5rem 0 1rem; }
+  .head b { font-variant-numeric: tabular-nums; }
+  .note { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: .8rem 1rem; margin: 1rem 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .8rem; }
+  .ind { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: .7rem .85rem; min-width: 0; }
+  .ind.pending { opacity: .62; }
+  .ind.leased { border-color: #5c4a1c; }
+  .ind h2 { font-size: .95rem; margin: 0 0 .3rem; display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+  .score { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .tag { font-size: .72rem; font-weight: 400; border: 1px solid #30363d; border-radius: 999px; padding: .05rem .5rem; color: #9da7b3; }
+  .tag.scored { color: #8fd4a0; border-color: #2e5c3a; }
+  .tag.leased { color: #d9b96a; border-color: #5c4a1c; }
+  .vec { display: grid; grid-template-columns: 7.5rem 1fr 3.2rem; gap: .15rem .4rem; align-items: center; font-size: .82rem; color: #9da7b3; }
+  .vec .v { height: 7px; background: #0b0f14; border: 1px solid #30363d; border-radius: 5px; overflow: hidden; }
+  .vec .v i { display: block; height: 100%; width: 0; background: #2ea043; }
+  .vec .n { text-align: right; font-variant-numeric: tabular-nums; color: #e6edf3; }
+  details.genes { margin-top: .5rem; }
+  details.genes summary { cursor: pointer; color: #9da7b3; font-size: .82rem; }
+  .g { display: grid; grid-template-columns: 6.5rem 1fr 3.2rem; gap: .1rem .4rem; align-items: center; font-size: .76rem; color: #9da7b3; }
+  .g .v { height: 5px; background: #0b0f14; border: 1px solid #21262d; border-radius: 4px; overflow: hidden; }
+  .g .v i { display: block; height: 100%; width: 0; background: #58a6ff; }
+  .g .n { text-align: right; font-variant-numeric: tabular-nums; }
+  #err { color: #ff8f8f; }
+  @media (max-width: 480px) { .vec, .g { grid-template-columns: 6rem 1fr 3rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Popolazione</h1>
+  <p class="sub">La generazione che la corsa condivisa sta valutando adesso: geni, punteggio misurato e componenti del vettore.</p>
+  <p id="err" class="muted"></p>
+
+  <div class="head">
+    <span>Generazione <b id="gen">—</b></span>
+    <span>Valutazioni <b id="ev">—</b></span>
+    <span>Livello <b id="lvl">—</b></span>
+    <span>Individui <b id="tot">—</b></span>
+    <span id="when" class="muted">—</span>
+    <button id="refresh">Aggiorna</button>
+  </div>
+
+  <div class="note">
+    <strong>Come si legge.</strong> Il punteggio è la <em>misura consegnata dai browser</em> e ricontrollata dal server
+    (che ricalcola l'aggregato ma non può rifare la fisica): non è un'opinione del server. «Valutata» = il punteggio di
+    screening è arrivato; «in calcolo» = un browser ha preso l'individuo in carico; «in attesa» = nessuno l'ha ancora
+    valutato. Un individuo senza punteggio non è un individuo cattivo: è un individuo non ancora misurato.
+  </div>
+
+  <div id="grid" class="grid"></div>
+
+  <p class="muted">Fonte: <code>api/api.php?op=population</code> &middot; <a href="corsa.html">stato della corsa</a> &middot;
+  <a href="come-funziona.html">come funziona</a></p>
+</main>
+<script src="popolazione.js"></script>
+</body>
+</html>

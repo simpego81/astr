@@ -1,0 +1,45 @@
+{
+ "tag": "after",
+ "view": {
+  "cards": 16,
+  "scored": 0,
+  "pending": 16,
+  "scores": [
+   "—",
+   "—",
+   "—",
+   "—",
+   "—",
+   "—",
+   "—",
+   "—",
+   "—",
+   "—",
+   "—",
+   "—",
+   "—",
+   "—",
+   "—",
+   "—"
+  ],
+  "message": "Nessun individuo ancora valutato in questa generazione: la griglia mostra gli individui in attesa, senza punteggi.",
+  "gen": "0",
+  "when": "dati cambiati alle 12:44:59 PM"
+ },
+ "apiIndividuals": 16,
+ "lines": [
+  "INFO  fresh run: gen=0 cards=16 pending=16 scored=0 api individuals=16",
+  "PASS  the page renders one card per individual of the current generation (16)",
+  "PASS  every individual is labelled \"in attesa\" (16/16)",
+  "PASS  the page says nothing has been scored yet",
+  "PASS  no score is invented: every card shows the em dash ([\"—\",\"—\",\"—\",\"—\"])",
+  "PASS  the empty message carries no number that could be read as a measurement",
+  "PASS  the freshness line is present (\"dati cambiati alle 12:44:59 PM\")",
+  "PASS  no page error (none)",
+  "INFO  server killed: requests=2 responses=0 cards left=0 message=\"Server non raggiungibile (NetworkError when attempting to fetch resource.) — ultimo aggiornamento riuscito alle 12:44:59 PM.\"",
+  "PASS  AC-06 the refresh really asked the server (2 requests, 0 responses)",
+  "PASS  AC-06 server unreachable: the grid is EMPTIED instead of showing a stale reading (0 cards left)",
+  "PASS  AC-06 the page states the failure plainly",
+  "PASS  AC-06 the page says WHEN the last successful update was"
+ ]
+}

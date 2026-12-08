@@ -1,0 +1,67 @@
+{
+    "php": "8.3.37",
+    "tag": "before",
+    "wire": "full",
+    "rows": [
+        {
+            "gen": 0,
+            "jobMs": 3.3029,
+            "submitMs": 4.7241,
+            "reqN": 14,
+            "jobRespBytes": 1333,
+            "submitRespBytes": 410,
+            "submitReqBytes": 897,
+            "stateBytes": 12312
+        },
+        {
+            "gen": 1,
+            "jobMs": 5.2274,
+            "submitMs": 7.9917,
+            "reqN": 14,
+            "jobRespBytes": 2098,
+            "submitRespBytes": 1421,
+            "submitReqBytes": 876,
+            "stateBytes": 28229
+        },
+        {
+            "gen": 2,
+            "jobMs": 7.5285,
+            "submitMs": 12.9735,
+            "reqN": 14,
+            "jobRespBytes": 2243,
+            "submitRespBytes": 1290,
+            "submitReqBytes": 875,
+            "stateBytes": 40281
+        },
+        {
+            "gen": 5,
+            "jobMs": 14.6566,
+            "submitMs": 25.1992,
+            "reqN": 14,
+            "jobRespBytes": 2904,
+            "submitRespBytes": 1873,
+            "submitReqBytes": 899,
+            "stateBytes": 75798
+        },
+        {
+            "gen": 10,
+            "jobMs": 27.4613,
+            "submitMs": 50.5131,
+            "reqN": 14,
+            "jobRespBytes": 3923,
+            "submitRespBytes": 3031,
+            "submitReqBytes": 981,
+            "stateBytes": 141827
+        },
+        {
+            "gen": 20,
+            "jobMs": 68.7784,
+            "submitMs": 128.7572,
+            "reqN": 14,
+            "jobRespBytes": 5449,
+            "submitRespBytes": 4578,
+            "submitReqBytes": 941,
+            "stateBytes": 269531
+        }
+    ]
+}

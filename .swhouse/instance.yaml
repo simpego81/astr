@@ -7,40 +7,72 @@ instance:
   operator: "owner"
   runtime: "opencode"
 
+# Assegnazione dei modelli per ruolo — ORDINE DELL'OWNER, 2026-12-08 (ciclo 032).
+#
+# L'Owner ha ordinato che TUTTI i ruoli girino sullo STESSO modello: `agw/DeepSeek-V4.1-Flash`.
+# Questa assegnazione SOSTITUISCE la precedente (una mappatura per ruolo, scelta su una prova a 5 domande:
+# vedi `.swhouse/cycles/evidence-032/model-probe.md`), che resta nella storia del ciclo e non e' piu' la
+# base dell'assegnazione.
+#
+# Conseguenza dichiarata (non nascosta): con un solo modello per tutti i ruoli **cade l'indipendenza di
+# famiglia** fra le coppie contrapposte (architetto/critico, costruttore/distruttore, costruttore/
+# verificatore). L'indipendenza che resta e' quella STRUTTURALE, che il framework richiede comunque:
+#   1. ruoli e formati distinti, ognuno con la propria domanda e il proprio output;
+#   2. ogni Step scrive la sua dichiarazione (subagent o inline) e le sue prove grezze;
+#   3. chi verifica non riusa l'output di chi costruisce: riesegue i comandi e confronta i numeri;
+#   4. l'arbitro decide su prove, e le divergenze si registrano invece di appianarle.
+# Poiche' in questa sessione l'esecuzione e' anche a sessione unica (deroga D-012-EXEC), la diversita'
+# cognitiva NON e' garantita dal modello: e' un limite misurato del processo, registrato nella memoria
+# delle decisioni (`.swhouse/memory/decisions/2026-12-08-modelli-unici-per-ruolo.md`).
+#
+# Ruolo per ruolo (motivo storico della scelta precedente, ora non piu' vincolante):
+#   COORDINATOR      — inquadra e scrive su `current.md`
+#   PRODUCT_OWNER    — valore e criteri di accettazione
+#   ARCHITECT        — la scelta strutturale del ciclo
+#   EXPLORER         — cornice alternativa sulla premessa
+#   CRITIC           — ricerca difetti con file e riga
+#   DESTROYER        — smentita e repliche
+#   BUILDER          — codice e test
+#   OPTIMIZER        — semplificazione e misure
+#   SCIENTIST        — verifica con numeri e limiti dichiarati
+#   LIBRARIAN        — memoria e checklist
+#   EVOLUTION_MASTER — giudizio sul processo
+#   ARBITER          — decisione finale su prove
+
 agents:
   - role: ARCHITECT
     provider: opencode
-    model: agw/claude-sonnet-5-5
+    model: agw/DeepSeek-V4.1-Flash
   - role: EXPLORER
     provider: opencode
-    model: agw/claude-sonnet-5-5
+    model: agw/DeepSeek-V4.1-Flash
   - role: CRITIC
     provider: opencode
-    model: agw/claude-sonnet-5-5
+    model: agw/DeepSeek-V4.1-Flash
   - role: DESTROYER
     provider: opencode
-    model: agw/claude-sonnet-5-5
+    model: agw/DeepSeek-V4.1-Flash
   - role: BUILDER
     provider: opencode
-    model: agw/claude-sonnet-5-5
+    model: agw/DeepSeek-V4.1-Flash
   - role: OPTIMIZER
     provider: opencode
-    model: agw/claude-sonnet-5-5
+    model: agw/DeepSeek-V4.1-Flash
   - role: LIBRARIAN
     provider: opencode
-    model: agw/claude-sonnet-5-5
+    model: agw/DeepSeek-V4.1-Flash
   - role: SCIENTIST
     provider: opencode
-    model: agw/claude-sonnet-5-5
+    model: agw/DeepSeek-V4.1-Flash
   - role: PRODUCT_OWNER
     provider: opencode
-    model: agw/claude-sonnet-5-5
+    model: agw/DeepSeek-V4.1-Flash
   - role: COORDINATOR
     provider: opencode
-    model: agw/claude-sonnet-5-5
+    model: agw/DeepSeek-V4.1-Flash
   - role: EVOLUTION_MASTER
     provider: opencode
-    model: agw/claude-sonnet-5-5
+    model: agw/DeepSeek-V4.1-Flash
   - role: ARBITER
     provider: opencode
-    model: agw/claude-sonnet-5-5
+    model: agw/DeepSeek-V4.1-Flash

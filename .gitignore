@@ -21,3 +21,6 @@ lab3d/server/tests/golden.json
 
 # shared-run runtime state (cycle 031): the data directory lives on the host, never in the repo
 lab3d/server/api/data/
+# cycle 032: the data directory moved OUTSIDE the served tree (it is created next to the site root, which
+# in local runs is the repository root) — .htaccess + index.html + state.json live there
+.lab3d-data/
