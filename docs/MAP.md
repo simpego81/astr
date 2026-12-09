@@ -130,18 +130,22 @@ listed here so a reader has one index.
 | `.swhouse/memory/decisions/2026-12-03-cycle-019-live-view-plan.md` | decisions | ADR (cycle 019): the plan for the "Diretta" live view — generation event + pure policy (`live-view.js`) + state machine in `app.js`; honest label (view ≠ evaluation); all Critic findings closed as DEC-1…DEC-10; feasibility verified by execution (probe 7/7) | 2026-12-03 |
 | `.swhouse/memory/decisions/2026-12-03-cycle-020-live-view-implemented.md` | decisions | ADR (cycle 020): the plan implemented with no structural deviation — what now exists in the code, the measured matrix (live-view 19/0, --live 8/8, --dom 6/6, non-regressions identical), E-2001 dump defect, conditions C-2001…C-2003 | 2026-12-03 |
 | `.swhouse/memory/patterns/2026-12-03-cycle-019-view-is-not-the-evaluation.md` | patterns | The view is not the evaluation: dedicated persistent label for the fidelity divergence; deep-copy payloads kept across async boundaries; the reason next to the number when a value legitimately dips | 2026-12-03 |
-| `.swhouse/memory/validation/validation_matrix.md` | validation | Validation targets T1–T11 (PoC), S1–S4 (site), P1–P8 (particle lab), V0/V1/V2 (emergence) and **L3-1…L3-10 (Lab3D)** with per-cycle outcomes (… cycle 028) | 2026-12-07 |
+| `.swhouse/memory/validation/validation_matrix.md` | validation | Validation targets T1–T11 (PoC), S1–S4 (site), P1–P8 (particle lab), V0/V1/V2 (emergence) and **L3-1…L3-10 (Lab3D)** with per-cycle outcomes (… cycle 028). **Cycle 033: owners assigned (SCIENTIST updates + LIBRARIAN coherence, rule R-007), status `provisional-owner-assigned`** | 2026-12-09 |
 | `.swhouse/memory/validation/non_regression_checklist.md` | validation | NRC: Type-A A-001…A-032, Type-H H-001…H-014 (matured cycle by cycle) | 2026-12-08 |
-| `.swhouse/metrics/summary.yaml` | instance state | Cycle counts and memory-entry counts | 2026-12-08 |
+| `.swhouse/metrics/summary.yaml` | instance state | Cycle counts, memory-entry counts and (cycle 033) the retroactive `average_cycle_duration_days` baseline | 2026-12-09 |
 | `.swhouse/reputation/scores.yaml` | instance state | Operator reputation (empty until Step 11 votes exist) | 2026-11-29 |
 | `.swhouse/reputation/history/cycle-016.yaml` | instance state | Per-cycle reputation history for cycle 016 (no votes) | 2026-12-02 |
 | `.swhouse/reputation/history/cycle-017.yaml` | instance state | Per-cycle reputation history for cycle 017 (no votes) | 2026-12-02 |
+| `.swhouse/rules.md` | instance state (**cycle 033**) | **Binding instance rules R-001..R-011** (evidence / governance / memory hygiene / enforcement): no number without evidence, prove the channel can fail, memory is not evidence, derogations expire, process signal instead of self-votes, minimal metrics, honest matrix ownership, explicit supersession, memory language, `docs/MAP.md` inventory, `rules_touched` frontmatter enforcement. + state table "Deroghe attive e scadenze" (D-012-EXEC → cycle 034; D-032-MODEL → first two M/F cycles, cap 036). Modified ONLY via SA/rule-evolution cycle | 2026-12-09 |
+| `.swhouse/cycles/archive/cycle-033.md` | instance state | Cycle 033 record (Track SA / rule-evolution — first use of the SA track): the review becomes rules; decision see Step 12 | 2026-12-09 |
+| `.swhouse/memory/decisions/2026-12-09-cycle-033-instance-rules.md` | decisions | ADR **D-033-RULES**: 11 binding instance rules + declared normative precedence (Owner order > AGENTS.md > rules.md > framework) + derogation scheduling + honest matrix ownership + retroactive metrics baseline | 2026-12-09 |
+| `.swhouse/memory/knowledge/` | knowledge (directory pointer, rule R-010) | 6 entries: ephemeris methods, particle forces, lab3d cycle, cross-engine JS determinism, JS/PHP parity, **process review cycles 001–032 (cycle 033 baseline: numbers-with-evidence for the rules)** | 2026-12-09 |
 
 ## Framework (read-only for this instance)
 
 | File | Domain | One-line topic | Last verified |
 |------|--------|----------------|--------------|
-| `AGENTS.md` | operations | How the OpenCode adapter operates the Software House AI instance | 2026-11-15 |
+| `AGENTS.md` | operations | How the OpenCode adapter operates the Software House AI instance. **Cycle 033: added the mandatory read of `.swhouse/rules.md` (list + startup checklist) and the declared normative precedence line.** The project-context block (milestone/task queue) is known-stale — see cycle 033 Step 12 | 2026-12-09 |
 | `software-house-ai/CONSTITUTION.md` | framework | The governing constitution | 2026-11-15 |
 | `software-house-ai/protocols/operational-cycle.md` | framework | The 12-step cycle protocol | 2026-11-15 |
 | `software-house-ai/agents/*.md` | framework | The 12 agent role definitions | 2026-11-15 |

@@ -17,6 +17,9 @@ Before any task, read:
 1. `.swhouse/instance.yaml` — which agents are configured on this machine
 2. `.swhouse/cycles/current.md` — is there an open cycle?
 3. `.swhouse/metrics/summary.yaml` — current cycle count and metrics
+4. `.swhouse/rules.md` — **instance rules, binding** (R-001..R-011; created cycle 033, track SA / rule-evolution). Modified only via an SA/rule-evolution cycle — never by direct edit.
+
+**Normative precedence on this instance** (declared cycle 033): a registered Owner order (derogation) > this file (AGENTS.md) > `.swhouse/rules.md` > `software-house-ai/` framework protocols. Instance rules never abrogate Constitution or protocol articles; they only restrict or specify at instance level (same relation D-012-EXEC has to `session.md`).
 
 ---
 
@@ -90,8 +93,9 @@ At the start of every session:
 1. Read `.swhouse/instance.yaml`
 2. Check `.swhouse/cycles/current.md` — if it exists, a cycle is open; resume as the appropriate agent for the next incomplete step
 3. Read `.swhouse/metrics/summary.yaml` for context
-4. If relevant: scan `memory/decisions/` and `memory/patterns/` for prior work
-5. **Greet as COORDINATOR**: `[COORDINATOR]: Session resumed. [state current status in one line.]`
+4. Read `.swhouse/rules.md` — instance rules, binding (R-001..R-011)
+5. If relevant: scan `memory/decisions/` and `memory/patterns/` for prior work
+6. **Greet as COORDINATOR**: `[COORDINATOR]: Session resumed. [state current status in one line.]`
 
 ---
 

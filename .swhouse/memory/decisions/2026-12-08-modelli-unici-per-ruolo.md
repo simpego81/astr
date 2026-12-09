@@ -64,3 +64,13 @@ dall'Owner; il compito dell'agente e' applicarlo e **dichiararne le conseguenze 
 - D-012-EXEC (sessione unica) e le sue mitigazioni.
 - La regola del framework per cui il verificatore non deve riusare l'output del costruttore: resta un
   requisito, ora soddisfatto **solo** con prove rieseguite e non con la diversita' di modello.
+
+## Verifica programmata (ciclo 033, regola R-004) — registrata, non ancora eseguita
+
+- **Ciclo target: i primi due cicli traccia M/F successivi al 033 che eseguono Step 5 E Step 6** (il criterio
+  originale osserva Critic E Destroyer). Se non arrivano entro il ciclo 036: valutazione parziale dichiarata
+  e scalata all'Owner.
+- Criterio keep: due cicli consecutivi in cui Critic E Destroyer aggiungono difetti reali (non solo conferme)
+  → il modello unico regge; altrimenti la diversita' di modello va ripristinata sulle coppie contrapposte.
+- Stato di questa verifica: `.swhouse/rules.md` § "Deroghe attive e scadenze" (riga D-032-MODEL).
+- Alla verifica: esito qui (status + sezione Verifica), nella tabella di `rules.md` e in `metrics/summary.yaml`.

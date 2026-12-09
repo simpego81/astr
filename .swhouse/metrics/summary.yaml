@@ -1,11 +1,12 @@
 version: 1
-last_updated: 2026-12-08
-total_cycles: 32
+last_updated: 2026-12-09
+total_cycles: 33
 cycles_by_status:
-  decided: 29
+  decided: 30
   deferred: 0
   escalated: 0
   superseded: 3
+  accepted_with_conditions: 1
 backlog_closure_2026-12-07: >
   Owner order "concludere i cicli pendenti". Cycles 001/004/005/006/008 closed ACCEPTED by Owner
   waiver (declared PENDING_HUMAN items accepted as risk, not verified); cycle 003 regularized
@@ -20,11 +21,25 @@ cycle_032_note: >
   during the cycle: the run's registry was downloadable from the live site (200, 525.817 B). Six binding
   conditions for the next cycle are recorded in Step 12. Owner order D-032-MODEL (all roles on one model)
   arrived mid-cycle and is therefore not measured by this cycle.
-average_cycle_duration_days: null
+cycle_033_note: >
+  Track SA / rule-evolution (FIRST use of the SA track). Codified the 2026-12-09 process review into
+  11 binding instance rules (.swhouse/rules.md, R-001..R-011): evidence pointers, channel-failure
+  controls, memory-is-not-evidence, derogation expiry, process signal (no self-votes), minimal metrics,
+  honest matrix ownership, explicit supersession, memory language, MAP inventory, rules_touched
+  enforcement. Declared normative precedence: Owner order > AGENTS.md > rules.md > framework.
+  D-012-EXEC verification scheduled at cycle 034; D-032-MODEL at the first two M/F cycles (cap 036).
+  Binding conditions C-3301..C-3305 in Step 12; the six cycle-032 conditions remain in force on the
+  next product cycle. ADR: memory/decisions/2026-12-09-cycle-033-instance-rules.md (D-033-RULES).
+average_cycle_duration_days: 0.21
+average_cycle_duration_basis: >
+  Retroactive baseline computed in cycle 033 (rule R-006) over all 33 archived frontmatters:
+  sum 7 days / 33 cycles; median 0; cycle 024 is the only multi-day one (3 days, interrupted).
+  DECLARED LIMIT: calendar duration — near-zero under single-session D-012-EXEC; NOT a measure
+  of effort. Command in cycle-033 Step 7 (Self-Test Log).
 memory_entries:
-  decisions: 34
+  decisions: 35
   patterns: 23
   errors: 29
-  knowledge: 5
+  knowledge: 6
 knowledge_reuse_rate: null
 evidence_rate: null

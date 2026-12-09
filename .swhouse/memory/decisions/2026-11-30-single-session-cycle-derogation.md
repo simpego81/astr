@@ -66,3 +66,12 @@ Rischio ulteriore specifico di questa istanza: tutti i ruoli usano lo stesso mod
 - Il framework upstream continua a prescrivere il modello time-sliced: se `software-house-ai/` viene
   aggiornato, `protocols/session.md` tornerà a contraddire `AGENTS.md`; in tal caso prevale `AGENTS.md`
   (dichiarato nel file).
+
+## Verifica programmata (ciclo 033, regola R-004) — registrata, non ancora eseguita
+
+- **Ciclo target: 034** (traccia qualsiasi: la nota di diversità cognitiva si applica in tutte le tracce).
+- Criterio keep: due cicli consecutivi (034 e 035) con nota di diversità risposta CON EVIDENZA e almeno un
+  difetto trovato da Step 5/9 assente dai rischi dello Step 3. Supporto meccanico: finding Critic severity
+  ≥ Medium sopravvissuti alla decisione finale e assenti dalla sezione rischi dello Step 3.
+- Stato di questa verifica: `.swhouse/rules.md` § "Deroghe attive e scadenze" (riga D-012-EXEC).
+- Alla verifica: esito qui (status + sezione Verifica), nella tabella di `rules.md` e in `metrics/summary.yaml`.

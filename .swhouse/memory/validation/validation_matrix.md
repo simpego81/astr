@@ -2,17 +2,19 @@
 artifact: validation_matrix
 instance: astr
 created: 2026-11-15
-last_updated: 2026-12-08
-updated_by: LIBRARIAN (cycle 030 client on the site, 2026-12-08 / D-030-PUBLISHCLIENT)
-owner: VALIDATOR (Agent 13)
-status: provisional
+last_updated: 2026-12-09
+updated_by: LIBRARIAN (cycle 033 header change per rule R-007: owners SCIENTIST+LIBRARIAN, status provisional-owner-assigned; targets unchanged)
+owner: SCIENTIST (updates entries) + LIBRARIAN (coherence at every cycle close) — assigned by instance rule R-007, cycle 033
+status: provisional-owner-assigned
 provisional_reason: >
   Single-model deployment. The VALIDATOR role is not available as a separate
   agent, so the matrix was written by the COORDINATOR at cycle 001, using the
   targets planned in Step 3 (Architect) of cycle 001. Per the Operational Cycle
   Protocol "Missing Roles" table (VALIDATOR | High | Scientist documents targets
   from CLAUDE.md manually; Coordinator flags matrix as provisional), this file is
-  flagged provisional until a VALIDATOR runs.
+  flagged provisional until a VALIDATOR runs. Cycle 033 (rule R-007) assigns
+  named owners (SCIENTIST/LIBRARIAN) while keeping the honest provisional status;
+  "definitive" requires an explicit Owner derogation or VALIDATOR instantiation.
 ---
 
 # Validation Matrix — project `astr`
