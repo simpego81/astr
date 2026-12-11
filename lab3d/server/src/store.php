@@ -98,7 +98,10 @@ final class FileStore implements Store
             $json = json_encode($state, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
             if ($json === false) { throw new \RuntimeException('store: cannot encode state'); }
             if ($json !== $raw) {   /* write only when the state really changed (cycle 032) */
-                if (is_string($raw) && $raw !== '') { @file_put_contents($this->file . '.bak', $raw, LOCK_EX); }
+                /* Only back up a file that was VALID JSON: a corrupt raw is already unusable
+                 * and must not overwrite the last good copy (cycle 035, H3). */
+                $validRaw = is_string($raw) && $raw !== '' && json_decode($raw, true) !== null;
+                if ($validRaw) { @file_put_contents($this->file . '.bak', $raw, LOCK_EX); }
                 /* Write beside and REPLACE: measured on this machine, rewriting a 32 KB document in place costs
                  * ~48 ms while "write a temp file + rename" costs ~5 ms, and the rename is atomic, so a reader
                  * can never see half a document and a crash can never leave one. (The lock lives in a stable
@@ -146,7 +149,17 @@ final class FileStore implements Store
     /** Decode the document; a damaged file falls back on the previous good copy and never invents an empty run. */
     private function decode($raw): array
     {
-        if ($raw === false || $raw === '') { return []; }   /* no file yet: a fresh run is legitimate */
+        /* A file that does not exist yet is a legitimate fresh start. An empty file
+         * (e.g. a crash after ftruncate) is corruption — try the backup first. (cycle 035, H2) */
+        if ($raw === false) { return []; }
+        if ($raw === '') {
+            $bak = @file_get_contents($this->file . '.bak');
+            if (is_string($bak) && $bak !== '') {
+                $prev = json_decode($bak, true);
+                if (is_array($prev)) { $this->recovered = true; return $prev; }
+            }
+            throw new \RuntimeException('store: state file is empty (0 bytes) and no valid backup exists');
+        }
         $state = json_decode((string)$raw, true);
         if (is_array($state)) { return $state; }
         $bak = @file_get_contents($this->file . '.bak');

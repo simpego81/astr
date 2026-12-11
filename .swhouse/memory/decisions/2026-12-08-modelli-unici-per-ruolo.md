@@ -4,7 +4,8 @@ id: D-032-MODEL
 date: 2026-12-08
 cycle: 032 (ordine ricevuto a ciclo aperto, dopo lo Step 8)
 title: "Un solo modello per tutti i ruoli: agw/DeepSeek-V4.1-Flash (istanza astr)"
-status: active — ordine dell'Owner; le condizioni Art. 11 restano aperte (vedi sotto)
+status: SUPERSEDED il 2026-12-11 (ciclo 034) da D-034-MODEL (`2026-12-11-mappatura-modelli-per-ruolo.md`) per ordine dell'Owner; la verifica programmata NON e' mai stata eseguita (ne' superata ne' fallita). Contenuto sotto lasciato leggibile (R-008).
+superseded_by: D-034-MODEL
 ordered_by: Owner, in sessione
 supersedes: la mappatura per ruolo del ciclo 032 (`.swhouse/instance.yaml`, prima versione)
 ---

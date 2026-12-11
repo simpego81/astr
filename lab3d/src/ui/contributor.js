@@ -97,6 +97,15 @@
      * connection leaves the promise unsettled for ever: the panel would say "running" while asking
      * nothing. The abort turns it into a normal error, which the loop already reports and survives. */
     var TIMEOUT_MS = 15000;
+    /* Protocol v3 (cycle 036): one request that delivers, releases and asks.
+     * The tab id survives reloads (sessionStorage) but NOT tab duplication. */
+    var tabId = (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('l3tab')) || null;
+    if (!tabId) {
+      tabId = '';
+      var chars = '0123456789abcdef';
+      for (var i = 0; i < 16; i++) { tabId += chars[Math.floor(Math.random() * 16)]; }
+      if (typeof sessionStorage !== 'undefined') { try { sessionStorage.setItem('l3tab', tabId); } catch (e) { /* ignore */ } }
+    }
     function get(op) {
       return fetch(api + '?op=' + op, { credentials: 'same-origin', cache: 'no-store',
         signal: AbortSignal.timeout(TIMEOUT_MS) }).then(function (r) { return r.json(); });
@@ -105,6 +114,14 @@
       return fetch(api + '?op=submit', { method: 'POST', credentials: 'same-origin',
         cache: 'no-store', signal: AbortSignal.timeout(TIMEOUT_MS),
         headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json(); });
+    }
+    /** Protocol v3 (cycle 036): post results, get the next batch or parking. */
+    function workReq(results, release, want) {
+      return fetch(api + '?op=work', { method: 'POST', credentials: 'same-origin',
+        cache: 'no-store', signal: AbortSignal.timeout(TIMEOUT_MS),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ v: 3, tab: tabId, workers: ports.length || 1, results: results, release: release, want: want }) })
         .then(function (r) { return r.json(); });
     }
     /* The payload the server consumes: the per-seed results, in seed order. The aggregate is NOT sent:
@@ -125,61 +142,67 @@
       });
     }
 
-    /* One chain, cancellable: `myEpoch` is compared after every await, so a stopped chain dies. */
-    function loop(myEpoch) {
+    /* Protocol v3 (cycle 036): one chain that delivers, releases and asks for a whole-phase batch.
+     * Parking is handled by retryAfter from the server. */
+    var pendingResults = [];   /* results computed but not yet delivered */
+    var pendingRelease = [];   /* job ids to release (not computing) */
+    function loopWork(myEpoch) {
       if (!running || myEpoch !== epoch) { return Promise.resolve(); }
-      if (inflight) { return Promise.resolve(); }   /* never two jobs at once in the same tab */
+      if (inflight) { return Promise.resolve(); }
       lastAttempt = Date.now();
-      return get('job').then(function (r) {
+      inflight = true;
+      var sendResults = pendingResults.slice();
+      var sendRelease = pendingRelease.slice();
+      pendingResults = []; pendingRelease = [];
+      return workReq(sendResults, sendRelease, true).then(function (r) {
+        inflight = false;
         if (myEpoch !== epoch) { return; }
         if (!r || !r.ok) {
           lastError = (r && r.error) || 'errore';
           lastMsg = 'Server non raggiungibile (' + lastError + ') — nessun contributo in corso. Ultimo tentativo ' + hhmm() + '.';
           render();
           running = false; btn.textContent = 'Riprova';
-          return;   /* NO silent fallback to the local laboratory: that would look like contributing */
+          return;
         }
         lastError = null;
         if (r.state) { lastState = r.state; }
-        var job = r.job;
-        if (!job) {
-          if (r.stopped) {
-            running = false; btn.textContent = 'Riprova';
-            lastMsg = 'La corsa condivisa è conclusa (' + r.stopped + '): il campione va riconfermato su semi mai visti.';
+        /* count outcomes */
+        if (r.outcomes) {
+          r.outcomes.forEach(function (o) {
+            if (o.outcome === 'accepted') { done++; }
+            else if (o.outcome === 'already-done') { reconciled++; }
+            else { rejected++; lastError = o.error || 'errore'; }
+          });
+        }
+        if (r.stopped) {
+          running = false; btn.textContent = 'Riprova';
+          lastMsg = 'La corsa condivisa è conclusa (' + r.stopped + '): il campione va riconfermato su semi mai visti.';
+          render();
+          return;
+        }
+        var batch = r.batch;
+        if (!batch || !batch.jobs || !batch.jobs.length) {
+          if (r.retryAfter) {
+            lastMsg = 'Parcheggiata fino a ' + hhmmPlus(r.retryAfter) + ' (' + (r.reason || 'attesa') + ')';
             render();
-            return;
+            return delay(Math.min(r.retryAfter * 1000, 300000)).then(function () { return loopWork(epoch); });
           }
           lastMsg = 'In attesa di lavoro dal server…' + (r.reason === 'busy' ? ' (altre simulazioni sono già state affidate)' : '');
           render();
-          return delay(2500).then(function () { return loop(myEpoch); });
+          return delay(60000).then(function () { return loopWork(epoch); });
         }
-        lastMsg = 'Simulo ' + job.phase + ' — N=' + job.cfg.n + ', t=' + job.cfg.t + ' s, seed ' + job.cfg.seeds.join('/') + '…';
+        /* compute the whole batch and deliver in the next request */
+        lastMsg = 'Simulo ' + batch.jobs.length + ' prove (' + batch.jobs[0].phase + ') — scadenza ' + hhmmPlus(batch.exp - Math.floor(Date.now() / 1000)) + '…';
         render();
-        inflight = true;
-        return compute(job).then(function (payload) {
-          /* The job is already leased to us: delivering it is valid work even if the user just pressed
-           * stop (dropping it would hide the job from other contributors for the whole lease TTL). */
-          return submit(payload);
-        }).then(function (sr) {
-          inflight = false;
-          if (sr && sr.ok && sr.accepted) {
-            done++;
-          } else if (sr && sr.ok) {
-            reconciled++;   /* already-done: the same job was delivered elsewhere. Not a rejection. */
-            lastMsg = 'Una prova era già stata consegnata da un\'altra scheda: continuo.';
-          } else {
-            rejected++;
-            lastError = (sr && sr.error) || 'errore';
-            lastMsg = 'Il server ha rifiutato una consegna (' + lastError + '): continuo con la prossima.';
-          }
-          if (sr && sr.state) { lastState = sr.state; }
-          if (ports.length < want) { addWorker(); }   /* grow the pool between two jobs, never during one */
+        var promises = batch.jobs.map(function (job) {
+          return compute(job).then(function (payload) {
+            pendingResults.push(payload);
+          });
+        });
+        return Promise.all(promises).then(function () {
+          if (ports.length < want) { addWorker(); }
           render();
-          /* Continue on the CURRENT chain, not on the one that started this job: if the user pressed stop
-           * and start again while the delivery was in flight, the new intent must not be lost (the new
-           * chain could not start because this one held `inflight`). Measured by the Optimizer, cycle 032:
-           * with `loop(myEpoch)` the page kept saying "running" while asking the server for nothing more. */
-          return loop(epoch);
+          return loopWork(epoch);
         });
       }).catch(function (e) {
         inflight = false;
@@ -189,6 +212,10 @@
         running = false; btn.textContent = 'Riprova';
         render();
       });
+    }
+    function hhmmPlus(sec) {
+      var d = new Date(Date.now() + sec * 1000);
+      return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
     }
 
     btn.addEventListener('click', function () {
@@ -203,7 +230,7 @@
       running = true; epoch++; btn.textContent = 'Ferma';
       lastMsg = 'In avvio…'; lastError = null;
       render();
-      loop(epoch);
+      loopWork(epoch);
     });
 
     /* Links to the other pages: only when the page is really served (they are meaningless on file://). */

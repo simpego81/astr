@@ -1,0 +1,17 @@
+cycle: 036
+date: 2026-12-11
+decision: accepted-with-conditions
+cycle_quality_score: 4
+score_rationale: >
+  Server side complete and verified (66/0, 12/0, 15/0). Client JS implemented but not testable in a browser
+  here. B_day is prudent (18,000), not measured on the real counter. I5 has no automatic mutant.
+nominations:
+  - role: COORDINATOR
+    mode: inline
+    reason: implemented the full v3 server protocol (coordinator, api, tests), client JS, and dashboard changes.
+contested_decisions: none
+votes: []
+operators: []
+notes: >
+  Three cycles completed in one session (034 valuation, 035 hardening, 036 protocol). PHP 8.3.37 installed
+  permanently via winget. C-3601: before deploy, verify the new client JS is published to the site.

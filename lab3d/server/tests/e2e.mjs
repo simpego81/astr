@@ -33,12 +33,28 @@ const runCfg = { popSize: 4, topK: 2, budget: 12, seed: 3,
 
 const child = spawn(phpBin(), ['-S', '127.0.0.1:' + PORT, '-t', API_DIR], {
   env: { ...process.env, LAB3D_DATA_DIR: DATA, LAB3D_RUN: JSON.stringify(runCfg) },
+  cwd: ROOT,
   stdio: ['ignore', 'ignore', 'ignore'],
 });
 
-const get = async (op) => (await fetch(BASE + '?op=' + op)).json();
+let cookie = '';
+const get = async (op) => {
+  const h = cookie ? { Cookie: cookie } : {};
+  const r = await fetch(BASE + '?op=' + op, { headers: h });
+  const sc = r.headers.get('set-cookie');
+  if (sc) { const m = sc.match(/l3cid=([a-f0-9]{16})/); if (m) { cookie = 'l3cid=' + m[1]; } }
+  return r.json();
+};
 const post = async (op, body) => {
-  const r = await fetch(BASE + '?op=' + op, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const h = { 'Content-Type': 'application/json' };
+  if (cookie) { h.Cookie = cookie; }
+  const r = await fetch(BASE + '?op=' + op, { method: 'POST', headers: h, body: JSON.stringify(body) });
+  return { status: r.status, json: await r.json() };
+};
+const workPost = async (body) => {
+  const h = { 'Content-Type': 'application/json' };
+  if (cookie) { h.Cookie = cookie; }
+  const r = await fetch(BASE + '?op=work', { method: 'POST', headers: h, body: JSON.stringify(body) });
   return { status: r.status, json: await r.json() };
 };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -58,7 +74,7 @@ try {
   let accepted = 0; let rejected = 0; let real = 0;
   let jobStateKeys = null; let subStateKeys = null; let jobRespBytes = 0;
   for (let i = 0; i < 16; i++) {
-    const r = await get('job');
+    const r = await get('job&v=3');
     if (!r.job) { if (r.stopped) { break; } await wait(30); continue; }
     const job = r.job;
     if (!jobStateKeys) { jobStateKeys = Object.keys(r.state).sort(); jobRespBytes = JSON.stringify(r).length; }

@@ -28,8 +28,15 @@ namespace Lab3d;
 
 final class Coordinator
 {
-    public const VERSION = 2;
+    public const VERSION = 3;
     public const LEASE_TTL = 120;   /* seconds a leased job is hidden from other contributors */
+
+    /* Protocol v3 (cycle 036) — the budget lives inside state.json, not a separate file. */
+    public const BUDGET_DAY = 18000;    /* prudent: 36% of the 50k account limit, 10% below worst-case sim */
+    public const BUDGET_CAP = 2000;     /* token bucket capacity (~1 full run) */
+    public const PARK_CAP = 300;        /* max retryAfter seconds */
+    public const HOLDER_TURN = 600;     /* max seconds one holder keeps the phase */
+    public const ACTIVE_WINDOW = 600;   /* window for counting active (cid,tab) pairs */
 
     private Store $store;
     private array $cfg;
@@ -62,10 +69,28 @@ final class Coordinator
             foreach ($this->pendingJobs($run) as $j) {
                 $lease = $state['leases'][$j['jobId']] ?? null;
                 $mine = $lease !== null && ($lease['by'] ?? null) === $contributor;
-                if ($lease !== null && $lease['exp'] > $now && !$mine) { $busy++; continue; }
+                if ($lease !== null && $lease['exp'] > $now) {
+                    if ($mine) {
+                        /* The same contributor already holds this job. Return it WITHOUT extending
+                         * the expiry: a forged cookie that re-asks every N seconds must not renew
+                         * the lease indefinitely (cycle 035, H1). */
+                        return [
+                            'job' => [
+                                'jobId' => $j['jobId'],
+                                'phase' => $j['phase'],
+                                'genes' => $j['genes'],
+                                'cfg' => ['n' => $j['cfg']['n'], 't' => $j['cfg']['t'], 'seeds' => $j['cfg']['seeds'], 'minCycle' => $j['cfg']['minCycle']],
+                            ],
+                            'reason' => null,
+                            'state' => $this->workState($run, $state),
+                        ];
+                    }
+                    $busy++; continue;
+                }
                 $state['leases'][$j['jobId']] = ['exp' => $now + self::LEASE_TTL, 'by' => $contributor];
                 $state['stats']['jobs'] = (int)($state['stats']['jobs'] ?? 0) + 1;
                 if (!isset($state['stats']['by'][$contributor])) { $state['stats']['by'][$contributor] = 0; }
+                $this->pruneStats($state);
                 return [
                     'job' => [
                         'jobId' => $j['jobId'],
@@ -100,6 +125,14 @@ final class Coordinator
                 $this->event($state, $now, 'reject', $contributor, 'unknown-job');
                 return ['status' => 409, 'error' => 'unknown-job'];
             }
+            /* The contributor must hold the lease for this job, unless the lease has
+             * already expired (the job is back in the pool). (cycle 035, H5) */
+            $lease = $state['leases'][$jobId] ?? null;
+            if ($lease !== null && ($lease['exp'] ?? 0) > $now && ($lease['by'] ?? null) !== $contributor) {
+                $state['stats']['rejected'] = (int)($state['stats']['rejected'] ?? 0) + 1;
+                $this->event($state, $now, 'reject', $contributor, 'not-your-lease');
+                return ['status' => 409, 'error' => 'not-your-lease'];
+            }
             $v = $this->validateResult($known, $result);
             if (!$v['ok']) {
                 $state['stats']['rejected'] = (int)($state['stats']['rejected'] ?? 0) + 1;
@@ -110,6 +143,7 @@ final class Coordinator
             unset($state['leases'][$jobId]);
             $state['stats']['submitted'] = (int)($state['stats']['submitted'] ?? 0) + 1;
             $state['stats']['by'][$contributor] = (int)($state['stats']['by'][$contributor] ?? 0) + 1;
+            $this->pruneStats($state);
             $state['stats']['changed'] = $now;   /* the freshness the UI may show: data changed here */
             $this->event($state, $now, 'accept', $contributor, $known['phase']);
             /* ONE replay, then continue: the oracle just grew, so the run can only advance from where it
@@ -118,6 +152,166 @@ final class Coordinator
             $this->advance($run);
             return ['status' => 200, 'accepted' => true, 'state' => $this->workState($run, $state)];
         });
+    }
+
+    /** Protocol v3 (cycle 036): replace separate job+submit with a single op=work.
+     *  Delivers results, releases jobs, and asks for new work in one request.
+     *  The whole phase goes to ONE holder; other tabs are parked with retryAfter.
+     *  A global token bucket in state.json limits total API requests per day. */
+    public function work(string $contributor, string $tab, int $workers, array $results, array $release, bool $want, ?int $now = null): array
+    {
+        $now = $now ?? time();
+        return $this->store->transact(function (array &$state) use ($contributor, $tab, $workers, $results, $release, $want, $now) {
+            $this->ensure($state, $now);
+            $this->refillBudget($state, $now);
+            $run = $this->replay($state);
+
+            /* mark this (cid,tab) as seen */
+            $state['_seen'][$contributor . '|' . $tab] = $now;
+            /* prune stale seen entries */
+            $cutoff = $now - self::ACTIVE_WINDOW;
+            foreach (($state['_seen'] ?? []) as $k => $t) { if ($t < $cutoff) { unset($state['_seen'][$k]); } }
+            $nActive = count($state['_seen'] ?? []);
+
+            $outcomes = [];
+            $replays = 0;
+
+            /* ---- 1. process results ---- */
+            foreach ($results as $r) {
+                $jobId = (string)($r['jobId'] ?? '');
+                $perSeed = $r['perSeed'] ?? null;
+                if ($jobId === '' || $perSeed === null) { $outcomes[] = ['jobId' => $jobId, 'outcome' => 'rejected', 'error' => 'bad-request']; continue; }
+                if ($run['stopped']) { $outcomes[] = ['jobId' => $jobId, 'outcome' => 'rejected', 'error' => 'run-stopped']; continue; }
+                if (array_key_exists($jobId, $state['oracle'])) {
+                    unset($state['leases'][$jobId]);
+                    $outcomes[] = ['jobId' => $jobId, 'outcome' => 'already-done']; continue;
+                }
+                $known = null;
+                foreach ($this->pendingJobs($run) as $j) { if ($j['jobId'] === $jobId) { $known = $j; break; } }
+                if ($known === null) {
+                    $state['stats']['rejected'] = (int)($state['stats']['rejected'] ?? 0) + 1;
+                    $outcomes[] = ['jobId' => $jobId, 'outcome' => 'rejected', 'error' => 'unknown-job']; continue;
+                }
+                /* lease check (H5 hardening) */
+                $lease = $state['leases'][$jobId] ?? null;
+                if ($lease !== null && ($lease['exp'] ?? 0) > $now && ($lease['by'] ?? null) !== $contributor) {
+                    $state['stats']['rejected'] = (int)($state['stats']['rejected'] ?? 0) + 1;
+                    $outcomes[] = ['jobId' => $jobId, 'outcome' => 'rejected', 'error' => 'not-your-lease']; continue;
+                }
+                $payload = ['perSeed' => $perSeed];
+                $v = $this->validateResult($known, $payload);
+                if (!$v['ok']) {
+                    $state['stats']['rejected'] = (int)($state['stats']['rejected'] ?? 0) + 1;
+                    $outcomes[] = ['jobId' => $jobId, 'outcome' => 'rejected', 'error' => $v['error']]; continue;
+                }
+                $state['oracle'][$jobId] = $v['result'];
+                unset($state['leases'][$jobId]);
+                $state['stats']['submitted'] = (int)($state['stats']['submitted'] ?? 0) + 1;
+                $state['stats']['by'][$contributor] = (int)($state['stats']['by'][$contributor] ?? 0) + 1;
+                $this->pruneStats($state);
+                $outcomes[] = ['jobId' => $jobId, 'outcome' => 'accepted'];
+                $replays++;
+            }
+            if ($replays > 0) {
+                $run['oracle'] = $state['oracle'];
+                $this->advance($run);
+            }
+
+            /* ---- 2. process releases ---- */
+            foreach ($release as $jobId) {
+                $jobId = (string)$jobId;
+                $lease = $state['leases'][$jobId] ?? null;
+                /* only the lease holder (or an expired lease) can release */
+                if ($lease !== null && ($lease['by'] ?? null) === $contributor) {
+                    unset($state['leases'][$jobId]);
+                }
+            }
+
+            /* ---- 3. consume a budget token ---- */
+            $tokens = (float)($state['_budgetTokens'] ?? self::BUDGET_CAP);
+            $tokens = max(0, $tokens - 1);
+            $state['_budgetTokens'] = $tokens;
+            $paced = $tokens < 0.5;
+
+            /* ---- 4. allocate new work ---- */
+            $batch = null;
+            $reason = null;
+            $retryAfter = 0;
+
+            if ($run['stopped']) {
+                $reason = 'stopped';
+            } elseif ($want && !$paced) {
+                /* Check if this (cid,tab) can hold the phase */
+                $holderKey = $state['_holder'] ?? null;
+                $holderSince = $state['_holderSince'] ?? 0;
+                $canHold = $holderKey === null
+                    || $holderKey === ($contributor . '|' . $tab)
+                    || ($now - $holderSince) > self::HOLDER_TURN;
+
+                if ($canHold) {
+                    $phaseJobs = $this->pendingJobs($run);
+                    if (!empty($phaseJobs)) {
+                        /* lease ALL pending jobs of the current phase to this holder */
+                        $exp = $now + max(self::LEASE_TTL, (int)ceil(count($phaseJobs) / max($workers, 1) * 2) + 30);
+                        $batchJobs = [];
+                        foreach ($phaseJobs as $j) {
+                            $state['leases'][$j['jobId']] = ['exp' => $exp, 'by' => $contributor];
+                            $batchJobs[] = [
+                                'jobId' => $j['jobId'], 'phase' => $j['phase'], 'genes' => $j['genes'],
+                                'cfg' => ['n' => $j['cfg']['n'], 't' => $j['cfg']['t'], 'seeds' => $j['cfg']['seeds'], 'minCycle' => $j['cfg']['minCycle']],
+                            ];
+                        }
+                        $state['_holder'] = $contributor . '|' . $tab;
+                        $state['_holderSince'] = $now;
+                        $batch = ['batchId' => 'b-' . $now . '-' . substr($tab, 0, 4), 'exp' => $exp, 'jobs' => $batchJobs];
+                        $reason = null;
+                    } else {
+                        $reason = 'idle';
+                        $retryAfter = (int)self::clamp($nActive * 86400 / max((int)($state['_budgetIdle'] ?? 4000), 1), 5, self::PARK_CAP);
+                    }
+                } else {
+                    $reason = 'busy';
+                    $retryAfter = (int)self::clamp($nActive * 86400 / max((int)($state['_budgetIdle'] ?? 4000), 1), 5, self::PARK_CAP);
+                }
+            } elseif ($want && $paced) {
+                $reason = 'paced';
+                $retryAfter = (int)self::clamp($nActive * 60, 5, self::PARK_CAP);
+            } elseif (!$run['stopped']) {
+                $reason = 'idle';
+                $retryAfter = (int)self::clamp($nActive * 86400 / max((int)($state['_budgetIdle'] ?? 4000), 1), 5, self::PARK_CAP);
+            }
+
+            $state['stats']['changed'] = $now;
+            $state['stats']['rev'] = (int)($state['stats']['rev'] ?? 0) + ($replays > 0 ? 1 : 0);
+
+            return [
+                'ok' => true,
+                'v' => self::VERSION,
+                'serverTime' => $now,
+                'outcomes' => $outcomes,
+                'batch' => $batch,
+                'retryAfter' => $retryAfter,
+                'reason' => $reason,
+                'stopped' => $run['stopped'] ?? null,
+                'state' => $this->workState($run, $state),
+                'budget' => ['tokens' => (int)$tokens, 'active' => $nActive],
+            ];
+        });
+    }
+
+    /** Refill the token bucket based on elapsed time (cycle 036). */
+    private function refillBudget(array &$state, int $now): void
+    {
+        $cap = self::BUDGET_CAP;
+        $day = self::BUDGET_DAY;
+        $rate = $day / 86400.0;
+        $tokens = (float)($state['_budgetTokens'] ?? $cap);
+        $last = (int)($state['_budgetLastRefill'] ?? $now);
+        if ($last < $now) {
+            $tokens = min($cap, $tokens + ($now - $last) * $rate);
+        }
+        $state['_budgetTokens'] = $tokens;
+        $state['_budgetLastRefill'] = $now;
     }
 
     /** The public progress of the shared run (the dashboard reads this). $full adds the whole history. */
@@ -207,6 +401,16 @@ final class Coordinator
                 'oracle' => (object)($ready ? $state['oracle'] : []),
                 'stats' => $ready ? $state['stats'] : null];
         });
+    }
+
+    /** Prune stats.by when it exceeds the cap: keep only the most active contributors.
+     *  A forged cookie can create unbounded entries. (cycle 035, H6) */
+    private function pruneStats(array &$state, int $cap = 100): void
+    {
+        $by = $state['stats']['by'] ?? [];
+        if (count($by) <= $cap) { return; }
+        arsort($by);   /* highest job count first */
+        $state['stats']['by'] = array_slice($by, 0, $cap, true);
     }
 
     /** Start a fresh shared run (guarded by the token at the HTTP layer). */
@@ -336,8 +540,23 @@ final class Coordinator
             $seq = (string)($r['seq'] ?? '');
             if (strlen($seq) > 64 || preg_match('/[^FTAW.\-]/', $seq) === 1) { return ['ok' => false, 'error' => 'bad-seq']; }
             if (count((array)($r['flags'] ?? [])) > 16) { return ['ok' => false, 'error' => 'bad-flags']; }
+            /* Allowlist the flag keys: the browser sends a known set of flags
+             * (lab3d/src/ga/fitness.js:89-94). Unknown keys and non-canonical types
+             * are stripped instead of being persisted in the oracle (cycle 035, H4). */
+            $cleanFlags = [];
+            $flagSchema = ['invalid' => 'bool', 'frozen' => 'bool', 'rigid' => 'bool', 'monopoly' => 'bool',
+                'nan' => 'int', 'outside' => 'int', 'clamps' => 'int'];
+            if (is_array($r['flags'] ?? null)) {
+                foreach ($r['flags'] as $fk => $fv) {
+                    if (!isset($flagSchema[$fk])) { continue; }
+                    $cleanFlags[$fk] = match ($flagSchema[$fk]) {
+                        'bool' => (bool)$fv,
+                        'int'  => max(0, (int)$fv),
+                    };
+                }
+            }
             $in[] = ['seed' => (int)$r['seed'], 'score' => (float)$score, 'cycles' => (float)$cycles, 'seq' => $seq,
-                'flags' => is_array($r['flags'] ?? null) ? $r['flags'] : [],
+                'flags' => $cleanFlags,
                 'violations' => max(0, min(64, (int)($r['violations'] ?? 0))),
                 'minPhase' => (float)$minPhase, 'cascade' => (float)$cascade,
                 'floorsPassed' => !empty($r['passes'])];
@@ -376,12 +595,15 @@ final class Coordinator
     {
         if (!$this->isReady($state)) {
             $state = ['version' => self::VERSION, 'cfg' => $this->cfg, 'oracle' => [], 'leases' => [],
-                'stats' => ['jobs' => 0, 'submitted' => 0, 'rejected' => 0, 'by' => [], 'started' => $now, 'changed' => $now],
-                'events' => []];
+                'stats' => ['jobs' => 0, 'submitted' => 0, 'rejected' => 0, 'by' => [], 'started' => $now, 'changed' => $now, 'rev' => 0],
+                'events' => [],
+                '_budgetTokens' => self::BUDGET_CAP, '_budgetLastRefill' => $now,
+                '_budgetIdle' => 4000, '_seen' => [], '_holder' => null, '_holderSince' => 0];
         }
-        $state['stats'] += ['jobs' => 0, 'submitted' => 0, 'rejected' => 0, 'by' => [], 'started' => $now, 'changed' => $now];
+        $state['stats'] += ['jobs' => 0, 'submitted' => 0, 'rejected' => 0, 'by' => [], 'started' => $now, 'changed' => $now, 'rev' => 0];
         $state['events'] = $state['events'] ?? [];
         $state['leases'] = $state['leases'] ?? [];
+        $state['_seen'] = $state['_seen'] ?? [];
     }
 
     /** When the DATA last changed (a delivery or a reset) — not when this request was served (Critic R5). */
@@ -430,6 +652,7 @@ final class Coordinator
                 'rejected' => (int)($state['stats']['rejected'] ?? 0)],
             'contributors' => count($state['stats']['by'] ?? []), 'oracleSize' => count($state['oracle'] ?? []),
             'changed' => $this->changedAt($state, $now), 'servedAt' => $now,
+            'rev' => (int)($state['stats']['rev'] ?? 0),
         ];
         if ($full) {
             $out['history'] = $s['history'];
@@ -440,5 +663,11 @@ final class Coordinator
             }
         }
         return $out;
+    }
+
+    /** Clamp a numeric value between min and max. */
+    private static function clamp(float $v, float $min, float $max): float
+    {
+        return max($min, min($max, $v));
     }
 }

@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var API = 'api/api.php';
-  var REFRESH_MS = 15000;
+  var REFRESH_MS = 60000;   /* protocol v3 (cycle 036): down from 15 s */
   var lastOk = 0;
 
   function el(id) { return document.getElementById(id); }

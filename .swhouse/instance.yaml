@@ -7,72 +7,92 @@ instance:
   operator: "owner"
   runtime: "opencode"
 
-# Assegnazione dei modelli per ruolo — ORDINE DELL'OWNER, 2026-12-08 (ciclo 032).
+# Assegnazione dei modelli per ruolo — ORDINE DELL'OWNER, 2026-12-11 (ciclo 034).
 #
-# L'Owner ha ordinato che TUTTI i ruoli girino sullo STESSO modello: `agw/DeepSeek-V4.1-Flash`.
-# Questa assegnazione SOSTITUISCE la precedente (una mappatura per ruolo, scelta su una prova a 5 domande:
-# vedi `.swhouse/cycles/evidence-032/model-probe.md`), che resta nella storia del ciclo e non e' piu' la
-# base dell'assegnazione.
+# Sostituisce D-032-MODEL (tutti i ruoli su `agw/DeepSeek-V4.1-Flash`, ordine 2026-12-08): la deroga
+# CESSA PER SUPERSESSIONE, non per verifica (v. `memory/decisions/2026-12-11-mappatura-modelli-per-ruolo.md`).
+# Richiesta dell'Owner: qualita' di ragionamento dove l'errore costa, efficienza di costo dove non costa.
 #
-# Conseguenza dichiarata (non nascosta): con un solo modello per tutti i ruoli **cade l'indipendenza di
-# famiglia** fra le coppie contrapposte (architetto/critico, costruttore/distruttore, costruttore/
-# verificatore). L'indipendenza che resta e' quella STRUTTURALE, che il framework richiede comunque:
-#   1. ruoli e formati distinti, ognuno con la propria domanda e il proprio output;
-#   2. ogni Step scrive la sua dichiarazione (subagent o inline) e le sue prove grezze;
-#   3. chi verifica non riusa l'output di chi costruisce: riesegue i comandi e confronta i numeri;
-#   4. l'arbitro decide su prove, e le divergenze si registrano invece di appianarle.
-# Poiche' in questa sessione l'esecuzione e' anche a sessione unica (deroga D-012-EXEC), la diversita'
-# cognitiva NON e' garantita dal modello: e' un limite misurato del processo, registrato nella memoria
-# delle decisioni (`.swhouse/memory/decisions/2026-12-08-modelli-unici-per-ruolo.md`).
+# CRITERIO (dichiarato, non nascosto):
+#   1. Un modello COSTOSO solo nei ruoli dove un errore si propaga a valle senza un secondo controllo:
+#      ARCHITECT (struttura) e ARBITER (decisione finale).
+#   2. Ruoli di CONTRASTO su famiglie diverse da chi propone: ARCHITECT/CRITIC, BUILDER/DESTROYER,
+#      BUILDER/SCIENTIST (AC-3408). Le tre coppie sono su famiglie distinte (verificato sotto).
+#   3. Ruoli di MISURA e di REGISTRAZIONE (SCIENTIST, OPTIMIZER, LIBRARIAN, PRODUCT_OWNER,
+#      EVOLUTION_MASTER) su modelli ECONOMICI: riesecuzione di comandi, conteggi e scrittura con
+#      puntatore: il giudizio e' poco, la misura e' molta (stessa conseguenza gia' scritta in D-032-MODEL, p.3).
 #
-# Ruolo per ruolo (motivo storico della scelta precedente, ora non piu' vincolante):
-#   COORDINATOR      — inquadra e scrive su `current.md`
-#   PRODUCT_OWNER    — valore e criteri di accettazione
-#   ARCHITECT        — la scelta strutturale del ciclo
-#   EXPLORER         — cornice alternativa sulla premessa
-#   CRITIC           — ricerca difetti con file e riga
-#   DESTROYER        — smentita e repliche
-#   BUILDER          — codice e test
-#   OPTIMIZER        — semplificazione e misure
-#   SCIENTIST        — verifica con numeri e limiti dichiarati
-#   LIBRARIAN        — memoria e checklist
-#   EVOLUTION_MASTER — giudizio sul processo
-#   ARBITER          — decisione finale su prove
+# EVIDENZA E LIMITI (R-001, R-003):
+#   - Probe-1 (ciclo 032, 5 domande a risposta fissata, n=1): `.swhouse/cycles/evidence-032/model-probe.md`.
+#     Hanno fatto 5/5: opus-5-5, sonnet-5-5, haiku-5-5, Kimi-K3.1-Pro, FW-GLM-5.3, gpt-6.1-terra (medium).
+#     Inutilizzabili: gpt-6.2-sol, gemini-4-carbon, gemini-4-argon, mistral-large. grok-4.7 4/5, DeepSeek-V4-Pro 3/5.
+#   - Probe-2 (ciclo 034, ricerca di 4 difetti con verita' nota, n=1): `.swhouse/cycles/evidence-034/model-probe-2.md`
+#     (sezione Risultati). Punti: sonnet 4, opus 3, haiku 3, DeepSeek-V4.1-Flash 3, FW-GLM-5.3-Flash 3, Kimi 2-3,
+#     gpt-6.1-terra(medium) 1 con 1 falso. gemini-4-neon: errore di schema strumenti, inutilizzabile.
+#     **Differenze di un punto fra modelli NON sono prova di superiorita'** (n=1, giudice = chi scrive la verita').
+#     Cosa la prova dice davvero: nessun modello economico e' misurabilmente sotto i costosi in questo compito.
+#   - Esecuzione reale del ciclo 034 (Step 3-6 su quattro famiglie): il Critic (Kimi) ha trovato 9 difetti NEW e
+#     il Destroyer (gpt-6.1-terra#high) 2 CRITICI NEW (`cycles/current.md`, Step 5 e 6). E' un dato per Step 11.
+#   - COSTO: i prezzi NON sono nel catalogo (`tools.opencode.models` -> `cost: []` per `agw/*`). I livelli di costo
+#     sotto sono ORDINALI (1 basso .. 4 alto) e ASSUNTI dalla famiglia e dalla taglia indicata nel nome del modello:
+#     NON misurati. Se l'Owner ha i prezzi reali, la colonna va ricontrollata.
+#   - La variante dopo `#` (low/medium/high/...) e' l'impegno di ragionamento; viene passata al subagent come
+#     `provider/model#variante`. Per COORDINATOR (e gli Step inline: 1, 2, 7, 10) vale il modello e la variante con cui
+#     l'Owner avvia la sessione: la scelta qui e' una RACCOMANDAZIONE per l'avvio, non qualcosa che l'agente possa imporre.
+#
+# OVERLAP DICHIARATI (non nascosti): ARBITER condivide la famiglia con ARCHITECT (Anthropic); PRODUCT_OWNER/LIBRARIAN/
+# COORDINATOR/BUILDER sono Anthropic; CRITIC non condivide con nessun ruolo di proposta; SCIENTIST e EVOLUTION_MASTER
+# condividono con nessun ruolo contrapposto a loro. Compensazione per ARBITER: la decisione elenca quale ruolo della
+# stessa famiglia ha proposto, ed e' obbligato a riesecuzione di almeno un numero decisionale (R-003).
+#
+# Ruolo                | modello (variante)               | costo | motivo + evidenza
+# ARCHITECT            | agw/claude-opus-5-5#high         | 4     | errore di struttura si propaga: modello top. Step 3 ciclo 034 ha prodotto numeri riesaminati e riprodotti dal Critic. Probe-1 5/5, probe-2 3.
+# EXPLORER             | agw/FW-GLM-5.3#high              | 2     | serve diversita' di cornice, non precisione: famiglia GLM. Step 4 ciclo 034 ha portato 4 alternative, una (4a) adottata. Probe-1 5/5.
+# CRITIC               | agw/Kimi-K3.1-Pro#high           | 3     | famiglia diversa dall'ARCHITECT (AC-3408). Step 5 ciclo 034: 9 finding NEW. Probe-1 5/5; probe-2 2-3 (T3 non risolto: output grezzo non conservato).
+# DESTROYER            | agw/gpt-6.1-terra#high           | 3     | famiglia diversa dal BUILDER. Step 6 ciclo 034: 2 CRITICI NEW (D1, D9). ATTENZIONE: probe-2 a `medium` = 1 punto con 1 falso: usare `high`, mai `medium`, e il Coordinator verifica ogni file:riga prima che diventi finding.
+# BUILDER              | agw/claude-sonnet-5-5#high       | 3     | codice e test. Probe-2: 4/4 (unico a trovare T4), 0 falsi. Probe-1 5/5. Assunzione: costo sotto opus, sopra haiku.
+# OPTIMIZER            | agw/FW-GLM-5.3-Flash#high        | 1     | semplificazione + misura, giudizio basso. Probe-2 3/4, 0 falsi. Famiglia diversa dal BUILDER.
+# SCIENTIST            | agw/DeepSeek-V4.1-Flash#high     | 1     | RIESEGUE comandi e confronta numeri: mestiere di misura. Famiglia diversa dal BUILDER (AC-3408). Probe-2 3/4, 0 falsi. ASSUNZIONE: la misura non dipende dalla taglia; il controllo e' che l'output grezzo e' in `evidence-NNN/`.
+# LIBRARIAN            | agw/claude-haiku-5-5#medium      | 1     | memoria + checklist di chiusura, in italiano. Probe-1 5/5. ASSUNZIONE: qualita' dell'italiano di haiku adeguata (non misurata).
+# PRODUCT_OWNER        | agw/claude-haiku-5-5#high        | 1     | criteri con puntatore (R-001); gli Step 3/9/12 li ricontrollano a valle. Probe-1 5/5, probe-2 3/4.
+# COORDINATOR          | agw/claude-sonnet-5-5#medium     | 3     | e' il ruolo con piu' token (inquadra e scrive lo stato inline) e legge piu' codice: non va al ribasso estremo. Raccomandazione d'avvio sessione.
+# EVOLUTION_MASTER     | agw/DeepSeek-V4.1-Flash#high     | 1     | legge `current.md`, conta cosa ha aggiunto ciascuno Step (con evidenza), confronta i trend R-006. Giudizio sul processo: ASSUNZIONE dichiarata che il lavoro e' di conteggio, non di invenzione.
+# ARBITER              | agw/claude-opus-5-5#high         | 4     | decisione finale, errore non intercettato da nessuno dopo: modello top. Overlap dichiarato con ARCHITECT (sopra): compensato da riesecuzione di un numero decisionale.
 
 agents:
   - role: ARCHITECT
     provider: opencode
-    model: agw/DeepSeek-V4.1-Flash
+    model: agw/claude-opus-5-5#high
   - role: EXPLORER
     provider: opencode
-    model: agw/DeepSeek-V4.1-Flash
+    model: agw/FW-GLM-5.3#high
   - role: CRITIC
     provider: opencode
-    model: agw/DeepSeek-V4.1-Flash
+    model: agw/Kimi-K3.1-Pro#high
   - role: DESTROYER
     provider: opencode
-    model: agw/DeepSeek-V4.1-Flash
+    model: agw/gpt-6.1-terra#high
   - role: BUILDER
     provider: opencode
-    model: agw/DeepSeek-V4.1-Flash
+    model: agw/claude-sonnet-5-5#high
   - role: OPTIMIZER
     provider: opencode
-    model: agw/DeepSeek-V4.1-Flash
+    model: agw/FW-GLM-5.3-Flash#high
   - role: LIBRARIAN
     provider: opencode
-    model: agw/DeepSeek-V4.1-Flash
+    model: agw/claude-haiku-5-5#medium
   - role: SCIENTIST
     provider: opencode
-    model: agw/DeepSeek-V4.1-Flash
+    model: agw/DeepSeek-V4.1-Flash#high
   - role: PRODUCT_OWNER
     provider: opencode
-    model: agw/DeepSeek-V4.1-Flash
+    model: agw/claude-haiku-5-5#high
   - role: COORDINATOR
     provider: opencode
-    model: agw/DeepSeek-V4.1-Flash
+    model: agw/claude-sonnet-5-5#medium
   - role: EVOLUTION_MASTER
     provider: opencode
-    model: agw/DeepSeek-V4.1-Flash
+    model: agw/DeepSeek-V4.1-Flash#high
   - role: ARBITER
     provider: opencode
-    model: agw/DeepSeek-V4.1-Flash
+    model: agw/claude-opus-5-5#high

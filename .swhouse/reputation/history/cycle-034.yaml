@@ -1,0 +1,28 @@
+﻿cycle: 034
+date: 2026-12-11
+decision: accepted-with-conditions
+cycle_quality_score: 3
+score_rationale: >
+  Adversarial chain on four model families worked and self-corrected (Critic 9 findings, of which the Arbiter
+  disputes N2 as not new; Destroyer 2 Critical; Scientist erratum on an unsaved number). Evaluation-only by design:
+  no product code, no PHP. Two Must criteria not met (AC-3402, AC-3403), AC-3407 breaks under a hoarder,
+  N3 inconclusive, H1 blind, flood risk D1 unresolved, one probe raw output lost.
+nominations:
+  - role: CRITIC
+    mode: subagent (agw/Kimi-K3.1-Pro#high)
+    reason: N1-N9 (N1-N6 High); N2 overlaps Step 3 risk 4 per the Arbiter, so not all nine are new.
+  - role: DESTROYER
+    mode: subagent (agw/gpt-6.1-terra#high)
+    reason: D1 (flood is a hit before PHP runs) and D9 (empty file / .bak overwrite), both verified in code by the Coordinator.
+  - role: SCIENTIST
+    mode: subagent (agw/DeepSeek-V4.1-Flash#high)
+    reason: re-executed; withdrew the unsupported figure 6.523; exposed blind controls (dupP:0, churn:0).
+  - role: EXPLORER
+    mode: subagent (agw/FW-GLM-5.3#high)
+    reason: alternative 4a (no rotation) adopted into the recommendation.
+contested_decisions: none
+votes: []
+operators: []
+notes: >
+  First cycle run on the NEW per-role model mapping (D-034-MODEL, supersedes D-032-MODEL). Steps 8-9 ran on the
+  cheap tier. D-012-EXEC verification: first of two observations (C-3302 open). Evidence: .swhouse/cycles/evidence-034/.

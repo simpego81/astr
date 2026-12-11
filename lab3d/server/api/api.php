@@ -109,7 +109,7 @@ try {
 
     $op = (string)($_GET['op'] ?? 'state');
 
-    if ($op === 'job' || $op === 'submit') {
+    if ($op === 'job' || $op === 'submit' || $op === 'work') {
         if (!$co->checkToken(bearer())) { out(['ok' => false, 'error' => 'unauthorized'], 401); }
     }
     if ($op === 'reset') {
@@ -124,15 +124,41 @@ try {
             // no break (out exits)
         case 'state':
             $full = (string)($_GET['full'] ?? '') === '1';
-            out(['ok' => true, 'data' => $co->status($full)]);
+            $since = isset($_GET['since']) ? (int)$_GET['since'] : 0;
+            $data = $co->status($full);
+            if ($since > 0 && $since === ($data['rev'] ?? 0)) {
+                out(['ok' => true, 'data' => ['same' => true, 'rev' => $data['rev'], 'servedAt' => $data['servedAt']]]);
+            }
+            out(['ok' => true, 'data' => $data]);
         case 'population':
             out(['ok' => true, 'data' => $co->population()]);
         case 'export':
             out(['ok' => true, 'data' => $co->export()]);
         case 'job':
+            /* Protocol v3 gate (cycle 036): old clients without a version parameter get a 426
+             * so they stop polling and show "aggiornare la pagina". The old submit still works
+             * so a job already in flight is not lost. */
+            $v = isset($_GET['v']) ? (int)$_GET['v'] : 0;
+            if ($v < 3) { out(['ok' => false, 'error' => 'aggiornare-la-pagina'], 426); }
             $r = $co->nextJob(contributor());
             out(['ok' => true, 'job' => $r['job'], 'reason' => $r['reason'],
                 'stopped' => $r['stopped'] ?? null, 'state' => $r['state']]);
+            // no break
+        case 'work':
+            if (!$co->checkToken(bearer())) { out(['ok' => false, 'error' => 'unauthorized'], 401); }
+            $b = request_body();
+            $tab = isset($b['tab']) ? (string)$b['tab'] : '';
+            if ($tab === '' || !preg_match('/^[a-f0-9]{12,32}$/', $tab)) {
+                out(['ok' => false, 'error' => 'bad-tab'], 400);
+            }
+            $results = [];
+            if (isset($b['results']) && is_array($b['results'])) { $results = $b['results']; }
+            $release = [];
+            if (isset($b['release']) && is_array($b['release'])) { $release = $b['release']; }
+            $want = !empty($b['want']);
+            $workers = max(1, min(16, (int)($b['workers'] ?? 4)));
+            $r = $co->work(contributor(), $tab, $workers, $results, $release, $want);
+            out($r);
             // no break
         case 'submit':
             $b = request_body();

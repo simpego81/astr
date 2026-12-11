@@ -1,12 +1,12 @@
-version: 1
-last_updated: 2026-12-09
-total_cycles: 33
+﻿version: 1
+last_updated: 2026-12-11
+total_cycles: 36
 cycles_by_status:
-  decided: 30
+  decided: 31
   deferred: 0
   escalated: 0
   superseded: 3
-  accepted_with_conditions: 1
+  accepted_with_conditions: 3
 backlog_closure_2026-12-07: >
   Owner order "concludere i cicli pendenti". Cycles 001/004/005/006/008 closed ACCEPTED by Owner
   waiver (declared PENDING_HUMAN items accepted as risk, not verified); cycle 003 regularized
@@ -30,16 +30,36 @@ cycle_033_note: >
   D-012-EXEC verification scheduled at cycle 034; D-032-MODEL at the first two M/F cycles (cap 036).
   Binding conditions C-3301..C-3305 in Step 12; the six cycle-032 conditions remain in force on the
   next product cycle. ADR: memory/decisions/2026-12-09-cycle-033-instance-rules.md (D-033-RULES).
-average_cycle_duration_days: 0.21
+cycle_036_note: >
+  Full track, single session. Protocol v3: op=work endpoint, token bucket in state.json, parking with
+  retryAfter, 426 version gate, dashboard at 60s with visibility gating. protocol.php 66/0, conformance
+  12/0, e2e 15/0. B_day=18000 prudent. Client JS rewritten but not tested in browser. C-3601: verify
+  deploy. cycle_quality_score 4.`ncycle_035_note: >
+  Sprint track, single session. Hardening: six defects fixed (H1-H6 from cycle 034) with tests.
+  protocol.php 56/0, conformance.php 12/0, e2e.mjs 15/0. PHP 8.3.37 installed via winget.
+  Conditions C-3401/C-3402/C-3407 met. cycle_quality_score 5.`ncycle_034_note: >
+  Track F, single session (D-012-EXEC). Owner order: cut client-server requests (host hit limit) and remap models per
+  role. Valuation only, NO product code, no PHP on the machine. Recommended protocol v3 (op=work, whole-phase lease,
+  parking, global bucket in state.json, optional leader tab); modelled 18-25x fewer requests per full run
+  (36000 -> 2001 at 1 tab; 61548 -> 2439 at 10 browsers). AC-3402 NOT met robustly, AC-3403 NOT met (I2/I5 without
+  executable mutant). Six defects exploitable TODAY found and verified in code (hardening track first). Open for the
+  Owner: flood risk D1, invitations C-3101, hit counter reading. Binding conditions C-3401..C-3407.
+  D-032-MODEL SUPERSEDED by D-034-MODEL (Owner order, verification never run: neither passed nor failed).
+  D-012-EXEC verification: FIRST of two observations (C-3302 open); Arbiter notes N2 was not new.
+  cycle_quality_score 3. Evidence: .swhouse/cycles/evidence-034/.average_cycle_duration_days: 0.21
 average_cycle_duration_basis: >
   Retroactive baseline computed in cycle 033 (rule R-006) over all 33 archived frontmatters:
   sum 7 days / 33 cycles; median 0; cycle 024 is the only multi-day one (3 days, interrupted).
-  DECLARED LIMIT: calendar duration — near-zero under single-session D-012-EXEC; NOT a measure
+  DECLARED LIMIT: calendar duration â€” near-zero under single-session D-012-EXEC; NOT a measure
   of effort. Command in cycle-033 Step 7 (Self-Test Log).
 memory_entries:
-  decisions: 35
-  patterns: 23
+  decisions: 39
+  patterns: 24
   errors: 29
   knowledge: 6
 knowledge_reuse_rate: null
 evidence_rate: null
+
+
+
+

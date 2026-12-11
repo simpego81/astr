@@ -22,19 +22,35 @@
       + s.validation.n + ' / ' + s.validation.t + ' s. Le prove in attesa sono simulazioni che un browser può calcolare.';
   }
 
-  function load() {
-    /* Cycle 032: no cached reading and no unbounded wait. A browser may reuse a persistent connection
-     * whose peer died silently: without a timeout the promise never settles and the page keeps showing the
-     * PREVIOUS numbers as if they were current (found by the AC-06 check in a real browser). */
-    fetch(API + '?op=state', { credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout(8000) })
+  function load(since) {
+    fetch(API + '?op=state' + (since ? '&since=' + since : ''), { credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout(8000) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (j && j.ok && j.data) { render(j.data); } else { el('status').textContent = 'Server non raggiungibile.'; }
+        if (j && j.ok && j.data) {
+          if (j.data.same) { return; }  /* protocol v3 conditional read: nothing changed */
+          lastRev = j.data.rev || 0;
+          render(j.data);
+          consecutiveErrors = 0;
+          if (j.data.stopped) { nextInterval = 600000; }  /* run ended: slow down */
+        } else { el('status').textContent = 'Server non raggiungibile.'; consecutiveErrors++; }
       })
-      .catch(function () { el('status').textContent = 'Server non raggiungibile.'; });
+      .catch(function () { el('status').textContent = 'Server non raggiungibile.'; consecutiveErrors++; });
   }
 
-  function loop() { load(); setTimeout(loop, 5000); }
-  el('refresh').addEventListener('click', load);
-  loop();
+  var lastRev = 0;
+  var consecutiveErrors = 0;
+  var nextInterval = 60000;   /* protocol v3: 60 s, adaptive */
+
+  function schedule() {
+    var wait = nextInterval;
+    if (consecutiveErrors > 0) { wait = Math.min(600000, nextInterval * Math.pow(2, consecutiveErrors - 1)); }
+    setTimeout(function () {
+      if (document.hidden) { schedule(); return; }  /* visibility gating (cycle 036) */
+      load(consecutiveErrors === 0 ? lastRev : 0);
+      schedule();
+    }, wait);
+  }
+
+  el('refresh').addEventListener('click', function () { load(0); });
+  schedule();
 })();

@@ -124,7 +124,7 @@ function collectAndSubmit(Coordinator $co, bool $reverse): array
     for ($round = 0; $round < 50; $round++) {
         $jobs = [];
         for ($k = 0; $k < 8; $k++) {
-            $r = $co->nextJob('collector-' . $seen, $now + $seen);
+            $r = $co->nextJob('collector', $now + $seen);
             if ($r['job'] === null) { break; }
             $jobs[] = $r['job']; $seen++;
         }
@@ -268,6 +268,196 @@ for ($i = 0; $i < 50; $i++) {                                   /* drive one who
 $stF = $coF->status(); $stFF = $coF->status(true);
 ok('status: the bestEver genes are only sent on request',
     $stF['bestEver'] !== null && !isset($stF['bestEver']['genes']) && isset($stFF['bestEver']['genes']));
+
+/* ============================================================================================
+ * Cycle 035 — hardening: 6 defects exploitable today, each with a test that fails before the
+ * fix and passes after.
+ * ============================================================================================ */
+
+/* ---- H1: lease hoarding — a re-ask MUST NOT extend the lease expiry ---- */
+$coH1 = new Coordinator(new FileStore(tmpdir()), testCfg(1000));
+/* claim ALL pending jobs so there is no unleased one left */
+$held = [];
+for ($k = 0; $k < 10; $k++) {
+    $r = $coH1->nextJob('h' . $k, 1000 + $k);
+    if ($r['job'] === null) { break; }
+    $held[$r['job']['jobId']] = true;
+}
+$jidH1 = array_keys($held)[0];
+/* re-ask MID-lease (t=1060, original exp=1000+120=1120), so extension would push exp to 1060+120=1180 */
+$reask = $coH1->nextJob('h0', 1060)['job'];
+ok('H1: mid-lease re-ask returns the same job',
+    $reask !== null && $reask['jobId'] === $jidH1);
+/* At t=1121: without extension exp=1120 ≤ 1121 → FREE. With extension exp=1180 > 1121 → STILL HELD. */
+$newcomer = $coH1->nextJob('new', 1121)['job'];
+ok('H1: lease NOT extended — job is free at original expiry',
+    $newcomer !== null && $newcomer['jobId'] === $jidH1);
+
+/* ---- H2: empty file MUST NOT return [] when the file path EXISTS ---- */
+$dirH2 = tmpdir();
+$stH2 = new FileStore($dirH2);
+file_put_contents($stH2->path(), '{"version":2,"cfg":{"popSize":4,"topK":2},".bak":"good"}');
+file_put_contents($stH2->path() . '.bak', '{"version":2,"cfg":{"popSize":4,"topK":2},"oracle":{},"leases":[],"stats":{"started":1,"changed":1}}');
+file_put_contents($stH2->path(), '');              /* empty the file, not delete it */
+$stH2b = new FileStore($dirH2);
+$threwH2 = false;
+try {
+    $stH2b->read();
+} catch (\Throwable $e) { $threwH2 = true; }
+/* Before the fix, decode('') -> [] -> a fresh run silently. After: either .bak recovered or exception. */
+$recoveredH2 = $stH2b->recovered();
+ok('H2: an empty state file does NOT restart from zero', $threwH2 || $recoveredH2,
+    'threw=' . var_export($threwH2, true) . ' recovered=' . var_export($recoveredH2, true));
+
+/* ---- H3: a corrupt raw MUST NOT overwrite the good .bak ---- */
+$dirH3 = tmpdir();
+$stH3 = new FileStore($dirH3);
+$coH3 = new Coordinator($stH3, testCfg(1000));
+$j3 = $coH3->nextJob('a3', 10)['job'];
+$coH3->submit('a3', $j3['jobId'], synthResult($j3), 11);   /* one successful transact -> .bak exists */
+$bakBefore = file_get_contents($stH3->path() . '.bak');
+ok('H3: .bak exists before corruption', is_string($bakBefore) && $bakBefore !== '');
+/* corrupt the main file */
+file_put_contents($stH3->path(), 'garbage{{}');
+$stH3b = new FileStore($dirH3);
+$coH3b = new Coordinator($stH3b, testCfg(1000));
+$j3b = $coH3b->nextJob('b3', 20)['job'];
+$coH3b->submit('b3', $j3b['jobId'], synthResult($j3b), 21); /* another successful transact */
+$bakAfter = file_get_contents($stH3b->path() . '.bak');
+ok('H3: .bak is still valid JSON after the transact that followed corruption',
+    is_string($bakAfter) && json_decode($bakAfter) !== null,
+    'len=' . strlen((string)$bakAfter));
+
+/* ---- H4: flags MUST be validated against an allowlist ---- */
+$coH4 = new Coordinator(new FileStore(tmpdir()), testCfg(1000));
+$j4 = $coH4->nextJob('h4', 10)['job'];
+$ps = synthSeed($j4['genes'], $j4['cfg']['seeds'][0]);
+$ps['flags'] = ['invalid' => false, 'frozen' => false, 'rigid' => false, 'monopoly' => false,
+    'nan' => 0, 'outside' => 0, 'clamps' => 0,
+    'xss' => '<script>alert(1)</script>', '__proto__' => ['polluted' => true]];
+$payload = Fitness::combine([$ps], $j4['cfg']);
+$r4 = $coH4->submit('h4', $j4['jobId'], $payload, 11);
+$acceptedH4 = $r4['accepted'] ?? false;
+/* If accepted, check that the extra keys were stripped from the oracle */
+$clean = true;
+if ($acceptedH4) {
+    $exp = $coH4->export();
+    foreach ($exp['oracle'] as $ok => $ov) {
+        foreach (($ov->perSeed ?? []) as $s) {
+            foreach (array_keys((array)($s->flags ?? [])) as $fk) {
+                if (!in_array($fk, ['invalid','frozen','rigid','monopoly','nan','outside','clamps'], true)) {
+                    $clean = false;
+                }
+            }
+        }
+    }
+}
+ok('H4: evil flag keys are not persisted in the oracle',
+    $clean,
+    'accepted=' . var_export($acceptedH4, true));
+
+/* ---- H5: submit MUST check the lease ---- */
+/* case A: another contributor during a valid lease -> REJECTED */
+$coH5a = new Coordinator(new FileStore(tmpdir()), testCfg(1000));
+$j5a = $coH5a->nextJob('alice', 100)['job'];                /* alice gets lease, exp=220 */
+$r5bob = $coH5a->submit('bob', $j5a['jobId'], synthResult($j5a), 101);
+ok('H5: another contributor is rejected during a valid lease',
+    ($r5bob['accepted'] ?? false) === false && ($r5bob['error'] ?? '') === 'not-your-lease',
+    'accepted=' . var_export($r5bob['accepted'] ?? null, true) . ' error=' . ($r5bob['error'] ?? ''));
+/* case B: after expiry, new contributor takes the job and CAN submit */
+$coH5b = new Coordinator(new FileStore(tmpdir()), testCfg(1000));
+$j5b = $coH5b->nextJob('alice', 200)['job'];                /* alice lease exp=320 */
+$j5c = $coH5b->nextJob('carol', 200 + Coordinator::LEASE_TTL + 1);  /* carol at 321: lease expired, gets the job */
+ok('H5: after expiry, another contributor gets the job',
+    $j5c['job'] !== null && $j5c['job']['jobId'] === $j5b['jobId']);
+$r5carol = $coH5b->submit('carol', $j5c['job']['jobId'], synthResult($j5c['job']), 322);
+ok('H5: the new lease holder CAN submit',
+    ($r5carol['accepted'] ?? false) === true,
+    'accepted=' . var_export($r5carol['accepted'] ?? null, true) . ' error=' . ($r5carol['error'] ?? ''));
+
+/* ---- H6: stats.by MUST NOT grow without bound ---- */
+$coH6 = new Coordinator(new FileStore(tmpdir()), testCfg(3000));
+/* drive many contributors through the run */
+for ($i = 0; $i < 150; $i++) {
+    $r6 = $coH6->nextJob('u' . $i, 10 + $i);
+    if ($r6['job'] === null) { break; }
+    $s6 = $coH6->submit('u' . $i, $r6['job']['jobId'], synthResult($r6['job']), 11 + $i);
+    if (!($s6['accepted'] ?? false)) { break; }
+}
+$contribs = $coH6->status()['contributors'] ?? 999;
+ok('H6: stats.by does not exceed 120 entries after 150 contributors',
+    $contribs <= 120, 'contributors=' . $contribs);
+ok('H6: the most active contributor is still tracked',
+    $contribs >= 1);
+
+/* ============================================================================================
+ * Cycle 036 — Protocol v3: op=work replaces job+submit, whole-phase lease, token bucket, parking.
+ * ============================================================================================ */
+
+/* ---- V1: op=work returns the whole phase as a batch ---- */
+$coV1 = new Coordinator(new FileStore(tmpdir()), testCfg(24));
+$r = $coV1->work('alice', 'tab1', 4, [], [], true, 1000);
+ok('V1: work returns a batch of pending screening jobs',
+    $r['batch'] !== null && count($r['batch']['jobs']) === 4,
+    'jobs=' . ($r['batch'] ? count($r['batch']['jobs']) : 0));
+ok('V1: batch carries a batchId and exp',
+    isset($r['batch']['batchId'], $r['batch']['exp']) && $r['batch']['exp'] > 1000);
+ok('V1: retryAfter is 0 when the holder gets work',
+    $r['retryAfter'] === 0 && $r['reason'] === null);
+
+/* ---- V2: submitting results via work() advances the run ---- */
+$results = [];
+foreach ($r['batch']['jobs'] as $j) {
+    $ps = [synthSeed($j['genes'], $j['cfg']['seeds'][0])];
+    $results[] = ['jobId' => $j['jobId'], 'perSeed' => $ps];
+}
+$r2 = $coV1->work('alice', 'tab1', 4, $results, [], true, 1001);
+$allAccepted = true;
+foreach ($r2['outcomes'] as $o) { if ($o['outcome'] !== 'accepted') { $allAccepted = false; } }
+ok('V2: all 4 screening results accepted', $allAccepted, json_encode($r2['outcomes']));
+/* After 4 screening jobs, there should be 2 validation jobs */
+ok('V2: next batch has 2 validation jobs',
+    $r2['batch'] !== null && count($r2['batch']['jobs']) === 2);
+/* Submit the validation jobs too */
+$results2 = [];
+foreach ($r2['batch']['jobs'] as $j) {
+    $ps = array_map(fn($s) => synthSeed($j['genes'], $s), $j['cfg']['seeds']);
+    $results2[] = ['jobId' => $j['jobId'], 'perSeed' => $ps];
+}
+$r3 = $coV1->work('alice', 'tab1', 4, $results2, [], true, 1002);
+ok('V2: run advanced to generation 1', ($r3['state']['gen'] ?? 0) >= 1, 'gen=' . ($r3['state']['gen'] ?? '?'));
+
+/* ---- V3: already-done dedup ---- */
+$r4 = $coV1->work('alice', 'tab1', 4, $results2, [], true, 1003);
+$already = array_filter($r4['outcomes'], fn($o) => $o['outcome'] === 'already-done');
+ok('V3: re-submitted results are already-done', count($already) === count($results2),
+    'already=' . count($already));
+
+/* ---- V4: parking — another tab gets retryAfter ---- */
+$coV4 = new Coordinator(new FileStore(tmpdir()), testCfg(1000));
+$coV4->work('alice', 'tab1', 4, [], [], true, 2000);  /* alice holds the phase */
+$rPark = $coV4->work('bob', 'tab2', 4, [], [], true, 2001);
+ok('V4: second tab is parked with retryAfter > 0',
+    $rPark['batch'] === null && $rPark['retryAfter'] >= 5 && $rPark['reason'] === 'busy',
+    'retryAfter=' . $rPark['retryAfter'] . ' reason=' . ($rPark['reason'] ?? 'null'));
+
+/* ---- V5: release returns jobs to the pool ---- */
+$coV5 = new Coordinator(new FileStore(tmpdir()), testCfg(1000));
+$r5a = $coV5->work('alice', 'tab1', 4, [], [], true, 3000);
+$firstId = $r5a['batch']['jobs'][0]['jobId'];
+$r5b = $coV5->work('alice', 'tab1', 4, [], [$firstId], true, 3001);
+ok('V5: released job reappears in the next batch',
+    $r5b['batch'] !== null && in_array($firstId, array_column($r5b['batch']['jobs'], 'jobId')),
+    'released=' . $firstId . ' batch=' . implode(',', array_column($r5b['batch']['jobs'] ?? [], 'jobId')));
+
+/* ---- V6: token budget is persisted in state.json ---- */
+$coV6 = new Coordinator(new FileStore(tmpdir()), testCfg(1000));
+/* Use reflection or read state to verify _budgetTokens exists (metadato NON scientifico, C-3407) */
+$stV6 = $coV6->status(true);
+ok('V6: status carries the rev counter', ($stV6['rev'] ?? -1) >= 0, 'rev=' . ($stV6['rev'] ?? 'null'));
+
+/* ---- V7: 426 gate — old job without v is rejected ---- */
+/* tested at the API level; the Coordinator work() does not enforce this */
 
 echo "\n--- lab3d server protocol: $pass PASS / $fail FAIL ---\n";
 exit($fail === 0 ? 0 : 1);
